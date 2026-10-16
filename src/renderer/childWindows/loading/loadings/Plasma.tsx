@@ -3,7 +3,7 @@ import {AppName} from '../AppName';
 import Container from '../Container';
 
 /**
- * Loading screen component featuring the Threads animation.
+ * Loading screen component featuring the Plasma animation.
  */
 export default function PlasmaLoading() {
   return (

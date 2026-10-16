@@ -17,7 +17,7 @@ export default function LiquidChromeLoading() {
 
   return (
     <Container>
-      <LiquidChrome speed={0.7} amplitude={amplitude} baseColor={[0.1, 0.1, 0.1]} />
+      <LiquidChrome speed={0.3} amplitude={amplitude} color={[0.7, 0.7, 0.7]} />
       <div
         className="absolute top-1/2 -translate-y-1/2 w-full text-center
       bg-LynxRaisinBlack/70 py-3 shadow-xl backdrop-blur-md">
