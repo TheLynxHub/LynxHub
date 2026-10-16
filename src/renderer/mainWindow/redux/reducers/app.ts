@@ -16,7 +16,7 @@ type BooleanAppStateKey = {
 const initialState: AppState = {
   darkMode: true,
   fullscreen: false,
-  isOnline: false,
+  isOnline: typeof navigator !== 'undefined' ? navigator.onLine : true,
   maximized: false,
   onFocus: true,
   navBar: true,

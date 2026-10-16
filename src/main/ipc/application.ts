@@ -92,6 +92,8 @@ export default async function listenApplication() {
 
   applicationIpc.handle.getCliArgs(() => classHolder.cliArgs);
 
+  applicationIpc.handle.isOnline(() => classHolder.isOnline);
+
   applicationIpc.handle.getProcessMetrics(() => getProcessMetrics());
   applicationIpc.on.logProcessMetrics(() => logProcessMetrics());
 }
@@ -179,6 +181,8 @@ export const applicationIpc = {
     checkGitInstalled: (callback: () => MainHT<string>) => lynxIpc.handle(appChannels.checkGitInstalled, callback),
     /** Checks if PowerShell 7 is installed */
     checkPwsh7Installed: (callback: () => MainHT<string>) => lynxIpc.handle(appChannels.checkPwsh7Installed, callback),
+    /** Checks if application has internet connectivity */
+    isOnline: (callback: () => MainHT<boolean>) => lynxIpc.handle(appChannels.isOnline, callback),
 
     /** Gets current app data path */
     getCurrentDataPath: (callback: () => MainHT<string>) => lynxIpc.handle(appChannels.getCurrentDataPath, callback),

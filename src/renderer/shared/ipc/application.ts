@@ -72,6 +72,8 @@ const applicationIpc = {
     checkPwsh7Installed: () => lynxIpc.invoke<string | undefined>(appChannels.checkPwsh7Installed),
 
     disableLoadingAnimations: () => lynxIpc.invoke<boolean>(appChannels.disableLoadingAnimations),
+    // Checks if application has internet connectivity
+    isOnline: () => lynxIpc.invoke<boolean>(appChannels.isOnline),
 
     // Gets application command-line arguments
     getCliArgs: () => lynxIpc.invoke<AppCliOptions>(appChannels.getCliArgs),

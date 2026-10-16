@@ -74,7 +74,7 @@ const buildPreloadedState = (): PreloadState | undefined => {
     app: {
       darkMode,
       fullscreen: false,
-      isOnline: false,
+      isOnline: typeof navigator !== 'undefined' ? navigator.onLine : true,
       maximized: false,
       onFocus: true,
       navBar: true,

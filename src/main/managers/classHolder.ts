@@ -56,7 +56,7 @@ class ClassHolder {
   private _toastWindow?: BrowserWindow;
 
   private readonly _appStartTime: number;
-  private _isOnline: boolean = true;
+  private _isOnline: boolean = typeof net !== 'undefined' && typeof net.isOnline === 'function' ? net.isOnline() : true;
   private isOnlineInterval: NodeJS.Timeout | undefined = undefined;
 
   constructor() {

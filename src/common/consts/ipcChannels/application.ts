@@ -40,6 +40,7 @@ export const appChannels = {
   checkPwsh7Installed: 'app:checkPwsh7Installed',
 
   disableLoadingAnimations: 'app:disableLoadingAnimations',
+  isOnline: 'app:isOnline',
   onOnline: 'app:onOnline',
 
   getCliArgs: 'app:getCliArgs',

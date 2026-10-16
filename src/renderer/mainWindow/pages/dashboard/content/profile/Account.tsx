@@ -1,10 +1,11 @@
 import {Avatar, Button, Card, Description, Label, Spinner} from '@heroui/react';
 import {SiGithub, SiGoogle, SiPatreon} from '@icons-pack/react-simple-icons';
-import {useAppState} from '@lynx/redux/reducers/app';
+import {appActions, useAppState} from '@lynx/redux/reducers/app';
 import {userActions, useUserState} from '@lynx/redux/reducers/user';
 import {AppDispatch} from '@lynx/redux/store';
 import {LYNXHUB_WEBSITE} from '@lynx_common/consts';
 import {getCacheUrl, getFallbackString} from '@lynx_common/utils';
+import applicationIpc from '@lynx_shared/ipc/application';
 import pluginsIpc from '@lynx_shared/ipc/plugins';
 import userIpc from '@lynx_shared/ipc/user';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
@@ -62,9 +63,24 @@ const Profile_Account = memo(() => {
     window.electron.ipcRenderer.send('patreon-cancel-process');
   }, []);
 
-  const syncAccount = useCallback(() => {
+  const syncAccount = useCallback(async () => {
     AddBreadcrumb_Renderer(`Website Sync`);
-    if (!isOnline) {
+    let online = isOnline;
+    if (!online && typeof navigator !== 'undefined' && navigator.onLine) {
+      online = true;
+      dispatch(appActions.setAppState({key: 'isOnline', value: true}));
+    }
+    if (!online) {
+      try {
+        online = await applicationIpc.invoke.isOnline();
+        if (online) {
+          dispatch(appActions.setAppState({key: 'isOnline', value: true}));
+        }
+      } catch {
+        // ignore
+      }
+    }
+    if (!online) {
       bottomToast.warning('Cannot sync while offline', {
         description: 'Please check your internet connection and try again.',
       });

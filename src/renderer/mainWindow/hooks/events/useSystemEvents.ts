@@ -22,11 +22,36 @@ export const useOnlineEvents = () => {
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
+    applicationIpc.invoke
+      .isOnline()
+      .then(isOnline => {
+        dispatch(appActions.setAppState({key: 'isOnline', value: isOnline}));
+      })
+      .catch(() => {
+        if (typeof navigator !== 'undefined') {
+          dispatch(appActions.setAppState({key: 'isOnline', value: navigator.onLine}));
+        }
+      });
+
     const offOnline = applicationIpc.on.onOnline(isOnline => {
       dispatch(appActions.setAppState({key: 'isOnline', value: isOnline}));
     });
 
-    return () => offOnline();
+    const handleOnline = () => {
+      dispatch(appActions.setAppState({key: 'isOnline', value: true}));
+    };
+    const handleOffline = () => {
+      dispatch(appActions.setAppState({key: 'isOnline', value: false}));
+    };
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+
+    return () => {
+      offOnline();
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
   }, [dispatch]);
 };
 
