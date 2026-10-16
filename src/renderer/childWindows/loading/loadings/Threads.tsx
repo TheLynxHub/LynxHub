@@ -9,7 +9,11 @@ export default function ThreadsLoading() {
   return (
     <Container>
       <Threads />
-      <AppName className="absolute bottom-10" />
+      <div
+        className="absolute top-1/2 -translate-y-1/2 w-full text-center
+        bg-LynxRaisinBlack/70 py-3 shadow-xl backdrop-blur-md">
+        <AppName className="text-center" />
+      </div>
     </Container>
   );
 }

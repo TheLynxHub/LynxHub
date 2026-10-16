@@ -8,7 +8,7 @@ import Container from '../Container';
 export default function LiquidEtherLoading() {
   return (
     <Container>
-      <LiquidEther intensity={1} autoDemo={true} colors={['#5227FF', '#FF9FFC', '#B497CF']} />
+      <LiquidEther intensity={1} autoDemo={true} colors={['#000000', '#ffffff']} />
       <div
         className="absolute top-1/2 -translate-y-1/2 w-full text-center
         bg-LynxRaisinBlack/70 py-3 shadow-xl backdrop-blur-md">

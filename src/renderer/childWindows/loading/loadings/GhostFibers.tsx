@@ -8,7 +8,7 @@ import Container from '../Container';
 export default function GhostFibersLoading() {
   return (
     <Container>
-      <GhostFibers speed={0.8} lineColor="#dfd1fc" glowColor="#8b5cf6" secondaryColor="#6f4ac5" />
+      <GhostFibers speed={0.8} lineColor="#212121" glowColor="#c2c0c0" secondaryColor="#ffffff" />
       <div
         className="absolute top-1/2 -translate-y-1/2 w-full text-center
         bg-LynxRaisinBlack/70 py-3 shadow-xl backdrop-blur-md">

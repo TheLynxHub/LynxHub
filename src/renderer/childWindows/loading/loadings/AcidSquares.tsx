@@ -8,7 +8,7 @@ import Container from '../Container';
 export default function AcidSquaresLoading() {
   return (
     <Container>
-      <AcidSquares speed={0.5} tileSize={1} accentColor="#a855f7" secondaryColor="#3b82f6" />
+      <AcidSquares speed={0.5} tileSize={1} accentColor="#ffffff" secondaryColor="#212121" />
       <div
         className="absolute top-1/2 -translate-y-1/2 w-full text-center
         bg-LynxRaisinBlack/70 py-3 shadow-xl backdrop-blur-md">

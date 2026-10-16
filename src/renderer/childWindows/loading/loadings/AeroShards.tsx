@@ -8,7 +8,7 @@ import Container from '../Container';
 export default function AeroShardsLoading() {
   return (
     <Container>
-      <AeroShards count={900} speed={0.8} shardColor="#896ABD" accentColor="#A855F7" />
+      <AeroShards count={900} speed={0.8} shardColor="#f6f6f6" accentColor="#ffffff" />
       <div
         className="absolute top-1/2 -translate-y-1/2 w-full text-center
         bg-LynxRaisinBlack/70 py-3 shadow-xl backdrop-blur-md">
