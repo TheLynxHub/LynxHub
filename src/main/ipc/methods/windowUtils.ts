@@ -9,7 +9,7 @@ import classHolder from '@lynx_main/managers/classHolder';
 import {noticeAllWindowsDarkMode} from '@lynx_main/utils';
 import {robustWipe} from '@lynx_main/utils/fileSystem';
 import {decompress} from '@lynxhub/7zip';
-import {app, clipboard, dialog, nativeImage, net, shell} from 'electron';
+import {app, clipboard, ClipboardItem, dialog, nativeImage, net, shell} from 'electron';
 import fs, {promises} from 'graceful-fs';
 
 import {applicationIpc} from '../application';
@@ -350,7 +350,17 @@ export async function downloadImageToClipboard(url: string): Promise<void> {
     const response = await net.fetch(url);
     const arrayBuffer = await response.arrayBuffer();
     const image = nativeImage.createFromBuffer(Buffer.from(arrayBuffer));
-    clipboard.writeImage(image);
+    if (image.isEmpty()) {
+      throw new Error('Image decoding returned an empty image');
+    }
+    const pngBuffer = image.toPNG();
+    const pngBlob = new Blob(
+      [new Uint8Array(pngBuffer.buffer as ArrayBuffer, pngBuffer.byteOffset, pngBuffer.byteLength)],
+      {
+        type: 'image/png',
+      },
+    );
+    await clipboard.write([new ClipboardItem({'image/png': pngBlob})]);
     applicationIpc.send.showToast('Image copied to clipboard', 'success', 'top');
   } catch (error) {
     console.error('Failed to copy image:', error);
