@@ -18,11 +18,13 @@ export function useTerminalHotkeys() {
     ];
     const set = new Set<string>();
 
+    const safeHotkeys = Array.isArray(hotkeys) ? hotkeys : [];
+
     for (let index = 0; index < quickNames.length; index += 1) {
       const quick = quickCommands[index];
       if (!quick?.command) continue;
 
-      const hotkey = hotkeys.find(item => item.name === quickNames[index]);
+      const hotkey = safeHotkeys.find(item => item.name === quickNames[index]);
       if (!hotkey?.key) continue;
 
       const key = hotkey.key.toLowerCase();

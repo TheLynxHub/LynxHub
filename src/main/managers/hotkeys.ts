@@ -74,7 +74,8 @@ function onInput(event: Event, input: Input) {
   const lowerKey = key.toLowerCase();
 
   const storageManager = classHolder.storageManager;
-  const hotkeys = storageManager?.getData('app')?.hotkeys || [];
+  const rawHotkeys = storageManager?.getData('app')?.hotkeys;
+  const hotkeys = Array.isArray(rawHotkeys) ? rawHotkeys : [];
 
   const isHotkey = hotkeys.some(h => {
     if (!h.key) return false;

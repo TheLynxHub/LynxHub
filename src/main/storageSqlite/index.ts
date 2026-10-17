@@ -548,7 +548,8 @@ export class BaseSqliteStorage {
     }
 
     // App settings
-    const existingApp = this.sqlite.prepare('SELECT id FROM app_settings WHERE id = ?').get('main');
+    const existingApp = this.sqlite.prepare('SELECT id, data FROM app_settings WHERE id = ?').get('main') as
+      {id: string; data: string} | undefined;
     if (!existingApp) {
       const appData = {...this.DEFAULT_DATA.app};
       if (!appData.anonymousId) {
@@ -557,6 +558,18 @@ export class BaseSqliteStorage {
       this.sqlite
         .prepare('INSERT INTO app_settings (id, data, updated_at) VALUES (?, ?, ?)')
         .run('main', JSON.stringify(appData), now);
+    } else {
+      try {
+        const appData = typeof existingApp.data === 'string' ? JSON.parse(existingApp.data) : existingApp.data;
+        if (!Array.isArray(appData.hotkeys) || appData.hotkeys.length === 0) {
+          appData.hotkeys = this.DEFAULT_DATA.app.hotkeys;
+          this.sqlite
+            .prepare('UPDATE app_settings SET data = ?, updated_at = ? WHERE id = ?')
+            .run(JSON.stringify(appData), now, 'main');
+        }
+      } catch (e) {
+        console.warn('[SQLite Storage] Failed to verify app hotkeys in initializeDefaults:', e);
+      }
     }
 
     // Cards settings

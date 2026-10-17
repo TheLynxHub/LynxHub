@@ -106,7 +106,8 @@ export default function SettingsHotkeys() {
         meta: metaKey,
       };
 
-      const result: LynxHotkey[] = hotkeys.map(item => {
+      const safeHotkeys = Array.isArray(hotkeys) ? hotkeys : [];
+      const result: LynxHotkey[] = safeHotkeys.map(item => {
         if (item.name !== name) return item;
 
         return {
@@ -142,7 +143,8 @@ export default function SettingsHotkeys() {
 
   const renderItems = useCallback(
     (include: string[]) => {
-      const config = hotkeys.map(hot => {
+      const safeHotkeys = Array.isArray(hotkeys) ? hotkeys : [];
+      const config = safeHotkeys.map(hot => {
         const {name, ...hotkey} = hot;
         const baseLabel = Hotkey_Titles[name];
         const dynamicLabel = quickCommandLabelMap[name];

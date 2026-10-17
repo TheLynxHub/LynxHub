@@ -1,5 +1,7 @@
 import {extensionsData} from '@lynx/plugins/extensions/loader';
 import {PreloadState} from '@lynx/types/reducers';
+import {Get_Default_Hotkeys} from '@lynx_common/consts/hotkeys';
+import {LynxHotkey} from '@lynx_common/types/ipc';
 import {isWin} from '@lynx_common/utils';
 import storageIpc from '@lynx_shared/ipc/storage';
 import {configureStore} from '@reduxjs/toolkit';
@@ -61,6 +63,16 @@ const resolveInitializerState = (oldSetupDone: boolean, newSetupDone: boolean): 
   return {showWizard: true, isUpgradeFlow: oldSetupDone};
 };
 
+const resolveHotkeys = (storedHotkeys?: LynxHotkey[]): LynxHotkey[] => {
+  const defaultHotkeys = Get_Default_Hotkeys();
+  if (!Array.isArray(storedHotkeys) || storedHotkeys.length === 0) {
+    return defaultHotkeys;
+  }
+  const existingNames = new Set(storedHotkeys.map(h => h.name));
+  const missing = defaultHotkeys.filter(def => !existingNames.has(def.name));
+  return missing.length > 0 ? [...storedHotkeys, ...missing] : storedHotkeys;
+};
+
 const buildPreloadedState = (): PreloadState | undefined => {
   const storage = getStorageData();
   if (!storage) return undefined;
@@ -109,7 +121,7 @@ const buildPreloadedState = (): PreloadState | undefined => {
       key: '',
       type: '',
       copyPressed: false,
-      hotkeys: storage.app.hotkeys,
+      hotkeys: resolveHotkeys(storage.app.hotkeys),
     },
     settings: {
       tooltipLevel: storage.app.tooltipStatus,

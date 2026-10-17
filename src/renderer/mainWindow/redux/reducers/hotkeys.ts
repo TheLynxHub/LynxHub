@@ -55,7 +55,7 @@ const hotkeysSlice = createSlice({
       state.copyPressed = (control || meta) && key === 'c' && type === 'keyUp';
     },
     setHotkeys: (state, action: PayloadAction<LynxHotkey[]>) => {
-      state.hotkeys = action.payload;
+      state.hotkeys = Array.isArray(action.payload) ? action.payload : [];
     },
     clearInput: state => {
       state.input = {

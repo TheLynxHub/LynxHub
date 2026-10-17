@@ -23,8 +23,9 @@ function createHotkeyKey(key: string, control: boolean, shift: boolean, alt: boo
 /**
  * Builds a Map for O(1) hotkey lookup instead of O(n) array iteration.
  */
-function buildHotkeyMap(hotkeys: LynxHotkey[]): Map<string, string> {
+function buildHotkeyMap(hotkeys?: LynxHotkey[]): Map<string, string> {
   const map = new Map<string, string>();
+  if (!Array.isArray(hotkeys)) return map;
   for (const {name, key, control, shift, alt, meta} of hotkeys) {
     if (!key) continue; // Skip hotkeys without a key assigned
     const lookupKey = createHotkeyKey(key, control, shift, alt, meta);

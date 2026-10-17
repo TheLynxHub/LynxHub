@@ -311,7 +311,12 @@ export class SqliteStorageManager {
     switch (key) {
       case 'app': {
         const res = this.db.select().from(schema.appSettings).where(eq(schema.appSettings.id, 'main')).get();
-        return (res ? res.data : this.baseStorage.DEFAULT_DATA.app) as AppStorageData[K];
+        if (!res) return this.baseStorage.DEFAULT_DATA.app as AppStorageData[K];
+        const appData = res.data as AppConfigStorage;
+        if (!Array.isArray(appData.hotkeys) || appData.hotkeys.length === 0) {
+          appData.hotkeys = this.baseStorage.DEFAULT_DATA.app.hotkeys;
+        }
+        return appData as AppStorageData[K];
       }
       case 'cards': {
         const res = this.db.select().from(schema.cardsSettings).where(eq(schema.cardsSettings.id, 'main')).get();
