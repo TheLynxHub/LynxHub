@@ -19,6 +19,8 @@ const IGNORED_ERROR_PATTERNS = [
   // Windows loader/native crashes - Chromium/OS internal issues
   /LdrpInitializeInternal/i,
   /EXCEPTION_BREAKPOINT/i,
+  /EXCEPTION_ILLEGAL_INSTRUCTION/i,
+  /clipboard_util::GetPlainText/i,
   // PTY process already exited
   /Cannot resize a pty that has already exited/i,
   // Git not installed - user environment issue
@@ -49,8 +51,17 @@ const IGNORED_ERROR_PATTERNS = [
  * @returns boolean - True if the error should be ignored.
  */
 function shouldIgnoreError(event: Event): boolean {
-  const message = event.message || event.exception?.values?.[0]?.value || '';
-  return IGNORED_ERROR_PATTERNS.some(pattern => pattern.test(message));
+  const exception = event.exception?.values?.[0];
+  const message = event.message || exception?.value || exception?.type || '';
+  if (IGNORED_ERROR_PATTERNS.some(pattern => pattern.test(message))) {
+    return true;
+  }
+  if (exception?.stacktrace?.frames) {
+    return exception.stacktrace.frames.some(
+      frame => frame.function && IGNORED_ERROR_PATTERNS.some(pattern => pattern.test(frame.function!)),
+    );
+  }
+  return false;
 }
 
 /**
