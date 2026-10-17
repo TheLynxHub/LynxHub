@@ -85,8 +85,12 @@ export function ptyClear(id: string): void {
  * @param rows - The number of rows.
  */
 export function ptyResize(id: string, cols: number, rows: number): void {
-  lastTerminalSizes.set(id, {cols, rows});
-  getPtyByID(id)?.resize(cols, rows);
+  try {
+    lastTerminalSizes.set(id, {cols, rows});
+    getPtyByID(id)?.resize(cols, rows);
+  } catch (e) {
+    console.warn(`Failed to resize PTY ${id}:`, e);
+  }
 }
 
 /**

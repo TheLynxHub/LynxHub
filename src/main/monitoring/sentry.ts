@@ -19,6 +19,8 @@ const IGNORED_ERROR_PATTERNS = [
   // Windows loader/native crashes - Chromium/OS internal issues
   /LdrpInitializeInternal/i,
   /EXCEPTION_BREAKPOINT/i,
+  // PTY process already exited
+  /Cannot resize a pty that has already exited/i,
   // Git not installed - user environment issue
   /spawn git ENOENT/i,
   /spawn.*ENOENT/i,

@@ -61,6 +61,8 @@ export default class LynxTerminal {
 
     this.process.onExit(() => {
       if (!this.isRunning) return;
+      this.isRunning = false;
+      this.process = undefined;
       ptyIpc.send.onExit(this.id);
     });
   }
@@ -180,8 +182,13 @@ export default class LynxTerminal {
    * @param rows - Number of rows.
    */
   public resize(cols: number, rows: number): void {
-    if (this.isRunning && this.process) {
-      this.process.resize(cols, rows);
+    if (!this.isRunning || !this.process) return;
+    if (!Number.isFinite(cols) || !Number.isFinite(rows) || cols <= 0 || rows <= 0) return;
+
+    try {
+      this.process.resize(Math.floor(cols), Math.floor(rows));
+    } catch (e) {
+      console.warn(`Failed to resize PTY ${this.id}:`, e);
     }
   }
 
@@ -190,7 +197,9 @@ export default class LynxTerminal {
    * Sends clear commands appropriate for the OS and shell.
    */
   public clear(): void {
-    if (this.isRunning && this.process) {
+    if (!this.isRunning || !this.process) return;
+
+    try {
       // Standard ANSI escape for clearing screen (or Ctrl+L equivalent)
       const clearEscape = isWin ? '\x1b' : '\x15';
 
@@ -199,6 +208,8 @@ export default class LynxTerminal {
       this.write(clearEscape);
 
       this.process.clear();
+    } catch (e) {
+      console.warn(`Failed to clear PTY ${this.id}:`, e);
     }
   }
 
@@ -207,12 +218,16 @@ export default class LynxTerminal {
    * @param data - The data to write, either a string or an array of strings.
    */
   public write(data: string | string[]): void {
-    if (!this.isRunning) return;
+    if (!this.isRunning || !this.process) return;
 
-    if (Array.isArray(data)) {
-      data.forEach(text => this.process?.write(removeExtraEndings(text, terminalLineEnding)));
-    } else {
-      this.process?.write(removeExtraEndings(data, terminalLineEnding));
+    try {
+      if (Array.isArray(data)) {
+        data.forEach(text => this.process?.write(removeExtraEndings(text, terminalLineEnding)));
+      } else {
+        this.process?.write(removeExtraEndings(data, terminalLineEnding));
+      }
+    } catch (e) {
+      console.warn(`Failed to write to PTY ${this.id}:`, e);
     }
   }
 }
