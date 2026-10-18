@@ -1,8 +1,9 @@
-const baseConfig = require('./electron-builder.base.config.cjs');
+const {baseConfig, getArchFiles} = require('./electron-builder.base.config.cjs');
 
 /** @type {import('electron-builder').Configuration} */
 module.exports = {
   ...baseConfig,
+  files: getArchFiles('arm64'),
   win: {
     target: [{target: 'nsis', arch: 'arm64'}],
   },

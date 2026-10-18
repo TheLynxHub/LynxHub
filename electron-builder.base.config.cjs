@@ -2,6 +2,7 @@
 const baseConfig = {
   appId: 'ai.kindabrazy.lynxhub',
   electronLanguages: 'en-US',
+  compression: 'maximum',
   directories: {
     buildResources: 'build',
   },
@@ -24,6 +25,14 @@ const baseConfig = {
     '!{notifications.json,notifications.schema.json,releases_log.json,releases_log_v2.json,MoveChanges.ts}',
     '!{releases_log_v2.schema.json,.sentryclirc,MoveModule_Compiled.js,removeDotExtensions.js}',
     '!{fixExtension.js,zipScripts.js,prettier.config.ts}',
+    '!**/*.map',
+    '!**/node_modules/*/{CHANGELOG.md,README.md,README,test,tests,example,examples}',
+    '!**/node_modules/better-sqlite3/deps/**',
+    '!**/node_modules/node-pty/build/Release/*.{iobj,ipdb}',
+    '!**/node_modules/node-pty/build/Release/obj/**',
+    '!**/node_modules/webgpu/**',
+    '!**/node_modules/@webgpu/**',
+    '!**/node_modules/@vgpu/**',
   ],
   asarUnpack: ['resources/**'],
   npmRebuild: false,
@@ -61,4 +70,48 @@ const baseConfig = {
   },
 };
 
-module.exports = baseConfig;
+function getArchFiles(arch) {
+  const isWin =
+    process.argv.includes('--win') || (!process.argv.includes('--linux') && !process.argv.includes('--mac'));
+  const isLinux = process.argv.includes('--linux');
+  const isMac = process.argv.includes('--mac');
+
+  if (arch === 'x64') {
+    return [
+      ...baseConfig.files,
+      '!**/node_modules/better-sqlite3/prebuilds/*arm*/**',
+      '!**/node_modules/node-pty/prebuilds/*arm*/**',
+      ...(isWin
+        ? [
+            '!**/node_modules/better-sqlite3/prebuilds/!(win32-x64)/**',
+            '!**/node_modules/node-pty/prebuilds/!(win32-x64)/**',
+          ]
+        : []),
+      ...(isLinux ? ['!**/node_modules/better-sqlite3/prebuilds/!(linux-x64)/**'] : []),
+      ...(isMac ? ['!**/node_modules/better-sqlite3/prebuilds/!(darwin-x64)/**'] : []),
+    ];
+  }
+
+  if (arch === 'arm64') {
+    return [
+      ...baseConfig.files,
+      '!**/node_modules/better-sqlite3/prebuilds/*x64*/**',
+      '!**/node_modules/node-pty/prebuilds/*x64*/**',
+      ...(isWin
+        ? [
+            '!**/node_modules/better-sqlite3/prebuilds/!(win32-arm64)/**',
+            '!**/node_modules/node-pty/prebuilds/!(win32-arm64)/**',
+          ]
+        : []),
+      ...(isLinux ? ['!**/node_modules/better-sqlite3/prebuilds/!(linux-arm64)/**'] : []),
+      ...(isMac ? ['!**/node_modules/better-sqlite3/prebuilds/!(darwin-arm64)/**'] : []),
+    ];
+  }
+
+  return baseConfig.files;
+}
+
+module.exports = {
+  baseConfig,
+  getArchFiles,
+};
