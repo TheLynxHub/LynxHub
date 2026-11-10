@@ -66,6 +66,10 @@ if (!isDev()) {
   Object.assign(console, log.functions);
 }
 
+if (isDev()) {
+  app.commandLine.appendSwitch('remote-debugging-port', '9333');
+}
+
 // Suppress default menu as we use custom in-app menus
 Menu.setApplicationMenu(null);
 
