@@ -1,7 +1,7 @@
-import {Button, Dropdown, Label} from '@heroui/react';
-import {Tooltip} from '@heroui/react';
+import {Button, Dropdown, Label, Tooltip} from '@heroui/react';
 import {Terminal_Icon} from '@lynx_assets/icons';
 import filesIpc from '@lynx_shared/ipc/files';
+import {useTranslation} from '@lynx_shared/localization';
 import {InboxIcon, MoveToFolderIcon} from '@solar-icons/react/bold-duotone';
 import {AnimatePresence, Reorder} from 'framer-motion';
 import {isEmpty} from 'lodash-es';
@@ -15,6 +15,7 @@ import TerminalCommandItem from '../TerminalCommandItem';
 
 type Props = {id: string};
 export default function Commands({id}: Props) {
+  const {t} = useTranslation();
   const {commands, addCommand, editCommand, removeCommand, reorderCommands, saveReorder} = useTerminalCommands(
     id,
     'customRun',
@@ -29,8 +30,14 @@ export default function Commands({id}: Props) {
     });
   }, [addCommand]);
 
+  const addTooltip = t('card.modals.commands.addTooltip', 'Add New Command');
+
   return (
     <LaunchConfigSection
+      description={t(
+        'card.modals.commands.description',
+        'Execute these commands when launching AI, overriding default settings',
+      )}
       customButton={
         <Dropdown>
           <Dropdown.Trigger>
@@ -42,32 +49,31 @@ export default function Commands({id}: Props) {
               </Tooltip.Trigger>
               <Tooltip.Content showArrow>
                 <Tooltip.Arrow />
-                <p>Add New Command</p>
+                <p>{addTooltip}</p>
               </Tooltip.Content>
             </Tooltip>
           </Dropdown.Trigger>
           <Dropdown.Popover>
             <Dropdown.Menu onAction={key => console.log(`Selected: ${key}`)}>
-              <Dropdown.Item textValue="Command" onPress={() => addCommand()}>
+              <Dropdown.Item onPress={() => addCommand()} textValue={t('card.modals.commands.command', 'Command')}>
                 <Terminal_Icon />
-                <Label>Command</Label>
+                <Label>{t('card.modals.commands.command', 'Command')}</Label>
               </Dropdown.Item>
-              <Dropdown.Item onPress={cdFolder} textValue="Cd Folder">
+              <Dropdown.Item onPress={cdFolder} textValue={t('card.modals.commands.cdFolder', 'Cd Folder')}>
                 <MoveToFolderIcon className="size-3.5" />
-                <Label>Cd Folder</Label>
+                <Label>{t('card.modals.commands.cdFolder', 'Cd Folder')}</Label>
               </Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown.Popover>
         </Dropdown>
       }
-      addTooltipTitle="Add New Command"
-      title="AI Execution (Terminal Commands)"
-      description="Execute these commands when launching AI, overriding default settings">
+      addTooltipTitle={addTooltip}
+      title={t('card.modals.commands.title', 'AI Execution (Terminal Commands)')}>
       {isEmpty(commands) ? (
         <EmptyStateCard
           bodyClassName="py-8"
           icon={<InboxIcon size={40} />}
-          description="No custom command available to execute!"
+          description={t('card.modals.commands.empty', 'No custom command available to execute!')}
         />
       ) : (
         <AnimatePresence>

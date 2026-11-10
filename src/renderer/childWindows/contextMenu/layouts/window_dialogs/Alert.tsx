@@ -1,4 +1,5 @@
 import {Button} from '@heroui/react';
+import {useTranslation} from '@lynx_shared/localization';
 import {Check, ShieldAlert} from 'lucide-react';
 import {memo} from 'react';
 
@@ -10,6 +11,7 @@ import {hideContextWindow} from '../Shared';
  * Displays an alert message with an OK button.
  */
 const AlertWindow = memo(function AlertWindow() {
+  const {t} = useTranslation();
   const {message} = useContextState('alertWindow');
 
   return (
@@ -24,7 +26,7 @@ const AlertWindow = memo(function AlertWindow() {
       <div className="flex justify-end">
         <Button aria-label="OK" className="notDraggable" onPress={hideContextWindow}>
           <Check className="size-4" />
-          OK
+          {t('common.ok', 'OK')}
         </Button>
       </div>
     </div>

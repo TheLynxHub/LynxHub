@@ -1,5 +1,6 @@
 import {Button} from '@heroui/react';
 import applicationIpc from '@lynx_shared/ipc/application';
+import {useTranslation} from '@lynx_shared/localization';
 import {CheckCircleIcon, ShieldCrossIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback} from 'react';
 import {useDispatch} from 'react-redux';
@@ -13,11 +14,12 @@ type Props = {errMsg?: string; success: boolean; tryAgain: () => void; cancel: (
 
 /** Install download app update */
 export default function Downloaded({errMsg, success, tryAgain, cancel, onClose}: Props) {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
 
   const installLater = useCallback(() => {
     dispatch(settingsActions.setSettingsState({key: 'updateAvailable', value: false}));
-    topToast.info('App will be updated when closed.');
+    topToast.info(t('app.update.updateWhenClosed', 'App will be updated when closed.'));
     onClose();
   }, [onClose]);
 
@@ -30,35 +32,38 @@ export default function Downloaded({errMsg, success, tryAgain, cancel, onClose}:
     <div className="flex w-full flex-col items-center justify-center gap-4 py-4 mt-2 text-center">
       {success ? (
         <EmptyStateCard
+          description={t(
+            'app.update.downloadSuccessDesc',
+            'The update will be installed when you restart the application.',
+          )}
           action={
             <div className="flex gap-4 mt-2">
               <Button variant="secondary" onPress={installLater}>
-                Restart Later
+                {t('common.restartLater', 'Restart Later')}
               </Button>
-              <Button onPress={install}>Restart Now</Button>
+              <Button onPress={install}>{t('common.restartNow', 'Restart Now')}</Button>
             </div>
           }
           className="w-90"
           variant="secondary"
-          title="Update Successfully Downloaded"
           icon={<CheckCircleIcon className="size-18 text-success" />}
-          description="The update will be installed when you restart the application."
+          title={t('app.update.downloadSuccessTitle', 'Update Successfully Downloaded')}
         />
       ) : (
         <EmptyStateCard
           action={
             <div className="flex gap-4 mt-2">
               <Button onPress={cancel} variant="danger-soft">
-                Cancel
+                {t('common.cancel', 'Cancel')}
               </Button>
-              <Button onPress={tryAgain}>Try Again</Button>
+              <Button onPress={tryAgain}>{t('app.update.tryAgain', 'Try Again')}</Button>
             </div>
           }
           className="w-90"
           variant="secondary"
-          title="Download Failed"
           description={errMsg || 'An unknown error occurred.'}
           icon={<ShieldCrossIcon className="size-18 text-danger" />}
+          title={t('app.update.downloadFailedTitle', 'Download Failed')}
         />
       )}
     </div>

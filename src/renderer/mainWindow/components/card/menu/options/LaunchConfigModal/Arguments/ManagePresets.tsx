@@ -12,6 +12,7 @@ import {
   TextField,
 } from '@heroui/react';
 import {ChosenArgumentsData} from '@lynx_common/types';
+import {useTranslation} from '@lynx_shared/localization';
 import {motion} from 'framer-motion';
 import {isEmpty} from 'lodash-es';
 import {Dispatch, SetStateAction, useCallback, useMemo, useState} from 'react';
@@ -30,6 +31,7 @@ type Props = {
  * Allows creating new presets, duplicating existing ones, renaming presets, and deleting presets.
  */
 export default function PresetsManager({chosenArguments, presets, setChosenArguments}: Props) {
+  const {t} = useTranslation();
   const [inputValue, setInputValue] = useState<string>('');
   const [createIsOpen, setCreateIsOpen] = useState<boolean>(false);
   const [renameValue, setRenameValue] = useState<string>('');
@@ -39,12 +41,12 @@ export default function PresetsManager({chosenArguments, presets, setChosenArgum
   const inputErrorMessage = useMemo(() => {
     if (!createIsOpen) return '';
     const trimmed = inputValue.trim();
-    if (isEmpty(trimmed)) return 'Please enter preset name!';
+    if (isEmpty(trimmed)) return t('card.modals.presets.emptyError', 'Please enter preset name!');
     if (chosenArguments.data.some(data => data.preset.toLowerCase() === trimmed.toLowerCase())) {
-      return 'The chosen name already exists!';
+      return t('card.modals.presets.existsError', 'The chosen name already exists!');
     }
     return '';
-  }, [inputValue, chosenArguments.data, createIsOpen]);
+  }, [inputValue, chosenArguments.data, createIsOpen, t]);
 
   const isInputValid = isEmpty(inputErrorMessage) && !isEmpty(inputValue.trim());
 
@@ -52,15 +54,15 @@ export default function PresetsManager({chosenArguments, presets, setChosenArgum
   const renameErrorMessage = useMemo(() => {
     if (!renameIsOpen) return '';
     const trimmed = renameValue.trim();
-    if (isEmpty(trimmed)) return 'Please enter preset name!';
+    if (isEmpty(trimmed)) return t('card.modals.presets.emptyError', 'Please enter preset name!');
     if (
       trimmed.toLowerCase() !== chosenArguments.activePreset.toLowerCase() &&
       chosenArguments.data.some(data => data.preset.toLowerCase() === trimmed.toLowerCase())
     ) {
-      return 'The chosen name already exists!';
+      return t('card.modals.presets.existsError', 'The chosen name already exists!');
     }
     return '';
-  }, [renameValue, chosenArguments.data, chosenArguments.activePreset, renameIsOpen]);
+  }, [renameValue, chosenArguments.data, chosenArguments.activePreset, renameIsOpen, t]);
 
   const isRenameValid =
     isEmpty(renameErrorMessage) && !isEmpty(renameValue.trim()) && renameValue.trim() !== chosenArguments.activePreset;
@@ -69,13 +71,13 @@ export default function PresetsManager({chosenArguments, presets, setChosenArgum
     (name: string) => {
       setChosenArguments(prevState => {
         const newData = prevState.data.filter(data => data.preset !== name);
-        // If we deleted the active preset, switch to the previous one or the first one
-        if (prevState.activePreset === name) {
-          const dataIndex = prevState.data.findIndex(data => data.preset === name);
-          const newActivePreset = newData[dataIndex === 0 ? 0 : dataIndex - 1]?.preset || '';
-          return {activePreset: newActivePreset, data: newData};
-        }
-        return {...prevState, data: newData};
+        const remainingPresets = newData.map(data => data.preset);
+        const nextActive = remainingPresets.includes('Default') ? 'Default' : remainingPresets[0] || '';
+
+        return {
+          activePreset: nextActive,
+          data: newData,
+        };
       });
     },
     [setChosenArguments],
@@ -84,14 +86,30 @@ export default function PresetsManager({chosenArguments, presets, setChosenArgum
   const changeActivePreset = useCallback(
     (key: Key | null) => {
       if (!key || typeof key === 'number') return;
-
-      const activePreset = key;
-      if (activePreset) {
-        setChosenArguments(prevState => ({...prevState, activePreset}));
-      }
+      setChosenArguments(prev => ({
+        ...prev,
+        activePreset: key,
+      }));
     },
     [setChosenArguments],
   );
+
+  const handleDuplicateExisting = useCallback(() => {
+    const trimmed = inputValue.trim();
+    if (!isInputValid || !trimmed) return;
+
+    setChosenArguments(prevState => {
+      const activeData = prevState.data.find(data => data.preset === prevState.activePreset);
+      const duplicatedArgs = activeData ? [...activeData.arguments] : [];
+
+      return {
+        activePreset: trimmed,
+        data: [...prevState.data, {preset: trimmed, arguments: duplicatedArgs}],
+      };
+    });
+    setCreateIsOpen(false);
+    setInputValue('');
+  }, [inputValue, isInputValid, setChosenArguments]);
 
   const handleCreateNew = useCallback(() => {
     const trimmed = inputValue.trim();
@@ -99,23 +117,8 @@ export default function PresetsManager({chosenArguments, presets, setChosenArgum
 
     setChosenArguments(prevState => ({
       activePreset: trimmed,
-      data: [...prevState.data, {arguments: [], preset: trimmed}],
+      data: [...prevState.data, {preset: trimmed, arguments: []}],
     }));
-    setCreateIsOpen(false);
-    setInputValue('');
-  }, [inputValue, isInputValid, setChosenArguments]);
-
-  const handleDuplicateExisting = useCallback(() => {
-    const trimmed = inputValue.trim();
-    if (!isInputValid || !trimmed) return;
-
-    setChosenArguments(prevState => {
-      const existingArgs = prevState.data.find(data => data.preset === prevState.activePreset)?.arguments || [];
-      return {
-        activePreset: trimmed,
-        data: [...prevState.data, {arguments: existingArgs, preset: trimmed}],
-      };
-    });
     setCreateIsOpen(false);
     setInputValue('');
   }, [inputValue, isInputValid, setChosenArguments]);
@@ -143,14 +146,14 @@ export default function PresetsManager({chosenArguments, presets, setChosenArgum
       {!isEmpty(sectionItems) && (
         <Select
           variant="secondary"
-          placeholder="Preset"
           selectionMode="single"
-          aria-label="Select Preset"
           allowsEmptyCollection={false}
           onChange={changeActivePreset}
           value={chosenArguments.activePreset}
+          placeholder={t('card.modals.presets.placeholder', 'Preset')}
+          aria-label={t('card.modals.presets.selectAria', 'Select Preset')}
           fullWidth>
-          <Label>Preset:</Label>
+          <Label>{t('card.modals.presets.label', 'Preset:')}</Label>
           <Select.Trigger>
             <Select.Value>{chosenArguments.activePreset}</Select.Value>
             <Select.Indicator />
@@ -173,27 +176,30 @@ export default function PresetsManager({chosenArguments, presets, setChosenArgum
         <TabAlertDialog
           trigger={
             <Button variant="danger-soft" isDisabled={!chosenArguments.activePreset}>
-              Delete
+              {t('card.modals.presets.delete', 'Delete')}
             </Button>
           }
           dialogClassName="sm:max-w-[400px]">
           <AlertDialog.CloseTrigger />
           <AlertDialog.Header>
             <AlertDialog.Icon status="danger" />
-            <AlertDialog.Heading>Delete Preset</AlertDialog.Heading>
+            <AlertDialog.Heading>{t('card.modals.presets.deleteTitle', 'Delete Preset')}</AlertDialog.Heading>
           </AlertDialog.Header>
           <AlertDialog.Body>
             <p>
-              Are you sure you want to delete preset <strong>{chosenArguments.activePreset}</strong>? This action cannot
-              be undone.
+              {t(
+                'card.modals.presets.deleteConfirm',
+                'Are you sure you want to delete preset {{name}}? This action cannot be undone.',
+                {name: chosenArguments.activePreset},
+              )}
             </p>
           </AlertDialog.Body>
           <AlertDialog.Footer>
             <Button slot="close" variant="tertiary">
-              Cancel
+              {t('common.cancel', 'Cancel')}
             </Button>
             <Button slot="close" variant="danger" onPress={() => deletePreset(chosenArguments.activePreset)}>
-              Delete
+              {t('card.modals.presets.delete', 'Delete')}
             </Button>
           </AlertDialog.Footer>
         </TabAlertDialog>
@@ -211,13 +217,13 @@ export default function PresetsManager({chosenArguments, presets, setChosenArgum
           }}
           isOpen={renameIsOpen}>
           <Button variant="secondary" isDisabled={!chosenArguments.activePreset}>
-            Rename
+            {t('card.modals.presets.rename', 'Rename')}
           </Button>
 
           <Popover.Content>
             <Popover.Dialog className="gap-y-2 flex flex-col">
               <Popover.Arrow />
-              <Popover.Heading>Rename Preset</Popover.Heading>
+              <Popover.Heading>{t('card.modals.presets.renameTitle', 'Rename Preset')}</Popover.Heading>
               <TextField
                 onKeyUp={e => {
                   if (e.key === 'Enter' && isRenameValid) handleRename();
@@ -229,12 +235,12 @@ export default function PresetsManager({chosenArguments, presets, setChosenArgum
                 isInvalid={!!renameErrorMessage && !isEmpty(renameValue.trim())}
                 fullWidth
                 autoFocus>
-                <Input placeholder="Preset name..." />
+                <Input placeholder={t('card.modals.presets.inputPlaceholder', 'Preset name...')} />
                 <FieldError>{renameErrorMessage}</FieldError>
               </TextField>
 
               <Button size="sm" onPress={handleRename} isDisabled={!isRenameValid} fullWidth>
-                Rename
+                {t('card.modals.presets.rename', 'Rename')}
               </Button>
             </Popover.Dialog>
           </Popover.Content>
@@ -246,11 +252,11 @@ export default function PresetsManager({chosenArguments, presets, setChosenArgum
           if (!isOpen) setInputValue('');
         }}
         isOpen={createIsOpen}>
-        <Button variant="secondary">New</Button>
+        <Button variant="secondary">{t('card.modals.presets.new', 'New')}</Button>
         <Popover.Content>
           <Popover.Dialog className="gap-y-2 flex flex-col">
             <Popover.Arrow />
-            <Popover.Heading>New Preset</Popover.Heading>
+            <Popover.Heading>{t('card.modals.presets.newTitle', 'New Preset')}</Popover.Heading>
             <TextField
               onKeyUp={e => {
                 if (e.key === 'Enter' && isInputValid) handleCreateNew();
@@ -262,16 +268,16 @@ export default function PresetsManager({chosenArguments, presets, setChosenArgum
               isInvalid={!!inputErrorMessage && !isEmpty(inputValue.trim())}
               fullWidth
               autoFocus>
-              <Input placeholder="Preset name..." />
+              <Input placeholder={t('card.modals.presets.inputPlaceholder', 'Preset name...')} />
               <FieldError>{inputErrorMessage}</FieldError>
             </TextField>
 
             <ButtonGroup className="w-full" isDisabled={!isInputValid}>
               <Button size="sm" className="flex-1" onPress={handleCreateNew}>
-                Create
+                {t('card.modals.presets.create', 'Create')}
               </Button>
               <Button size="sm" className="flex-1" onPress={handleDuplicateExisting}>
-                Duplicate
+                {t('card.modals.presets.duplicate', 'Duplicate')}
               </Button>
             </ButtonGroup>
           </Popover.Dialog>

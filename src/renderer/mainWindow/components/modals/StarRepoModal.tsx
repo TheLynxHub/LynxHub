@@ -5,6 +5,7 @@ import {useUserState} from '@lynx/redux/reducers/user';
 import {GITHUB_URL} from '@lynx_common/consts';
 import storageIpc from '@lynx_shared/ipc/storage';
 import userIpc from '@lynx_shared/ipc/user';
+import {useTranslation} from '@lynx_shared/localization';
 import {StarIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useState} from 'react';
 import {useDispatch} from 'react-redux';
@@ -17,6 +18,7 @@ import TabModal from '../TabModal';
  * Adapts dynamically based on whether the user's GitHub account is connected.
  */
 export default function StarRepoModal() {
+  const {t} = useTranslation();
   const showStarPromo = useAppState('showStarPromo');
   const dispatch = useDispatch();
   const userData = useUserState('userData');
@@ -73,13 +75,17 @@ export default function StarRepoModal() {
       <Modal.Header>
         <Modal.Heading className="flex items-center gap-x-2 text-warning">
           <StarIcon className="size-6 shrink-0 animate-pulse" />
-          <span>Support LynxHub on GitHub</span>
+          <span>{t('app.star.title', 'Support LynxHub on GitHub')}</span>
         </Modal.Heading>
       </Modal.Header>
       <Modal.Body className="space-y-4">
         <p className="text-sm leading-relaxed text-foreground select-none">
-          I hope you are enjoying your experience with LynxHub! If you do, please consider starring LynxHub official
-          repository on GitHub. It helps increase project visibility and supports my ongoing development.
+          {t(
+            'app.star.body',
+            'I hope you are enjoying your experience with LynxHub! If you do, please consider starring' +
+              ' LynxHub official repository on GitHub. It helps increase project visibility' +
+              ' and supports my ongoing development.',
+          )}
         </p>
 
         <div className="flex gap-3 bg-default/40 p-4 rounded-2xl border border-divider/50 items-center">
@@ -89,7 +95,7 @@ export default function StarRepoModal() {
           <div className="space-y-0.5">
             <h4 className="text-xs font-bold text-foreground">TheLynxHub/LynxHub</h4>
             <p className="text-[11px] text-muted-foreground leading-relaxed select-none">
-              Starring is completely free and takes just a second.
+              {t('app.star.freeNote', 'Starring is completely free and takes just a second.')}
             </p>
           </div>
         </div>
@@ -100,7 +106,7 @@ export default function StarRepoModal() {
             <span className="block mt-1">
               You can also{' '}
               <button onClick={handleManualStar} className="underline hover:text-danger font-semibold cursor-pointer">
-                star it manually in the browser
+                {t('app.star.starManually', 'star it manually in the browser')}
               </button>
               .
             </span>
@@ -119,7 +125,7 @@ export default function StarRepoModal() {
       </Modal.Body>
       <Modal.Footer>
         <Button variant="tertiary" isDisabled={isPending || success} onPress={() => handleClose(false)}>
-          Maybe Later
+          {t('app.star.maybeLater', 'Maybe Later')}
         </Button>
         {isGitHubConnected ? (
           <Button
@@ -129,12 +135,12 @@ export default function StarRepoModal() {
             isPending={isPending}
             className="font-bold cursor-pointer">
             {!isPending && <StarIcon className="size-4 shrink-0" />}
-            {success ? 'Starred!' : 'Star Repository'}
+            {success ? t('app.star.thankYou', 'Starred!') : t('app.star.starOnGitHub', 'Star Repository')}
           </Button>
         ) : (
           <Button variant="primary" onPress={handleManualStar} className="font-bold cursor-pointer">
             <StarIcon className="size-4 shrink-0" />
-            Star on GitHub
+            {t('app.star.starOnGitHub', 'Star on GitHub')}
           </Button>
         )}
       </Modal.Footer>

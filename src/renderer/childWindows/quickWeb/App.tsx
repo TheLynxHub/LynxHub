@@ -3,6 +3,7 @@ import type {QuickWebNavState} from '@lynx_common/types/ipc';
 import type {QuickWebStorage} from '@lynx_common/types/storage';
 import contextMenuIpc from '@lynx_shared/ipc/contextMenu';
 import quickWebIpc from '@lynx_shared/ipc/quickWeb';
+import {useTranslation} from '@lynx_shared/localization';
 import {Code2Icon, EarthIcon, PinIcon, RefreshIcon, SquareTopDownIcon} from '@solar-icons/react/bold-duotone';
 import {AltArrowDownIcon, ArrowLeftIcon, ArrowRightIcon} from '@solar-icons/react/line-duotone';
 import {Minus, X} from 'lucide-react';
@@ -28,6 +29,7 @@ const DEFAULT_CONFIG: QuickWebStorage = {
 };
 
 export default function QuickWebApp() {
+  const {t} = useTranslation();
   const [navState, setNavState] = useState<QuickWebNavState>({
     url: '',
     title: 'Quick Web',
@@ -132,8 +134,8 @@ export default function QuickWebApp() {
           <Button
             size="sm"
             variant="ghost"
-            aria-label="Back"
             isDisabled={!navState.canGo.back}
+            aria-label={t('common.back', 'Back')}
             onPress={() => quickWebIpc.send.goBack()}
             isIconOnly>
             <ArrowLeftIcon className="size-4" />
@@ -142,8 +144,8 @@ export default function QuickWebApp() {
           <Button
             size="sm"
             variant="ghost"
-            aria-label="Forward"
             isDisabled={!navState.canGo.forward}
+            aria-label={t('common.forward', 'Forward')}
             onPress={() => quickWebIpc.send.goForward()}
             isIconOnly>
             <ArrowRightIcon className="size-4" />
@@ -152,8 +154,8 @@ export default function QuickWebApp() {
           <Button
             size="sm"
             variant="ghost"
-            aria-label={navState.isLoading ? 'Stop' : 'Reload'}
             onPress={() => (navState.isLoading ? quickWebIpc.send.stop() : quickWebIpc.send.reload())}
+            aria-label={navState.isLoading ? t('topBar.browserAction.stop', 'Stop') : t('common.reload', 'Reload')}
             isIconOnly>
             {navState.isLoading ? <Spinner size="sm" color="current" /> : <RefreshIcon className="size-4" />}
           </Button>
@@ -168,8 +170,8 @@ export default function QuickWebApp() {
             size="sm"
             variant="secondary"
             onPress={handleOpenSwitcher}
-            aria-label="Quick Websites Switcher"
-            className="gap-x-1 max-w-36 sm:max-w-48 truncate shrink-0">
+            className="gap-x-1 max-w-36 sm:max-w-48 truncate shrink-0"
+            aria-label={t('quickWeb.switcher', 'Quick Websites Switcher')}>
             {activeItem?.favIcon || navState.favIcon ? (
               <img
                 onError={e => {
@@ -194,7 +196,7 @@ export default function QuickWebApp() {
               variant="secondary"
               onKeyDown={handleKeyDown}
               onChange={e => setInputUrl(e.target.value)}
-              placeholder="Search or enter web address..."
+              placeholder={t('quickWeb.searchPlaceholder', 'Search or enter web address...')}
             />
           </div>
         </div>
@@ -204,8 +206,8 @@ export default function QuickWebApp() {
           <Button
             size="sm"
             variant="ghost"
-            aria-label="Open in LynxHub tab"
             onPress={() => quickWebIpc.send.openInMainTab()}
+            aria-label={t('quickWeb.openInMainTab', 'Open in LynxHub tab')}
             isIconOnly>
             <EarthIcon className="size-4 text-accent-foreground" />
           </Button>
@@ -213,8 +215,8 @@ export default function QuickWebApp() {
           <Button
             size="sm"
             variant="ghost"
-            aria-label="Open in external browser"
             onPress={() => quickWebIpc.send.openExternal()}
+            aria-label={t('quickWeb.openExternal', 'Open in external browser')}
             isIconOnly>
             <SquareTopDownIcon className="size-4" />
           </Button>
@@ -222,16 +224,18 @@ export default function QuickWebApp() {
           <Button
             size="sm"
             variant="ghost"
-            aria-label="Toggle DevTools"
             onPress={() => quickWebIpc.send.toggleDevTools()}
+            aria-label={t('quickWeb.toggleDevTools', 'Toggle DevTools')}
             isIconOnly>
             <Code2Icon className="size-4" />
           </Button>
 
           <Button
+            aria-label={
+              navState.isPinned ? t('quickWeb.unpinWindow', 'Unpin window') : t('quickWeb.pinWindow', 'Always on top')
+            }
             size="sm"
             variant={navState.isPinned ? 'secondary' : 'ghost'}
-            aria-label={navState.isPinned ? 'Unpin window' : 'Always on top'}
             onPress={() => quickWebIpc.send.setAlwaysOnTop(!navState.isPinned)}
             isIconOnly>
             <PinIcon className={`size-4 ${navState.isPinned ? 'text-warning' : ''}`} />
@@ -242,7 +246,7 @@ export default function QuickWebApp() {
           <Button
             size="sm"
             variant="ghost"
-            aria-label="Minimize"
+            aria-label={t('quickWeb.minimize', 'Minimize')}
             onPress={() => quickWebIpc.send.minimizeWindow()}
             isIconOnly>
             <Minus className="size-4" />
@@ -251,8 +255,8 @@ export default function QuickWebApp() {
           <Button
             size="sm"
             variant="ghost"
-            aria-label="Close"
             className="hover:bg-danger-soft-hover"
+            aria-label={t('common.close', 'Close')}
             onPress={() => quickWebIpc.send.closeWindow()}
             isIconOnly>
             <X className="size-4 text-danger" />

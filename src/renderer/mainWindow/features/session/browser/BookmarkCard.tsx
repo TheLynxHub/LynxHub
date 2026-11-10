@@ -2,6 +2,7 @@ import {Card, CloseButton, Tooltip} from '@heroui/react';
 import {BookmarkItem as BookmarkItemType} from '@lynx_common/types/bookmarks';
 import {getCacheUrl} from '@lynx_common/utils';
 import contextMenuIpc from '@lynx_shared/ipc/contextMenu';
+import {useTranslation} from '@lynx_shared/localization';
 import {EarthIcon} from '@solar-icons/react/bold-duotone';
 import {X} from 'lucide-react';
 import {memo, MouseEvent, useCallback, useMemo, useState} from 'react';
@@ -17,6 +18,7 @@ type Props = {
 };
 
 const BookmarkCard = memo(({bookmark}: Props) => {
+  const {t} = useTranslation();
   const activeTab = useTabsState('activeTab');
   const [imgError, setImgError] = useState(false);
   const dispatch = useDispatch<AppDispatch>();
@@ -83,6 +85,7 @@ const BookmarkCard = memo(({bookmark}: Props) => {
 
             <CloseButton
               onPress={handleRemove}
+              aria-label={t('common.delete', 'Delete')}
               className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition duration-200">
               <X className="text-danger size-3.5" />
             </CloseButton>

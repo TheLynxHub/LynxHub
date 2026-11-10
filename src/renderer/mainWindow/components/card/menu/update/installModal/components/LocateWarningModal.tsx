@@ -1,4 +1,5 @@
 import {Button, Modal} from '@heroui/react';
+import {useTranslation} from '@lynx_shared/localization';
 import {ShieldWarningIcon} from '@solar-icons/react/bold-duotone';
 import {Dispatch, memo, SetStateAction} from 'react';
 
@@ -16,6 +17,7 @@ export interface LocateWarningModalProps {
  * Prevents accidental data loss by warning the user to pick a different folder.
  */
 function LocateWarningModal({isOpen, setIsOpen}: LocateWarningModalProps) {
+  const {t} = useTranslation();
   const onClose = () => setIsOpen(false);
 
   return (
@@ -24,19 +26,21 @@ function LocateWarningModal({isOpen, setIsOpen}: LocateWarningModalProps) {
       <Modal.Header>
         <Modal.Heading className="flex flex-row items-center gap-x-2 text-warning-soft-foreground">
           <ShieldWarningIcon className="size-8" />
-          <span className="font-bold">Installation Directory</span>
+          <span className="font-bold">{t('card.installModal.installDirTitle', 'Installation Directory')}</span>
         </Modal.Heading>
       </Modal.Header>
 
       <Modal.Body>
-        Saving data to an application's installation directory can result in{' '}
-        <span className="font-semibold text-warning-soft-foreground">data loss</span>. Please move your data to a
-        different folder.
+        {t(
+          'card.installModal.installDirWarning',
+          "Saving data to an application's installation directory can result in data loss." +
+            ' Please move your data to a different folder.',
+        )}
       </Modal.Body>
 
       <Modal.Footer>
         <Button onPress={onClose} variant="secondary" fullWidth>
-          Close
+          {t('common.close', 'Close')}
         </Button>
       </Modal.Footer>
     </TabModal>

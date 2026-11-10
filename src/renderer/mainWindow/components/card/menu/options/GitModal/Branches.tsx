@@ -1,5 +1,6 @@
 import {Button, Key, Label, ListBox, Select, Spinner} from '@heroui/react';
 import gitIpc from '@lynx_shared/ipc/git';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback, useEffect, useState} from 'react';
 
 import {topToast} from '../../../../../layouts/ToastProviders';
@@ -12,6 +13,7 @@ interface BranchesProps {
 }
 
 export default function Branches({dir, availableBranches, currentBranch, refreshData}: BranchesProps) {
+  const {t} = useTranslation();
   const [loading, setLoading] = useState<boolean>(false);
   const [selectedBranch, setSelectedBranch] = useState<Key | null>(null);
 
@@ -32,14 +34,22 @@ export default function Branches({dir, availableBranches, currentBranch, refresh
     setLoading(true);
     try {
       await gitIpc.changeBranch(dir, selectedBranch);
-      topToast.success(`Successfully switched to branch: ${selectedBranch}`);
+      topToast.success(
+        t('card.modals.git.switchBranchSuccess', 'Successfully switched to branch: {{branch}}', {
+          branch: selectedBranch,
+        }),
+      );
       refreshData();
     } catch (err: any) {
-      topToast.danger(`Failed to switch branch: ${err.message || 'Unknown error'}`);
+      topToast.danger(
+        t('card.modals.git.switchBranchFail', 'Failed to switch branch: {{error}}', {
+          error: err.message || 'Unknown error',
+        }),
+      );
     } finally {
       setLoading(false);
     }
-  }, [dir, selectedBranch, currentBranch, refreshData]);
+  }, [dir, selectedBranch, currentBranch, refreshData, t]);
 
   return (
     <div className="flex w-full items-end gap-x-4">
@@ -47,9 +57,9 @@ export default function Branches({dir, availableBranches, currentBranch, refresh
         variant="secondary"
         value={selectedBranch}
         onChange={onSelectionChange}
-        placeholder="Select a branch"
+        placeholder={t('card.modals.git.selectBranch', 'Select a branch')}
         fullWidth>
-        <Label>Branch</Label>
+        <Label>{t('card.modals.git.branch', 'Branch')}</Label>
         <Select.Trigger>
           <Select.Value />
           <Select.Indicator />
@@ -71,7 +81,7 @@ export default function Branches({dir, availableBranches, currentBranch, refresh
         className="shrink-0"
         onPress={handleBranchChange}
         isDisabled={!selectedBranch || selectedBranch === currentBranch}>
-        {loading ? <Spinner size="sm" color="current" /> : 'Switch Branch'}
+        {loading ? <Spinner size="sm" color="current" /> : t('card.modals.git.switchBranch', 'Switch Branch')}
       </Button>
     </div>
   );

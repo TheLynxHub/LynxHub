@@ -3,6 +3,7 @@ import MarkdownViewer from '@lynx/components/MarkdownViewer';
 import {extensionsData} from '@lynx/plugins/extensions/loader';
 import {usePluginsState} from '@lynx/redux/reducers/plugins';
 import {getPluginReadmeUrl} from '@lynx_common/utils/plugins';
+import {useTranslation} from '@lynx_shared/localization';
 import {useDebounceBreadcrumb} from '@lynx_shared/sentry/Breadcrumbs';
 import {HistoryIcon, HomeAngle2Icon} from '@solar-icons/react/bold-duotone';
 import {AnimatePresence, motion} from 'framer-motion';
@@ -25,6 +26,7 @@ interface PluginPreviewBodyProps {
  * Defaults to "Changelog" if the plugin is installed, otherwise defaults to "Readme".
  */
 export default function PluginPreviewBody({isInstalled}: PluginPreviewBodyProps) {
+  const {t} = useTranslation();
   const selectedPlugin = usePluginsState('selectedPlugin');
   const [currentTabKey, setCurrentTabKey] = useState<Key | undefined>('changelog');
 
@@ -48,15 +50,15 @@ export default function PluginPreviewBody({isInstalled}: PluginPreviewBodyProps)
     <div className="w-full flex flex-col overflow-hidden">
       <Tabs className="w-full" selectedKey={currentTabKey} onSelectionChange={setCurrentTabKey}>
         <Tabs.ListContainer>
-          <Tabs.List aria-label="Options">
+          <Tabs.List aria-label={t('common.options', 'Options')}>
             <Tabs.Tab id="readme" className="gap-x-1">
               <HomeAngle2Icon className="size-4" />
-              Readme
+              {t('plugins.readme', 'Readme')}
               <Tabs.Indicator />
             </Tabs.Tab>
             <Tabs.Tab id="changelog" className="gap-x-1">
               <HistoryIcon className="size-4" />
-              Changelog
+              {t('plugins.changelog', 'Changelog')}
               <Tabs.Indicator />
             </Tabs.Tab>
           </Tabs.List>

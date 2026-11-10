@@ -1,6 +1,7 @@
 import {Description, Label, NumberField} from '@heroui/react';
 import {terminalActions, useTerminalState} from '@lynx/redux/reducers/terminal';
 import {AppDispatch} from '@lynx/redux/store';
+import {useTranslation} from '@lynx_shared/localization';
 import {useDispatch} from 'react-redux';
 
 import SettingsFilterItem from '../../SettingsFilterItem';
@@ -11,6 +12,7 @@ import SettingsSearchHighlight from '../../SettingsSearchHighlight';
  * Updates the 'scrollBack' state in REDUX.
  */
 export default function ScrollBack() {
+  const {t} = useTranslation();
   const scrollBack = useTerminalState('scrollBack');
   const dispatch = useDispatch<AppDispatch>();
 
@@ -18,7 +20,7 @@ export default function ScrollBack() {
     dispatch(terminalActions.setTerminalState({key: 'scrollBack', value}));
   };
 
-  const labelText = 'Scrollback (lines)';
+  const labelText = t('settings.terminal.scrollBack.title', 'Scrollback (lines)');
   const descriptionText =
     'The maximum number of lines kept in the terminal buffer to scroll back through. ' +
     'Larger values keep more history but consume more memory.';
@@ -42,7 +44,7 @@ export default function ScrollBack() {
         maxValue={999999}
         value={scrollBack}
         onChange={onChange}
-        aria-label="Terminal scrollback">
+        aria-label={labelText}>
         <Label>
           <SettingsSearchHighlight text={labelText} />
         </Label>

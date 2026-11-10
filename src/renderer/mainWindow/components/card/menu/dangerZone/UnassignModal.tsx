@@ -1,5 +1,6 @@
 import {Button, ButtonGroup, Modal} from '@heroui/react';
 import {storageUtilsIpc} from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {ShieldCrossIcon} from '@solar-icons/react/bold-duotone';
 import {memo, useCallback, useMemo} from 'react';
 
@@ -10,6 +11,7 @@ import {useCardStore} from '../../store';
 import {CommonProps} from '../about/types';
 
 const UnassignDialog = memo(({state}: CommonProps) => {
+  const {t} = useTranslation();
   const id = useCardStore(st => st.id);
 
   const unassign = useCallback(
@@ -19,10 +21,10 @@ const UnassignDialog = memo(({state}: CommonProps) => {
       storageUtilsIpc.invoke
         .unassignCard(id, clearConfig)
         .then(() => {
-          topToast.success('Unassigned successfully.');
+          topToast.success(t('card.dangerZone.unassignSuccess', 'Unassigned successfully.'));
         })
         .catch(() => {
-          topToast.danger('An error occurred while unassigning.');
+          topToast.danger(t('card.dangerZone.unassignError', 'An error occurred while unassigning.'));
         });
     },
     [state, id],
@@ -33,23 +35,28 @@ const UnassignDialog = memo(({state}: CommonProps) => {
       <Modal.Header>
         <Modal.Heading className="flex items-center gap-x-2">
           <ShieldCrossIcon className="text-warning size-7" />
-          <span className="text-warning">Confirm Unassign</span>
+          <span className="text-warning">{t('card.dangerZone.unassignTitle', 'Confirm Unassign')}</span>
         </Modal.Heading>
       </Modal.Header>
       <Modal.Body>
-        <span>This action will remove the AI interface from LynxHub and all files and data will remain on disk.</span>
-        <span className="font-semibold">Are you sure you want to proceed?</span>
+        <span>
+          {t(
+            'card.dangerZone.unassignMessage',
+            'This action will remove the AI interface from LynxHub and all files and data will remain on disk.',
+          )}
+        </span>
+        <span className="font-semibold">{t('card.dangerZone.areYouSure', 'Are you sure you want to proceed?')}</span>
       </Modal.Body>
       <Modal.Footer>
         <ButtonGroup size="sm" fullWidth>
           <Button variant="primary" onPress={state.close}>
-            Cancel
+            {t('common.cancel', 'Cancel')}
           </Button>
           <Button variant="danger-soft" onPress={() => unassign(false)}>
-            Unassign
+            {t('card.dangerZone.unassign', 'Unassign')}
           </Button>
           <Button variant="danger" onPress={() => unassign(true)}>
-            Unassign & Clear Configs
+            {t('card.dangerZone.unassignAndClear', 'Unassign & Clear Configs')}
           </Button>
         </ButtonGroup>
       </Modal.Footer>

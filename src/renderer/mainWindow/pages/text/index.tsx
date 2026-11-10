@@ -3,6 +3,7 @@ import {GetComponentsByPath} from '@lynx/components/card';
 import {extensionsData} from '@lynx/plugins/extensions/loader';
 import {TextPage_Icon} from '@lynx_assets/icons/pages';
 import {PageID} from '@lynx_common/consts';
+import {useTranslation} from '@lynx_shared/localization';
 import {memo} from 'react';
 
 import CardsContainer, {CardContainerClasses} from '../CardsContainer';
@@ -13,6 +14,7 @@ import Page from '../Page';
  * Renders the Text Generation page with customized sections from extensions.
  */
 const TextGenerationPage = memo(() => {
+  const {t} = useTranslation();
   const {top, scrollTop, scrollBottom, bottom, cardsContainer} = extensionsData.customizePages.text.add;
 
   return (
@@ -28,9 +30,9 @@ const TextGenerationPage = memo(() => {
 
         <CardsContainer
           extraClassNames="mr-3"
-          title="Text Generation"
+          title={t('nav.textGen', 'Text Generation')}
           icon={<TextPage_Icon className={CardContainerClasses} />}
-          subTitle="Unleash Your Creativity with AI-Assisted Writing">
+          subTitle={t('pages.text.subtitle', 'Unleash Your Creativity with AI-Assisted Writing')}>
           <GetComponentsByPath routePath={PageID.textGen} extensionsElements={cardsContainer} />
         </CardsContainer>
 

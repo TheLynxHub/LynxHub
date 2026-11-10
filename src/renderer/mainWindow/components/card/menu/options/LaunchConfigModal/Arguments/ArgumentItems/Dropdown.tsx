@@ -1,6 +1,7 @@
 import {Description, Key, Label, ListBox, Select} from '@heroui/react';
 import {ArgumentDropdownValues, ChosenArgument} from '@lynx_common/types/plugins/modules';
 import {isStringArray} from '@lynx_common/utils';
+import {useTranslation} from '@lynx_shared/localization';
 import {ListDownMinimalisticIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useEffect, useMemo, useState} from 'react';
 
@@ -26,6 +27,7 @@ type Props = {
  * @returns The rendered DropdownArgItem component.
  */
 export default function DropdownArgItem({argument, changeValue, removeArg, id}: Props) {
+  const {t} = useTranslation();
   const cardArgument = useGetArgumentsByID(id);
 
   const items: ArgumentDropdownValues = useMemo(() => {
@@ -103,8 +105,8 @@ export default function DropdownArgItem({argument, changeValue, removeArg, id}: 
         variant="secondary"
         value={selectedKey}
         onChange={onChange}
-        aria-label="Select an item"
-        placeholder="Select an item">
+        aria-label={t('card.modals.arguments.selectItem', 'Select an item')}
+        placeholder={t('card.modals.arguments.selectItem', 'Select an item')}>
         <Select.Trigger>
           <Select.Value />
           <Select.Indicator />

@@ -1,6 +1,7 @@
 import {Card, Radio, RadioGroup} from '@heroui/react';
 import {BookmarkBarVisibility} from '@lynx_common/types/bookmarks';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import {useDispatch} from 'react-redux';
 
@@ -13,6 +14,7 @@ import SettingsSearchHighlight from '../../SettingsSearchHighlight';
  * Settings component to configure bookmarks bar visibility.
  */
 export default function BookmarksBarSetting() {
+  const {t} = useTranslation();
   const visibility = useBookmarksState('visibility');
   const dispatch = useDispatch<AppDispatch>();
   const [selectedVisibility, setSelectedVisibility] = useState<BookmarkBarVisibility>(visibility);
@@ -31,8 +33,11 @@ export default function BookmarksBarSetting() {
     [dispatch],
   );
 
-  const title = 'Bookmarks Bar';
-  const description = 'Choose when the bookmarks bar is displayed';
+  const title = t('settings.browser.bookmarksBar.title', 'Bookmarks Bar');
+  const description = t(
+    'settings.browser.bookmarksBar.desc',
+    'Choose when the bookmarks bar is shown under the address bar',
+  );
 
   const searchTexts = useMemo(
     () => [
@@ -74,7 +79,7 @@ export default function BookmarksBarSetting() {
                   <Radio.Control>
                     <Radio.Indicator />
                   </Radio.Control>
-                  <SettingsSearchHighlight text="Always show (Default)" />
+                  <SettingsSearchHighlight text={t('settings.browser.bookmarksBar.always', 'Always show (Default)')} />
                 </Radio.Content>
               </Radio>
               <Radio className="mt-0" value="browser_open">
@@ -82,7 +87,7 @@ export default function BookmarksBarSetting() {
                   <Radio.Control>
                     <Radio.Indicator />
                   </Radio.Control>
-                  <SettingsSearchHighlight text="When browser is open" />
+                  <SettingsSearchHighlight text={t('settings.browser.bookmarksBar.whenOpen', 'When browser is open')} />
                 </Radio.Content>
               </Radio>
               <Radio value="never" className="mt-0">
@@ -90,7 +95,7 @@ export default function BookmarksBarSetting() {
                   <Radio.Control>
                     <Radio.Indicator />
                   </Radio.Control>
-                  <SettingsSearchHighlight text="Never show" />
+                  <SettingsSearchHighlight text={t('settings.browser.bookmarksBar.never', 'Never show')} />
                 </Radio.Content>
               </Radio>
             </div>

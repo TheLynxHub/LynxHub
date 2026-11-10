@@ -2,6 +2,7 @@ import {Description, Key, Label, ListBox, Select} from '@heroui/react';
 import {AppDispatch} from '@lynx/redux/store';
 import {showRestartModal} from '@lynx/utils';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback, useEffect, useState} from 'react';
 import {useDispatch} from 'react-redux';
 
@@ -16,6 +17,7 @@ type AutoplayPolicy =
  * Saves settings directly to storage via IPC and prompts for application restart.
  */
 export default function Autoplay() {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const [selectedKey, setSelectedKey] = useState('default');
 
@@ -32,13 +34,19 @@ export default function Autoplay() {
       const value = key as AutoplayPolicy;
       storageIpc.update('performance', {autoplayPolicy: value});
       setSelectedKey(value);
-      showRestartModal(dispatch, 'To apply performance changes, please restart the app.');
+      showRestartModal(
+        dispatch,
+        t('settings.performance.restartNotice', 'To apply performance changes, please restart the app.'),
+      );
     },
     [dispatch],
   );
 
-  const labelText = 'Media Autoplay Policy';
-  const descriptionText = 'Controls autoplay behavior for audio and video elements in web pages.';
+  const labelText = t('settings.performance.autoplay.title', 'Media Autoplay Policy');
+  const descriptionText = t(
+    'settings.performance.autoplay.desc',
+    'Controls autoplay behavior for audio and video elements in web pages.',
+  );
 
   return (
     <SettingsFilterItem
@@ -70,36 +78,50 @@ export default function Autoplay() {
             <ListBox.Item id="default" textValue="Default">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">
-                <Label>Default</Label>
+                <Label>{t('settings.performance.autoplay.default', 'Default')}</Label>
                 <Description>
-                  <SettingsSearchHighlight text="Use browser default autoplay behavior." />
+                  <SettingsSearchHighlight
+                    text={t('settings.performance.autoplay.defaultDesc', 'Use browser default autoplay behavior.')}
+                  />
                 </Description>
               </div>
             </ListBox.Item>
             <ListBox.Item textValue="Allow Autoplay" id="no-user-gesture-required">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">
-                <Label>Allow Autoplay</Label>
+                <Label>{t('settings.performance.autoplay.allow', 'Allow Autoplay')}</Label>
                 <Description>
-                  <SettingsSearchHighlight text="Allow autoplay without user interaction." />
+                  <SettingsSearchHighlight
+                    text={t('settings.performance.autoplay.allowDesc', 'Allow autoplay without user interaction.')}
+                  />
                 </Description>
               </div>
             </ListBox.Item>
             <ListBox.Item id="user-gesture-required" textValue="Require Gesture">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">
-                <Label>Require Gesture</Label>
+                <Label>{t('settings.performance.autoplay.requireGesture', 'Require Gesture')}</Label>
                 <Description>
-                  <SettingsSearchHighlight text="Require user gesture before playing audio or video." />
+                  <SettingsSearchHighlight
+                    text={t(
+                      'settings.performance.autoplay.requireGestureDesc',
+                      'Require user gesture before playing audio or video.',
+                    )}
+                  />
                 </Description>
               </div>
             </ListBox.Item>
             <ListBox.Item id="document-user-activation-required" textValue="Require user click before playback.">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">
-                <Label>Require Page Activation</Label>
+                <Label>{t('settings.performance.autoplay.requireActivation', 'Require Page Activation')}</Label>
                 <Description>
-                  <SettingsSearchHighlight text="Require page interaction before playback." />
+                  <SettingsSearchHighlight
+                    text={t(
+                      'settings.performance.autoplay.requireActivationDesc',
+                      'Require page interaction before playback.',
+                    )}
+                  />
                 </Description>
               </div>
             </ListBox.Item>

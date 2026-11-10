@@ -1,5 +1,6 @@
 import {Card} from '@heroui/react';
 import {usePluginsState} from '@lynx/redux/reducers/plugins';
+import {useTranslation} from '@lynx_shared/localization';
 import {WidgetAddIcon} from '@solar-icons/react/bold-duotone';
 import {isEmpty} from 'lodash-es';
 import {memo} from 'react';
@@ -12,6 +13,7 @@ import PreviewHeader from './Header';
  * Displays a centered icon and instructional text.
  */
 function EmptySelectionPlaceholder() {
+  const {t} = useTranslation();
   return (
     <div
       className={
@@ -19,7 +21,9 @@ function EmptySelectionPlaceholder() {
         ' justify-center gap-y-4 flex-col px-4 text-center'
       }>
       <WidgetAddIcon className="size-16" />
-      <span className="text-lg">Select a plugin from the list to begin your exploration.</span>
+      <span className="text-lg">
+        {t('plugins.selectPrompt', 'Select a plugin from the list to begin your exploration.')}
+      </span>
     </div>
   );
 }

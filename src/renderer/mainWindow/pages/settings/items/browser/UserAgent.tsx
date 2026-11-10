@@ -3,6 +3,7 @@ import {topToast} from '@lynx/layouts/ToastProviders';
 import {AgentTypes} from '@lynx_common/types/ipc';
 import browserIpc from '@lynx_shared/ipc/browser';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {DisketteIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useEffect, useState} from 'react';
 
@@ -22,6 +23,7 @@ interface UserAgentOption {
  * Synchronizes the visual state and external storage for browser user agent configuration.
  */
 function useUserAgentSettings() {
+  const {t} = useTranslation();
   const [selectedAgent, setSelectedAgent] = useState<AgentTypes | undefined>('lynxhub');
   const [customValue, setCustomValue] = useState<string>('');
   const [agentDescriptions, setAgentDescriptions] = useState<UserAgentOption[]>([]);
@@ -101,7 +103,7 @@ function useUserAgentSettings() {
   // Save changes to the custom text string explicitly
   const saveCustomAgent = useCallback(() => {
     storageIpc.update('browser', {customUserAgent: customValue, userAgent: 'custom'});
-    topToast.success('Custom user agent saved successfully!');
+    topToast.success(t('settings.browser.userAgent.saveSuccess', 'Custom user agent saved successfully!'));
   }, [customValue]);
 
   return {
@@ -119,6 +121,7 @@ function useUserAgentSettings() {
  * Lets users switch between basic built-in presets or define their own custom user agent header.
  */
 export default function UserAgent() {
+  const {t} = useTranslation();
   const {selectedAgent, customValue, setCustomValue, agentDescriptions, handleAgentSelection, saveCustomAgent} =
     useUserAgentSettings();
 
@@ -146,7 +149,7 @@ export default function UserAgent() {
       <div className="flex flex-col gap-y-2 bg-surface rounded-2xl px-4 py-3">
         <Select variant="secondary" value={selectedAgent} onChange={handleAgentSelection}>
           <Label>
-            <SettingsSearchHighlight text="User Agent" />
+            <SettingsSearchHighlight text={t('settings.browser.userAgent.title', 'User Agent')} />
           </Label>
           <Select.Trigger>
             <Select.Value />
@@ -158,7 +161,9 @@ export default function UserAgent() {
                 <ListBox.ItemIndicator />
                 <div className="flex flex-col">
                   <Label>
-                    <SettingsSearchHighlight text="LynxHub (Default)" />
+                    <SettingsSearchHighlight
+                      text={t('settings.browser.userAgent.lynxhubDefault', 'LynxHub (Default)')}
+                    />
                   </Label>
                   <Description>
                     <SettingsSearchHighlight text={getAgentDescription('lynxhub')} />
@@ -202,7 +207,7 @@ export default function UserAgent() {
                 <ListBox.ItemIndicator />
                 <div className="flex flex-col">
                   <Label>
-                    <SettingsSearchHighlight text="Custom" />
+                    <SettingsSearchHighlight text={t('settings.browser.userAgent.custom', 'Custom')} />
                   </Label>
                   <Description>
                     <SettingsSearchHighlight text={getAgentDescription('custom')} />
@@ -217,9 +222,9 @@ export default function UserAgent() {
           <div className="flex w-full flex-row items-center gap-x-2">
             <Input
               value={customValue}
-              aria-label="Custom User Agent Input"
-              placeholder="Enter custom User-Agent string..."
               onChange={event => setCustomValue(event.target.value)}
+              aria-label={t('settings.browser.userAgent.inputAria', 'Custom User Agent Input')}
+              placeholder={t('settings.browser.userAgent.inputPlaceholder', 'Enter custom User-Agent string...')}
               fullWidth
             />
             <Button
@@ -227,7 +232,7 @@ export default function UserAgent() {
               variant="primary"
               className="shrink-0"
               onPress={saveCustomAgent}
-              aria-label="Save custom user agent"
+              aria-label={t('settings.browser.userAgent.saveAria', 'Save custom user agent')}
               isIconOnly>
               <DisketteIcon />
             </Button>

@@ -62,6 +62,52 @@ const SessionRestore = memo(() => {
     'Configure how LynxHub handles restoring tabs after an unexpected shutdown or crash.',
   );
 
+  const openHomeLabel = t('settings.startup.session.openHomePage', 'Open Home Page');
+  const openHomeDesc = t(
+    'settings.startup.session.openHomePageDesc',
+    'Start fresh on the Home page every time LynxHub opens.',
+  );
+  const resumePageLabel = t('settings.startup.session.resumeLastPage', 'Resume Last Active Page');
+  const resumePageDesc = t(
+    'settings.startup.session.resumeLastPageDesc',
+    'Reopen the single internal page that was open when closing.',
+  );
+  const restoreSessionLabel = t(
+    'settings.startup.session.restorePreviousSession',
+    'Restore Previous Session (Remember All Tabs)',
+  );
+  const restoreSessionDesc = t(
+    'settings.startup.session.restorePreviousSessionDesc',
+    'Automatically restore all open tabs, sessions, and workspaces on startup.',
+  );
+
+  const askRestoreLabel = t('settings.startup.session.askToRestore', 'Ask to Restore (Recommended)');
+  const askRestoreDesc = t(
+    'settings.startup.session.askToRestoreDesc',
+    'Display a restore banner when LynxHub starts after an unexpected exit.',
+  );
+  const alwaysRestoreLabel = t('settings.startup.session.alwaysRestore', 'Always Restore Automatically');
+  const alwaysRestoreDesc = t(
+    'settings.startup.session.alwaysRestoreDesc',
+    'Immediately reopen all previously active tabs after a crash without asking.',
+  );
+  const neverRestoreLabel = t('settings.startup.session.neverRestore', 'Never Restore');
+  const neverRestoreDesc = t(
+    'settings.startup.session.neverRestoreDesc',
+    'Discard crashed session data and always start fresh.',
+  );
+
+  const tabTypesTitle = t('settings.startup.session.tabTypesTitle', 'Tab Types to Remember & Restore');
+  const tabTypesDesc = t(
+    'settings.startup.session.tabTypesDesc',
+    'Customize which types of tabs and sessions LynxHub should remember and restore.',
+  );
+  const browserTabsLabel = t('settings.startup.session.browserTabs', 'Standalone Browser Tabs');
+  const aiTabsLabel = t('settings.startup.session.aiTabs', 'AI Cards & Workspaces');
+  const terminalTabsLabel = t('settings.startup.session.terminalTabs', 'Standalone Terminal Tabs');
+  const internalPagesLabel = t('settings.startup.session.internalPages', 'Internal App Pages');
+  const onlyPinnedLabel = t('settings.startup.session.onlyPinned', 'Only Restore Pinned Tabs on Startup');
+
   const checkboxContentClass =
     'flex items-center gap-x-2 text-sm text-foreground py-2 px-3 ' +
     'rounded-xl hover:bg-surface-tertiary transition-colors';
@@ -73,6 +119,9 @@ const SessionRestore = memo(() => {
         searchTexts={[
           startupLabel,
           startupDesc,
+          openHomeLabel,
+          resumePageLabel,
+          restoreSessionLabel,
           'restore session',
           'resume last page',
           'home page',
@@ -96,43 +145,41 @@ const SessionRestore = memo(() => {
           </Description>
           <Select.Popover>
             <ListBox>
-              <ListBox.Item id="home" textValue="Open Home Page">
+              <ListBox.Item id="home" textValue={openHomeLabel}>
                 <ListBox.ItemIndicator />
                 <Home2Icon className="size-4 text-accent" />
                 <div className="flex flex-col">
                   <Label>
-                    <SettingsSearchHighlight text="Open Home Page" />
+                    <SettingsSearchHighlight text={openHomeLabel} />
                   </Label>
                   <Description>
-                    <SettingsSearchHighlight text="Start fresh on the Home page every time LynxHub opens." />
+                    <SettingsSearchHighlight text={openHomeDesc} />
                   </Description>
                 </div>
               </ListBox.Item>
 
-              <ListBox.Item id="last_page" textValue="Resume Last Active Page">
+              <ListBox.Item id="last_page" textValue={resumePageLabel}>
                 <ListBox.ItemIndicator />
                 <HistoryIcon className="size-4 text-LynxPurple" />
                 <div className="flex flex-col">
                   <Label>
-                    <SettingsSearchHighlight text="Resume Last Active Page" />
+                    <SettingsSearchHighlight text={resumePageLabel} />
                   </Label>
                   <Description>
-                    <SettingsSearchHighlight text="Reopen the single internal page that was open when closing." />
+                    <SettingsSearchHighlight text={resumePageDesc} />
                   </Description>
                 </div>
               </ListBox.Item>
 
-              <ListBox.Item id="restore_session" textValue="Restore Previous Session">
+              <ListBox.Item id="restore_session" textValue={restoreSessionLabel}>
                 <ListBox.ItemIndicator />
                 <RestartIcon className="size-4 text-success" />
                 <div className="flex flex-col">
                   <Label>
-                    <SettingsSearchHighlight text="Restore Previous Session (Remember All Tabs)" />
+                    <SettingsSearchHighlight text={restoreSessionLabel} />
                   </Label>
                   <Description>
-                    <SettingsSearchHighlight
-                      text={'Automatically restore all open tabs, sessions, ' + 'and workspaces on startup.'}
-                    />
+                    <SettingsSearchHighlight text={restoreSessionDesc} />
                   </Description>
                 </div>
               </ListBox.Item>
@@ -146,6 +193,9 @@ const SessionRestore = memo(() => {
         searchTexts={[
           crashLabel,
           crashDesc,
+          askRestoreLabel,
+          alwaysRestoreLabel,
+          neverRestoreLabel,
           'crash recovery',
           'restore on crash',
           'unexpected exit',
@@ -167,45 +217,41 @@ const SessionRestore = memo(() => {
           </Description>
           <Select.Popover>
             <ListBox>
-              <ListBox.Item id="ask" textValue="Ask to restore tabs (Recommended)">
+              <ListBox.Item id="ask" textValue={askRestoreLabel}>
                 <ListBox.ItemIndicator />
                 <RefreshIcon className="size-4 text-warning" />
                 <div className="flex flex-col">
                   <Label>
-                    <SettingsSearchHighlight text="Ask to Restore (Recommended)" />
+                    <SettingsSearchHighlight text={askRestoreLabel} />
                   </Label>
                   <Description>
-                    <SettingsSearchHighlight
-                      text={'Display a restore banner when LynxHub starts ' + 'after an unexpected exit.'}
-                    />
+                    <SettingsSearchHighlight text={askRestoreDesc} />
                   </Description>
                 </div>
               </ListBox.Item>
 
-              <ListBox.Item id="always" textValue="Always restore automatically">
+              <ListBox.Item id="always" textValue={alwaysRestoreLabel}>
                 <ListBox.ItemIndicator />
                 <RestartIcon className="size-4 text-success" />
                 <div className="flex flex-col">
                   <Label>
-                    <SettingsSearchHighlight text="Always Restore Automatically" />
+                    <SettingsSearchHighlight text={alwaysRestoreLabel} />
                   </Label>
                   <Description>
-                    <SettingsSearchHighlight
-                      text={'Immediately reopen all previously active tabs ' + 'after a crash without asking.'}
-                    />
+                    <SettingsSearchHighlight text={alwaysRestoreDesc} />
                   </Description>
                 </div>
               </ListBox.Item>
 
-              <ListBox.Item id="never" textValue="Never restore">
+              <ListBox.Item id="never" textValue={neverRestoreLabel}>
                 <ListBox.ItemIndicator />
                 <DangerCircleIcon className="size-4 text-danger" />
                 <div className="flex flex-col">
                   <Label>
-                    <SettingsSearchHighlight text="Never Restore" />
+                    <SettingsSearchHighlight text={neverRestoreLabel} />
                   </Label>
                   <Description>
-                    <SettingsSearchHighlight text="Discard crashed session data and always start fresh." />
+                    <SettingsSearchHighlight text={neverRestoreDesc} />
                   </Description>
                 </div>
               </ListBox.Item>
@@ -217,7 +263,13 @@ const SessionRestore = memo(() => {
       {/* Granular Restoration Filters */}
       <SettingsFilterItem
         searchTexts={[
-          'Tab Types to Remember & Restore',
+          tabTypesTitle,
+          tabTypesDesc,
+          browserTabsLabel,
+          aiTabsLabel,
+          terminalTabsLabel,
+          internalPagesLabel,
+          onlyPinnedLabel,
           'browser tabs',
           'terminal tabs',
           'ai cards',
@@ -232,12 +284,10 @@ const SessionRestore = memo(() => {
         <div className="flex flex-col gap-y-3 pt-1">
           <div className="flex flex-col gap-y-0.5">
             <Label className="text-sm font-medium text-foreground">
-              <SettingsSearchHighlight text="Tab Types to Remember & Restore" />
+              <SettingsSearchHighlight text={tabTypesTitle} />
             </Label>
             <Description className="text-xs text-foreground/60">
-              <SettingsSearchHighlight
-                text={'Customize which types of tabs and sessions LynxHub ' + 'should remember and restore.'}
-              />
+              <SettingsSearchHighlight text={tabTypesDesc} />
             </Description>
           </div>
 
@@ -252,7 +302,7 @@ const SessionRestore = memo(() => {
                 <div className="flex items-center gap-x-2 min-w-0">
                   <GlobalIcon className="size-4 text-accent shrink-0" />
                   <span className="truncate">
-                    <SettingsSearchHighlight text="Standalone Browser Tabs" />
+                    <SettingsSearchHighlight text={browserTabsLabel} />
                   </span>
                 </div>
               </Checkbox.Content>
@@ -268,7 +318,7 @@ const SessionRestore = memo(() => {
                 <div className="flex items-center gap-x-2 min-w-0">
                   <Widget2Icon className="size-4 text-LynxPurple shrink-0" />
                   <span className="truncate">
-                    <SettingsSearchHighlight text="AI Cards & Workspaces" />
+                    <SettingsSearchHighlight text={aiTabsLabel} />
                   </span>
                 </div>
               </Checkbox.Content>
@@ -284,7 +334,7 @@ const SessionRestore = memo(() => {
                 <div className="flex items-center gap-x-2 min-w-0">
                   <Terminal_Icon className="size-4 text-warning shrink-0" />
                   <span className="truncate">
-                    <SettingsSearchHighlight text="Standalone Terminal Tabs" />
+                    <SettingsSearchHighlight text={terminalTabsLabel} />
                   </span>
                 </div>
               </Checkbox.Content>
@@ -300,7 +350,7 @@ const SessionRestore = memo(() => {
                 <div className="flex items-center gap-x-2 min-w-0">
                   <Home2Icon className="size-4 text-success shrink-0" />
                   <span className="truncate">
-                    <SettingsSearchHighlight text="Internal App Pages" />
+                    <SettingsSearchHighlight text={internalPagesLabel} />
                   </span>
                 </div>
               </Checkbox.Content>
@@ -317,7 +367,7 @@ const SessionRestore = memo(() => {
                   <div className="flex items-center gap-x-2 min-w-0">
                     <PinIcon className="size-4 text-warning shrink-0" />
                     <span className="truncate">
-                      <SettingsSearchHighlight text="Only Restore Pinned Tabs on Startup" />
+                      <SettingsSearchHighlight text={onlyPinnedLabel} />
                     </span>
                   </div>
                 </Checkbox.Content>

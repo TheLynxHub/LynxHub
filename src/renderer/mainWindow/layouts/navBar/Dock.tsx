@@ -73,6 +73,7 @@ const RenderItem = memo(function RenderItem({item, activePage, isDark, tabID = '
     <Tooltip isDark={isDark} content={item.title}>
       <motion.button
         onClick={handleClick}
+        aria-label={item.title}
         whileTap={{scale: 0.95}}
         className="relative group"
         key={`${tabID}_${item.path}_btn`}

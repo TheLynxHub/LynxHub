@@ -1,4 +1,5 @@
 import {Button} from '@heroui/react';
+import {useTranslation} from '@lynx_shared/localization';
 import {CheckCircleIcon, DangerCircleIcon} from '@solar-icons/react/bold-duotone';
 import {ArrowRightIcon} from '@solar-icons/react/line-duotone';
 import {motion, Variants} from 'framer-motion';
@@ -30,6 +31,7 @@ type Props = {
 };
 
 export default function StepSystemCheck({onNext, setInstalledPlugins, setRequirementStatus, installedPlugins}: Props) {
+  const {t} = useTranslation();
   const [requirementsSatisfied, setRequirementsSatisfied] = useState(false);
   const [isInstallingPlugins, setIsInstallingPlugins] = useState(false);
 
@@ -48,9 +50,14 @@ export default function StepSystemCheck({onNext, setInstalledPlugins, setRequire
       className="h-full flex flex-col justify-between py-1">
       {/* Top Heading */}
       <motion.div className="mb-2.5" variants={itemVariants}>
-        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">System & Extensions</h2>
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+          {t('welcome.systemExtensions', 'System & Extensions')}
+        </h2>
         <p className="text-xs md:text-sm text-muted mt-0.5">
-          Verify core dependencies and optionally pre-install starter plugins for your AI workspace.
+          {t(
+            'welcome.systemExtensionsDesc',
+            'Verify core dependencies and optionally pre-install starter plugins for your AI workspace.',
+          )}
         </p>
       </motion.div>
 
@@ -78,14 +85,16 @@ export default function StepSystemCheck({onNext, setInstalledPlugins, setRequire
           {canContinue ? (
             <div className="flex items-center gap-1.5 text-success font-medium">
               <CheckCircleIcon className="size-4 shrink-0" />
-              <span>Core requirements satisfied. Ready to proceed.</span>
+              <span>{t('welcome.reqsSatisfied', 'Core requirements satisfied. Ready to proceed.')}</span>
             </div>
           ) : isInstallingPlugins ? (
-            <span className="text-muted font-medium">Installing chosen extensions, please wait...</span>
+            <span className="text-muted font-medium">
+              {t('welcome.installingExtensions', 'Installing chosen extensions, please wait...')}
+            </span>
           ) : (
             <div className="flex items-center gap-1.5 text-warning font-medium">
               <DangerCircleIcon className="size-4 shrink-0" />
-              <span>Core requirements must pass before continuing.</span>
+              <span>{t('welcome.reqsMustPass', 'Core requirements must pass before continuing.')}</span>
             </div>
           )}
         </div>
@@ -96,7 +105,7 @@ export default function StepSystemCheck({onNext, setInstalledPlugins, setRequire
           variant="primary"
           isDisabled={!canContinue}
           className="font-bold px-7 h-10 text-xs shadow-md shadow-accent/20">
-          Continue
+          {t('common.continue', 'Continue')}
           <ArrowRightIcon className="size-4 shrink-0" />
         </Button>
       </motion.div>

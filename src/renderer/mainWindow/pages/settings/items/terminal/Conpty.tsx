@@ -2,6 +2,7 @@ import {Description, Key, Label, ListBox, Select} from '@heroui/react';
 import {terminalActions, useTerminalState} from '@lynx/redux/reducers/terminal';
 import {AppDispatch} from '@lynx/redux/store';
 import {TerminalUseConpty} from '@lynx_common/types/ipc';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback} from 'react';
 import {useDispatch} from 'react-redux';
 
@@ -13,6 +14,7 @@ import SettingsSearchHighlight from '../../SettingsSearchHighlight';
  * for terminal sessions (Auto, Yes, or No). Updates the 'useConpty' state in REDUX.
  */
 export default function Conpty() {
+  const {t} = useTranslation();
   const useConpty = useTerminalState('useConpty');
   const dispatch = useDispatch<AppDispatch>();
 
@@ -26,8 +28,8 @@ export default function Conpty() {
     [dispatch],
   );
 
-  const labelText = 'Use Conpty (Windows)';
-  const descriptionText = 'Use the ConPTY system on Windows.';
+  const labelText = t('settings.terminal.conpty.title', 'Use Conpty (Windows)');
+  const descriptionText = t('settings.terminal.conpty.desc', 'Use the ConPTY system on Windows.');
 
   return (
     <SettingsFilterItem
@@ -58,19 +60,19 @@ export default function Conpty() {
             <ListBox.Item id="auto" textValue="Auto">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">
-                <Label>Auto</Label>
+                <Label>{t('settings.terminal.conpty.auto', 'Auto')}</Label>
               </div>
             </ListBox.Item>
             <ListBox.Item id="yes" textValue="Yes">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">
-                <Label>Yes</Label>
+                <Label>{t('settings.terminal.conpty.yes', 'Yes')}</Label>
               </div>
             </ListBox.Item>
             <ListBox.Item id="no" textValue="No">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">
-                <Label>No</Label>
+                <Label>{t('common.no', 'No')}</Label>
               </div>
             </ListBox.Item>
           </ListBox>

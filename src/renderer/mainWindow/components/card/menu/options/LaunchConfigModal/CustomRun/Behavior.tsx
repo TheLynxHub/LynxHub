@@ -1,5 +1,6 @@
 import {Description, Key, Label, ListBox, Select} from '@heroui/react';
 import {CustomRunBehaviorData} from '@lynx_common/types/ipc';
+import {useTranslation} from '@lynx_shared/localization';
 import {Fragment, useCallback} from 'react';
 
 import {useCustomRunBehavior} from '../hooks/useCustomRunBehavior';
@@ -11,6 +12,7 @@ type BrowserType = CustomRunBehaviorData['browser'];
 
 type Props = {id: string};
 export default function Behavior({id}: Props) {
+  const {t} = useTranslation();
   const {behavior, updateBehavior} = useCustomRunBehavior(id);
   const {terminal = 'runScript', browser = 'appBrowser', urlCatch} = behavior;
 
@@ -41,12 +43,15 @@ export default function Behavior({id}: Props) {
 
   return (
     <LaunchConfigSection
-      title="Launch Behavior"
+      description={t(
+        'card.modals.launchBehavior.description',
+        'Configure custom startup commands and manage terminal, browser, and URL detection behaviors',
+      )}
       customButton={<Fragment />}
-      description="Configure custom startup commands and manage terminal, browser, and URL detection behaviors">
+      title={t('card.modals.launchBehavior.title', 'Launch Behavior')}>
       <div className="flex flex-col gap-y-4">
         <Select value={terminal} onChange={onTerminalChange} fullWidth>
-          <Label>Terminal</Label>
+          <Label>{t('card.modals.launchBehavior.terminalLabel', 'Terminal')}</Label>
           <Select.Trigger>
             <Select.Value>
               {({selectedText}) => {
@@ -57,25 +62,37 @@ export default function Behavior({id}: Props) {
           </Select.Trigger>
           <Select.Popover>
             <ListBox>
-              <ListBox.Item id="runScript" textValue="Run Script">
+              <ListBox.Item id="runScript" textValue={t('card.modals.launchBehavior.runScript', 'Run Script')}>
                 <div className="flex flex-col">
-                  <Label>Run Script</Label>
-                  <Description>Execute the designated script (e.g., webui.bat).</Description>
+                  <Label>{t('card.modals.launchBehavior.runScript', 'Run Script')}</Label>
+                  <Description>
+                    {t('card.modals.launchBehavior.runScriptDesc', 'Execute the designated script (e.g., webui.bat).')}
+                  </Description>
                 </div>
               </ListBox.Item>
-              <ListBox.Item id="empty" textValue="Open Empty Terminal">
+              <ListBox.Item id="empty" textValue={t('card.modals.launchBehavior.emptyTerminal', 'Open Empty Terminal')}>
                 <div className="flex flex-col">
-                  <Label>Open Empty Terminal</Label>
-                  <Description>Open an empty terminal without executing any commands.</Description>
+                  <Label>{t('card.modals.launchBehavior.emptyTerminal', 'Open Empty Terminal')}</Label>
+                  <Description>
+                    {t(
+                      'card.modals.launchBehavior.emptyTerminalDesc',
+                      'Open an empty terminal without executing any commands.',
+                    )}
+                  </Description>
                 </div>
               </ListBox.Item>
             </ListBox>
           </Select.Popover>
-          <Description>Configure how the terminal behaves when launching the AI.</Description>
+          <Description>
+            {t(
+              'card.modals.launchBehavior.terminalDescription',
+              'Configure how the terminal behaves when launching the AI.',
+            )}
+          </Description>
         </Select>
 
         <Select value={browser} onChange={onBrowserChange} fullWidth>
-          <Label>Browser</Label>
+          <Label>{t('card.modals.launchBehavior.browserLabel', 'Browser')}</Label>
           <Select.Trigger>
             <Select.Value>
               {({selectedText}) => {
@@ -86,21 +103,35 @@ export default function Behavior({id}: Props) {
           </Select.Trigger>
           <Select.Popover>
             <ListBox>
-              <ListBox.Item id="appBrowser" textValue="In-App Browser">
+              <ListBox.Item id="appBrowser" textValue={t('card.modals.launchBehavior.appBrowser', 'In-App Browser')}>
                 <div className="flex flex-col">
-                  <Label>In-App Browser</Label>
-                  <Description>Execute the designated script (e.g., webui.bat).</Description>
+                  <Label>{t('card.modals.launchBehavior.appBrowser', 'In-App Browser')}</Label>
+                  <Description>
+                    {t('card.modals.launchBehavior.runScriptDesc', 'Execute the designated script (e.g., webui.bat).')}
+                  </Description>
                 </div>
               </ListBox.Item>
-              <ListBox.Item id="defaultBrowser" textValue="Default Browser">
+              <ListBox.Item
+                id="defaultBrowser"
+                textValue={t('card.modals.launchBehavior.defaultBrowser', 'Default Browser')}>
                 <div className="flex flex-col">
-                  <Label>Default Browser</Label>
-                  <Description>Open the address in your system default browser.</Description>
+                  <Label>{t('card.modals.launchBehavior.defaultBrowser', 'Default Browser')}</Label>
+                  <Description>
+                    {t(
+                      'card.modals.launchBehavior.defaultBrowserDesc',
+                      'Open the address in your system default browser.',
+                    )}
+                  </Description>
                 </div>
               </ListBox.Item>
             </ListBox>
           </Select.Popover>
-          <Description>Define what happens when the application detects an address to launch.</Description>
+          <Description>
+            {t(
+              'card.modals.launchBehavior.browserDescription',
+              'Define what happens when the application detects an address to launch.',
+            )}
+          </Description>
         </Select>
       </div>
 

@@ -1,5 +1,6 @@
 import {Button, ButtonGroup, Description, Popover, Spinner, useOverlayState} from '@heroui/react';
 import gitIpc from '@lynx_shared/ipc/git';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {useCallback, useState} from 'react';
 
@@ -13,6 +14,7 @@ interface ResetShallowProps {
 }
 
 export default function ResetShallow({isShallow, dir, refreshData, title}: ResetShallowProps) {
+  const {t} = useTranslation();
   const [isLoadingShallow, setIsLoadingShallow] = useState(false);
   const [isResetting, setIsResetting] = useState(false);
   const [isStashingDrop, setIsStashingDrop] = useState(false);
@@ -27,31 +29,32 @@ export default function ResetShallow({isShallow, dir, refreshData, title}: Reset
 
     try {
       await gitIpc.unShallow(dir);
-      topToast.success('Successfully unshallowed the repository.');
+      topToast.success(t('card.modals.git.unshallowSuccess', 'Successfully unshallowed the repository.'));
       refreshData();
     } catch {
-      topToast.danger('Failed to unshallow the repository.');
+      topToast.danger(t('card.modals.git.unshallowFail', 'Failed to unshallow the repository.'));
     } finally {
       setIsLoadingShallow(false);
     }
-  }, [dir, title, refreshData]);
+  }, [dir, title, refreshData, shallowDialog, t]);
 
   const handleResetHard = useCallback(async () => {
-    console.log('pressed');
     AddBreadcrumb_Renderer(`Reset Hard: ${title}`);
     resetDialog.close();
     setIsResetting(true);
 
     try {
       await gitIpc.resetHard(dir);
-      topToast.success('Successfully reset the repository to its last committed state.');
+      topToast.success(
+        t('card.modals.git.resetSuccess', 'Successfully reset the repository to its last committed state.'),
+      );
       refreshData();
     } catch {
-      topToast.danger('Failed to reset the repository.');
+      topToast.danger(t('card.modals.git.resetFail', 'Failed to reset the repository.'));
     } finally {
       setIsResetting(false);
     }
-  }, [dir, title, refreshData]);
+  }, [dir, title, refreshData, resetDialog, t]);
 
   const handleStashDrop = useCallback(async () => {
     AddBreadcrumb_Renderer(`Stash Drop: ${title}`);
@@ -71,16 +74,16 @@ export default function ResetShallow({isShallow, dir, refreshData, title}: Reset
     <ButtonGroup fullWidth>
       <Popover isOpen={resetDialog.isOpen} onOpenChange={resetDialog.setOpen}>
         <Button className="flex-1" variant="danger-soft" isPending={isResetting} fullWidth>
-          {isResetting ? <Spinner size="sm" color="current" /> : 'Reset Hard'}
+          {isResetting ? <Spinner size="sm" color="current" /> : t('card.modals.git.resetHard', 'Reset Hard')}
         </Button>
         <Popover.Content>
           <Popover.Dialog>
             <Popover.Arrow />
-            <Popover.Heading>Reset Hard Confirmation</Popover.Heading>
+            <Popover.Heading>{t('card.modals.git.resetHardConfirm', 'Reset Hard Confirmation')}</Popover.Heading>
             <div className="flex flex-col gap-y-2">
-              <Description>Any changes will be discarded.</Description>
+              <Description>{t('card.modals.git.resetHardDesc', 'Any changes will be discarded.')}</Description>
               <Button size="sm" variant="danger-soft" onPress={handleResetHard} fullWidth>
-                Confirm Reset
+                {t('card.modals.git.confirmReset', 'Confirm Reset')}
               </Button>
             </div>
           </Popover.Dialog>
@@ -90,16 +93,18 @@ export default function ResetShallow({isShallow, dir, refreshData, title}: Reset
       {isShallow && (
         <Popover isOpen={shallowDialog.isOpen} onOpenChange={shallowDialog.setOpen}>
           <Button className="flex-1" variant="secondary" isPending={isLoadingShallow} fullWidth>
-            {isLoadingShallow ? <Spinner size="sm" color="current" /> : 'UnShallow'}
+            {isLoadingShallow ? <Spinner size="sm" color="current" /> : t('card.modals.git.unshallow', 'UnShallow')}
           </Button>
           <Popover.Content>
             <Popover.Dialog>
               <Popover.Arrow />
-              <Popover.Heading>UnShallow Confirmation.</Popover.Heading>
+              <Popover.Heading>{t('card.modals.git.unshallowConfirm', 'UnShallow Confirmation.')}</Popover.Heading>
               <div className="flex flex-col gap-y-2">
-                <Description>May increase disk/data usage. Proceed if needed.</Description>
+                <Description>
+                  {t('card.modals.git.unshallowDesc', 'May increase disk/data usage. Proceed if needed.')}
+                </Description>
                 <Button size="sm" variant="secondary" onPress={handleUnShallow} fullWidth>
-                  Confirm Unshallow
+                  {t('card.modals.git.confirmUnshallow', 'Confirm Unshallow')}
                 </Button>
               </div>
             </Popover.Dialog>
@@ -108,7 +113,7 @@ export default function ResetShallow({isShallow, dir, refreshData, title}: Reset
       )}
 
       <Button className="flex-1" variant="tertiary" onPress={handleStashDrop} isPending={isStashingDrop} fullWidth>
-        {isStashingDrop ? <Spinner size="sm" color="current" /> : 'Stash & Drop'}
+        {isStashingDrop ? <Spinner size="sm" color="current" /> : t('card.modals.git.stashDrop', 'Stash & Drop')}
       </Button>
     </ButtonGroup>
   );

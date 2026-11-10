@@ -1,5 +1,6 @@
 import applicationIpc from '@lynx_shared/ipc/application';
 import contextMenuIpc from '@lynx_shared/ipc/contextMenu';
+import {useTranslation} from '@lynx_shared/localization';
 import {ExportIcon, LinkIcon, SquareTopDownIcon} from '@solar-icons/react/bold-duotone';
 import {memo} from 'react';
 
@@ -16,6 +17,7 @@ type LinksProps = {
  * Includes options to open in new tab, open in default browser, and copy link.
  */
 export const Links = memo(function Links({url}: LinksProps) {
+  const {t} = useTranslation();
   if (!url) return null;
 
   return (
@@ -24,15 +26,15 @@ export const Links = memo(function Links({url}: LinksProps) {
         onPress={createActionHandler(() => {
           contextMenuIpc.send.rightClickItems.newTab(url);
         })}
-        title="Open link in new tab"
         icon={<SquareTopDownIcon className="size-3.5" />}
+        title={t('contextMenu.openLinkNewTab', 'Open link in new tab')}
       />
       <ActionButton
         onPress={createActionHandler(() => {
           applicationIpc.send.openUrlDefaultBrowser(url);
         })}
-        title="Open link in default browser"
         icon={<ExportIcon className="size-4" />}
+        title={t('contextMenu.openLinkDefaultBrowser', 'Open link in default browser')}
       />
       <ActionButton
         onPress={createActionHandler(async () => {
@@ -42,8 +44,8 @@ export const Links = memo(function Links({url}: LinksProps) {
             console.error('Failed to copy link address:', e);
           }
         })}
-        title="Copy Link Address"
         icon={<LinkIcon className="size-4" />}
+        title={t('contextMenu.copyLinkAddress', 'Copy Link Address')}
       />
       <Separator />
     </>

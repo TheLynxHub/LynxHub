@@ -3,6 +3,7 @@ import {GetComponentsByPath} from '@lynx/components/card';
 import {extensionsData} from '@lynx/plugins/extensions/loader';
 import {AgentPage_Icon} from '@lynx_assets/icons/pages';
 import {PageID} from '@lynx_common/consts';
+import {useTranslation} from '@lynx_shared/localization';
 import {memo} from 'react';
 
 import CardsContainer, {CardContainerClasses} from '../CardsContainer';
@@ -13,6 +14,7 @@ import Page from '../Page';
  * Renders the Agents page with customized sections from extensions.
  */
 const AgentsPage = memo(() => {
+  const {t} = useTranslation();
   const {top, scrollTop, scrollBottom, bottom, cardsContainer} = extensionsData.customizePages.agents.add;
 
   return (
@@ -27,10 +29,10 @@ const AgentsPage = memo(() => {
         ))}
 
         <CardsContainer
-          title="Agents"
           extraClassNames="mr-3"
-          subTitle="Work smarter with specialized AI agents."
-          icon={<AgentPage_Icon className={CardContainerClasses} />}>
+          title={t('nav.agents', 'Agents')}
+          icon={<AgentPage_Icon className={CardContainerClasses} />}
+          subTitle={t('pages.agents.subtitle', 'Work smarter with specialized AI agents.')}>
           <GetComponentsByPath routePath={PageID.agents} extensionsElements={cardsContainer} />
         </CardsContainer>
 

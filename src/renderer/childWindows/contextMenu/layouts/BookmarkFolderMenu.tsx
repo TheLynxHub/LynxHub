@@ -3,6 +3,7 @@ import {BookmarkFolder, BookmarkItem as BookmarkItemType, BookmarkNode} from '@l
 import {getCacheUrl} from '@lynx_common/utils';
 import bookmarksIpc from '@lynx_shared/ipc/bookmarks';
 import contextMenuIpc from '@lynx_shared/ipc/contextMenu';
+import {useTranslation} from '@lynx_shared/localization';
 import {EarthIcon, FolderIcon} from '@solar-icons/react/bold-duotone';
 import {AltArrowLeftIcon, AltArrowRightIcon} from '@solar-icons/react/line-duotone';
 import {memo, useCallback, useEffect, useMemo, useState} from 'react';
@@ -136,6 +137,7 @@ const FolderRow = memo(function FolderRow({folder, onDrillDown}: FolderRowProps)
  * Supports recursive folder drill-down, open-all actions, and right-click menus.
  */
 export default function BookmarkFolderMenu() {
+  const {t} = useTranslation();
   const payload = useContextState('bookmarkFolderMenu');
   const [tree, setTree] = useState<BookmarkFolder | null>(null);
   const [allNodes, setAllNodes] = useState<BookmarkNode[]>([]);
@@ -209,14 +211,16 @@ export default function BookmarkFolderMenu() {
             role="button"
             onClick={handleGoBack}>
             <AltArrowLeftIcon className="size-3.5 shrink-0" />
-            <span className="truncate">Back to {parentFolderTitle}</span>
+            <span className="truncate">{t('bookmarks.backTo', 'Back to {name}', {name: parentFolderTitle})}</span>
           </div>
           <Separator />
         </>
       )}
 
       {!currentFolder || currentFolder.children.length === 0 ? (
-        <div className="py-4 text-center text-xs text-muted-foreground italic select-none">Empty folder</div>
+        <div className="py-4 text-center text-xs text-muted-foreground italic select-none">
+          {t('bookmarks.emptyFolder', 'Empty folder')}
+        </div>
       ) : (
         <ScrollShadow size={24} orientation="vertical" className="max-h-72 flex flex-col gap-0.5" hideScrollBar>
           {currentFolder.children.map(child =>

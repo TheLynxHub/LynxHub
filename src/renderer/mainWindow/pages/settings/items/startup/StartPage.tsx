@@ -1,5 +1,6 @@
 import LynxSwitch from '@lynx/components/LynxSwitch';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {useEffect, useState} from 'react';
 
 import SettingsFilterItem from '../../SettingsFilterItem';
@@ -8,6 +9,7 @@ import SettingsFilterItem from '../../SettingsFilterItem';
  * Settings toggle to manage resuming the last session on startup.
  */
 export default function StartPage() {
+  const {t} = useTranslation();
   const [isEnabled, setIsEnabled] = useState<boolean>(true);
 
   useEffect(() => {
@@ -36,10 +38,13 @@ export default function StartPage() {
         'startup',
       ]}>
       <LynxSwitch
+        description={t(
+          'settings.startup.resumeLastSessionDesc',
+          'Resume the last active page when reopening the app.\nIf disabled, the Home page will be shown.',
+        )}
         enabled={isEnabled}
-        title="Resume Last Session"
         onEnabledChange={handleEnabledChange}
-        description={'Resume the last active page when reopening the app.\nIf disabled, the Home page will be shown.'}
+        title={t('settings.startup.resumeLastSession', 'Resume Last Session')}
       />
     </SettingsFilterItem>
   );

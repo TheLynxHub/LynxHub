@@ -1,5 +1,6 @@
 import {Button, Dropdown, Label} from '@heroui/react';
 import filesIpc from '@lynx_shared/ipc/files';
+import {useTranslation} from '@lynx_shared/localization';
 import {FileIcon, FolderIcon, InboxIcon} from '@solar-icons/react/bold-duotone';
 import {isEmpty} from 'lodash-es';
 import {Plus} from 'lucide-react';
@@ -13,6 +14,7 @@ import PreOpenPathItem from './OpenPathItem';
 
 type Props = {id: string};
 export default function PreOpenPath({id}: Props) {
+  const {t} = useTranslation();
   const {items, addPath, removePath} = usePreOpenPath(id);
 
   const selectFolder = useCallback(() => {
@@ -31,36 +33,38 @@ export default function PreOpenPath({id}: Props) {
     });
   }, [addPath]);
 
+  const addTooltip = t('card.modals.preLaunch.addPathTooltip', 'Add New Path');
+
   return (
     <LaunchConfigSection
       customButton={
         <Dropdown>
-          <LynxTooltip delay={300} content="Add New Path">
+          <LynxTooltip delay={300} content={addTooltip}>
             <Button size="sm" variant="ghost" isIconOnly>
               <Plus className="size-4" />
             </Button>
           </LynxTooltip>
           <Dropdown.Popover>
             <Dropdown.Menu>
-              <Dropdown.Item textValue="Folder" onPress={selectFolder}>
+              <Dropdown.Item onPress={selectFolder} textValue={t('card.modals.preLaunch.folder', 'Folder')}>
                 <FolderIcon />
-                <Label>Folder</Label>
+                <Label>{t('card.modals.preLaunch.folder', 'Folder')}</Label>
               </Dropdown.Item>
-              <Dropdown.Item textValue="File" onPress={selectFile}>
+              <Dropdown.Item onPress={selectFile} textValue={t('card.modals.preLaunch.file', 'File')}>
                 <FileIcon />
-                <Label>File</Label>
+                <Label>{t('card.modals.preLaunch.file', 'File')}</Label>
               </Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown.Popover>
         </Dropdown>
       }
-      title="Open"
-      description="Launch AI after opening selected files or folders">
+      title={t('card.modals.preLaunch.openTitle', 'Open')}
+      description={t('card.modals.preLaunch.openDesc', 'Launch AI after opening selected files or folders')}>
       {isEmpty(items) ? (
         <EmptyStateCard
           bodyClassName="py-8"
           icon={<InboxIcon size={40} />}
-          description="No file or folder available to open!"
+          description={t('card.modals.preLaunch.emptyPaths', 'No paths configured to open before launch.')}
         />
       ) : (
         <div className="space-y-2">

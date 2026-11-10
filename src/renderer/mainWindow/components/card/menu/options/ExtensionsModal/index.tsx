@@ -1,6 +1,7 @@
 import {Button, Checkbox, Modal, Tabs} from '@heroui/react';
 import {extractGitUrl} from '@lynx_common/utils';
 import {storageUtilsIpc} from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer, {useDebounceBreadcrumb} from '@lynx_shared/sentry/Breadcrumbs';
 import {DownloadIcon} from '@solar-icons/react/bold-duotone';
 import {isEmpty} from 'lodash-es';
@@ -17,6 +18,7 @@ import {useInstalledExtensions} from './hooks/useInstalledExtensions';
 import Installed from './Installed';
 
 const ExtensionsModalContent = ({state}: CommonProps) => {
+  const {t} = useTranslation();
   const id = useCardStore(st => st.id);
   const repoUrl = useCardStore(st => st.repoUrl);
   const extensionsDir = useCardStore(st => st.extensionsDir);
@@ -26,7 +28,7 @@ const ExtensionsModalContent = ({state}: CommonProps) => {
 
   const devName = extractGitUrl(repoUrl).owner;
   const dir = card ? `${card.dir}${extensionsDir}` : '';
-  const title = `${cardTitle} (${devName}) Extensions`;
+  const title = `${cardTitle} (${devName}) ${t('card.menu.extensions', 'Extensions')}`;
 
   const [currentTab, setCurrentTab] = useState<string | number>('installed');
   const autoUpdate = useIsAutoUpdateExtensions(id);
@@ -85,21 +87,21 @@ const ExtensionsModalContent = ({state}: CommonProps) => {
       <Modal.CloseTrigger />
       <Modal.Header>
         <Modal.Heading className="flex-col gap-y-2 text-center">
-          {title || 'Extensions'}
+          {title}
 
           <Tabs className="w-full mt-3" onSelectionChange={setCurrentTab} selectedKey={currentTab.toString()}>
             <Tabs.ListContainer>
               <Tabs.List>
                 <Tabs.Tab id="installed" className="gap-x-1">
-                  Installed
+                  {t('card.modals.extensions.installedTab', 'Installed')}
                   <Tabs.Indicator />
                 </Tabs.Tab>
                 <Tabs.Tab id="available" className="gap-x-1">
-                  Available
+                  {t('card.modals.extensions.availableTab', 'Available')}
                   <Tabs.Indicator />
                 </Tabs.Tab>
                 <Tabs.Tab id="clone" className="gap-x-1">
-                  Clone
+                  {t('card.modals.extensions.cloneTab', 'Clone')}
                   <Tabs.Indicator />
                 </Tabs.Tab>
               </Tabs.List>
@@ -148,7 +150,7 @@ const ExtensionsModalContent = ({state}: CommonProps) => {
                     <Checkbox.Control>
                       <Checkbox.Indicator />
                     </Checkbox.Control>
-                    Auto Update on Launch
+                    {t('card.modals.extensions.autoUpdateOnLaunch', 'Auto Update on Launch')}
                   </Checkbox.Content>
                 </Checkbox>
               )}
@@ -160,7 +162,11 @@ const ExtensionsModalContent = ({state}: CommonProps) => {
                   isDisabled={!isUpdateAvailable || isUpdatingAll}
                   variant={isUpdateAvailable ? 'primary' : 'tertiary'}>
                   {isUpdateAvailable && !isUpdatingAll && <DownloadIcon />}
-                  {!isUpdateAvailable ? 'No Updates Available' : isUpdatingAll ? 'Updating...' : 'Update All'}
+                  {!isUpdateAvailable
+                    ? t('card.modals.extensions.noUpdatesAvailable', 'No Updates Available')
+                    : isUpdatingAll
+                      ? t('card.modals.extensions.updating', 'Updating...')
+                      : t('card.modals.extensions.updateAll', 'Update All')}
                 </Button>
               )}
             </div>

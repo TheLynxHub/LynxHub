@@ -2,6 +2,7 @@ import {Button, ButtonGroup, Chip, Description, Key, Label, ListBox, Popover, Se
 import {topToast} from '@lynx/layouts/ToastProviders';
 import storageIpc from '@lynx_shared/ipc/storage';
 import utilsIpc from '@lynx_shared/ipc/utils';
+import {useTranslation} from '@lynx_shared/localization';
 import {BroomIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useEffect, useState} from 'react';
 
@@ -18,6 +19,7 @@ export type CacheStats = {
 };
 
 export default function ImageCache() {
+  const {t} = useTranslation();
   const [isClearCacheOpen, setIsClearCacheOpen] = useState<boolean>(false);
   const [cacheStats, setCacheStats] = useState<CacheStats | null>(null);
   const [isLoadingStats, setIsLoadingStats] = useState<boolean>(true);
@@ -32,7 +34,7 @@ export default function ImageCache() {
       setCacheStats(stats);
     } catch (error) {
       console.error('Failed to load cache stats:', error);
-      topToast.danger('Failed to load cache statistics');
+      topToast.danger(t('settings.clear.imageCacheDetails.loadStatsFailed', 'Failed to load cache statistics'));
     } finally {
       setIsLoadingStats(false);
     }
@@ -57,65 +59,86 @@ export default function ImageCache() {
     });
   }, [loadCacheStats]);
 
-  const handleIntervalChange = useCallback((key: Key | null) => {
-    if (!key || typeof key === 'number') return;
-    const value = Number(key);
-    storageIpc.update('app', {imageCacheIntervalDays: value});
-    setIntervalDays(String(value));
-    topToast.success('Auto cleanup interval updated');
-  }, []);
+  const handleIntervalChange = useCallback(
+    (key: Key | null) => {
+      if (!key || typeof key === 'number') return;
+      const days = parseInt(key, 10);
+      setIntervalDays(key);
+      storageIpc.update('app', {imageCacheIntervalDays: days});
+      topToast.success(t('settings.clear.imageCacheDetails.intervalUpdated', 'Cache cleanup interval updated'));
+    },
+    [t],
+  );
 
   const handleMaxSizeChange = useCallback(
     (key: Key | null) => {
       if (!key || typeof key === 'number') return;
-      const value = Number(key);
-      storageIpc.update('app', {imageCacheMaxSize: value});
-      setMaxSize(String(value));
-      topToast.success('Max cache size limit updated');
-      loadCacheStats(); // Reload stats to show updated max size
+      const bytes = parseInt(key, 10);
+      setMaxSize(key);
+      storageIpc.update('app', {imageCacheMaxSize: bytes});
+      topToast.success(t('settings.clear.imageCacheDetails.maxSizeUpdated', 'Max cache size limit updated'));
     },
-    [loadCacheStats],
+    [t],
   );
 
-  const handleClearImageCache = async () => {
+  const handleClearImageCache = useCallback(async () => {
     try {
       setIsClearing(true);
+      setIsClearCacheOpen(false);
       const result = await utilsIpc.clearImageCache();
       if (result.success) {
-        topToast.success(`Cleared ${result.clearedEntries} cached images`);
+        topToast.success(
+          t(
+            'settings.clear.imageCacheDetails.clearedSuccess',
+            'Image cache cleared successfully: {{count}} files deleted',
+            {
+              count: result.clearedEntries,
+            },
+          ),
+        );
         await loadCacheStats();
+      } else {
+        topToast.danger(t('settings.clear.imageCacheDetails.clearedFailed', 'Failed to clear image cache'));
       }
     } catch (error) {
-      console.error('Failed to clear cache:', error);
-      topToast.danger('Failed to clear image cache');
+      console.error('Failed to clear image cache:', error);
+      topToast.danger(t('settings.clear.imageCacheDetails.clearedFailed', 'Failed to clear image cache'));
     } finally {
       setIsClearing(false);
-      setIsClearCacheOpen(false);
     }
-  };
+  }, [loadCacheStats, t]);
+
+  const itemsLabel = t('settings.clear.imageCacheDetails.cachedItems', 'Cached Items:');
+  const sizeLabel = t('settings.clear.imageCacheDetails.cacheSize', 'Cache Size:');
+  const lastCleanupLabel = t('settings.clear.imageCacheDetails.lastCleanup', 'Last Cleanup:');
+  const autoIntervalLabel = t('settings.clear.imageCacheDetails.autoInterval', 'Auto Cleanup Interval');
+  const maxSizeLabel = t('settings.clear.imageCacheDetails.maxSizeLimit', 'Max Cache Size Limit');
+  const clearNowLabel = t('settings.clear.imageCacheDetails.clearNow', 'Clear Image Cache');
 
   return (
-    <div className="flex flex-col gap-4 w-full">
+    <div className="flex flex-col gap-4 mt-2">
       {isLoadingStats ? (
-        <div className="flex items-center justify-center py-4">
-          <Spinner />
+        <div className="flex justify-center items-center py-4">
+          <Spinner size="sm" />
         </div>
       ) : cacheStats ? (
         <>
           <SettingsFilterItem
             searchTexts={[
-              'Cached Items',
-              'Cache Size',
-              'Last Cleanup',
-              'image cache',
-              'cached images',
-              'cache statistics',
+              itemsLabel,
+              sizeLabel,
+              lastCleanupLabel,
+              'cached items',
+              'cache size',
+              'last cleanup',
+              'image cache stats',
+              'stored images',
             ]}>
             <DescriptionGrid
               items={[
                 {
                   key: 'cached_items',
-                  label: <SettingsSearchHighlight text="Cached Items:" />,
+                  label: <SettingsSearchHighlight text={itemsLabel} />,
                   content: (
                     <Chip size="sm" color="accent" variant="soft">
                       {cacheStats.entryCount}
@@ -124,7 +147,7 @@ export default function ImageCache() {
                 },
                 {
                   key: 'cached_size',
-                  label: <SettingsSearchHighlight text="Cache Size:" />,
+                  label: <SettingsSearchHighlight text={sizeLabel} />,
                   content: (
                     <Chip size="sm" variant="soft" color="warning">
                       {cacheStats.totalSizeFormatted}
@@ -133,7 +156,7 @@ export default function ImageCache() {
                 },
                 {
                   key: 'last_cleanup',
-                  label: <SettingsSearchHighlight text="Last Cleanup:" />,
+                  label: <SettingsSearchHighlight text={lastCleanupLabel} />,
                   content: (
                     <span className="text-xs text-muted">{new Date(cacheStats.lastCleanup).toLocaleDateString()}</span>
                   ),
@@ -146,6 +169,7 @@ export default function ImageCache() {
           <div className="flex flex-col gap-4 mt-2 w-full text-left">
             <SettingsFilterItem
               searchTexts={[
+                autoIntervalLabel,
                 'Auto Cleanup Interval',
                 'cleanup',
                 'image cache',
@@ -159,7 +183,7 @@ export default function ImageCache() {
               ]}>
               <Select className="w-full" value={intervalDays} onChange={handleIntervalChange}>
                 <Label>
-                  <SettingsSearchHighlight text="Auto Cleanup Interval" />
+                  <SettingsSearchHighlight text={autoIntervalLabel} />
                 </Label>
                 <Select.Trigger>
                   <Select.Value />
@@ -167,55 +191,82 @@ export default function ImageCache() {
                 </Select.Trigger>
                 <Description>
                   <SettingsSearchHighlight
-                    text={
-                      'How often the image cache is automatically cleaned. ' +
-                      'Set to Never to disable automatic clearing.'
-                    }
+                    text={t(
+                      'settings.clear.imageCacheDetails.autoIntervalDesc',
+                      'How often the image cache is automatically cleaned. Set to Never to disable automatic clearing.',
+                    )}
                   />
                 </Description>
                 <Select.Popover>
                   <ListBox>
-                    <ListBox.Item id="7" textValue="Weekly (7 days)">
+                    <ListBox.Item id="7" textValue={t('settings.clear.imageCacheDetails.weekly', 'Weekly (7 days)')}>
                       <ListBox.ItemIndicator />
                       <div className="flex flex-col">
                         <Label>
-                          <SettingsSearchHighlight text="Weekly" />
+                          <SettingsSearchHighlight
+                            text={t('settings.clear.imageCacheDetails.weekly', 'Weekly (7 days)')}
+                          />
                         </Label>
                         <Description>
-                          <SettingsSearchHighlight text="Clear expired cache every 7 days." />
+                          <SettingsSearchHighlight
+                            text={t('settings.clear.imageCacheDetails.weeklyDesc', 'Clear expired cache every 7 days.')}
+                          />
                         </Description>
                       </div>
                     </ListBox.Item>
-                    <ListBox.Item id="30" textValue="Monthly (30 days)">
+                    <ListBox.Item
+                      id="30"
+                      textValue={t('settings.clear.imageCacheDetails.monthly', 'Monthly (30 days)')}>
                       <ListBox.ItemIndicator />
                       <div className="flex flex-col">
                         <Label>
-                          <SettingsSearchHighlight text="Monthly" />
+                          <SettingsSearchHighlight
+                            text={t('settings.clear.imageCacheDetails.monthly', 'Monthly (30 days)')}
+                          />
                         </Label>
                         <Description>
-                          <SettingsSearchHighlight text="Clear expired cache every 30 days." />
+                          <SettingsSearchHighlight
+                            text={t(
+                              'settings.clear.imageCacheDetails.monthlyDesc',
+                              'Clear expired cache every 30 days.',
+                            )}
+                          />
                         </Description>
                       </div>
                     </ListBox.Item>
-                    <ListBox.Item id="90" textValue="Quarterly (90 days)">
+                    <ListBox.Item
+                      id="90"
+                      textValue={t('settings.clear.imageCacheDetails.quarterly', 'Quarterly (90 days)')}>
                       <ListBox.ItemIndicator />
                       <div className="flex flex-col">
                         <Label>
-                          <SettingsSearchHighlight text="Quarterly" />
+                          <SettingsSearchHighlight
+                            text={t('settings.clear.imageCacheDetails.quarterly', 'Quarterly (90 days)')}
+                          />
                         </Label>
                         <Description>
-                          <SettingsSearchHighlight text="Clear expired cache every 90 days." />
+                          <SettingsSearchHighlight
+                            text={t(
+                              'settings.clear.imageCacheDetails.quarterlyDesc',
+                              'Clear expired cache every 90 days.',
+                            )}
+                          />
                         </Description>
                       </div>
                     </ListBox.Item>
-                    <ListBox.Item id="0" textValue="Never">
+                    <ListBox.Item id="0" textValue={t('settings.clear.imageCacheDetails.never', 'Never')}>
                       <ListBox.ItemIndicator />
                       <div className="flex flex-col">
                         <Label>
-                          <SettingsSearchHighlight text="Never" />
+                          <SettingsSearchHighlight text={t('settings.clear.imageCacheDetails.never', 'Never')} />
                         </Label>
                         <Description>
-                          <SettingsSearchHighlight text="Disable automatic periodic clearing." />
+                          <SettingsSearchHighlight
+                            text={t(
+                              'settings.clear.imageCacheDetails.neverDesc',
+                              'Disable automatic periodic clearing.',
+                            )}
+                          />
                         </Description>
                       </div>
                     </ListBox.Item>
@@ -226,6 +277,7 @@ export default function ImageCache() {
 
             <SettingsFilterItem
               searchTexts={[
+                maxSizeLabel,
                 'Max Cache Size Limit',
                 'image cache size',
                 'cache limit',
@@ -239,14 +291,19 @@ export default function ImageCache() {
               ]}>
               <Select value={maxSize} className="w-full" onChange={handleMaxSizeChange}>
                 <Label>
-                  <SettingsSearchHighlight text="Max Cache Size Limit" />
+                  <SettingsSearchHighlight text={maxSizeLabel} />
                 </Label>
                 <Select.Trigger>
                   <Select.Value />
                   <Select.Indicator />
                 </Select.Trigger>
                 <Description>
-                  <SettingsSearchHighlight text="The maximum amount of disk space allocated for cached images." />
+                  <SettingsSearchHighlight
+                    text={t(
+                      'settings.clear.imageCacheDetails.maxSizeDesc',
+                      'The maximum amount of disk space allocated for cached images.',
+                    )}
+                  />
                 </Description>
                 <Select.Popover>
                   <ListBox>
@@ -257,7 +314,9 @@ export default function ImageCache() {
                           <SettingsSearchHighlight text="100 MB" />
                         </Label>
                         <Description>
-                          <SettingsSearchHighlight text="Small cache size limit." />
+                          <SettingsSearchHighlight
+                            text={t('settings.clear.imageCacheDetails.smallLimit', 'Small cache size limit.')}
+                          />
                         </Description>
                       </div>
                     </ListBox.Item>
@@ -268,7 +327,9 @@ export default function ImageCache() {
                           <SettingsSearchHighlight text="256 MB" />
                         </Label>
                         <Description>
-                          <SettingsSearchHighlight text="Medium-low cache size limit." />
+                          <SettingsSearchHighlight
+                            text={t('settings.clear.imageCacheDetails.mediumLowLimit', 'Medium-low cache size limit.')}
+                          />
                         </Description>
                       </div>
                     </ListBox.Item>
@@ -279,7 +340,9 @@ export default function ImageCache() {
                           <SettingsSearchHighlight text="512 MB" />
                         </Label>
                         <Description>
-                          <SettingsSearchHighlight text="Standard cache size limit." />
+                          <SettingsSearchHighlight
+                            text={t('settings.clear.imageCacheDetails.standardLimit', 'Standard cache size limit.')}
+                          />
                         </Description>
                       </div>
                     </ListBox.Item>
@@ -290,7 +353,9 @@ export default function ImageCache() {
                           <SettingsSearchHighlight text="1 GB" />
                         </Label>
                         <Description>
-                          <SettingsSearchHighlight text="Large cache size limit." />
+                          <SettingsSearchHighlight
+                            text={t('settings.clear.imageCacheDetails.largeLimit', 'Large cache size limit.')}
+                          />
                         </Description>
                       </div>
                     </ListBox.Item>
@@ -301,7 +366,9 @@ export default function ImageCache() {
                           <SettingsSearchHighlight text="2 GB" />
                         </Label>
                         <Description>
-                          <SettingsSearchHighlight text="Very large cache size limit." />
+                          <SettingsSearchHighlight
+                            text={t('settings.clear.imageCacheDetails.veryLargeLimit', 'Very large cache size limit.')}
+                          />
                         </Description>
                       </div>
                     </ListBox.Item>
@@ -312,7 +379,9 @@ export default function ImageCache() {
                           <SettingsSearchHighlight text="5 GB" />
                         </Label>
                         <Description>
-                          <SettingsSearchHighlight text="Maximum cache size limit." />
+                          <SettingsSearchHighlight
+                            text={t('settings.clear.imageCacheDetails.maximumLimit', 'Maximum cache size limit.')}
+                          />
                         </Description>
                       </div>
                     </ListBox.Item>
@@ -324,6 +393,7 @@ export default function ImageCache() {
 
           <SettingsFilterItem
             searchTexts={[
+              clearNowLabel,
               'Clear Image Cache',
               'clear image cache',
               'delete cached images',
@@ -334,32 +404,39 @@ export default function ImageCache() {
               {cacheStats.entryCount === 0 || isClearing ? (
                 <Button variant="danger-soft" isPending={isClearing} fullWidth isDisabled>
                   {isClearing ? <Spinner size="sm" color="current" /> : <BroomIcon />}
-                  <SettingsSearchHighlight text="Clear Image Cache" />
+                  <SettingsSearchHighlight text={clearNowLabel} />
                 </Button>
               ) : (
                 <Popover isOpen={isClearCacheOpen} onOpenChange={setIsClearCacheOpen}>
                   <Popover.Trigger>
                     <Button variant="danger-soft" isPending={isClearing} fullWidth>
                       {isClearing ? <Spinner size="sm" color="current" /> : <BroomIcon />}
-                      <SettingsSearchHighlight text="Clear Image Cache" />
+                      <SettingsSearchHighlight text={clearNowLabel} />
                     </Button>
                   </Popover.Trigger>
                   <Popover.Content>
                     <Popover.Arrow />
                     <Popover.Dialog className="w-90">
                       <Popover.Heading>
-                        <SettingsSearchHighlight text="Clear Image Cache" />
+                        <SettingsSearchHighlight text={clearNowLabel} />
                       </Popover.Heading>
                       <p className="mt-1 text-sm text-muted">
-                        Clear {cacheStats.entryCount} cached images ({cacheStats.totalSizeFormatted})?
+                        {t(
+                          'settings.clear.imageCacheDetails.confirmMessage',
+                          'Clear {{count}} cached images ({{size}})?',
+                          {
+                            count: cacheStats.entryCount,
+                            size: cacheStats.totalSizeFormatted,
+                          },
+                        )}
                       </p>
                       <ButtonGroup className="mt-2" fullWidth>
                         <Button size="sm" variant="danger-soft" onPress={handleClearImageCache}>
                           <BroomIcon />
-                          Clear
+                          {t('common.clear', 'Clear')}
                         </Button>
                         <Button size="sm" variant="secondary" onPress={() => setIsClearCacheOpen(false)}>
-                          Cancel
+                          {t('common.cancel', 'Cancel')}
                         </Button>
                       </ButtonGroup>
                     </Popover.Dialog>
@@ -371,7 +448,9 @@ export default function ImageCache() {
         </>
       ) : (
         <span className="text-sm text-muted">
-          <SettingsSearchHighlight text="Failed to load cache information" />
+          <SettingsSearchHighlight
+            text={t('settings.clear.imageCacheDetails.failedLoadInfo', 'Failed to load cache information')}
+          />
         </span>
       )}
     </div>

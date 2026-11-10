@@ -1,5 +1,6 @@
 import {Button} from '@heroui/react';
 import windowDialogsIpc from '@lynx_shared/ipc/dialogsWindow';
+import {useTranslation} from '@lynx_shared/localization';
 import {Check, ShieldCheck, X} from 'lucide-react';
 import {memo} from 'react';
 
@@ -11,6 +12,7 @@ import {hideContextWindow, useFocus} from '../Shared';
  * Displays a confirmation dialog with OK and Cancel buttons.
  */
 const ConfirmWindow = memo(function ConfirmWindow() {
+  const {t} = useTranslation();
   const {message} = useContextState('confirmWindow');
 
   const handleResult = (result: boolean) => {
@@ -30,14 +32,22 @@ const ConfirmWindow = memo(function ConfirmWindow() {
       </div>
 
       <div className="flex justify-between">
-        <Button aria-label="Cancel" variant="danger-soft" className="notDraggable" onPress={() => handleResult(false)}>
+        <Button
+          variant="danger-soft"
+          className="notDraggable"
+          onPress={() => handleResult(false)}
+          aria-label={t('common.cancel', 'Cancel')}>
           <X className="size-4" />
-          Cancel
+          {t('common.cancel', 'Cancel')}
         </Button>
 
-        <Button ref={focusRef} aria-label="Confirm" className="notDraggable" onPress={() => handleResult(true)}>
+        <Button
+          ref={focusRef}
+          className="notDraggable"
+          aria-label={t('common.ok', 'OK')}
+          onPress={() => handleResult(true)}>
           <Check className="size-4" />
-          OK
+          {t('common.ok', 'OK')}
         </Button>
       </div>
     </div>

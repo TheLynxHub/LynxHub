@@ -1,5 +1,6 @@
 import {Description, Input, Key, Label, ListBox, NumberField, Select, TextField} from '@heroui/react';
 import {CustomRunBehaviorData} from '@lynx_common/types/ipc';
+import {useTranslation} from '@lynx_shared/localization';
 import {useMemo} from 'react';
 
 type UrlCatchType = CustomRunBehaviorData['urlCatch'];
@@ -18,6 +19,7 @@ type Props = {
 };
 
 export function UrlCatch({value = initialUrlCatch, onUpdate}: Props) {
+  const {t} = useTranslation();
   const {type, findLine, customUrl, delay, moduleDelay} = useMemo(() => {
     return value;
   }, [value]);
@@ -48,7 +50,7 @@ export function UrlCatch({value = initialUrlCatch, onUpdate}: Props) {
   return (
     <div className="flex flex-col gap-y-2 pt-2">
       <Select value={type} onChange={onTypeChange} fullWidth>
-        <Label>URL Detection Method</Label>
+        <Label>{t('card.modals.urlCatch.methodLabel', 'URL Detection Method')}</Label>
         <Select.Trigger>
           <Select.Value>
             {({selectedText}) => {
@@ -59,60 +61,84 @@ export function UrlCatch({value = initialUrlCatch, onUpdate}: Props) {
         </Select.Trigger>
         <Select.Popover>
           <ListBox>
-            <ListBox.Item id="module" textValue="Module Default Detection">
+            <ListBox.Item id="module" textValue={t('card.modals.urlCatch.moduleDefault', 'Module Default Detection')}>
               <div className="flex flex-col">
-                <Label>Module Default Detection</Label>
-                <Description>Uses the default, built-in method provided by the module.</Description>
-              </div>
-            </ListBox.Item>
-            <ListBox.Item id="findLine" textValue="Scan for Specific Line">
-              <div className="flex flex-col">
-                <Label>Scan for Specific Line</Label>
+                <Label>{t('card.modals.urlCatch.moduleDefault', 'Module Default Detection')}</Label>
                 <Description>
-                  Scans the terminal output for a specific line of text to locate and extract the URL.
+                  {t(
+                    'card.modals.urlCatch.moduleDefaultDesc',
+                    'Uses the default, built-in method provided by the module.',
+                  )}
                 </Description>
               </div>
             </ListBox.Item>
-            <ListBox.Item id="custom" textValue="Use Custom URL">
+            <ListBox.Item id="findLine" textValue={t('card.modals.urlCatch.scanLine', 'Scan for Specific Line')}>
               <div className="flex flex-col">
-                <Label>Use Custom URL</Label>
-                <Description>Define a fixed URL to be opened instead of relying on terminal output.</Description>
+                <Label>{t('card.modals.urlCatch.scanLine', 'Scan for Specific Line')}</Label>
+                <Description>
+                  {t(
+                    'card.modals.urlCatch.scanLineDesc',
+                    'Scans the terminal output for a specific line of text to locate and extract the URL.',
+                  )}
+                </Description>
               </div>
             </ListBox.Item>
-            <ListBox.Item id="nothing" textValue="Do Not Open UI">
+            <ListBox.Item id="custom" textValue={t('card.modals.urlCatch.customUrl', 'Use Custom URL')}>
               <div className="flex flex-col">
-                <Label>Do Not Open UI</Label>
-                <Description>No browser will be opened, as no UI URL is needed.</Description>
+                <Label>{t('card.modals.urlCatch.customUrl', 'Use Custom URL')}</Label>
+                <Description>
+                  {t(
+                    'card.modals.urlCatch.customUrlDesc',
+                    'Define a fixed URL to be opened instead of relying on terminal output.',
+                  )}
+                </Description>
+              </div>
+            </ListBox.Item>
+            <ListBox.Item id="nothing" textValue={t('card.modals.urlCatch.doNotOpen', 'Do Not Open UI')}>
+              <div className="flex flex-col">
+                <Label>{t('card.modals.urlCatch.doNotOpen', 'Do Not Open UI')}</Label>
+                <Description>
+                  {t('card.modals.urlCatch.doNotOpenDesc', 'No browser will be opened, as no UI URL is needed.')}
+                </Description>
               </div>
             </ListBox.Item>
           </ListBox>
         </Select.Popover>
         <Description>
-          Choose how the application will detect the user interface (UI) URL from the terminal output.
+          {t(
+            'card.modals.urlCatch.methodDesc',
+            'Choose how the application will detect the user interface (UI) URL from the terminal output.',
+          )}
         </Description>
       </Select>
 
       {type === 'module' && (
         <NumberField minValue={0} value={moduleDelay} onChange={onModuleDelayChange} fullWidth>
-          <Label>Module URL Open Delay: (Seconds)</Label>
+          <Label>{t('card.modals.urlCatch.moduleDelayLabel', 'Module URL Open Delay: (Seconds)')}</Label>
           <NumberField.Group>
             <NumberField.DecrementButton />
             <NumberField.Input />
             <NumberField.IncrementButton />
           </NumberField.Group>
           <Description>
-            Set a delay before opening the URL detected by the module. This only affects Module Default Detection.
+            {t(
+              'card.modals.urlCatch.moduleDelayDesc',
+              'Set a delay before opening the URL detected by the module. This only affects Module Default Detection.',
+            )}
           </Description>
         </NumberField>
       )}
 
       {type === 'findLine' && (
         <TextField value={findLine} spellCheck="false" onChange={onFindLineChange} fullWidth>
-          <Label>Line Must Contain:</Label>
-          <Input placeholder="Enter text..." />
+          <Label>{t('card.modals.urlCatch.lineMustContain', 'Line Must Contain:')}</Label>
+          <Input placeholder={t('card.modals.urlCatch.linePlaceholder', 'Enter text...')} />
           <Description>
-            Enter the unique text snippet the application should look for in the terminal output to identify the line
-            containing the URL.
+            {t(
+              'card.modals.urlCatch.lineDesc',
+              'Enter the unique text snippet the application should look for in the terminal output to identify the ' +
+                'line containing the URL.',
+            )}
           </Description>
         </TextField>
       )}
@@ -120,20 +146,28 @@ export function UrlCatch({value = initialUrlCatch, onUpdate}: Props) {
       {type === 'custom' && (
         <>
           <TextField type="url" value={customUrl} onChange={onCustomUrlChange} fullWidth>
-            <Label>Target URL:</Label>
-            <Input placeholder="Enter url..." />
-            <Description>Specify the exact web address (URL) to be automatically opened in the browser.</Description>
+            <Label>{t('card.modals.urlCatch.targetUrl', 'Target URL:')}</Label>
+            <Input placeholder={t('card.modals.urlCatch.targetUrlPlaceholder', 'Enter url...')} />
+            <Description>
+              {t(
+                'card.modals.urlCatch.targetUrlDesc',
+                'Specify the exact web address (URL) to be automatically opened in the browser.',
+              )}
+            </Description>
           </TextField>
           <NumberField minValue={0} value={delay} onChange={onDelayChange} fullWidth>
-            <Label>Open After Delay: (Seconds)</Label>
+            <Label>{t('card.modals.urlCatch.openAfterDelay', 'Open After Delay: (Seconds)')}</Label>
             <NumberField.Group>
               <NumberField.DecrementButton />
               <NumberField.Input />
               <NumberField.IncrementButton />
             </NumberField.Group>
             <Description>
-              Set a delay before opening the custom URL. This can be useful for waiting until the application is fully
-              ready.
+              {t(
+                'card.modals.urlCatch.openAfterDelayDesc',
+                'Set a delay before opening the custom URL. This can be useful for waiting until the application is ' +
+                  'fully ready.',
+              )}
             </Description>
           </NumberField>
         </>

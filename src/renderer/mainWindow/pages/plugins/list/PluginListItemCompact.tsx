@@ -4,6 +4,7 @@ import {Linux_Icon, MacOS_Icon, Windows_Icon} from '@lynx_assets/icons';
 import {PluginItem} from '@lynx_common/types/plugins';
 import {extractGitUrl, getCacheUrl, getFallbackString} from '@lynx_common/utils';
 import {getPluginIconUrl} from '@lynx_common/utils/plugins';
+import {useTranslation} from '@lynx_shared/localization';
 import {QuestionCircleIcon} from '@solar-icons/react/bold';
 import {
   DownloadMinimalisticIcon,
@@ -63,6 +64,7 @@ export function PluginListItemCompact({
   handleUninstall,
   handleSelect,
 }: PluginListItemCompactProps) {
+  const {t} = useTranslation();
   return (
     <Card
       className={
@@ -99,10 +101,12 @@ export function PluginListItemCompact({
           </div>
           <div className="flex flex-row items-center gap-x-2 text-[10px] text-muted truncate">
             <span>
-              By <span className="font-semibold">{extractGitUrl(item.url).owner}</span>
+              {t('plugins.by', 'By')} <span className="font-semibold">{extractGitUrl(item.url).owner}</span>
             </span>
             {item.downloadsCount !== undefined && (
-              <span title="Total downloads" className="flex items-center gap-x-0.5 font-JetBrainsMono">
+              <span
+                title={t('plugins.totalDownloads', 'Total downloads')}
+                className="flex items-center gap-x-0.5 font-JetBrainsMono">
                 <DownloadMinimalisticIcon className="size-3 text-muted/70" />
                 <span>{formatNumber(item.downloadsCount).toLowerCase()}</span>
               </span>
@@ -119,7 +123,7 @@ export function PluginListItemCompact({
               'text-[10px] bg-warning/10 px-1.5 py-0.5 rounded-full border border-warning/30' +
               ' text-warning font-semibold flex items-center'
             }>
-            Incompatible
+            {t('plugins.incompatible', 'Incompatible')}
           </span>
           <Tooltip delay={300}>
             <Tooltip.Trigger>

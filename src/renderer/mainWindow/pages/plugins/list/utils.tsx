@@ -5,6 +5,7 @@ import {AppDispatch} from '@lynx/redux/store';
 import {PluginFilter, PluginItem} from '@lynx_common/types/plugins';
 import pluginsIpc from '@lynx_shared/ipc/plugins';
 import staticsIpc from '@lynx_shared/ipc/statics';
+import {useTranslation} from '@lynx_shared/localization';
 import {FilterIcon} from '@solar-icons/react/bold-duotone';
 import {isEmpty} from 'lodash-es';
 import {Dispatch, SetStateAction, useEffect, useMemo, useState} from 'react';
@@ -130,6 +131,7 @@ interface FilterMenuProps {
  * A dropdown menu component for selecting plugin filters (Installed, Modules, Extensions).
  */
 export function FilterMenu({selectedKeys, setSelectedKeys}: FilterMenuProps) {
+  const {t} = useTranslation();
   return (
     <Dropdown>
       <Dropdown.Trigger>
@@ -146,18 +148,18 @@ export function FilterMenu({selectedKeys, setSelectedKeys}: FilterMenuProps) {
           selectionMode="multiple"
           selectedKeys={selectedKeys}>
           <Dropdown.Section>
-            <Header>Filter List</Header>
+            <Header>{t('plugins.filterList', 'Filter List')}</Header>
             <Dropdown.Item id="installed">
               <Dropdown.ItemIndicator />
-              <Label>Installed</Label>
+              <Label>{t('plugins.installed', 'Installed')}</Label>
             </Dropdown.Item>
             <Dropdown.Item id="modules">
               <Dropdown.ItemIndicator />
-              <Label>Modules</Label>
+              <Label>{t('plugins.modules', 'Modules')}</Label>
             </Dropdown.Item>
             <Dropdown.Item id="extensions">
               <Dropdown.ItemIndicator />
-              <Label>Extensions</Label>
+              <Label>{t('plugins.extensions', 'Extensions')}</Label>
             </Dropdown.Item>
           </Dropdown.Section>
         </Dropdown.Menu>

@@ -1,6 +1,7 @@
 import {Button, Dropdown, Label} from '@heroui/react';
 import {CustomArg, CustomArgKinds} from '@lynx_common/types';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {HomeAddIcon, InboxIcon, NotesIcon, Pen2Icon, SettingsMinimalisticIcon} from '@solar-icons/react/bold-duotone';
 import {AnimatePresence, motion, useReducedMotion} from 'framer-motion';
 import {some} from 'lodash-es';
@@ -44,6 +45,7 @@ type Props = {
 };
 
 const CustomArgComp = memo(({title, description, list, setList, addItem, isAdded, removeItem}: Props) => {
+  const {t} = useTranslation();
   const shouldReduceMotion = useReducedMotion();
 
   const addCustom = (itemKind: CustomArgKinds) => {
@@ -103,19 +105,19 @@ const CustomArgComp = memo(({title, description, list, setList, addItem, isAdded
               <Dropdown.Menu>
                 <Dropdown.Item id="envVar" onPress={() => addCustom('envVar')}>
                   <HomeAddIcon />
-                  <Label>Environment Variable</Label>
+                  <Label>{t('card.modals.arguments.envVar', 'Environment Variable')}</Label>
                 </Dropdown.Item>
                 <Dropdown.Item id="commandLine" onPress={() => addCustom('commandLine')}>
                   <SettingsMinimalisticIcon />
-                  <Label>Command Line</Label>
+                  <Label>{t('card.modals.arguments.commandLine', 'Command Line')}</Label>
                 </Dropdown.Item>
                 <Dropdown.Item id="custom" onPress={() => addCustom('custom')}>
                   <NotesIcon />
-                  <Label>Custom</Label>
+                  <Label>{t('card.modals.arguments.custom', 'Custom')}</Label>
                 </Dropdown.Item>
                 <Dropdown.Item id="comment" onPress={() => addCustom('comment')}>
                   <Pen2Icon />
-                  <Label>Comment</Label>
+                  <Label>{t('card.modals.arguments.comment', 'Comment')}</Label>
                 </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown.Popover>
@@ -141,7 +143,7 @@ const CustomArgComp = memo(({title, description, list, setList, addItem, isAdded
                   </span>
                 }
                 icon={<InboxIcon size={40} />}
-                title="No custom argument available to display"
+                title={t('card.modals.arguments.noCustomArgs', 'No custom argument available to display')}
               />
             </motion.div>
           ) : (
@@ -178,6 +180,7 @@ type CustomProps = {
 };
 
 export default function CustomArguments({id, setCustomArgs, selectedArguments, currentArgs}: CustomProps) {
+  const {t} = useTranslation();
   const [globalList, setGlobalList] = useState<CustomArg[]>([]);
   const [perCardList, setPerCardList] = useState<CustomArg[]>([]);
 
@@ -259,8 +262,8 @@ export default function CustomArguments({id, setCustomArgs, selectedArguments, c
         list={perCardList}
         removeItem={removeItem}
         setList={setPerCardList}
-        title={title + ' Specified'}
-        description={'Local arguments belong to this card'}
+        title={t('card.modals.arguments.cardSpecified', '{title} Specified', {title: title || ''})}
+        description={t('card.modals.arguments.localArgsDesc', 'Local arguments belong to this card')}
       />
       <CustomArgComp
         title="Global"

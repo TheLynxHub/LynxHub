@@ -1,6 +1,7 @@
 import {Button, Spinner} from '@heroui/react';
 import {terminalActions} from '@lynx/redux/reducers/terminal';
 import {AppDispatch} from '@lynx/redux/store';
+import {useTranslation} from '@lynx_shared/localization';
 import {RefreshIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useState} from 'react';
 import {useDispatch} from 'react-redux';
@@ -12,6 +13,7 @@ import SettingsSearchHighlight from '../../SettingsSearchHighlight';
  * Settings component providing a button to reset all terminal configuration settings back to their defaults.
  */
 export default function Reset() {
+  const {t} = useTranslation();
   const [isSaving, setIsSaving] = useState(false);
 
   const dispatch = useDispatch<AppDispatch>();
@@ -26,7 +28,7 @@ export default function Reset() {
     }, fakeDelay);
   }, [dispatch]);
 
-  const buttonText = 'Reset All Terminal Settings';
+  const buttonText = t('settings.terminal.reset.title', 'Reset Terminal Settings');
 
   return (
     <SettingsFilterItem

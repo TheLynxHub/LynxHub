@@ -1,6 +1,7 @@
 import {Button} from '@heroui/react';
 import {Power_Icon} from '@lynx_assets/icons';
 import {ToastWindowMessageType} from '@lynx_common/types';
+import {useTranslation} from '@lynx_shared/localization';
 import {RefreshIcon} from '@solar-icons/react/bold-duotone';
 import {X} from 'lucide-react';
 
@@ -21,6 +22,7 @@ type ToastFooterProps = {
  * Renders action buttons (Close, Restart, Exit) and custom buttons.
  */
 export function ToastFooter({buttons, customButtons, onClose, onExit, onRestart, onCustomClick}: ToastFooterProps) {
+  const {t} = useTranslation();
   return (
     <div className="flex h-14 items-center justify-between border-t border-surface-secondary px-7">
       {/* Left side: Close button */}
@@ -28,7 +30,7 @@ export function ToastFooter({buttons, customButtons, onClose, onExit, onRestart,
         {buttons?.includes('close') && (
           <Button size="sm" variant="danger" onPress={onClose} className="notDraggable">
             <X className="size-3.5" />
-            Close Toast
+            {t('toast.closeToast', 'Close Toast')}
           </Button>
         )}
       </div>
@@ -38,14 +40,14 @@ export function ToastFooter({buttons, customButtons, onClose, onExit, onRestart,
         {buttons?.includes('restart') && (
           <Button size="sm" onPress={onRestart} variant="danger-soft" className="notDraggable">
             <RefreshIcon className="size-3.5" />
-            Restart LynxHub
+            {t('toast.restartApp', 'Restart LynxHub')}
           </Button>
         )}
 
         {buttons?.includes('exit') && (
           <Button size="sm" variant="danger" onPress={onExit} className="notDraggable">
             <Power_Icon className="size-3.5" />
-            Exit LynxHub
+            {t('toast.exitApp', 'Exit LynxHub')}
           </Button>
         )}
 

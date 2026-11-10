@@ -1,5 +1,6 @@
 import {Button, Input} from '@heroui/react';
 import windowDialogsIpc from '@lynx_shared/ipc/dialogsWindow';
+import {useTranslation} from '@lynx_shared/localization';
 import {Check, TextCursorInput, X} from 'lucide-react';
 import {memo, useCallback, useEffect, useState} from 'react';
 
@@ -11,6 +12,7 @@ import {hideContextWindow} from '../Shared';
  * Displays a prompt dialog with an input field, OK, and Cancel buttons.
  */
 const PromptWindow = memo(function PromptWindow() {
+  const {t} = useTranslation();
   const [inputValue, setInputValue] = useState<string>('');
 
   const {message, defaultValue} = useContextState('promptWindow');
@@ -55,14 +57,14 @@ const PromptWindow = memo(function PromptWindow() {
       />
 
       <div className="flex justify-between">
-        <Button aria-label="Cancel" variant="danger-soft" onPress={hideContextWindow}>
+        <Button variant="danger-soft" onPress={hideContextWindow} aria-label={t('common.cancel', 'Cancel')}>
           <X className="size-4" />
-          Cancel
+          {t('common.cancel', 'Cancel')}
         </Button>
 
-        <Button onPress={done} aria-label="OK">
+        <Button onPress={done} aria-label={t('common.ok', 'OK')}>
           <Check className="size-4" />
-          OK
+          {t('common.ok', 'OK')}
         </Button>
       </div>
     </div>

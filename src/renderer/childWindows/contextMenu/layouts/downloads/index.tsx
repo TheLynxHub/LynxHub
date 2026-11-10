@@ -1,5 +1,6 @@
 import {Button, Chip} from '@heroui/react';
 import downloadManagerIpc from '@lynx_shared/ipc/downloadManager';
+import {useTranslation} from '@lynx_shared/localization';
 import {BroomIcon, DownloadMinimalisticIcon} from '@solar-icons/react/bold-duotone';
 import {memo, useCallback} from 'react';
 import {useDispatch} from 'react-redux';
@@ -12,6 +13,7 @@ import DownloadItem from './Item';
  * It allows clearing all downloads and managing individual items.
  */
 const DownloadMenu = memo(() => {
+  const {t} = useTranslation();
   const downloads = useContextState('downloads');
   const dispatch = useDispatch();
 
@@ -26,7 +28,7 @@ const DownloadMenu = memo(() => {
       <div className="px-4 py-4 flex flex-row items-center justify-between">
         <h2 className="text-lg font-semibold flex items-center gap-2">
           <DownloadMinimalisticIcon className="size-5" />
-          Downloads
+          {t('browser.downloads', 'Downloads')}
         </h2>
         <div className="flex items-center gap-3">
           <Chip size="sm" variant="soft">
@@ -35,7 +37,7 @@ const DownloadMenu = memo(() => {
           {downloads.length > 0 && (
             <Button size="sm" variant="danger-soft" onPress={handleClearAll}>
               <BroomIcon />
-              Cancel & Clear All
+              {t('browser.cancelClearAll', 'Cancel & Clear All')}
             </Button>
           )}
         </div>

@@ -1,6 +1,7 @@
 import {Avatar, Button, Dropdown, Header, Label} from '@heroui/react';
 import {SearchQuerySites} from '@lynx_common/types';
 import {getCacheUrl, getSearchUrl} from '@lynx_common/utils';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {EarthIcon, SquareTopDownIcon} from '@solar-icons/react/bold-duotone';
 import {AnimatePresence, motion} from 'framer-motion';
@@ -21,6 +22,7 @@ type Props = {
  * Dropdown to search selected terminal text on various search engines.
  */
 const TerminalSearchBy = memo(({selectedTerminalText}: Props) => {
+  const {t} = useTranslation();
   const searchSelectedText = useCallback(
     (key: SearchQuerySites) => {
       AddBreadcrumb_Renderer(`Terminal: Search selected text by: ${key}`);
@@ -38,8 +40,12 @@ const TerminalSearchBy = memo(({selectedTerminalText}: Props) => {
           initial={{translateY: 5, opacity: 0, scale: 0.7}}>
           <Dropdown>
             <Dropdown.Trigger>
-              <LynxTooltip delay={500} content="Search selected text by">
-                <Button size="sm" variant="ghost" aria-label="Search selected text" isIconOnly>
+              <LynxTooltip delay={500} content={t('terminal.searchSelectedBy', 'Search selected text by')}>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  aria-label={t('terminal.searchSelected', 'Search selected text')}
+                  isIconOnly>
                   <EarthIcon className="size-3.5" />
                 </Button>
               </LynxTooltip>
@@ -47,7 +53,7 @@ const TerminalSearchBy = memo(({selectedTerminalText}: Props) => {
             <Dropdown.Popover>
               <Dropdown.Menu>
                 <Dropdown.Section>
-                  <Header>Search selected text by</Header>
+                  <Header>{t('terminal.searchSelectedBy', 'Search selected text by')}</Header>
                   <Dropdown.Item textValue="Google" onPress={() => searchSelectedText('Google')}>
                     <Avatar className="size-6">
                       <Avatar.Image alt="Google icon" src={getCacheUrl('https://www.google.com/favicon.ico')} />

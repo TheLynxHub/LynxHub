@@ -1,4 +1,5 @@
 import {ChosenArgument} from '@lynx_common/types/plugins/modules';
+import {useTranslation} from '@lynx_shared/localization';
 import {FileIcon} from '@solar-icons/react/bold-duotone';
 
 import PathArgItem from './Path';
@@ -21,6 +22,7 @@ type Props = {
  * @returns {JSX.Element} The rendered FileArgItem component.
  */
 export default function FileArgItem({argument, changeValue, removeArg, id}: Props) {
+  const {t} = useTranslation();
   return (
     <PathArgItem
       id={id}
@@ -28,8 +30,8 @@ export default function FileArgItem({argument, changeValue, removeArg, id}: Prop
       argument={argument}
       removeArg={removeArg}
       changeValue={changeValue}
-      placeholder="Click to choose file..."
       icon={<FileIcon className="size-4" />}
+      placeholder={t('card.modals.arguments.chooseFile', 'Click to choose file...')}
     />
   );
 }

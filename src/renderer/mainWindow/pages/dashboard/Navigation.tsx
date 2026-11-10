@@ -1,6 +1,7 @@
 import {Button, Card, Header, ScrollShadow} from '@heroui/react';
 import {extensionsData} from '@lynx/plugins/extensions/loader';
 import {DashboardPage_Icon} from '@lynx_assets/icons/pages';
+import {useTranslation} from '@lynx_shared/localization';
 import {BugIcon, DownloadIcon, HeartPulse2Icon, InfoCircleIcon} from '@solar-icons/react/bold-duotone';
 import {motion} from 'framer-motion';
 import {memo, ReactNode, useCallback, useMemo} from 'react';
@@ -22,45 +23,57 @@ type GroupProps = {
   danger?: boolean;
 };
 
-const initialGroupSections: GroupProps[] = [
-  {
-    title: 'Application',
-    items: [
+const useDashboardGroupSections = (): GroupProps[] => {
+  const {t} = useTranslation();
+  return useMemo(
+    () => [
       {
-        title: 'Account',
-        icon: <DashboardPage_Icon className="size-4 shrink-0" />,
-        elementId: dashboardSectionId.DashboardProfileId,
+        title: t('settings.nav.application', 'Application'),
+        items: [
+          {
+            title: t('dashboard.account', 'Account'),
+            icon: <DashboardPage_Icon className="size-4 shrink-0" />,
+            elementId: dashboardSectionId.DashboardProfileId,
+          },
+          {
+            title: t('dashboard.updates', 'Updates'),
+            icon: <DownloadIcon className="size-4 shrink-0" />,
+            elementId: dashboardSectionId.DashboardUpdateId,
+          },
+        ],
       },
       {
-        title: 'Updates',
-        icon: <DownloadIcon className="size-4 shrink-0" />,
-        elementId: dashboardSectionId.DashboardUpdateId,
+        title: t('dashboard.info', 'Info'),
+        items: [
+          {
+            title: t('dashboard.credits', 'Credits'),
+            icon: <HeartPulse2Icon className="size-4 shrink-0" />,
+            elementId: dashboardSectionId.DashboardCreditsId,
+          },
+          {
+            title: t('nav.about', 'About'),
+            icon: <InfoCircleIcon className="size-4 shrink-0" />,
+            elementId: dashboardSectionId.DashboardAboutId,
+          },
+          {
+            title: t('dashboard.feedbackTitle', 'Help & Feedback'),
+            icon: <BugIcon className="size-4 shrink-0" />,
+            elementId: dashboardSectionId.DashboardReportIssueId,
+          },
+        ],
       },
     ],
-  },
-  {
-    title: 'Info',
-    items: [
-      {
-        title: 'Credits',
-        icon: <HeartPulse2Icon className="size-4 shrink-0" />,
-        elementId: dashboardSectionId.DashboardCreditsId,
-      },
-      {
-        title: 'About',
-        icon: <InfoCircleIcon className="size-4 shrink-0" />,
-        elementId: dashboardSectionId.DashboardAboutId,
-      },
-      {
-        title: 'Help & Feedback',
-        icon: <BugIcon className="size-4 shrink-0" />,
-        elementId: dashboardSectionId.DashboardReportIssueId,
-      },
-    ],
-  },
-];
+    [t],
+  );
+};
 
-const allItemIds = initialGroupSections.flatMap(group => group.items.map(item => item.elementId));
+const allItemIds = [
+  dashboardSectionId.DashboardProfileId,
+  dashboardSectionId.DashboardUpdateId,
+  dashboardSectionId.DashboardCreditsId,
+  dashboardSectionId.DashboardAboutId,
+  dashboardSectionId.DashboardReportIssueId,
+];
 
 /** Dashboard navigation bar group and items */
 const DashboardGroupSection = memo(
@@ -108,6 +121,8 @@ const DashboardGroupSection = memo(
 );
 
 const DashboardNavigation = memo(() => {
+  const {t} = useTranslation();
+  const groupSections = useDashboardGroupSections();
   const buttons = useMemo(
     () => extensionsData.customizePages.dashboard.add.navButton as React.ComponentType<any>[],
     [],
@@ -119,11 +134,11 @@ const DashboardNavigation = memo(() => {
     <Card variant="secondary" className="h-full my-2 w-48 shrink-0">
       <Card.Header className="flex flex-row gap-x-2 items-center">
         <DashboardPage_Icon className="size-5" />
-        <span>Dashboard</span>
+        <span>{t('nav.dashboard', 'Dashboard')}</span>
       </Card.Header>
       <Card.Content>
         <ScrollShadow className="h-full flex flex-col gap-y-3">
-          {initialGroupSections.map((section, index) => (
+          {groupSections.map((section, index) => (
             <DashboardGroupSection key={index} {...section} activeSection={activeSection} />
           ))}
           {buttons.map((Btn, index) => (

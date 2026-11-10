@@ -1,5 +1,6 @@
 import {Card, Checkbox, Key, Label, ListBox, NumberField, Select, Spinner} from '@heroui/react';
 import {extractGitUrl} from '@lynx_common/utils';
+import {useTranslation} from '@lynx_shared/localization';
 import {SettingsMinimalisticIcon, ShieldWarningIcon} from '@solar-icons/react/bold-duotone';
 import {isEmpty} from 'lodash-es';
 import {Dispatch, memo, SetStateAction, useEffect, useState} from 'react';
@@ -26,6 +27,7 @@ export interface CloneOptionsProps {
  * Fetches branch metadata from GitHub API if the target URL is on GitHub.
  */
 function CloneOptions({url, setCloneOptionsResult}: CloneOptionsProps) {
+  const {t} = useTranslation();
   const [loading, setLoading] = useState<boolean>(true);
   const [enabledDepth, setEnabledDepth] = useState<boolean>(false);
   const [depthValue, setDepthValue] = useState<number>(1);
@@ -147,19 +149,25 @@ function CloneOptions({url, setCloneOptionsResult}: CloneOptionsProps) {
     <Card variant="secondary">
       <Card.Header className="flex flex-row items-center gap-x-2 text-surface-secondary-foreground">
         <SettingsMinimalisticIcon />
-        <span>Clone Options</span>
+        <span>{t('card.installModal.cloneOptions', 'Clone Options')}</span>
       </Card.Header>
       <Card.Content>
         {loading ? (
           <div className="mb-2 flex w-full flex-col items-center gap-2">
             <Spinner size="xl" />
-            <span className="text-sm text-muted">Fetching repository information...</span>
+            <span className="text-sm text-muted">
+              {t('card.installModal.fetchingRepoInfo', 'Fetching repository information...')}
+            </span>
           </div>
         ) : isEmpty(branches) ? (
           <div className="flex flex-col items-center justify-center gap-y-1 p-2">
             <ShieldWarningIcon className="size-14 text-warning" />
-            <span className="text-lg font-medium">Unable to retrieve repository branches</span>
-            <p className="text-sm text-muted">The default repository branch will be used for cloning.</p>
+            <span className="text-lg font-medium">
+              {t('card.installModal.unableRetrieveBranches', 'Unable to retrieve repository branches')}
+            </span>
+            <p className="text-sm text-muted">
+              {t('card.installModal.defaultBranchUsed', 'The default repository branch will be used for cloning.')}
+            </p>
           </div>
         ) : (
           <div className="flex flex-col gap-y-4">
@@ -168,7 +176,7 @@ function CloneOptions({url, setCloneOptionsResult}: CloneOptionsProps) {
                 variant="secondary"
                 value={selectedBranch}
                 onChange={setSelectedBranch}
-                placeholder="Select target branch"
+                placeholder={t('card.installModal.selectTargetBranch', 'Select target branch')}
                 fullWidth>
                 <Label>Branch:</Label>
                 <Select.Trigger>
@@ -194,7 +202,7 @@ function CloneOptions({url, setCloneOptionsResult}: CloneOptionsProps) {
                   <Checkbox.Control>
                     <Checkbox.Indicator />
                   </Checkbox.Control>
-                  Limit clone to a single branch
+                  {t('card.installModal.singleBranch', 'Limit clone to a single branch')}
                 </Checkbox.Content>
               </Checkbox>
               <Checkbox isSelected={enabledDepth} onChange={setEnabledDepth}>
@@ -202,7 +210,7 @@ function CloneOptions({url, setCloneOptionsResult}: CloneOptionsProps) {
                   <Checkbox.Control>
                     <Checkbox.Indicator />
                   </Checkbox.Control>
-                  Perform a shallow clone
+                  {t('card.installModal.shallowClone', 'Perform a shallow clone')}
                 </Checkbox.Content>
               </Checkbox>
             </div>
@@ -213,7 +221,7 @@ function CloneOptions({url, setCloneOptionsResult}: CloneOptionsProps) {
               defaultValue={depthValue}
               isDisabled={!enabledDepth}
               fullWidth>
-              <Label>Depth:</Label>
+              <Label>{t('card.installModal.depth', 'Depth')}:</Label>
               <NumberField.Group>
                 <NumberField.DecrementButton />
                 <NumberField.Input />

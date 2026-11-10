@@ -1,6 +1,7 @@
 import {Button, Dropdown, Label} from '@heroui/react';
 import {Terminal_Icon} from '@lynx_assets/icons';
 import filesIpc from '@lynx_shared/ipc/files';
+import {useTranslation} from '@lynx_shared/localization';
 import {InboxIcon, MoveToFolderIcon} from '@solar-icons/react/bold-duotone';
 import {AnimatePresence, Reorder} from 'framer-motion';
 import {isEmpty} from 'lodash-es';
@@ -15,6 +16,7 @@ import TerminalCommandItem from '../TerminalCommandItem';
 
 type Props = {id: string};
 export default function PreTerminalCommands({id}: Props) {
+  const {t} = useTranslation();
   const {commands, addCommand, editCommand, removeCommand, reorderCommands, saveReorder} = useTerminalCommands(
     id,
     'preCommands',
@@ -29,37 +31,39 @@ export default function PreTerminalCommands({id}: Props) {
     });
   }, [addCommand]);
 
+  const addTooltip = t('card.modals.commands.addTooltip', 'Add New Command');
+
   return (
     <LaunchConfigSection
       customButton={
         <Dropdown>
-          <LynxTooltip delay={300} content="Add New Command">
+          <LynxTooltip delay={300} content={addTooltip}>
             <Button size="sm" variant="ghost" isIconOnly>
               <Plus className="size-4" />
             </Button>
           </LynxTooltip>
           <Dropdown.Popover>
             <Dropdown.Menu>
-              <Dropdown.Item textValue="Command" onPress={() => addCommand()}>
+              <Dropdown.Item onPress={() => addCommand()} textValue={t('card.modals.commands.command', 'Command')}>
                 <Terminal_Icon />
-                <Label>Command</Label>
+                <Label>{t('card.modals.commands.command', 'Command')}</Label>
               </Dropdown.Item>
-              <Dropdown.Item onPress={cdFolder} textValue="Cd Folder">
+              <Dropdown.Item onPress={cdFolder} textValue={t('card.modals.commands.cdFolder', 'Cd Folder')}>
                 <MoveToFolderIcon className="size-3.5" />
-                <Label>Cd Folder</Label>
+                <Label>{t('card.modals.commands.cdFolder', 'Cd Folder')}</Label>
               </Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown.Popover>
         </Dropdown>
       }
-      title="Terminal Commands"
-      addTooltipTitle="Add New Command"
-      description="Execute these terminal commands before launching the AI.">
+      addTooltipTitle={addTooltip}
+      title={t('card.modals.preLaunch.commandsTitle', 'Terminal Commands')}
+      description={t('card.modals.preLaunch.commandsDesc', 'Execute these terminal commands before launching the AI.')}>
       {isEmpty(commands) ? (
         <EmptyStateCard
           bodyClassName="py-8"
           icon={<InboxIcon size={40} />}
-          description="No commands available to execute"
+          description={t('card.modals.commands.empty', 'No custom command available to execute!')}
         />
       ) : (
         <AnimatePresence>

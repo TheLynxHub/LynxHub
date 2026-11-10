@@ -4,6 +4,7 @@ import {Linux_Icon, MacOS_Icon, Windows_Icon} from '@lynx_assets/icons';
 import {PluginItem} from '@lynx_common/types/plugins';
 import {extractGitUrl, getCacheUrl, getFallbackString} from '@lynx_common/utils';
 import {getPluginIconUrl} from '@lynx_common/utils/plugins';
+import {useTranslation} from '@lynx_shared/localization';
 import {QuestionCircleIcon} from '@solar-icons/react/bold';
 import {
   DownloadMinimalisticIcon,
@@ -63,6 +64,7 @@ export function PluginListItemDefault({
   handleUninstall,
   handleSelect,
 }: PluginListItemDefaultProps) {
+  const {t} = useTranslation();
   return (
     <Card
       className={
@@ -89,7 +91,7 @@ export function PluginListItemDefault({
               {item.metadata.title}
             </Link>
             <Description>
-              By <span className="font-bold text-muted">{extractGitUrl(item.url).owner}</span>
+              {t('plugins.by', 'By')} <span className="font-bold text-muted">{extractGitUrl(item.url).owner}</span>
             </Description>
             <div className="flex flex-wrap gap-x-1.5 items-center">
               {currentVersion !== 'N/A' && (
@@ -110,7 +112,7 @@ export function PluginListItemDefault({
                   <Tooltip.Trigger>
                     <Chip size="sm" variant="soft" color="warning" className="px-1.5">
                       <ShieldWarningIcon />
-                      Unloaded
+                      {t('plugins.unloaded', 'Unloaded')}
                     </Chip>
                   </Tooltip.Trigger>
                   <Tooltip.Content showArrow>
@@ -138,7 +140,7 @@ export function PluginListItemDefault({
 
           {item.downloadsCount !== undefined && (
             <div
-              title="Total downloads"
+              title={t('plugins.totalDownloads', 'Total downloads')}
               className="flex flex-row items-center gap-x-0.5 text-[10px] text-muted ml-2 font-JetBrainsMono">
               <DownloadMinimalisticIcon className="size-3.5 text-muted/70" />
               <span>{formatNumber(item.downloadsCount).toLowerCase()}</span>
@@ -158,7 +160,7 @@ export function PluginListItemDefault({
                     </Tooltip.Trigger>
                     <Tooltip.Content showArrow>
                       <Tooltip.Arrow />
-                      <p>Configure Tools</p>
+                      <p>{t('plugins.configureTools', 'Configure Tools')}</p>
                     </Tooltip.Content>
                   </Tooltip>
                 </>
@@ -172,7 +174,7 @@ export function PluginListItemDefault({
             <Tooltip.Trigger>
               <Chip variant="soft" color="danger" className="px-1.5 h-5 text-[10px] gap-1 cursor-help">
                 <QuestionCircleIcon className="size-3.5 text-danger/80" />
-                Incompatible
+                {t('plugins.incompatible', 'Incompatible')}
               </Chip>
             </Tooltip.Trigger>
             <Tooltip.Content className="whitespace-pre" showArrow>
@@ -191,7 +193,7 @@ export function PluginListItemDefault({
               onClick={handleUninstall}
               className="px-2.5 h-7 text-xs font-semibold flex items-center">
               <TrashBin2Icon className="size-3.5" />
-              Uninstall
+              {t('plugins.uninstall', 'Uninstall')}
             </Button>
           )
         ) : (
@@ -201,14 +203,14 @@ export function PluginListItemDefault({
             {isInstalling && (
               <div className="flex items-center gap-x-1">
                 <Spinner size="sm" />
-                <span className="text-sm">Installing...</span>
+                <span className="text-sm">{t('plugins.installing', 'Installing...')}</span>
               </div>
             )}
 
             {isUnInstalling && (
               <div className="flex items-center gap-x-1">
                 <Spinner size="sm" color="warning" />
-                <span className="text-sm">Uninstalling...</span>
+                <span className="text-sm">{t('plugins.uninstalling', 'Uninstalling...')}</span>
               </div>
             )}
           </>

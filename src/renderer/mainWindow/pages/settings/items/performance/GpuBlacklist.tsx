@@ -2,6 +2,7 @@ import LynxSwitch from '@lynx/components/LynxSwitch';
 import {AppDispatch} from '@lynx/redux/store';
 import {showRestartModal} from '@lynx/utils';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {ShieldWarningIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useEffect, useState} from 'react';
 import {useDispatch} from 'react-redux';
@@ -13,6 +14,7 @@ import SettingsFilterItem from '../../SettingsFilterItem';
  * Saves settings directly to storage via IPC and prompts for application restart.
  */
 export default function GpuBlacklist() {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const [enabled, setEnabled] = useState(false);
 
@@ -26,15 +28,19 @@ export default function GpuBlacklist() {
     (selected: boolean) => {
       storageIpc.update('performance', {ignoreGpuBlocklist: selected});
       setEnabled(selected);
-      showRestartModal(dispatch, 'To apply performance changes, please restart the app.');
+      showRestartModal(
+        dispatch,
+        t('settings.performance.restartNotice', 'To apply performance changes, please restart the app.'),
+      );
     },
     [dispatch],
   );
 
-  const titleText = 'Ignore GPU Blocklist';
-  const descriptionText =
-    'Overrides GPU driver compatibility checks. May cause crashes or visual' +
-    ' artifacts on older or unsupported hardware.';
+  const titleText = t('settings.performance.gpuBlacklist.title', 'Ignore GPU Blocklist');
+  const descriptionText = t(
+    'settings.performance.gpuBlacklist.desc',
+    'Overrides software rendering list and enables GPU features on unsupported GPUs.',
+  );
 
   return (
     <SettingsFilterItem

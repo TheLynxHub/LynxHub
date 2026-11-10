@@ -3,6 +3,7 @@ import {GitHub_Icon} from '@lynx_assets/icons';
 import {GitProgressCallback} from '@lynx_common/types/ipc';
 import {extractGitUrl, validateGitRepoUrl} from '@lynx_common/utils';
 import gitIpc from '@lynx_shared/ipc/git';
+import {useTranslation} from '@lynx_shared/localization';
 import {DownloadIcon} from '@solar-icons/react/bold-duotone';
 import {motion} from 'framer-motion';
 import {capitalize, startCase} from 'lodash-es';
@@ -25,6 +26,7 @@ type ClipData = {name: string; owner: string; url: string};
 
 /** Download (Clone repo) to extension folder of installed card */
 export default function Clone({updateTable, visible, installedExtensions, dir}: Props) {
+  const {t} = useTranslation();
   const isFocused = useAppState('onFocus');
 
   const [resultUrl, setResultUrl] = useState<string>('');
@@ -116,7 +118,7 @@ export default function Clone({updateTable, visible, installedExtensions, dir}: 
         case 'Failed':
           setCloneProgress(initGitProgress);
           setCloning(false);
-          topToast.danger('Error: Unable to clone the extension.');
+          topToast.danger(t('card.modals.extensions.cloneError', 'Error: Unable to clone the extension.'));
           break;
         case 'Completed':
           setCloneProgress(initGitProgress);
@@ -125,7 +127,7 @@ export default function Clone({updateTable, visible, installedExtensions, dir}: 
           setIsValid(true);
           setResultUrl('');
           setCloning(false);
-          topToast.success('Extension installed successfully.');
+          topToast.success(t('card.modals.extensions.cloneSuccess', 'Extension installed successfully.'));
           updateTable();
           break;
       }
@@ -134,7 +136,7 @@ export default function Clone({updateTable, visible, installedExtensions, dir}: 
     const removeListener = gitIpc.onProgress(onProgress);
 
     return () => removeListener();
-  }, [visible, updateTable]);
+  }, [visible, updateTable, t]);
 
   if (!visible) return null;
 
@@ -157,9 +159,13 @@ export default function Clone({updateTable, visible, installedExtensions, dir}: 
               <InputGroup.Prefix>
                 <GitHub_Icon />
               </InputGroup.Prefix>
-              <InputGroup.Input placeholder="Enter a GitHub repository URL..." />
+              <InputGroup.Input
+                placeholder={t('card.modals.extensions.clonePlaceholder', 'Enter a GitHub repository URL...')}
+              />
             </InputGroup>
-            <FieldError>Please enter a valid GitHub repository URL</FieldError>
+            <FieldError>
+              {t('card.modals.extensions.invalidGitUrl', 'Please enter a valid GitHub repository URL')}
+            </FieldError>
           </TextField>
           {downloadBox && (
             <Card
@@ -168,7 +174,9 @@ export default function Clone({updateTable, visible, installedExtensions, dir}: 
               className={`mt-2 text-center w-full ${!alreadyInstalled && 'cursor-pointer'}`}>
               <Card.Content className="items-center justify-center p-4">
                 {alreadyInstalled ? (
-                  <span className="font-semibold text-success">This extension has already been installed.</span>
+                  <span className="font-semibold text-success">
+                    {t('card.modals.extensions.alreadyInstalled', 'This extension has already been installed.')}
+                  </span>
                 ) : (
                   <div className="relative flex w-full flex-col items-center justify-center">
                     <DownloadIcon
@@ -191,9 +199,11 @@ export default function Clone({updateTable, visible, installedExtensions, dir}: 
           <Card.Content>
             <ProgressBar size="lg" value={cloneProgress.progress}>
               <Label className="flex flex-row gap-x-3 items-center">
-                Stage: {capitalize(cloneProgress.stage)}{' '}
-                <Separator className="my-1" variant="tertiary" orientation="vertical" /> Item: {cloneProgress.processed}
-                <Separator className="my-1" variant="tertiary" orientation="vertical" /> Total: {cloneProgress.total}
+                {t('card.modals.extensions.stage', 'Stage')}: {capitalize(cloneProgress.stage)}{' '}
+                <Separator className="my-1" variant="tertiary" orientation="vertical" />{' '}
+                {t('card.modals.extensions.item', 'Item')}: {cloneProgress.processed}
+                <Separator className="my-1" variant="tertiary" orientation="vertical" />{' '}
+                {t('card.modals.extensions.total', 'Total')}: {cloneProgress.total}
               </Label>
               <ProgressBar.Output />
               <ProgressBar.Track className="bg-surface">

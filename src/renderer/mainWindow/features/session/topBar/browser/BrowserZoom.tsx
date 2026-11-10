@@ -1,5 +1,6 @@
 import {Button} from '@heroui/react';
 import browserIpc from '@lynx_shared/ipc/browser';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {MagnifierZoomInIcon} from '@solar-icons/react/bold-duotone';
 import {memo, useEffect, useRef} from 'react';
@@ -17,6 +18,7 @@ type Props = {
  * A button to control the zoom level of the browser tab.
  */
 const BrowserZoom = memo(({id}: Props) => {
+  const {t} = useTranslation();
   const btnRef = useRef<HTMLButtonElement | null>(null);
 
   const openZoomMenu = () => {
@@ -42,8 +44,14 @@ const BrowserZoom = memo(({id}: Props) => {
   }, [id]);
 
   return (
-    <LynxTooltip delay={1000} content="Zoom Control">
-      <Button size="sm" ref={btnRef} variant="ghost" onPress={openZoomMenu} aria-label="Zoom Control" isIconOnly>
+    <LynxTooltip delay={1000} content={t('browser.zoomControl', 'Zoom Control')}>
+      <Button
+        size="sm"
+        ref={btnRef}
+        variant="ghost"
+        onPress={openZoomMenu}
+        aria-label={t('browser.zoomControl', 'Zoom Control')}
+        isIconOnly>
         <MagnifierZoomInIcon className="size-4" />
       </Button>
     </LynxTooltip>

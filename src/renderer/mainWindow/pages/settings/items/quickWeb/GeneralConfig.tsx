@@ -3,6 +3,7 @@ import LynxSwitch from '@lynx/components/LynxSwitch';
 import type {LynxHotkey} from '@lynx_common/types/ipc';
 import type {QuickWebStorage} from '@lynx_common/types/storage';
 import quickWebIpc from '@lynx_shared/ipc/quickWeb';
+import {useTranslation} from '@lynx_shared/localization';
 import {PlayIcon} from '@solar-icons/react/bold';
 import {EarthIcon, KeyboardIcon, RefreshIcon, ShieldCheckIcon} from '@solar-icons/react/bold-duotone';
 import {KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react';
@@ -31,6 +32,7 @@ const getHotkeyLabels = (hotkey?: LynxHotkey): string[] => {
 };
 
 export default function GeneralConfig({config, onUpdateConfig}: Props) {
+  const {t} = useTranslation();
   const [isRecording, setIsRecording] = useState(false);
   const hiddenInputRef = useRef<HTMLInputElement>(null);
 
@@ -94,8 +96,11 @@ export default function GeneralConfig({config, onUpdateConfig}: Props) {
     onUpdateConfig({globalHotkey: defaultHotkey});
   };
 
-  const title = 'Quick Web Floating Window';
-  const description = 'Instant floating browser window accessible from anywhere via global shortcut';
+  const title = t('settings.quickWeb.title', 'Quick Web Floating Window');
+  const description = t(
+    'settings.quickWeb.floatingDesc',
+    'Instant floating browser window accessible from anywhere via global shortcut',
+  );
 
   return (
     <div className="flex flex-col gap-y-4">
@@ -110,13 +115,13 @@ export default function GeneralConfig({config, onUpdateConfig}: Props) {
           'toggle quick web',
         ]}>
         <LynxSwitch
-          description={
-            'Activate the floating quick-access browser window, desktop global shortcut, ' +
-            'and background preloading.'
-          }
+          description={t(
+            'settings.quickWeb.enabledDesc',
+            'Activate the floating quick-access browser window, desktop global shortcut, and background preloading.',
+          )}
           enabled={isEnabled}
-          title="Enable Quick Web"
           onEnabledChange={val => onUpdateConfig({enabled: val})}
+          title={t('settings.quickWeb.enabled', 'Enable Quick Web')}
         />
       </SettingsFilterItem>
 
@@ -150,7 +155,7 @@ export default function GeneralConfig({config, onUpdateConfig}: Props) {
               isDisabled={!isEnabled}
               onPress={() => quickWebIpc.send.toggleWindow()}>
               <PlayIcon className="size-3.5 text-accent-foreground" />
-              Toggle Window
+              {t('settings.quickWeb.toggleWindow', 'Toggle Window')}
             </Button>
           </Card.Header>
 
@@ -172,11 +177,14 @@ export default function GeneralConfig({config, onUpdateConfig}: Props) {
                 </div>
                 <div className="flex flex-col">
                   <span className="text-sm font-semibold">
-                    <SettingsSearchHighlight text="Global OS Shortcut" />
+                    <SettingsSearchHighlight text={t('settings.quickWeb.hotkey', 'Global OS Shortcut')} />
                   </span>
                   <span className="text-xs text-muted">
                     <SettingsSearchHighlight
-                      text={'Open or toggle the floating window from ' + 'anywhere across your desktop.'}
+                      text={t(
+                        'settings.quickWeb.hotkeyDesc',
+                        'Open or toggle the floating window from anywhere across your desktop.',
+                      )}
                     />
                   </span>
                 </div>
@@ -208,7 +216,9 @@ export default function GeneralConfig({config, onUpdateConfig}: Props) {
                     disabled={!isEnabled}
                     onClick={isEnabled ? handleStartRecord : undefined}>
                     {isRecording ? (
-                      <span className="font-medium">Press key combination... (Esc to cancel)</span>
+                      <span className="font-medium">
+                        {t('settings.quickWeb.pressKeyCombination', 'Press key combination... (Esc to cancel)')}
+                      </span>
                     ) : (
                       <>
                         <div className="flex items-center gap-1">
@@ -220,12 +230,18 @@ export default function GeneralConfig({config, onUpdateConfig}: Props) {
                             </Kbd>
                           ))}
                         </div>
-                        {isEnabled && <span className="text-[10px] text-muted ml-1">(Click to change)</span>}
+                        {isEnabled && (
+                          <span className="text-[10px] text-muted ml-1">
+                            {t('settings.quickWeb.clickToChange', '(Click to change)')}
+                          </span>
+                        )}
                       </>
                     )}
                   </button>
                   <Tooltip.Content>
-                    {isEnabled ? 'Click to record a new keyboard shortcut' : 'Quick Web is disabled'}
+                    {isEnabled
+                      ? t('settings.quickWeb.recordTooltip', 'Click to record a new keyboard shortcut')
+                      : t('settings.quickWeb.disabledTooltip', 'Quick Web is disabled')}
                   </Tooltip.Content>
                 </Tooltip>
 
@@ -236,11 +252,11 @@ export default function GeneralConfig({config, onUpdateConfig}: Props) {
                       variant="ghost"
                       isDisabled={!isEnabled}
                       onPress={handleResetHotkey}
-                      aria-label="Reset to Alt+W"
+                      aria-label={t('settings.quickWeb.resetHotkey', 'Reset shortcut to Alt + W')}
                       isIconOnly>
                       <RefreshIcon className="size-4" />
                     </Button>
-                    <Tooltip.Content>Reset shortcut to Alt + W</Tooltip.Content>
+                    <Tooltip.Content>{t('settings.quickWeb.resetHotkey', 'Reset shortcut to Alt + W')}</Tooltip.Content>
                   </Tooltip>
                 )}
 
@@ -248,9 +264,9 @@ export default function GeneralConfig({config, onUpdateConfig}: Props) {
                   <Switch
                     size="sm"
                     isDisabled={!isEnabled}
-                    aria-label="Toggle Global Hotkey"
                     isSelected={config.globalHotkeyEnabled}
-                    onChange={val => onUpdateConfig({globalHotkeyEnabled: val})}>
+                    onChange={val => onUpdateConfig({globalHotkeyEnabled: val})}
+                    aria-label={t('settings.quickWeb.hotkey', 'Global Shortcut')}>
                     <Switch.Content>
                       <Switch.Control>
                         <Switch.Thumb />
@@ -259,10 +275,10 @@ export default function GeneralConfig({config, onUpdateConfig}: Props) {
                   </Switch>
                   <Tooltip.Content>
                     {!isEnabled
-                      ? 'Quick Web is completely disabled'
+                      ? t('settings.quickWeb.disabledTooltip', 'Quick Web is completely disabled')
                       : config.globalHotkeyEnabled
-                        ? 'Global shortcut is active'
-                        : 'Global shortcut is disabled'}
+                        ? t('settings.quickWeb.hotkeyActive', 'Global shortcut is active')
+                        : t('settings.quickWeb.hotkeyDisabled', 'Global shortcut is disabled')}
                   </Tooltip.Content>
                 </Tooltip>
               </div>
@@ -295,11 +311,14 @@ export default function GeneralConfig({config, onUpdateConfig}: Props) {
           <Card.Header>
             <div className="flex flex-col gap-y-0.5">
               <Card.Title>
-                <SettingsSearchHighlight text="Window Behavior & Session Isolation" />
+                <SettingsSearchHighlight text={t('settings.quickWeb.general', 'Window Behavior & Session Isolation')} />
               </Card.Title>
               <Card.Description>
                 <SettingsSearchHighlight
-                  text={'Configure browser profile sharing, background persistence, and window focus rules'}
+                  text={t(
+                    'settings.quickWeb.behaviorDesc',
+                    'Configure browser profile sharing, background persistence, and window focus rules',
+                  )}
                 />
               </Card.Description>
             </div>
@@ -310,14 +329,17 @@ export default function GeneralConfig({config, onUpdateConfig}: Props) {
             <div className="flex flex-col gap-y-2">
               <div className="flex flex-col">
                 <span className="text-xs font-semibold text-foreground">
-                  <SettingsSearchHighlight text="Browser Session & Storage Profile" />
+                  <SettingsSearchHighlight
+                    text={t('settings.quickWeb.sessionMode', 'Browser Session & Storage Profile')}
+                  />
                 </span>
                 <span className="text-xs text-muted">
                   <SettingsSearchHighlight
-                    text={
-                      'Choose whether Quick Web shares logins, cookies, and cache ' +
-                      "with LynxHub's browser or runs isolated."
-                    }
+                    text={t(
+                      'settings.quickWeb.sessionModeDesc',
+                      "Choose whether Quick Web shares logins, cookies, and cache with LynxHub's browser " +
+                        'or runs isolated.',
+                    )}
                   />
                 </span>
               </div>
@@ -350,15 +372,18 @@ export default function GeneralConfig({config, onUpdateConfig}: Props) {
                       <div className="flex items-center gap-x-2">
                         <EarthIcon className="size-4 text-accent-foreground" />
                         <span className="text-xs font-semibold">
-                          <SettingsSearchHighlight text="Shared Session" />
+                          <SettingsSearchHighlight text={t('settings.quickWeb.sharedSession', 'Shared Session')} />
                         </span>
                         <Chip size="sm" variant="soft" color="accent" className="text-[10px] h-4 px-1.5 font-medium">
-                          Recommended
+                          {t('settings.quickWeb.recommended', 'Recommended')}
                         </Chip>
                       </div>
                       <span className="text-[11px] text-muted leading-tight">
                         <SettingsSearchHighlight
-                          text={"Shares cookies, logins, and storage with LynxHub's main browser."}
+                          text={t(
+                            'settings.quickWeb.sharedSessionDesc',
+                            "Shares cookies, logins, and storage with LynxHub's main browser.",
+                          )}
                         />
                       </span>
                     </div>
@@ -386,12 +411,15 @@ export default function GeneralConfig({config, onUpdateConfig}: Props) {
                       <div className="flex items-center gap-x-2">
                         <ShieldCheckIcon className="size-4 text-accent-foreground" />
                         <span className="text-xs font-semibold">
-                          <SettingsSearchHighlight text="Isolated Session" />
+                          <SettingsSearchHighlight text={t('settings.quickWeb.isolatedSession', 'Isolated Session')} />
                         </span>
                       </div>
                       <span className="text-[11px] text-muted leading-tight">
                         <SettingsSearchHighlight
-                          text={'Runs in a dedicated sandbox with separate cookies, cache, and logins.'}
+                          text={t(
+                            'settings.quickWeb.isolatedSessionDesc',
+                            "Runs with its own sandboxed profile. Cookies and history won't affect LynxHub.",
+                          )}
                         />
                       </span>
                     </div>
@@ -403,30 +431,39 @@ export default function GeneralConfig({config, onUpdateConfig}: Props) {
             {/* Window Behavior Toggles */}
             <div className="flex flex-col gap-y-2.5 pt-1">
               <LynxSwitch
+                description={t(
+                  'settings.quickWeb.keepInBackgroundDesc',
+                  'Preload Quick Web and keep it hidden in background when closed for instantaneous reopening.',
+                )}
                 variant="secondary"
                 isDisabled={!isEnabled}
                 enabled={config.keepAliveOnClose}
-                title="Keep in Background (Zero-Latency Reopen)"
+                title={t('settings.quickWeb.keepAlive', 'Keep in Background')}
                 onEnabledChange={val => onUpdateConfig({keepAliveOnClose: val})}
-                description="Keep webviews loaded in memory when closed so the floating window opens instantaneously."
               />
 
               <LynxSwitch
+                description={t(
+                  'settings.quickWeb.hideOnBlurDesc',
+                  'Automatically hide the Quick Web floating window whenever clicking outside or switching apps.',
+                )}
                 variant="secondary"
                 isDisabled={!isEnabled}
                 enabled={config.hideOnBlur}
-                title="Hide on Focus Lost (Auto-Dismiss)"
                 onEnabledChange={val => onUpdateConfig({hideOnBlur: val})}
-                description="Automatically dismiss the floating window when clicking anywhere outside of it."
+                title={t('settings.quickWeb.hideOnBlur', 'Hide on Focus Lost')}
               />
 
               <LynxSwitch
+                description={t(
+                  'settings.quickWeb.alwaysOnTopDesc',
+                  'Keep the Quick Web window floating above all other desktop applications and games.',
+                )}
                 variant="secondary"
                 isDisabled={!isEnabled}
                 enabled={config.alwaysOnTop}
-                title="Always on Top (Pin Window)"
+                title={t('settings.quickWeb.alwaysOnTop', 'Always on Top')}
                 onEnabledChange={val => onUpdateConfig({alwaysOnTop: val})}
-                description="Keep the floating preview window pinned above all other desktop applications."
               />
             </div>
           </Card.Content>

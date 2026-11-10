@@ -3,6 +3,7 @@ import {GetComponentsByPath} from '@lynx/components/card';
 import {extensionsData} from '@lynx/plugins/extensions/loader';
 import {ImagePage_Icon} from '@lynx_assets/icons/pages';
 import {PageID} from '@lynx_common/consts';
+import {useTranslation} from '@lynx_shared/localization';
 import {memo} from 'react';
 
 import CardsContainer, {CardContainerClasses} from '../CardsContainer';
@@ -13,6 +14,7 @@ import Page from '../Page';
  * Renders the Image Generation page with customized sections from extensions.
  */
 const ImageGenerationPage = memo(() => {
+  const {t} = useTranslation();
   const {top, scrollTop, scrollBottom, bottom, cardsContainer} = extensionsData.customizePages.image.add;
 
   return (
@@ -28,9 +30,9 @@ const ImageGenerationPage = memo(() => {
 
         <CardsContainer
           extraClassNames="mr-3"
-          title="Image Generation"
-          subTitle="Create Stunning Visuals with AI-Powered Tools"
-          icon={<ImagePage_Icon className={CardContainerClasses} />}>
+          title={t('nav.imageGen', 'Image Generation')}
+          icon={<ImagePage_Icon className={CardContainerClasses} />}
+          subTitle={t('pages.image.subtitle', 'Create Stunning Visuals with AI-Powered Tools')}>
           <GetComponentsByPath routePath={PageID.imageGen} extensionsElements={cardsContainer} />
         </CardsContainer>
 

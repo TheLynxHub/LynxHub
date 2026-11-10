@@ -1,6 +1,7 @@
 import {Button, Chip, Label, SearchField, Switch} from '@heroui/react';
 import {Circle_Icon} from '@lynx_assets/icons';
 import browserIpc from '@lynx_shared/ipc/browser';
+import {useTranslation} from '@lynx_shared/localization';
 import {AltArrowDownIcon, AltArrowUpIcon} from '@solar-icons/react/line-duotone';
 import {isEmpty} from 'lodash-es';
 import {X} from 'lucide-react';
@@ -20,6 +21,7 @@ type FindResult = {
  * Allows users to search for text within the current browser page.
  */
 const FindInPage = memo(function FindInPage() {
+  const {t} = useTranslation();
   const id = useContextState('targetID');
   const selectedText = useContextState('selectedText');
   const [searchValue, setSearchValue] = useState<string>('');
@@ -135,7 +137,7 @@ const FindInPage = memo(function FindInPage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Circle_Icon aria-hidden="true" className="size-5 text-muted" />
-          <span className="text-sm font-semibold text-muted">Find in Page</span>
+          <span className="text-sm font-semibold text-muted">{t('browser.findInPage', 'Find in Page')}</span>
         </div>
         {hasResults && (
           <Chip size="sm" variant="soft">
@@ -148,14 +150,14 @@ const FindInPage = memo(function FindInPage() {
         name="search"
         value={searchValue}
         variant="secondary"
-        aria-label="Find in page"
         onChange={setSearchValue}
         onKeyDown={handleKeyDown}
+        aria-label={t('browser.findInPage', 'Find in page')}
         autoFocus>
-        <Label>Search</Label>
+        <Label>{t('common.search', 'Search')}</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
-          <SearchField.Input ref={setInputRef} placeholder="Search..." />
+          <SearchField.Input ref={setInputRef} placeholder={t('common.search', 'Search...')} />
         </SearchField.Group>
       </SearchField>
 
@@ -164,14 +166,17 @@ const FindInPage = memo(function FindInPage() {
         <div aria-live="polite" className="flex items-center justify-center rounded-xl bg-surface-secondary py-2">
           {noResults ? (
             <span role="alert" className="text-sm text-danger">
-              No matches found
+              {t('browser.noMatchesFound', 'No matches found')}
             </span>
           ) : hasResults ? (
             <span className="text-sm text-semi-muted">
-              Match {result.activeMatchOrdinal} of {result.matches}
+              {t('browser.matchCount', 'Match {current} of {total}', {
+                current: result.activeMatchOrdinal,
+                total: result.matches,
+              })}
             </span>
           ) : (
-            <span className="text-sm text-muted">Searching...</span>
+            <span className="text-sm text-muted">{t('browser.searching', 'Searching...')}</span>
           )}
         </div>
       )}
@@ -184,26 +189,26 @@ const FindInPage = memo(function FindInPage() {
           className="flex-1"
           variant="secondary"
           isDisabled={isEmpty(searchValue) || !hasResults}
-          aria-label="Previous match (Shift+Enter or Up Arrow)">
+          aria-label={t('topBar.searchText.previous', 'Previous match (Shift+Enter or Up Arrow)')}>
           <AltArrowUpIcon className="size-4" />
-          Previous
+          {t('topBar.searchText.previous', 'Previous')}
         </Button>
         <Button
           size="sm"
           onPress={next}
           className="flex-1"
           variant="secondary"
-          aria-label="Next match (Enter or Down Arrow)"
-          isDisabled={isEmpty(searchValue) || !hasResults}>
+          isDisabled={isEmpty(searchValue) || !hasResults}
+          aria-label={t('topBar.searchText.next', 'Next match (Enter or Down Arrow)')}>
           <AltArrowDownIcon className="size-4" />
-          Next
+          {t('topBar.searchText.next', 'Next')}
         </Button>
         <Button
           size="sm"
           onPress={clear}
           variant="danger-soft"
           isDisabled={isEmpty(searchValue)}
-          aria-label="Clear search (Escape)"
+          aria-label={t('topBar.searchText.clearAria', 'Clear search (Escape)')}
           isIconOnly>
           <X className="size-4" />
         </Button>
@@ -214,22 +219,22 @@ const FindInPage = memo(function FindInPage() {
           <Switch.Control>
             <Switch.Thumb />
           </Switch.Control>
-          Match Case
+          {t('topBar.searchText.matchCase', 'Match Case')}
         </Switch.Content>
       </Switch>
 
       {/* Keyboard Shortcuts Help */}
       <div className="flex flex-col gap-1 rounded-2xl bg-surface-secondary p-3 text-xs text-muted">
         <div className="flex justify-between">
-          <span>Next match:</span>
+          <span>{t('browser.nextMatchLabel', 'Next match:')}</span>
           <span className="font-medium text-semi-muted">Enter or ↓</span>
         </div>
         <div className="flex justify-between">
-          <span>Previous match:</span>
+          <span>{t('browser.previousMatchLabel', 'Previous match:')}</span>
           <span className="font-medium text-semi-muted">Shift+Enter or ↑</span>
         </div>
         <div className="flex justify-between">
-          <span>Close:</span>
+          <span>{t('browser.closeLabel', 'Close:')}</span>
           <span className="font-medium text-semi-muted">Esc</span>
         </div>
       </div>

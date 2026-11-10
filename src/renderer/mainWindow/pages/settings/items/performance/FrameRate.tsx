@@ -2,6 +2,7 @@ import LynxSwitch from '@lynx/components/LynxSwitch';
 import {AppDispatch} from '@lynx/redux/store';
 import {showRestartModal} from '@lynx/utils';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {ShieldWarningIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useEffect, useState} from 'react';
 import {useDispatch} from 'react-redux';
@@ -13,6 +14,7 @@ import SettingsFilterItem from '../../SettingsFilterItem';
  * Saves settings directly to storage via IPC and prompts for application restart.
  */
 export default function FrameRate() {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const [enabled, setEnabled] = useState(false);
 
@@ -26,14 +28,19 @@ export default function FrameRate() {
     (selected: boolean) => {
       storageIpc.update('performance', {disableFrameRateLimit: selected});
       setEnabled(selected);
-      showRestartModal(dispatch, 'To apply performance changes, please restart the app.');
+      showRestartModal(
+        dispatch,
+        t('settings.performance.restartNotice', 'To apply performance changes, please restart the app.'),
+      );
     },
     [dispatch],
   );
 
-  const titleText = 'Disable Frame Rate Limit';
-  const descriptionText =
-    'Removes FPS cap. May increase power consumption and heat generation on less powerful devices.';
+  const titleText = t('settings.performance.frameRate.title', 'Disable Frame Rate Limit');
+  const descriptionText = t(
+    'settings.performance.frameRate.desc',
+    'Disables frame rate limits for high refresh rate monitors.',
+  );
 
   return (
     <SettingsFilterItem

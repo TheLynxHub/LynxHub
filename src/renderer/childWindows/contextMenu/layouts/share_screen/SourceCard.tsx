@@ -1,5 +1,6 @@
 import {Card, Tooltip} from '@heroui/react';
 import {ScreenShareSources} from '@lynx_common/types/shareScreen';
+import {useTranslation} from '@lynx_shared/localization';
 import {RecordIcon} from '@solar-icons/react/bold-duotone';
 
 type SourceCardProps = {
@@ -17,6 +18,7 @@ type SourceCardProps = {
  * Component to display a single screen share source thumbnail.
  */
 export function SourceCard({item, isSelected, onSelect, isScreen}: SourceCardProps) {
+  const {t} = useTranslation();
   return (
     <Card
       className={`p-0 animate-appearance-in ${isScreen ? 'max-w-full' : 'max-w-64'} h-fit cursor-pointer ${
@@ -28,7 +30,7 @@ export function SourceCard({item, isSelected, onSelect, isScreen}: SourceCardPro
           <img alt={item.name} src={item.thumbnail} className="w-full object-cover aspect-video" />
         ) : (
           <div className="w-full aspect-video flex items-center justify-center bg-surface-secondary">
-            <span className="text-xs text-muted">No Preview</span>
+            <span className="text-xs text-muted">{t('shareScreen.noPreview', 'No Preview')}</span>
           </div>
         )}
         {isSelected && (
@@ -39,7 +41,9 @@ export function SourceCard({item, isSelected, onSelect, isScreen}: SourceCardPro
       </Card.Content>
 
       <Card.Footer className="overflow-hidden px-3 pb-3 text-center h-11 flex flex-row gap-x-2 items-center">
-        {item.icon && <img src={item.icon} alt="Source Icon" className="size-6 shrink-0" />}
+        {item.icon && (
+          <img src={item.icon} className="size-6 shrink-0" alt={t('shareScreen.sourceIcon', 'Source Icon')} />
+        )}
         <Tooltip delay={300}>
           <Tooltip.Trigger>
             <p className="line-clamp-2 text-sm text-surface-foreground text-start">{item.name}</p>

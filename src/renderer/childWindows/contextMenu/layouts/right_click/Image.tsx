@@ -1,4 +1,5 @@
 import contextMenuIpc from '@lynx_shared/ipc/contextMenu';
+import {useTranslation} from '@lynx_shared/localization';
 import {
   CopyIcon,
   GalleryCircleIcon,
@@ -22,6 +23,7 @@ type ImageProps = {
  * Image component renders actions related to image context menus (Open, Copy, Save, Search).
  */
 export const Image = memo(({id, url}: ImageProps) => {
+  const {t} = useTranslation();
   // Handlers
   const onOpenImageTab = useCallback(
     () => createActionHandler(() => contextMenuIpc.send.rightClickItems.newTab(url)),
@@ -67,32 +69,32 @@ export const Image = memo(({id, url}: ImageProps) => {
       <ActionButton
         onPress={onOpenImageTab()}
         key="context_openImageTab"
-        title="Open Image in New Tab"
         icon={<GalleryWideIcon className="size-4" />}
+        title={t('contextMenu.openImageTab', 'Open Image in New Tab')}
       />
       <ActionButton
-        title="Copy Image"
         onPress={onCopyImage()}
         key="context_copyImage"
         icon={<CopyIcon className="size-4" />}
+        title={t('contextMenu.copyImage', 'Copy Image')}
       />
       <ActionButton
-        title="Save Image"
         onPress={onSaveImage()}
         key="context_saveImage"
+        title={t('contextMenu.saveImage', 'Save Image')}
         icon={<GalleryDownloadIcon className="size-4" />}
       />
       <ActionButton
-        title="Copy Image Address"
         onPress={onCopyImageAddress()}
         key="context_copyImageAddress"
         icon={<LinkIcon className="size-4" />}
+        title={t('contextMenu.copyImageAddress', 'Copy Image Address')}
       />
       <ActionButton
         onPress={onSearchImage()}
         key="context_searchImage"
-        title="Search Web for Image"
         icon={<GalleryCircleIcon className="size-4" />}
+        title={t('contextMenu.searchImage', 'Search Web for Image')}
       />
       <Separator />
     </>

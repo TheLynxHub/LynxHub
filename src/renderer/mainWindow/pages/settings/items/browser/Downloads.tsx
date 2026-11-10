@@ -1,6 +1,7 @@
 import {Button, Card, FieldError, Input, Radio, RadioGroup, Spinner, TextField} from '@heroui/react';
 import {topToast} from '@lynx/layouts/ToastProviders';
 import downloadManagerIpc from '@lynx_shared/ipc/downloadManager';
+import {useTranslation} from '@lynx_shared/localization';
 import {MoveToFolderIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useEffect, useMemo, useState} from 'react';
 
@@ -12,6 +13,7 @@ import SettingsSearchHighlight from '../../SettingsSearchHighlight';
  * Includes fetching, modifying behavior, and resolving file paths.
  */
 function useDownloadSettings() {
+  const {t} = useTranslation();
   const [downloadLocation, setDownloadLocation] = useState<string>('');
   const [downloadBehavior, setDownloadBehavior] = useState<'ask' | 'default'>('default');
 
@@ -51,7 +53,9 @@ function useDownloadSettings() {
         }
       } catch (error) {
         console.error('Failed to load download settings:', error);
-        if (isMounted) topToast.warning('Failed to load download settings!');
+        if (isMounted) {
+          topToast.warning(t('settings.browser.downloads.loadError', 'Failed to load download settings!'));
+        }
       }
     };
 
@@ -69,7 +73,7 @@ function useDownloadSettings() {
       if (result.success && result.path) {
         setDownloadLocation(result.path);
         setLocationError('');
-        topToast.success('Download location updated successfully!');
+        topToast.success(t('settings.browser.downloads.locationSuccess', 'Download location updated successfully!'));
       } else if (result.error && result.error !== 'Cancelled') {
         setLocationError(result.error);
         topToast.danger(`Failed to update location: ${result.error}`);
@@ -77,7 +81,7 @@ function useDownloadSettings() {
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
       setLocationError(errorMessage);
-      topToast.danger('Failed to open location dialog!');
+      topToast.danger(t('settings.browser.downloads.locationError', 'Failed to open location dialog!'));
     } finally {
       setIsLoadingLocation(false);
     }
@@ -92,7 +96,7 @@ function useDownloadSettings() {
       if (result.success) {
         setDownloadBehavior(behavior);
         setBehaviorError('');
-        topToast.success('Download behavior updated successfully!');
+        topToast.success(t('settings.browser.downloads.behaviorSuccess', 'Download behavior updated successfully!'));
       } else {
         setBehaviorError(result.error || 'Unknown error');
         topToast.danger(`Failed to update behavior: ${result.error}`);
@@ -100,7 +104,7 @@ function useDownloadSettings() {
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
       setBehaviorError(errorMessage);
-      topToast.danger('Failed to update download behavior!');
+      topToast.danger(t('settings.browser.downloads.behaviorError', 'Failed to update download behavior!'));
     } finally {
       setIsLoadingBehavior(false);
     }
@@ -122,6 +126,7 @@ function useDownloadSettings() {
  * Settings component to configure default download behavior and persistent drop folder mappings.
  */
 export default function Downloads() {
+  const {t} = useTranslation();
   const {
     downloadLocation,
     downloadBehavior,
@@ -133,10 +138,10 @@ export default function Downloads() {
     handleBehaviorChange,
   } = useDownloadSettings();
 
-  const locationTitle = 'Download Location';
-  const locationDescription = 'Choose where downloaded files are saved';
-  const behaviorTitle = 'Download Behavior';
-  const behaviorDescription = 'Control how downloads are handled';
+  const locationTitle = t('settings.browser.downloads.location', 'Download Location');
+  const locationDescription = t('settings.browser.downloads.locationDesc', 'Choose where downloaded files are saved');
+  const behaviorTitle = t('settings.browser.downloads.behaviorTitle', 'Download Behavior');
+  const behaviorDescription = t('settings.browser.downloads.behaviorDesc', 'Control how downloads are handled');
 
   const locationSearchTexts = useMemo(
     () => [
@@ -195,7 +200,7 @@ export default function Downloads() {
           <Card.Footer>
             <Button variant="tertiary" isPending={isLoadingLocation} onPress={handleChangeLocation} fullWidth>
               {isLoadingLocation ? <Spinner size="sm" color="current" /> : <MoveToFolderIcon className="size-4" />}
-              Change Location
+              {t('settings.browser.downloads.changeLocation', 'Change Location')}
             </Button>
           </Card.Footer>
         </Card>
@@ -226,7 +231,9 @@ export default function Downloads() {
                     <Radio.Control>
                       <Radio.Indicator />
                     </Radio.Control>
-                    <SettingsSearchHighlight text="Use default location" />
+                    <SettingsSearchHighlight
+                      text={t('settings.browser.downloads.useDefaultLocation', 'Use default location')}
+                    />
                   </Radio.Content>
                 </Radio>
                 <Radio value="ask" className="mt-0">
@@ -234,7 +241,9 @@ export default function Downloads() {
                     <Radio.Control>
                       <Radio.Indicator />
                     </Radio.Control>
-                    <SettingsSearchHighlight text="Always ask where to save" />
+                    <SettingsSearchHighlight
+                      text={t('settings.browser.downloads.askWhereToSave', 'Always ask where to save')}
+                    />
                   </Radio.Content>
                 </Radio>
               </div>

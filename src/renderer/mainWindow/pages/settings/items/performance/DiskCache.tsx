@@ -2,6 +2,7 @@ import {Description, Key, Label, ListBox, Select} from '@heroui/react';
 import {AppDispatch} from '@lynx/redux/store';
 import {showRestartModal} from '@lynx/utils';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback, useEffect, useState} from 'react';
 import {useDispatch} from 'react-redux';
 
@@ -15,6 +16,7 @@ type DiskCacheSize = 0 | 268435456 | 536870912 | 1073741824;
  * Saves settings directly to storage via IPC and prompts for application restart.
  */
 export default function DiskCache() {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const [selectedKey, setSelectedKey] = useState('0');
 
@@ -31,13 +33,19 @@ export default function DiskCache() {
       const value = Number(key) as DiskCacheSize;
       storageIpc.update('performance', {diskCacheSize: value});
       setSelectedKey(String(value));
-      showRestartModal(dispatch, 'To apply performance changes, please restart the app.');
+      showRestartModal(
+        dispatch,
+        t('settings.performance.restartNotice', 'To apply performance changes, please restart the app.'),
+      );
     },
     [dispatch],
   );
 
-  const labelText = 'Disk Cache Size';
-  const descriptionText = 'Amount of disk space for caching web content. Larger cache may improve loading times.';
+  const labelText = t('settings.performance.diskCache.title', 'Disk Cache Size');
+  const descriptionText = t(
+    'settings.performance.diskCache.desc',
+    'Amount of disk space for caching web content. Larger cache may improve loading times.',
+  );
 
   return (
     <SettingsFilterItem
@@ -71,9 +79,11 @@ export default function DiskCache() {
             <ListBox.Item id="0" textValue="Default">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">
-                <Label>Default</Label>
+                <Label>{t('common.default', 'Default')}</Label>
                 <Description>
-                  <SettingsSearchHighlight text="Use browser default cache size." />
+                  <SettingsSearchHighlight
+                    text={t('settings.performance.diskCache.defaultDesc', 'Use browser default cache size.')}
+                  />
                 </Description>
               </div>
             </ListBox.Item>
@@ -82,7 +92,9 @@ export default function DiskCache() {
               <div className="flex flex-col">
                 <Label>256 MB</Label>
                 <Description>
-                  <SettingsSearchHighlight text="Small cache for limited disk space." />
+                  <SettingsSearchHighlight
+                    text={t('settings.performance.diskCache.smallDesc', 'Small cache for limited disk space.')}
+                  />
                 </Description>
               </div>
             </ListBox.Item>
@@ -91,7 +103,9 @@ export default function DiskCache() {
               <div className="flex flex-col">
                 <Label>512 MB</Label>
                 <Description>
-                  <SettingsSearchHighlight text="Medium cache for balanced usage." />
+                  <SettingsSearchHighlight
+                    text={t('settings.performance.diskCache.mediumDesc', 'Medium cache for balanced usage.')}
+                  />
                 </Description>
               </div>
             </ListBox.Item>
@@ -100,7 +114,9 @@ export default function DiskCache() {
               <div className="flex flex-col">
                 <Label>1 GB</Label>
                 <Description>
-                  <SettingsSearchHighlight text="Large cache for frequently visited sites." />
+                  <SettingsSearchHighlight
+                    text={t('settings.performance.diskCache.largeDesc', 'Large cache for frequently visited sites.')}
+                  />
                 </Description>
               </div>
             </ListBox.Item>

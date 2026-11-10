@@ -1,6 +1,7 @@
 import {Description, Label, NumberField} from '@heroui/react';
 import {terminalActions, useTerminalState} from '@lynx/redux/reducers/terminal';
 import {AppDispatch} from '@lynx/redux/store';
+import {useTranslation} from '@lynx_shared/localization';
 import {useDispatch} from 'react-redux';
 
 import SettingsFilterItem from '../../SettingsFilterItem';
@@ -11,6 +12,7 @@ import SettingsSearchHighlight from '../../SettingsSearchHighlight';
  * Updates the 'fontLoadTimeout' state in REDUX.
  */
 export default function FontLoadTimeout() {
+  const {t} = useTranslation();
   const fontLoadTimeout = useTerminalState('fontLoadTimeout');
   const dispatch = useDispatch<AppDispatch>();
 
@@ -18,7 +20,7 @@ export default function FontLoadTimeout() {
     dispatch(terminalActions.setTerminalState({key: 'fontLoadTimeout', value}));
   };
 
-  const labelText = 'Font Load Timeout (ms)';
+  const labelText = t('settings.terminal.fontLoadTimeout.title', 'Font Load Timeout (ms)');
   const descriptionText =
     'Timeout in milliseconds to wait for the custom terminal font to load. ' +
     'If you see warnings that the terminal font failed to load on startup, ' +
@@ -44,8 +46,8 @@ export default function FontLoadTimeout() {
         minValue={0}
         maxValue={30000}
         onChange={onChange}
-        value={fontLoadTimeout}
-        aria-label="Terminal font load timeout">
+        aria-label={labelText}
+        value={fontLoadTimeout}>
         <Label>
           <SettingsSearchHighlight text={labelText} />
         </Label>

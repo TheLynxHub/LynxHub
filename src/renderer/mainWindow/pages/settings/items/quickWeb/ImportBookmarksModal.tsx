@@ -1,6 +1,7 @@
 import {Button, Checkbox, Chip, Modal, ScrollShadow, SearchField} from '@heroui/react';
 import TabModal from '@lynx/components/TabModal';
 import type {BookmarkItem} from '@lynx_common/types/bookmarks';
+import {useTranslation} from '@lynx_shared/localization';
 import {BookmarkIcon, EarthIcon, ImportIcon} from '@solar-icons/react/bold-duotone';
 import {useMemo, useState} from 'react';
 
@@ -13,6 +14,7 @@ type Props = {
 };
 
 export default function ImportBookmarksModal({isOpen, onClose, onImport}: Props) {
+  const {t} = useTranslation();
   const {all} = useBookmarks();
   const [search, setSearch] = useState('');
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
@@ -64,15 +66,22 @@ export default function ImportBookmarksModal({isOpen, onClose, onImport}: Props)
       <Modal.Header>
         <Modal.Heading className="flex items-center gap-x-2">
           <BookmarkIcon className="size-5 text-accent-foreground" />
-          Import from LynxHub Bookmarks
+          {t('settings.quickWeb.importBookmarksTitle', 'Import from LynxHub Bookmarks')}
         </Modal.Heading>
       </Modal.Header>
 
       <Modal.Body className="flex flex-col gap-y-3 py-2">
-        <SearchField value={search} variant="secondary" onChange={setSearch} aria-label="Search bookmarks" fullWidth>
+        <SearchField
+          value={search}
+          variant="secondary"
+          onChange={setSearch}
+          aria-label={t('settings.quickWeb.searchBookmarks', 'Search bookmarks by title or URL...')}
+          fullWidth>
           <SearchField.Group>
             <SearchField.SearchIcon />
-            <SearchField.Input placeholder="Search bookmarks by title or URL..." />
+            <SearchField.Input
+              placeholder={t('settings.quickWeb.searchBookmarks', 'Search bookmarks by title or URL...')}
+            />
             <SearchField.ClearButton />
           </SearchField.Group>
         </SearchField>
@@ -80,17 +89,22 @@ export default function ImportBookmarksModal({isOpen, onClose, onImport}: Props)
         <div className="flex items-center justify-between px-1">
           <div className="flex items-center gap-x-2">
             <span className="text-xs text-muted">
-              {selectedIds.size} of {filteredBookmarks.length} selected
+              {t('settings.quickWeb.selectedCount', '{count} of {total} selected', {
+                count: selectedIds.size,
+                total: filteredBookmarks.length,
+              })}
             </span>
             {selectedIds.size > 0 && (
               <Chip size="sm" variant="soft" color="accent" className="h-4.5 text-[10px] px-1.5 font-medium">
-                {selectedIds.size} ready to import
+                {t('settings.quickWeb.readyToImport', '{count} ready to import', {count: selectedIds.size})}
               </Chip>
             )}
           </div>
           {filteredBookmarks.length > 0 && (
             <Button size="sm" variant="ghost" onPress={selectAll} className="h-6 text-xs px-2">
-              {selectedIds.size === filteredBookmarks.length ? 'Deselect All' : 'Select All'}
+              {selectedIds.size === filteredBookmarks.length
+                ? t('settings.quickWeb.deselectAll', 'Deselect All')
+                : t('settings.quickWeb.selectAll', 'Select All')}
             </Button>
           )}
         </div>
@@ -103,7 +117,7 @@ export default function ImportBookmarksModal({isOpen, onClose, onImport}: Props)
           {filteredBookmarks.length === 0 ? (
             <div className="p-8 text-center text-xs text-muted flex flex-col items-center gap-y-2">
               <EarthIcon className="size-8 text-muted/50" />
-              <span>No matching bookmarks found.</span>
+              <span>{t('settings.quickWeb.noBookmarksFound', 'No matching bookmarks found.')}</span>
             </div>
           ) : (
             filteredBookmarks.map(bookmark => {
@@ -151,11 +165,11 @@ export default function ImportBookmarksModal({isOpen, onClose, onImport}: Props)
 
       <Modal.Footer className="flex justify-end gap-x-2 pt-3">
         <Button size="sm" variant="ghost" onPress={onClose}>
-          Cancel
+          {t('common.cancel', 'Cancel')}
         </Button>
         <Button size="sm" variant="primary" onPress={handleImport} isDisabled={selectedIds.size === 0}>
           <ImportIcon className="size-4" />
-          Import Selected ({selectedIds.size})
+          {t('settings.quickWeb.importSelected', 'Import Selected ({count})', {count: selectedIds.size})}
         </Button>
       </Modal.Footer>
     </TabModal>

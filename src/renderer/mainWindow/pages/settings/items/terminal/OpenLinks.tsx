@@ -1,6 +1,7 @@
 import LynxSwitch from '@lynx/components/LynxSwitch';
 import {terminalActions, useTerminalState} from '@lynx/redux/reducers/terminal';
 import {AppDispatch} from '@lynx/redux/store';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback} from 'react';
 import {useDispatch} from 'react-redux';
 
@@ -11,6 +12,7 @@ import SettingsFilterItem from '../../SettingsFilterItem';
  * Updates the 'openLinkNewTab' terminal setting in REDUX state.
  */
 export default function OpenLinks() {
+  const {t} = useTranslation();
   const openLinkNewTab = useTerminalState('openLinkNewTab');
   const dispatch = useDispatch<AppDispatch>();
 
@@ -21,9 +23,11 @@ export default function OpenLinks() {
     [dispatch],
   );
 
-  const titleText = 'Open Links in New Tab';
-  const descriptionText =
-    'Whether open links in new tab when clicking on url.\n(Middle click to always open links in new tab)';
+  const titleText = t('settings.terminal.openLinks.title', 'Open Links in New Tab');
+  const descriptionText = t(
+    'settings.terminal.openLinks.desc',
+    'Allow clicking web links directly in the terminal output.',
+  );
 
   return (
     <SettingsFilterItem

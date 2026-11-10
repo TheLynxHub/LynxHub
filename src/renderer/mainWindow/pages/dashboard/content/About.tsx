@@ -17,6 +17,7 @@ import {
   LYNXHUB_WEBSITE,
   X_URL,
 } from '@lynx_common/consts';
+import {useTranslation} from '@lynx_shared/localization';
 import {CopyIcon, DocumentTextIcon, EarthIcon, InfoCircleIcon} from '@solar-icons/react/bold-duotone';
 import {memo, useCallback} from 'react';
 
@@ -26,10 +27,11 @@ export const DashboardAboutId = 'settings_about_elem';
 
 /** Information about application and developer */
 const DashboardAbout = memo(() => {
+  const {t} = useTranslation();
   const copyText = useCallback(async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
-      topToast.info(`Copied to clipboard: ${text}`);
+      topToast.info(t('common.copiedToClipboardWithName', {text}, `Copied to clipboard: ${text}`));
     } catch (e) {
       console.error('Failed to copy text:', e);
       topToast.warning('Failed to copy to clipboard!');
@@ -38,13 +40,13 @@ const DashboardAbout = memo(() => {
 
   const socialLinks = [
     {
-      name: 'Website',
+      name: t('common.website', 'Website'),
       icon: <EarthIcon className="size-5" />,
       action: () => window.open(LYNXHUB_WEBSITE),
       actionIcon: <LinkIcon className="size-3.5" />,
     },
     {
-      name: 'Docs',
+      name: t('common.docs', 'Docs'),
       icon: <DocumentTextIcon className="size-5" />,
       action: () => window.open(LYNXHUB_DOCS),
       actionIcon: <LinkIcon className="size-3.5" />,
@@ -82,7 +84,11 @@ const DashboardAbout = memo(() => {
   ];
 
   return (
-    <SettingsSection title="About" id={DashboardAboutId} icon={<InfoCircleIcon className="size-5" />} itemsCenter>
+    <SettingsSection
+      id={DashboardAboutId}
+      title={t('nav.about', 'About')}
+      icon={<InfoCircleIcon className="size-5" />}
+      itemsCenter>
       <div className="w-full max-w-4xl mx-auto space-y-4">
         {/* App Info Card */}
         <Card className="overflow-hidden border-none bg-transparent shadow-none">
@@ -99,7 +105,7 @@ const DashboardAbout = memo(() => {
                   {APP_VERSION_FORMAT}
                 </Chip>
                 <Chip size="sm" variant="secondary">
-                  Build {APP_BUILD_NUMBER}
+                  {t('about.build', 'Build {number}', {number: APP_BUILD_NUMBER})}
                 </Chip>
                 <Chip size="sm" color="accent" variant="secondary">
                   Chromium {window.electron.process.versions.chrome}

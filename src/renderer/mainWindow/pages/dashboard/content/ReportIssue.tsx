@@ -16,6 +16,7 @@ import SettingsSection from '@lynx/components/SettingsSection';
 import {useUserState} from '@lynx/redux/reducers/user';
 import {APP_VERSION, GITHUB_URL, LYNXHUB_WEBSITE} from '@lynx_common/consts';
 import userIpc from '@lynx_shared/ipc/user';
+import {useTranslation} from '@lynx_shared/localization';
 import {BugIcon, ChatSquareIcon, LightbulbIcon, SquareTopDownIcon} from '@solar-icons/react/bold-duotone';
 import {memo, SyntheticEvent, useCallback, useMemo, useState} from 'react';
 
@@ -25,6 +26,7 @@ type FeedbackType = 'bug' | 'feature' | 'general';
 
 /** REDESIGNED: Comprehensive and interactive Help & Feedback Form */
 const DashboardReportIssue = memo(() => {
+  const {t} = useTranslation();
   const isLoggedIn = useUserState('isLoggedIn');
   const userData = useUserState('userData');
 
@@ -151,8 +153,8 @@ const DashboardReportIssue = memo(() => {
 
   return (
     <SettingsSection
-      title="Help & Feedback"
       id={DashboardReportIssueId}
+      title={t('dashboard.feedbackTitle', 'Help & Feedback')}
       icon={<BugIcon className="size-5" aria-hidden="true" />}>
       <div className="flex flex-col gap-2 max-w-2xl mx-auto py-2">
         <p className="text-sm text-muted text-center mb-4">
@@ -161,12 +163,12 @@ const DashboardReportIssue = memo(() => {
 
         {/* Feedback Type Selection */}
         <div className="flex flex-col gap-2 mb-4">
-          <Label className="text-sm font-semibold">Feedback Type</Label>
+          <Label className="text-sm font-semibold">{t('dashboard.feedbackType', 'Feedback Type')}</Label>
           <RadioGroup
             value={feedbackType}
             orientation="horizontal"
             onChange={handleTypeChange}
-            aria-label="Feedback type selection">
+            aria-label={t('dashboard.feedbackType', 'Feedback Type')}>
             <Radio value="bug">
               <Radio.Content>
                 <Radio.Control>
@@ -174,7 +176,7 @@ const DashboardReportIssue = memo(() => {
                 </Radio.Control>
                 <div className="flex items-center gap-1.5 font-medium">
                   <BugIcon aria-hidden="true" className="size-4 text-danger" />
-                  <span>Report Issue</span>
+                  <span>{t('dashboard.reportIssue', 'Report Issue')}</span>
                 </div>
               </Radio.Content>
             </Radio>
@@ -185,7 +187,7 @@ const DashboardReportIssue = memo(() => {
                 </Radio.Control>
                 <div className="flex items-center gap-1.5 font-medium">
                   <LightbulbIcon aria-hidden="true" className="size-4 text-warning" />
-                  <span>Feature Request</span>
+                  <span>{t('dashboard.featureRequest', 'Feature Request')}</span>
                 </div>
               </Radio.Content>
             </Radio>
@@ -196,7 +198,7 @@ const DashboardReportIssue = memo(() => {
                 </Radio.Control>
                 <div className="flex items-center gap-1.5 font-medium">
                   <ChatSquareIcon aria-hidden="true" className="size-4 text-accent" />
-                  <span>General Feedback</span>
+                  <span>{t('dashboard.generalFeedback', 'General Feedback')}</span>
                 </div>
               </Radio.Content>
             </Radio>
@@ -208,7 +210,11 @@ const DashboardReportIssue = memo(() => {
           {/* Title / Subject */}
           <TextField name="title" className="w-full" isRequired>
             <Label>
-              {feedbackType === 'bug' ? 'Issue Title' : feedbackType === 'feature' ? 'Feature Title' : 'Subject'}
+              {feedbackType === 'bug'
+                ? t('dashboard.issueTitle', 'Issue Title')
+                : feedbackType === 'feature'
+                  ? t('dashboard.featureTitle', 'Feature Title')
+                  : t('dashboard.subject', 'Subject')}
             </Label>
             <Input
               onChange={e => {
@@ -217,10 +223,10 @@ const DashboardReportIssue = memo(() => {
               }}
               placeholder={
                 feedbackType === 'bug'
-                  ? 'e.g. App crashes when clicking sync button…'
+                  ? t('dashboard.issueTitlePlaceholder', 'e.g. App crashes when clicking sync button…')
                   : feedbackType === 'feature'
-                    ? 'e.g. Add dark theme option to main settings…'
-                    : 'e.g. Question about support tiers…'
+                    ? t('dashboard.featureTitlePlaceholder', 'e.g. Add dark theme option to main settings…')
+                    : t('dashboard.generalTitlePlaceholder', 'e.g. Question about support tiers…')
               }
               value={title}
               autoComplete="off"
@@ -230,7 +236,11 @@ const DashboardReportIssue = memo(() => {
           {/* Description / Message */}
           <TextField className="w-full" name="description" isRequired>
             <Label>
-              {feedbackType === 'bug' ? 'Description' : feedbackType === 'feature' ? 'Feature Description' : 'Message'}
+              {feedbackType === 'bug'
+                ? t('dashboard.description', 'Description')
+                : feedbackType === 'feature'
+                  ? t('dashboard.featureDesc', 'Feature Description')
+                  : t('dashboard.message', 'Message')}
             </Label>
             <TextArea
               onChange={e => {
@@ -239,10 +249,10 @@ const DashboardReportIssue = memo(() => {
               }}
               placeholder={
                 feedbackType === 'bug'
-                  ? 'What happened? Describe the issue you encountered…'
+                  ? t('dashboard.issueDescPlaceholder', 'What happened? Describe the issue you encountered…')
                   : feedbackType === 'feature'
-                    ? 'Describe the feature you would like to see…'
-                    : 'Write your general feedback or question here…'
+                    ? t('dashboard.featureDescPlaceholder', 'Describe the feature you would like to see…')
+                    : t('dashboard.generalDescPlaceholder', 'Write your general feedback or question here…')
               }
               autoComplete="off"
               value={description}
@@ -255,30 +265,34 @@ const DashboardReportIssue = memo(() => {
           {feedbackType === 'bug' && (
             <>
               <TextField name="steps" className="w-full">
-                <Label>Steps to Reproduce</Label>
+                <Label>{t('dashboard.stepsToReproduce', 'Steps to Reproduce')}</Label>
                 <TextArea
                   onChange={e => {
                     setSteps(e.target.value);
                     setSubmitResult(null);
                   }}
+                  placeholder={t(
+                    'dashboard.stepsPlaceholder',
+                    '1. Go to settings page\n2. Click on the sync button\n3. See the error dialog',
+                  )}
                   rows={3}
                   value={steps}
                   autoComplete="off"
                   style={{resize: 'vertical'}}
-                  placeholder="1. Go to settings page&#10;2. Click on the sync button&#10;3. See the error dialog"
                 />
               </TextField>
 
               <TextField className="w-full" name="expectedActual">
-                <Label>Expected vs. Actual Behavior</Label>
+                <Label>{t('dashboard.expectedActual', 'Expected vs. Actual Behavior')}</Label>
                 <TextArea
                   onChange={e => {
                     setExpectedActual(e.target.value);
                     setSubmitResult(null);
                   }}
-                  placeholder={
-                    'Expected: profile syncs and updates successfully.\n' + 'Actual: progress bar freezes at 50%.'
-                  }
+                  placeholder={t(
+                    'dashboard.expectedActualPlaceholder',
+                    'Expected: profile syncs and updates successfully.\nActual: progress bar freezes at 50%.',
+                  )}
                   rows={3}
                   autoComplete="off"
                   value={expectedActual}
@@ -291,7 +305,12 @@ const DashboardReportIssue = memo(() => {
                   <Checkbox.Control>
                     <Checkbox.Indicator />
                   </Checkbox.Control>
-                  <span>Include system diagnostic information (OS, App Version, Login Tier)</span>
+                  <span>
+                    {t(
+                      'dashboard.includeDiagnostics',
+                      'Include system diagnostic information (OS, App Version, Login Tier)',
+                    )}
+                  </span>
                 </Checkbox.Content>
               </Checkbox>
             </>
@@ -300,17 +319,20 @@ const DashboardReportIssue = memo(() => {
           {/* Feature Request Specifics */}
           {feedbackType === 'feature' && (
             <TextField name="useCase" className="w-full">
-              <Label>Use Case / Why is this useful?</Label>
+              <Label>{t('dashboard.useCaseTitle', 'Use Case / Why is this useful?')}</Label>
               <TextArea
                 onChange={e => {
                   setUseCase(e.target.value);
                   setSubmitResult(null);
                 }}
+                placeholder={t(
+                  'dashboard.useCasePlaceholder',
+                  'How would this improve your experience or solve a workflow problem?',
+                )}
                 rows={3}
                 value={useCase}
                 autoComplete="off"
                 style={{resize: 'vertical'}}
-                placeholder="How would this improve your experience or solve a workflow problem?"
               />
             </TextField>
           )}
@@ -323,7 +345,7 @@ const DashboardReportIssue = memo(() => {
               variant="ghost"
               onPress={clearForm}
               isDisabled={isSubmitting || (!title && !description)}>
-              Clear
+              {t('common.clear', 'Clear')}
             </Button>
             <Button
               size="sm"
@@ -333,11 +355,11 @@ const DashboardReportIssue = memo(() => {
               {isSubmitting ? (
                 <Spinner size="sm" color="current" />
               ) : isGitHubConnected ? (
-                'Submit Feedback'
+                t('dashboard.submitFeedback', 'Submit Feedback')
               ) : (
                 <>
                   <SiGithub aria-hidden="true" className="size-3.5 shrink-0" />
-                  <span>Open on GitHub</span>
+                  <span>{t('dashboard.openOnGitHub', 'Open on GitHub')}</span>
                   <SquareTopDownIcon aria-hidden="true" className="size-3.5 shrink-0" />
                 </>
               )}
@@ -352,17 +374,23 @@ const DashboardReportIssue = memo(() => {
             <Alert.Content>
               <Alert.Description>
                 {isLoggedIn
-                  ? 'Tip: Link your GitHub account in profile settings to automatically submit feedback ' +
-                    'directly from the app.'
-                  : 'Tip: Log in and link your GitHub account in profile settings to automatically submit ' +
-                    'feedback directly from the app.'}
+                  ? t(
+                      'dashboard.githubTipLogged',
+                      'Tip: Link your GitHub account in profile settings to automatically submit feedback' +
+                        ' directly from the app.',
+                    )
+                  : t(
+                      'dashboard.githubTipGuest',
+                      'Tip: Log in and link your GitHub account in profile settings to automatically submit' +
+                        ' feedback directly from the app.',
+                    )}
               </Alert.Description>
               <Button
                 size="sm"
                 variant="ghost"
                 onPress={() => window.open(`${LYNXHUB_WEBSITE}/account`)}
                 className="mt-2 sm:hidden font-semibold border border-divider">
-                Manage Account
+                {t('dashboard.manageAccount', 'Manage Account')}
               </Button>
             </Alert.Content>
             <Button
@@ -370,7 +398,7 @@ const DashboardReportIssue = memo(() => {
               variant="ghost"
               onPress={() => window.open(`${LYNXHUB_WEBSITE}/account`)}
               className="hidden sm:block font-semibold border border-divider">
-              Manage Account
+              {t('dashboard.manageAccount', 'Manage Account')}
             </Button>
           </Alert>
         )}
@@ -383,16 +411,20 @@ const DashboardReportIssue = memo(() => {
               <Alert.Title>
                 {submitResult.success
                   ? isGitHubConnected
-                    ? 'Feedback Submitted Successfully'
-                    : 'Issue Prefilled for Submission'
-                  : 'Failed to Submit Feedback'}
+                    ? t('dashboard.feedbackSuccessTitle', 'Feedback Submitted Successfully')
+                    : t('dashboard.feedbackPrefilledTitle', 'Issue Prefilled for Submission')
+                  : t('dashboard.feedbackFailedTitle', 'Failed to Submit Feedback')}
               </Alert.Title>
               <Alert.Description>
                 {submitResult.success
                   ? isGitHubConnected
-                    ? 'An issue was opened on your behalf on GitHub.'
-                    : 'GitHub page has been opened in your browser with your prefilled details.'
-                  : submitResult.error || 'Please try again or submit directly on GitHub.'}
+                    ? t('dashboard.feedbackSuccessDesc', 'An issue was opened on your behalf on GitHub.')
+                    : t(
+                        'dashboard.feedbackPrefilledDesc',
+                        'GitHub page has been opened in your browser with your prefilled details.',
+                      )
+                  : submitResult.error ||
+                    t('dashboard.feedbackFailedDesc', 'Please try again or submit directly on GitHub.')}
               </Alert.Description>
               {submitResult.success && (
                 <Button

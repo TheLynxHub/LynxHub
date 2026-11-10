@@ -1,6 +1,7 @@
 import {Description, Label, NumberField} from '@heroui/react';
 import {terminalActions, useTerminalState} from '@lynx/redux/reducers/terminal';
 import {AppDispatch} from '@lynx/redux/store';
+import {useTranslation} from '@lynx_shared/localization';
 import {useDispatch} from 'react-redux';
 
 import SettingsFilterItem from '../../SettingsFilterItem';
@@ -11,6 +12,7 @@ import SettingsSearchHighlight from '../../SettingsSearchHighlight';
  * Updates the 'resizeDelay' state in REDUX.
  */
 export default function ResizeDelay() {
+  const {t} = useTranslation();
   const resizeDelay = useTerminalState('resizeDelay');
   const dispatch = useDispatch<AppDispatch>();
 
@@ -18,7 +20,7 @@ export default function ResizeDelay() {
     dispatch(terminalActions.setTerminalState({key: 'resizeDelay', value}));
   };
 
-  const labelText = 'Resize Delay (ms)';
+  const labelText = t('settings.terminal.resizeDelay.title', 'Resize Delay (ms)');
   const descriptionText =
     'Debounce delay in milliseconds before the terminal viewport adapts to a window resize. ' +
     'Low values feel snappier, while high values prevent performance lag during dragging.';
@@ -36,13 +38,7 @@ export default function ResizeDelay() {
         'viewport resize',
         'window resize delay',
       ]}>
-      <NumberField
-        step={1}
-        minValue={1}
-        maxValue={5000}
-        value={resizeDelay}
-        onChange={onChange}
-        aria-label="Terminal resize delay">
+      <NumberField step={1} minValue={1} maxValue={5000} value={resizeDelay} onChange={onChange} aria-label={labelText}>
         <Label>
           <SettingsSearchHighlight text={labelText} />
         </Label>

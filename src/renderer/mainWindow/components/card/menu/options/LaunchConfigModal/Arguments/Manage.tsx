@@ -1,6 +1,7 @@
 import {Button, Chip, useOverlayState} from '@heroui/react';
 import {ArgumentsPresets, ChosenArgumentsData} from '@lynx_common/types';
 import {ChosenArgument} from '@lynx_common/types/plugins/modules';
+import {useTranslation} from '@lynx_shared/localization';
 import {InboxIcon} from '@solar-icons/react/bold-duotone';
 import {ImportIcon} from '@solar-icons/react/line-duotone';
 import {AnimatePresence, Reorder} from 'framer-motion';
@@ -31,6 +32,7 @@ export default function ManageArguments({
   setChosenArguments,
   id,
 }: Props) {
+  const {t} = useTranslation();
   const openAddArguments = useCallback(() => addArgumentsModal.open(), [addArgumentsModal]);
   const openImportArguments = useCallback(() => importArgumentsModal.open(), [importArgumentsModal]);
 
@@ -59,38 +61,40 @@ export default function ManageArguments({
     <LaunchConfigSection
       title={
         <div className="flex flex-row items-center gap-x-1">
-          <span>Arguments</span>
+          <span>{t('card.modals.arguments.arguments', 'Arguments')}</span>
           {chosenArguments.arguments.length > 0 && <Chip size="sm">{chosenArguments.arguments.length}</Chip>}
         </div>
       }
       customButton={
         <div className="flex items-center gap-x-1">
-          <LynxTooltip delay={500} content={'Import Arguments from Text'}>
+          <LynxTooltip
+            delay={500}
+            content={t('card.modals.arguments.importArgsFromText', 'Import Arguments from Text')}>
             <Button size="sm" variant="ghost" onPress={openImportArguments} isIconOnly>
               <ImportIcon className="size-4" />
             </Button>
           </LynxTooltip>
-          <LynxTooltip delay={500} content={'Add New Arguments'}>
+          <LynxTooltip delay={500} content={t('card.modals.arguments.addNewArguments', 'Add New Arguments')}>
             <Button size="sm" variant="ghost" onPress={openAddArguments} isIconOnly>
               <Plus className="size-4" />
             </Button>
           </LynxTooltip>
         </div>
       }
-      description="Configurate environments and command lines">
+      description={t('card.modals.arguments.configDesc', 'Configure environments and command lines')}>
       {isEmpty(chosenArguments.arguments) ? (
         <EmptyStateCard
           description={
             <div className="flex flex-col items-center gap-2">
-              <span>No argument selected to display!</span>
+              <span>{t('card.modals.arguments.noArgsSelected', 'No argument selected to display!')}</span>
               <div className="flex items-center gap-2 mt-1">
                 <Button size="sm" variant="ghost" onPress={openImportArguments}>
                   <ImportIcon className="size-4" />
-                  Import from Text
+                  {t('card.modals.arguments.importFromText', 'Import from Text')}
                 </Button>
                 <Button size="sm" onPress={openAddArguments}>
                   <Plus className="size-4" />
-                  Add Arguments
+                  {t('card.modals.arguments.addArguments', 'Add Arguments')}
                 </Button>
               </div>
             </div>

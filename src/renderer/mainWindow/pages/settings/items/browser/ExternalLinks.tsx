@@ -2,6 +2,7 @@ import LynxSwitch from '@lynx/components/LynxSwitch';
 import {settingsActions, useSettingsState} from '@lynx/redux/reducers/settings';
 import {AppDispatch} from '@lynx/redux/store';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback} from 'react';
 import {useDispatch} from 'react-redux';
 
@@ -13,6 +14,7 @@ import SettingsFilterItem from '../../SettingsFilterItem';
  * default system web browser rather than inside the app.
  */
 export default function ExternalLinks() {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const openLinkExternal = useSettingsState('openLinkExternal');
 
@@ -39,10 +41,13 @@ export default function ExternalLinks() {
   return (
     <SettingsFilterItem searchTexts={filterSearchTexts}>
       <LynxSwitch
+        description={t(
+          'settings.browser.externalLinks.desc',
+          'When enabled, links will open in your system’s default browser instead of inside the app.',
+        )}
         enabled={openLinkExternal}
-        title="Open links externally"
         onEnabledChange={handleExternalLinkToggle}
-        description="When enabled, links will open in your system’s default browser instead of inside the app."
+        title={t('settings.browser.externalLinks.title', 'Open links externally')}
       />
     </SettingsFilterItem>
   );

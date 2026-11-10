@@ -2,6 +2,7 @@ import {Button, ButtonGroup, FieldError, InputGroup, TextField} from '@heroui/re
 import {isWin} from '@lynx_common/utils';
 import applicationIpc from '@lynx_shared/ipc/application';
 import filesIpc from '@lynx_shared/ipc/files';
+import {useTranslation} from '@lynx_shared/localization';
 import {MoveToFolderIcon} from '@solar-icons/react/bold-duotone';
 import {OpenDialogOptions} from 'electron';
 import {useCallback, useEffect, useRef, useState} from 'react';
@@ -24,6 +25,7 @@ type Props = {
  * Validates if the selected directory is empty or if it is the app folder.
  */
 export default function OpenDialog({dialogType, directory, extraFolder = '', onValidityChange, setDirectory}: Props) {
+  const {t} = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
   const [isInvalid, setIsInvalid] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>('');
@@ -35,7 +37,7 @@ export default function OpenDialog({dialogType, directory, extraFolder = '', onV
       try {
         if (!directory) {
           setIsInvalid(true);
-          setErrorMessage('Please specify a destination directory.');
+          setErrorMessage(t('common.specifyDestDir', 'Please specify a destination directory.'));
           onValidityChange?.(false);
           return;
         }
@@ -45,7 +47,9 @@ export default function OpenDialog({dialogType, directory, extraFolder = '', onV
 
         if (!isEmpty) {
           setIsInvalid(true);
-          setErrorMessage('Selected directory is not empty. Please choose an empty directory.');
+          setErrorMessage(
+            t('common.dirNotEmpty', 'Selected directory is not empty. Please choose an empty directory.'),
+          );
           onValidityChange?.(false);
           return;
         }
@@ -55,7 +59,9 @@ export default function OpenDialog({dialogType, directory, extraFolder = '', onV
 
         setIsInvalid(isAppDir);
         if (isAppDir) {
-          setErrorMessage('Selecting the app folder can be dangerous and may lead to data loss.');
+          setErrorMessage(
+            t('common.appFolderWarning', 'Selecting the app folder can be dangerous and may lead to data loss.'),
+          );
           onValidityChange?.(false);
         } else {
           setErrorMessage('');
@@ -113,7 +119,7 @@ export default function OpenDialog({dialogType, directory, extraFolder = '', onV
               variant="ghost"
               className="shrink-0"
               onPress={chooseDirectory}
-              aria-label="Choose directory"
+              aria-label={t('common.chooseDirectory', 'Choose directory')}
               isIconOnly>
               <MoveToFolderIcon className="size-4" />
             </Button>

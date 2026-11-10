@@ -3,6 +3,7 @@ import {terminalLineEnding} from '@lynx_common/utils';
 import filesIpc from '@lynx_shared/ipc/files';
 import ptyIpc from '@lynx_shared/ipc/pty';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {BroomIcon, FolderOpenIcon, MoveToFolderIcon} from '@solar-icons/react/bold-duotone';
 import {isEmpty} from 'lodash-es';
@@ -22,6 +23,7 @@ type Props = {
  * A button to change the terminal directory (cd).
  */
 const TerminalCDTo = memo(({id}: Props) => {
+  const {t} = useTranslation();
   const [history, setHistory] = useState<string[]>([]);
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
@@ -65,12 +67,12 @@ const TerminalCDTo = memo(({id}: Props) => {
         if (dir) {
           cdTo(dir);
         } else {
-          topToast.warning('No directory selected');
+          topToast.warning(t('topBar.cdTo.noDirSelected', 'No directory selected'));
         }
       })
       .catch(e => {
         console.error(e);
-        topToast.danger('Error opening directory');
+        topToast.danger(t('topBar.cdTo.errorOpening', 'Error opening directory'));
       });
   }, [id, cdTo]);
 
@@ -83,8 +85,8 @@ const TerminalCDTo = memo(({id}: Props) => {
   return (
     <Popover isOpen={isOpen} onOpenChange={setIsOpen}>
       <Popover.Trigger>
-        <LynxTooltip delay={500} content="Change terminal directory (cd)">
-          <Button size="sm" variant="ghost" aria-label="Change Directory" isIconOnly>
+        <LynxTooltip delay={500} content={t('topBar.cdTo.tooltip', 'Change terminal directory (cd)')}>
+          <Button size="sm" variant="ghost" aria-label={t('topBar.cdTo.aria', 'Change Directory')} isIconOnly>
             <MoveToFolderIcon className="size-3.5" />
           </Button>
         </LynxTooltip>
@@ -92,7 +94,7 @@ const TerminalCDTo = memo(({id}: Props) => {
       <Popover.Content placement="bottom start">
         <Popover.Dialog className="w-[320px] py-3">
           <Popover.Heading className="flex items-center justify-between mb-2">
-            <Header>Change Directory</Header>
+            <Header>{t('topBar.cdTo.header', 'Change Directory')}</Header>
             {!isEmpty(history) && (
               <Button size="sm" variant="ghost" onPress={clearHistory} className="text-danger shrink-0" isIconOnly>
                 <BroomIcon className="size-3" />
@@ -102,7 +104,7 @@ const TerminalCDTo = memo(({id}: Props) => {
           {/* Choose folder button */}
           <Button variant="ghost" onPress={selectDir} className="justify-start" fullWidth>
             <FolderOpenIcon className="size-3.5" />
-            Choose folder…
+            {t('topBar.cdTo.chooseFolder', 'Choose folder…')}
           </Button>
 
           <Separator className="my-2" />
@@ -111,7 +113,7 @@ const TerminalCDTo = memo(({id}: Props) => {
           {isEmpty(history) ? (
             <div className="flex flex-col items-center gap-1.5 py-6 text-center">
               <MoveToFolderIcon className="size-6 text-muted" />
-              <p className="text-xs text-muted">No recent directories</p>
+              <p className="text-xs text-muted">{t('topBar.cdTo.noRecent', 'No recent directories')}</p>
             </div>
           ) : (
             <ScrollShadow className="max-h-50 flex flex-col">

@@ -1,5 +1,6 @@
 import {Button, ButtonGroup, Popover} from '@heroui/react';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {RefreshIcon} from '@solar-icons/react/bold-duotone';
 import {useState} from 'react';
 
@@ -7,6 +8,7 @@ import SettingsFilterItem from '../../SettingsFilterItem';
 import SettingsSearchHighlight from '../../SettingsSearchHighlight';
 
 export default function ResetSettings() {
+  const {t} = useTranslation();
   const [isClearSettingsOpen, setIsClearSettingsOpen] = useState<boolean>(false);
 
   const reset = () => {
@@ -18,7 +20,7 @@ export default function ResetSettings() {
     setIsClearSettingsOpen(false);
   };
 
-  const buttonText = 'Reset Settings (Restart Required)';
+  const buttonText = t('settings.clear.resetSettings.title', 'Reset Settings (Restart Required)');
 
   return (
     <SettingsFilterItem
@@ -43,18 +45,26 @@ export default function ResetSettings() {
           <Popover.Arrow />
           <Popover.Dialog className="max-w-90">
             <Popover.Heading>
-              <SettingsSearchHighlight text="Reset Settings" />
+              <SettingsSearchHighlight
+                text={t('settings.clear.resetSettings.confirmTitle', 'Reset Settings Confirmation')}
+              />
             </Popover.Heading>
             <p className="mt-1 text-sm text-muted">
-              <SettingsSearchHighlight text="Are you sure you want to fully reset app settings and restart?" />
+              <SettingsSearchHighlight
+                text={t(
+                  'settings.clear.resetSettings.confirmDesc',
+                  'Are you sure you want to reset all LynxHub settings to their default values? ' +
+                    'The app will restart immediately.',
+                )}
+              />
             </p>
             <ButtonGroup className="mt-3" fullWidth>
               <Button size="sm" onPress={reset} variant="danger-soft">
                 <RefreshIcon />
-                <SettingsSearchHighlight text="Reset & Restart" />
+                <SettingsSearchHighlight text={t('settings.clear.resetSettings.resetBtn', 'Reset All Settings')} />
               </Button>
               <Button size="sm" onPress={cancel} variant="secondary">
-                Cancel
+                {t('common.cancel', 'Cancel')}
               </Button>
             </ButtonGroup>
           </Popover.Dialog>

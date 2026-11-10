@@ -1,6 +1,7 @@
 import {Button, Chip, Dropdown, Label, Modal, ScrollShadow, SearchField, Tabs, useOverlayState} from '@heroui/react';
 import {ChosenArgumentsData, CustomArg} from '@lynx_common/types';
 import {ChosenArgument} from '@lynx_common/types/plugins/modules';
+import {useTranslation} from '@lynx_shared/localization';
 import {BroomIcon, FilterIcon, MonitorIcon, WindowFrameIcon} from '@solar-icons/react/bold-duotone';
 import {ImportIcon} from '@solar-icons/react/line-duotone';
 import {isEmpty, some} from 'lodash-es';
@@ -42,6 +43,7 @@ export default function AddArgumentModal({
   setChosenArguments,
   id,
 }: Props) {
+  const {t} = useTranslation();
   const [filterArguments, setFilterArguments] = useState<Set<string>>(new Set(['all']));
   const [selectedArguments, setSelectedArguments] = useState<Set<string>>(new Set([]));
   const [searchValue, setSearchValue] = useState<string>('');
@@ -182,18 +184,18 @@ export default function AddArgumentModal({
       <Modal.Header className="flex flex-col gap-y-2">
         <div className="flex w-full flex-row space-x-2 items-center">
           <div className="flex flex-row items-center space-x-2">
-            <span className="font-bold">Add Argument</span>
+            <span className="font-bold">{t('card.modals.arguments.addArgument', 'Add Argument')}</span>
             {!isEmpty(selectedArguments) && (
               <Button size="sm" className="text-xs" variant="danger-soft" onPress={clearSelected}>
                 <BroomIcon />
-                Clear All
+                {t('card.modals.arguments.clearAll', 'Clear All')}
               </Button>
             )}
           </div>
           {importArgumentsModal && (
             <Button size="sm" variant="tertiary" className="text-xs" onPress={openImport}>
               <ImportIcon />
-              Import Text
+              {t('card.modals.arguments.importText', 'Import Text')}
             </Button>
           )}
         </div>
@@ -222,7 +224,9 @@ export default function AddArgumentModal({
             autoFocus>
             <SearchField.Group>
               <SearchField.SearchIcon />
-              <SearchField.Input placeholder="Search by name or description..." />
+              <SearchField.Input
+                placeholder={t('card.modals.arguments.searchPlaceholder', 'Search by name or description...')}
+              />
               <SearchField.ClearButton />
             </SearchField.Group>
           </SearchField>
@@ -242,15 +246,15 @@ export default function AddArgumentModal({
                 disallowEmptySelection>
                 <Dropdown.Item id="all" textValue="All">
                   <Dropdown.ItemIndicator />
-                  <Label>All</Label>
+                  <Label>{t('common.all', 'All')}</Label>
                 </Dropdown.Item>
                 <Dropdown.Item id="selected" textValue="Selected">
                   <Dropdown.ItemIndicator />
-                  <Label>Selected</Label>
+                  <Label>{t('card.modals.arguments.selected', 'Selected')}</Label>
                 </Dropdown.Item>
                 <Dropdown.Item id="notSelected" textValue="Not Selected">
                   <Dropdown.ItemIndicator />
-                  <Label>Not Selected</Label>
+                  <Label>{t('card.modals.arguments.notSelected', 'Not Selected')}</Label>
                 </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown.Popover>
@@ -260,15 +264,15 @@ export default function AddArgumentModal({
         {supportCustomArg && (
           <Tabs className="w-full my-2 px-4" onSelectionChange={setCurrentTab} selectedKey={currentTab.toString()}>
             <Tabs.ListContainer>
-              <Tabs.List aria-label="Options">
+              <Tabs.List aria-label={t('common.options', 'Options')}>
                 <Tabs.Tab id="module" className="gap-x-1">
                   <WindowFrameIcon className="size-4" />
-                  Module Provided
+                  {t('card.modals.arguments.moduleProvided', 'Module Provided')}
                   <Tabs.Indicator />
                 </Tabs.Tab>
                 <Tabs.Tab id="custom" className="gap-x-1">
                   <MonitorIcon className="size-4" />
-                  Custom
+                  {t('card.modals.arguments.custom', 'Custom')}
                   <Tabs.Indicator />
                 </Tabs.Tab>
               </Tabs.List>
@@ -319,7 +323,7 @@ export default function AddArgumentModal({
       <Modal.Footer>
         <Button onPress={onAdd} isDisabled={isEmpty(selectedArguments)}>
           <Plus className="size-4" />
-          Add
+          {t('common.add', 'Add')}
         </Button>
       </Modal.Footer>
     </TabModal>

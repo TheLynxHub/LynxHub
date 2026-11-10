@@ -49,12 +49,12 @@ const LaunchConfig = memo(({state}: CommonProps) => {
       .setCardArguments(id, chosenArguments)
       .then(() => {
         setTimeout(() => {
-          topToast.success('Preset and arguments saved successfully.');
+          topToast.success(t('card.modals.savePresetSuccess', 'Preset and arguments saved successfully.'));
         }, fakeDelay);
       })
       .catch(() => {
         setTimeout(() => {
-          topToast.danger('An error occurred while saving the preset and arguments.');
+          topToast.danger(t('card.modals.savePresetError', 'An error occurred while saving the preset and arguments.'));
         }, fakeDelay);
       })
       .finally(() => {
@@ -73,7 +73,7 @@ const LaunchConfig = memo(({state}: CommonProps) => {
 
           <Tabs className="w-full my-3" onSelectionChange={setCurrentTab} selectedKey={currentTab.toString()}>
             <Tabs.ListContainer>
-              <Tabs.List aria-label="Options">
+              <Tabs.List aria-label={t('card.modals.options', 'Options')}>
                 {haveArguments && (
                   <Tabs.Tab id={tabs.arguments}>
                     {t('card.modals.argumentsTab', 'Arguments')}

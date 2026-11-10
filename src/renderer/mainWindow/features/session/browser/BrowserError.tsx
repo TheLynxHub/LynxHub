@@ -1,6 +1,7 @@
 import {Button, Disclosure} from '@heroui/react';
 import CopyClipboard from '@lynx/components/CopyClipboard';
 import browserIpc from '@lynx_shared/ipc/browser';
+import {useTranslation} from '@lynx_shared/localization';
 import {RestartIcon, UnlinkIcon} from '@solar-icons/react/bold-duotone';
 import {motion} from 'framer-motion';
 import {memo, useEffect} from 'react';
@@ -14,6 +15,7 @@ type Props = {
 };
 
 const BrowserError = memo(({error, onReload, id}: Props) => {
+  const {t} = useTranslation();
   const details = `URL: ${error.validatedURL}\nError Code: ${error.errorCode}\nDescription: ${error.errorDescription}`;
 
   useEffect(() => {
@@ -41,36 +43,39 @@ const BrowserError = memo(({error, onReload, id}: Props) => {
         <UnlinkIcon className="size-20 text-warning" />
         <div className="flex w-full flex-col gap-2">
           <div>
-            <h1 className="text-2xl font-bold text-warning">This page isn't available</h1>
+            <h1 className="text-2xl font-bold text-warning">{t('browser.error.title', "This page isn't available")}</h1>
           </div>
           <p title={error.validatedURL} className="w-full line-clamp-2 text-sm text-muted">
-            Could not load <span className="font-medium">{error.validatedURL}</span>
+            {t('browser.error.couldNotLoad', 'Could not load {url}', {url: error.validatedURL})}
           </p>
         </div>
 
         <div className="flex items-center gap-4">
           <Button className="w-36" onPress={onReload}>
             <RestartIcon />
-            Reload
+            {t('common.reload', 'Reload')}
           </Button>
         </div>
 
         <div className="text-left text-sm text-muted">
-          <p className="font-semibold">Try these suggestions:</p>
+          <p className="font-semibold">{t('browser.error.suggestionsTitle', 'Try these suggestions:')}</p>
           <ul className="mt-2 list-inside list-disc space-y-1">
-            <li>Check your internet connection</li>
-            <li>Make sure the URL is spelled correctly</li>
-            <li>If the problem persists, the site may be down</li>
+            <li>{t('browser.error.suggestion1', 'Check your internet connection')}</li>
+            <li>{t('browser.error.suggestion2', 'Make sure the URL is spelled correctly')}</li>
+            <li>{t('browser.error.suggestion3', 'If the problem persists, the site may be down')}</li>
           </ul>
         </div>
 
         <Disclosure>
           <Disclosure.Heading className="flex items-center gap-x-2 justify-center mb-4 mt-2">
             <Button slot="trigger" className="w-60" variant="secondary">
-              Details
+              {t('browser.error.details', 'Details')}
               <Disclosure.Indicator />
             </Button>
-            <CopyClipboard contentToCopy={details} tooltipTitle="Copy error details to clipboard" />
+            <CopyClipboard
+              contentToCopy={details}
+              tooltipTitle={t('browser.error.copyDetails', 'Copy error details to clipboard')}
+            />
           </Disclosure.Heading>
           <Disclosure.Content>
             <div className="flex flex-col gap-3 font-JetBrainsMono">

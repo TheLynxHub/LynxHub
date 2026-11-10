@@ -274,7 +274,11 @@ const SettingsPageNav = memo(({sectionTexts}: SettingsPageNavProps) => {
         <SearchField className="mx-1.5" value={inputValue} onChange={handleSearchChange}>
           <SearchField.Group>
             {isProcessing ? (
-              <Spinner size="sm" aria-label="Searching..." className="size-4 shrink-0 ml-3 text-muted" />
+              <Spinner
+                size="sm"
+                className="size-4 shrink-0 ml-3 text-muted"
+                aria-label={t('settings.searching', 'Searching...')}
+              />
             ) : (
               <SearchField.SearchIcon />
             )}

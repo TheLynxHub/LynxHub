@@ -1,6 +1,7 @@
 import {Button} from '@heroui/react';
 import {useVolumeState} from '@lynx/redux/reducers/volume';
 import browserIpc from '@lynx_shared/ipc/browser';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {VolumeCrossIcon, VolumeIcon, VolumeLoudIcon} from '@solar-icons/react/bold-duotone';
 import {memo, useCallback, useMemo, useRef} from 'react';
@@ -22,6 +23,7 @@ type Props = {
  * A button to control the volume of the browser tab.
  */
 const BrowserVolume = memo(({id, tabId}: Props) => {
+  const {t} = useTranslation();
   const btnRef = useRef<HTMLButtonElement | null>(null);
 
   const tabAudioPlaying = useVolumeState('tabAudioPlaying');
@@ -56,12 +58,12 @@ const BrowserVolume = memo(({id, tabId}: Props) => {
 
   const ariaLabel = useMemo(() => {
     if (isMuted || globalMuted) {
-      return 'Volume control (muted)';
+      return t('topBar.volume.ariaMuted', 'Volume control (muted)');
     }
     if (isPlaying) {
-      return 'Volume control (playing)';
+      return t('topBar.volume.ariaPlaying', 'Volume control (playing)');
     }
-    return 'Volume control';
+    return t('topBar.volume.ariaDefault', 'Volume control');
   }, [isMuted, globalMuted, isPlaying]);
 
   const ariaDescription = useMemo(() => {

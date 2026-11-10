@@ -1,6 +1,7 @@
 import {Alert, Button, buttonVariants, Chip, Link} from '@heroui/react';
 import {APP_NAME} from '@lynx_common/consts';
 import applicationIpc from '@lynx_shared/ipc/application';
+import {useTranslation} from '@lynx_shared/localization';
 import {BoltIcon, CheckCircleIcon, CheckReadIcon, DangerCircleIcon} from '@solar-icons/react/bold-duotone';
 import {motion, Variants} from 'framer-motion';
 import {useCallback, useEffect, useState} from 'react';
@@ -27,6 +28,7 @@ type Props = {onComplete: () => void};
 const PWS7ReleasePage = 'https://github.com/PowerShell/PowerShell/releases/latest';
 
 export default function StepUpdate({onComplete}: Props) {
+  const {t} = useTranslation();
   const [pwsh, setPwsh] = useState<RowData>({result: 'unknown'});
   const pwshSatisfied = pwsh.result === 'ok';
 
@@ -57,13 +59,18 @@ export default function StepUpdate({onComplete}: Props) {
             <BoltIcon className="size-5" />
           </div>
           <Chip color="accent" variant="soft" className="text-xs font-semibold">
-            System Requirement Update
+            {t('welcome.sysReqUpdate', 'System Requirement Update')}
           </Chip>
         </div>
-        <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">Welcome back to {APP_NAME}</h1>
+        <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+          {t('welcome.welcomeBack', {appName: APP_NAME}, `Welcome back to ${APP_NAME}`)}
+        </h1>
         <p className="text-xs md:text-sm text-muted leading-relaxed">
-          Some core system requirements have been upgraded. To ensure optimal performance and compatibility with modern
-          terminal features, PowerShell 7+ is required on Windows.
+          {t(
+            'welcome.coreReqsUpgraded',
+            'Some core system requirements have been upgraded. To ensure optimal performance and compatibility' +
+              ' with modern terminal features, PowerShell 7+ is required on Windows.',
+          )}
         </p>
       </motion.div>
 
@@ -75,7 +82,7 @@ export default function StepUpdate({onComplete}: Props) {
           status={pwsh}
           label="PowerShell 7+"
           icon={<BoltIcon className="size-4 text-blue-500" />}
-          description="Required for modern Windows scripting and automation (pwsh v7 or later)"
+          description={t('welcome.pwshDesc', 'Required for modern Windows scripting and automation (pwsh v7 or later)')}
         />
 
         {pwsh.result === 'failed' && (
@@ -84,15 +91,20 @@ export default function StepUpdate({onComplete}: Props) {
               <DangerCircleIcon className="size-5 text-warning" />
             </Alert.Indicator>
             <Alert.Content>
-              <Alert.Title className="text-xs font-bold">PowerShell 7+ is Missing</Alert.Title>
+              <Alert.Title className="text-xs font-bold">
+                {t('welcome.pwshMissing', 'PowerShell 7+ is Missing')}
+              </Alert.Title>
               <Alert.Description className="text-xs text-muted">
-                PowerShell 7 or later is required to run new terminal features. Please download and install it.
+                {t(
+                  'welcome.pwshMissingDesc',
+                  'PowerShell 7 or later is required to run new terminal features. Please download and install it.',
+                )}
               </Alert.Description>
             </Alert.Content>
             <Link
               className={buttonVariants({variant: 'primary', size: 'sm'})}
               onPress={() => applicationIpc.send.openUrlDefaultBrowser(PWS7ReleasePage)}>
-              Get PowerShell 7
+              {t('welcome.getPwsh7', 'Get PowerShell 7')}
               <Link.Icon />
             </Link>
           </Alert>
@@ -105,10 +117,10 @@ export default function StepUpdate({onComplete}: Props) {
           {pwshSatisfied ? (
             <div className="flex items-center gap-1.5 text-success font-medium">
               <CheckCircleIcon className="size-4 shrink-0" />
-              <span>PowerShell 7+ detected. Ready to restart.</span>
+              <span>{t('welcome.pwshDetected', 'PowerShell 7+ detected. Ready to restart.')}</span>
             </div>
           ) : (
-            <span className="text-muted">Waiting for PowerShell 7+ verification...</span>
+            <span className="text-muted">{t('welcome.waitingPwsh', 'Waiting for PowerShell 7+ verification...')}</span>
           )}
         </div>
 
@@ -118,7 +130,11 @@ export default function StepUpdate({onComplete}: Props) {
           variant={pwshSatisfied ? 'primary' : 'secondary'}
           className="font-bold px-7 h-11 text-xs shadow-md shadow-accent/20">
           {pwshSatisfied && <CheckReadIcon className="size-4 shrink-0" />}
-          <span>{pwshSatisfied ? `Finish & Restart ${APP_NAME}` : 'Awaiting Requirement...'}</span>
+          <span>
+            {pwshSatisfied
+              ? t('welcome.finishRestart', {appName: APP_NAME}, `Finish & Restart ${APP_NAME}`)
+              : t('welcome.awaitingReq', 'Awaiting Requirement...')}
+          </span>
         </Button>
       </motion.div>
     </motion.div>

@@ -1,6 +1,7 @@
 import {Button, Checkbox, Chip, Modal, ScrollShadow, SearchField, Spinner} from '@heroui/react';
 import TabModal from '@lynx/components/TabModal';
 import type {FavIcons} from '@lynx_common/types/ipc';
+import {useTranslation} from '@lynx_shared/localization';
 import {EarthIcon, History2Icon, ImportIcon} from '@solar-icons/react/bold-duotone';
 import {useEffect, useMemo, useState} from 'react';
 
@@ -20,6 +21,7 @@ type HistoryEntry = {
 };
 
 export default function ImportHistoryModal({isOpen, onClose, onImport}: Props) {
+  const {t} = useTranslation();
   const [entries, setEntries] = useState<HistoryEntry[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [search, setSearch] = useState('');
@@ -113,7 +115,7 @@ export default function ImportHistoryModal({isOpen, onClose, onImport}: Props) {
       <Modal.Header>
         <Modal.Heading className="flex items-center gap-x-2">
           <History2Icon className="size-5 text-accent-foreground" />
-          Import from Browser History & Favorites
+          {t('settings.quickWeb.importHistoryTitle', 'Import from Browser History & Favorites')}
         </Modal.Heading>
       </Modal.Header>
 
@@ -122,11 +124,13 @@ export default function ImportHistoryModal({isOpen, onClose, onImport}: Props) {
           value={search}
           variant="secondary"
           onChange={setSearch}
-          aria-label="Search history and favorites"
+          aria-label={t('settings.quickWeb.searchHistory', 'Search history and favorites by URL...')}
           fullWidth>
           <SearchField.Group>
             <SearchField.SearchIcon />
-            <SearchField.Input placeholder="Search history and favorites by URL..." />
+            <SearchField.Input
+              placeholder={t('settings.quickWeb.searchHistory', 'Search history and favorites by URL...')}
+            />
             <SearchField.ClearButton />
           </SearchField.Group>
         </SearchField>
@@ -134,17 +138,22 @@ export default function ImportHistoryModal({isOpen, onClose, onImport}: Props) {
         <div className="flex items-center justify-between px-1">
           <div className="flex items-center gap-x-2">
             <span className="text-xs text-muted">
-              {selectedUrls.size} of {filteredEntries.length} selected
+              {t('settings.quickWeb.selectedCount', '{count} of {total} selected', {
+                count: selectedUrls.size,
+                total: filteredEntries.length,
+              })}
             </span>
             {selectedUrls.size > 0 && (
               <Chip size="sm" variant="soft" color="accent" className="h-4.5 text-[10px] px-1.5 font-medium">
-                {selectedUrls.size} ready to import
+                {t('settings.quickWeb.readyToImport', '{count} ready to import', {count: selectedUrls.size})}
               </Chip>
             )}
           </div>
           {filteredEntries.length > 0 && (
             <Button size="sm" variant="ghost" onPress={selectAll} className="h-6 text-xs px-2">
-              {selectedUrls.size === filteredEntries.length ? 'Deselect All' : 'Select All'}
+              {selectedUrls.size === filteredEntries.length
+                ? t('settings.quickWeb.deselectAll', 'Deselect All')
+                : t('settings.quickWeb.selectAll', 'Select All')}
             </Button>
           )}
         </div>
@@ -162,7 +171,7 @@ export default function ImportHistoryModal({isOpen, onClose, onImport}: Props) {
             {filteredEntries.length === 0 ? (
               <div className="p-8 text-center text-xs text-muted flex flex-col items-center gap-y-2">
                 <History2Icon className="size-8 text-muted/50" />
-                <span>No browser history or favorites found.</span>
+                <span>{t('settings.quickWeb.noHistoryFound', 'No browser history or favorites found.')}</span>
               </div>
             ) : (
               filteredEntries.map(entry => {
@@ -208,11 +217,11 @@ export default function ImportHistoryModal({isOpen, onClose, onImport}: Props) {
 
       <Modal.Footer className="flex justify-end gap-x-2 pt-3">
         <Button size="sm" variant="ghost" onPress={onClose}>
-          Cancel
+          {t('common.cancel', 'Cancel')}
         </Button>
         <Button size="sm" variant="primary" onPress={handleImport} isDisabled={selectedUrls.size === 0}>
           <ImportIcon className="size-4" />
-          Import Selected ({selectedUrls.size})
+          {t('settings.quickWeb.importSelected', 'Import Selected ({count})', {count: selectedUrls.size})}
         </Button>
       </Modal.Footer>
     </TabModal>

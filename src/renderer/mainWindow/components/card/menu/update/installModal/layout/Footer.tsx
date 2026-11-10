@@ -2,6 +2,7 @@ import {Button, ButtonGroup, ModalFooter} from '@heroui/react';
 import applicationIpc from '@lynx_shared/ipc/application';
 import filesIpc from '@lynx_shared/ipc/files';
 import ptyIpc from '@lynx_shared/ipc/pty';
+import {useTranslation} from '@lynx_shared/localization';
 import {DownloadIcon, FolderOpenIcon, RestartIcon} from '@solar-icons/react/bold-duotone';
 import {ArrowRightIcon, CheckReadIcon} from '@solar-icons/react/line-duotone';
 import {X} from 'lucide-react';
@@ -24,6 +25,7 @@ export interface InstallFooterProps {
  * Dynamic footer component handling user actions, navigation transitions, and step-specific action controls.
  */
 function InstallFooter({handleClose, stepper, xtermRef}: InstallFooterProps) {
+  const {t} = useTranslation();
   const cardId = useCardStore(st => st.id);
 
   const body = useInstallStore(s => s.body);
@@ -80,7 +82,11 @@ function InstallFooter({handleClose, stepper, xtermRef}: InstallFooterProps) {
           onPress={handleClose}
           variant={!isDone ? 'danger-soft' : isSuccess ? 'primary' : 'secondary'}>
           {isDone && isSuccess ? <CheckReadIcon className="size-5" /> : <X className="size-3.5" />}
-          {!isDone ? 'Cancel' : isSuccess ? 'Finish' : 'Close'}
+          {!isDone
+            ? t('common.cancel', 'Cancel')
+            : isSuccess
+              ? t('common.finish', 'Finish')
+              : t('common.close', 'Close')}
         </Button>
 
         {body === 'terminal' && (
@@ -97,11 +103,11 @@ function InstallFooter({handleClose, stepper, xtermRef}: InstallFooterProps) {
             {!disableSelectDir && (
               <Button className="flex-1" variant="secondary" onPress={handleLocate}>
                 <FolderOpenIcon />
-                Locate
+                {t('card.installModal.locate', 'Locate')}
               </Button>
             )}
             <Button className="flex-1" onPress={() => resolveStarter({chosen: 'install'})}>
-              Start Installation
+              {t('card.installModal.startInstall', 'Start Installation')}
               <ArrowRightIcon className="size-4" />
             </Button>
           </>
@@ -110,20 +116,20 @@ function InstallFooter({handleClose, stepper, xtermRef}: InstallFooterProps) {
         {body === 'clone' && !startClone && (
           <Button className="flex-1" isDisabled={!canContinue} onPress={() => updateState({startClone: true})}>
             <DownloadIcon className="size-4" />
-            Download
+            {t('common.download', 'Download')}
           </Button>
         )}
 
         {body === 'user-input' && (
           <Button className="flex-1" isDisabled={!canContinue} onPress={resolveUserInput}>
-            Next
+            {t('common.next', 'Next')}
             <ArrowRightIcon className="size-4" />
           </Button>
         )}
 
         {body === 'extension-custom' && (
           <Button className="flex-1" onPress={handleNextStep}>
-            Next
+            {t('common.next', 'Next')}
             <ArrowRightIcon className="size-4" />
           </Button>
         )}
@@ -131,7 +137,7 @@ function InstallFooter({handleClose, stepper, xtermRef}: InstallFooterProps) {
         {progressInfo?.stage === 'failed' && urlToDownload && (
           <Button className="flex-1" variant="secondary" onPress={handleRetryDownload}>
             <RestartIcon className="size-4" />
-            Try Again
+            {t('common.tryAgain', 'Try Again')}
           </Button>
         )}
       </>

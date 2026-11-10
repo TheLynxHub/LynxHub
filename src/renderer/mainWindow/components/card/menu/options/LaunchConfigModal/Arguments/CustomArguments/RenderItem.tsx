@@ -16,6 +16,7 @@ import {
 import {CustomArg} from '@lynx_common/types';
 import {ArgumentType} from '@lynx_common/types/plugins/modules';
 import filesIpc from '@lynx_shared/ipc/files';
+import {useTranslation} from '@lynx_shared/localization';
 import {
   CloseCircleIcon,
   HomeAddIcon,
@@ -113,6 +114,7 @@ const itemTypes: {id: string; label: string; description: string}[] = [
 ];
 
 export default function RenderCustomItem({item, isAdded, setCustomList, addItem, removeItem}: RenderProps) {
+  const {t} = useTranslation();
   const shouldReduceMotion = useReducedMotion();
 
   const isTargetItem = (listItem: CustomArg) => (item.id ? listItem.id === item.id : listItem.name === item.name);
@@ -199,7 +201,11 @@ export default function RenderCustomItem({item, isAdded, setCustomList, addItem,
                 `${item.kind === 'envVar' ? 'text-accent' : 'text-LynxPurple/70'}`
               }>
               {item.kind === 'envVar' ? <HomeAddIcon /> : <SettingsMinimalisticIcon />}
-              <span>{item.kind === 'envVar' ? 'Environment Variable' : 'Command Line'}</span>
+              <span>
+                {item.kind === 'envVar'
+                  ? t('card.modals.arguments.envVar', 'Environment Variable')
+                  : t('card.modals.arguments.commandLine', 'Command Line')}
+              </span>
             </div>
             <div className="flex items-center gap-x-1">
               <ActionButton item={item} isAdded={isAdded} addItem={addItem} shouldReduceMotion={shouldReduceMotion} />
@@ -211,7 +217,7 @@ export default function RenderCustomItem({item, isAdded, setCustomList, addItem,
 
           <div className="flex items-center gap-x-4">
             <div className="flex items-center gap-x-2">
-              <span className="shrink-0">Name:</span>
+              <span className="shrink-0">{t('common.name', 'Name')}:</span>
               <Input value={item.name} variant="secondary" onChange={e => onNameChange(e.target.value)} />
             </div>
 
@@ -219,14 +225,17 @@ export default function RenderCustomItem({item, isAdded, setCustomList, addItem,
 
             <div className="flex items-center gap-x-2 flex-1">
               <Select
+                placeholder={t(
+                  'card.modals.arguments.chooseArgProcessed',
+                  'Choose how this argument will be processed',
+                )}
                 value={item.type}
                 variant="secondary"
                 onChange={onTypeChange}
                 className="flex-row items-center"
-                aria-label="Select the argument type"
-                placeholder="Choose how this argument will be processed"
+                aria-label={t('card.modals.arguments.selectArgType', 'Select the argument type')}
                 fullWidth>
-                <Label>Type:</Label>
+                <Label>{t('common.type', 'Type')}:</Label>
                 <Select.Trigger>
                   <Select.Value>{itemTypes.find(it => it.id === item.type)?.label}</Select.Value>
                   <Select.Indicator />
@@ -250,24 +259,24 @@ export default function RenderCustomItem({item, isAdded, setCustomList, addItem,
           <div className="flex items-center gap-x-2">
             {item.type === 'Input' && (
               <>
-                <span className="shrink-0">Default Value:</span>
+                <span className="shrink-0">{t('card.modals.arguments.defaultValue', 'Default Value')}:</span>
                 <Input
                   spellCheck="false"
                   variant="secondary"
-                  placeholder="Enter default value..."
                   onChange={e => onDefaultValueChange(e.target.value)}
                   value={typeof item.defaultValue !== 'string' ? '' : item.defaultValue}
+                  placeholder={t('card.modals.arguments.enterDefaultValue', 'Enter default value...')}
                   fullWidth
                 />
               </>
             )}
             {item.type === 'Number' && (
               <>
-                <span className="shrink-0">Default Value:</span>
+                <span className="shrink-0">{t('card.modals.arguments.defaultValue', 'Default Value')}:</span>
                 <NumberField
                   variant="secondary"
-                  aria-label="Number value"
                   onChange={onDefaultValueChange}
+                  aria-label={t('card.modals.arguments.numberValue', 'Number value')}
                   value={typeof item.defaultValue === 'string' ? 0 : item.defaultValue}
                   fullWidth>
                   <NumberField.Group>
@@ -280,14 +289,14 @@ export default function RenderCustomItem({item, isAdded, setCustomList, addItem,
             )}
             {item.type === 'Directory' && (
               <>
-                <span className="shrink-0">Folder:</span>
+                <span className="shrink-0">{t('card.modals.arguments.folder', 'Folder')}:</span>
                 <Button
                   size="sm"
                   variant="secondary"
                   onPress={selectFolder}
                   className={`justify-between ${item.defaultValue && 'text-foreground'}`}
                   fullWidth>
-                  {item.defaultValue || 'Press to set default folder...'}
+                  {item.defaultValue || t('card.modals.arguments.pressSetFolder', 'Press to set default folder...')}
                   {item.defaultValue && (
                     <Button size="sm" variant="ghost" className="size-6" onPress={clearDefaultValue} isIconOnly>
                       <CloseCircleIcon className="size-4" />
@@ -298,14 +307,14 @@ export default function RenderCustomItem({item, isAdded, setCustomList, addItem,
             )}
             {item.type === 'File' && (
               <>
-                <span className="shrink-0">File:</span>
+                <span className="shrink-0">{t('card.modals.arguments.file', 'File')}:</span>
                 <Button
                   size="sm"
                   variant="secondary"
                   onPress={selectFile}
                   className={`justify-between ${item.defaultValue && 'text-foreground'}`}
                   fullWidth>
-                  {item.defaultValue || 'Press to set default file...'}
+                  {item.defaultValue || t('card.modals.arguments.pressSetFile', 'Press to set default file...')}
                   {item.defaultValue && (
                     <Button size="sm" variant="ghost" className="size-6" onPress={clearDefaultValue} isIconOnly>
                       <CloseCircleIcon className="size-4" />
@@ -316,12 +325,12 @@ export default function RenderCustomItem({item, isAdded, setCustomList, addItem,
             )}
             {item.type === 'CheckBox' && (
               <div className="flex items-center gap-x-2">
-                <span className="shrink-0">Default Value:</span>
+                <span className="shrink-0">{t('card.modals.arguments.defaultValue', 'Default Value')}:</span>
                 <Switch
                   size="sm"
                   onChange={onDefaultValueChange}
-                  aria-label="Toggle boolean default value"
-                  isSelected={typeof item.defaultValue === 'boolean' ? item.defaultValue : true}>
+                  isSelected={typeof item.defaultValue === 'boolean' ? item.defaultValue : true}
+                  aria-label={t('card.modals.arguments.toggleBooleanDefault', 'Toggle boolean default value')}>
                   <Switch.Content>
                     <Switch.Control>
                       <Switch.Thumb />
@@ -330,20 +339,23 @@ export default function RenderCustomItem({item, isAdded, setCustomList, addItem,
                 </Switch>
                 <span className="text-xs text-muted">
                   {(typeof item.defaultValue === 'boolean' ? item.defaultValue : true)
-                    ? 'True (Enabled)'
-                    : 'False (Disabled)'}
+                    ? t('card.modals.arguments.trueEnabled', 'True (Enabled)')
+                    : t('card.modals.arguments.falseDisabled', 'False (Disabled)')}
                 </span>
               </div>
             )}
             {item.type === 'DropDown' && (
               <div className="flex flex-col w-full gap-y-2">
                 <div className="flex items-center gap-x-2 w-full">
-                  <span className="shrink-0">Default Values:</span>
+                  <span className="shrink-0">{t('card.modals.arguments.defaultValues', 'Default Values')}:</span>
                   <Input
+                    placeholder={t(
+                      'card.modals.arguments.enterCommaSeparated',
+                      'Enter values comma separated (value1, value2)',
+                    )}
                     spellCheck="false"
                     variant="secondary"
                     onChange={e => onDefaultValueChange(e.target.value)}
-                    placeholder="Enter values comma separated (value1, value2)"
                     value={typeof item.defaultValue !== 'string' ? '' : item.defaultValue}
                     fullWidth
                   />
@@ -414,7 +426,11 @@ export default function RenderCustomItem({item, isAdded, setCustomList, addItem,
                 `${item.kind === 'comment' ? 'text-warning-soft-foreground' : 'text-success-soft-foreground'}`
               }>
               {item.kind === 'comment' ? <Pen2Icon /> : <NotesIcon />}
-              <span>{item.kind === 'comment' ? 'Comment' : 'Custom'}</span>
+              <span>
+                {item.kind === 'comment'
+                  ? t('card.modals.arguments.comment', 'Comment')
+                  : t('card.modals.arguments.custom', 'Custom')}
+              </span>
             </div>
             <div className="flex items-center gap-x-1">
               <ActionButton item={item} isAdded={isAdded} addItem={addItem} shouldReduceMotion={shouldReduceMotion} />
@@ -426,18 +442,23 @@ export default function RenderCustomItem({item, isAdded, setCustomList, addItem,
 
           <div className="flex items-center gap-x-4 size-full">
             <div className="flex items-center gap-x-2">
-              <span className="shrink-0">Name:</span>
+              <span className="shrink-0">{t('common.name', 'Name')}:</span>
               <Input value={item.name} variant="secondary" onChange={e => onNameChange(e.target.value)} />
             </div>
             <div className="flex items-center gap-x-2 flex-1">
-              <span className="shrink-0">{item.kind === 'comment' ? 'Comment Text' : 'Custom Data'}:</span>
+              <span className="shrink-0">
+                {item.kind === 'comment'
+                  ? t('card.modals.arguments.commentText', 'Comment Text')
+                  : t('card.modals.arguments.customData', 'Custom Data')}
+                :
+              </span>
               {item.kind === 'comment' ? (
                 <Input
                   spellCheck="false"
                   variant="secondary"
                   value={item.defaultValue}
-                  placeholder="Enter default value..."
                   onChange={e => onDefaultValueChange(e.target.value)}
+                  placeholder={t('card.modals.arguments.enterDefaultValue', 'Enter default value...')}
                   fullWidth
                 />
               ) : (
@@ -446,8 +467,8 @@ export default function RenderCustomItem({item, isAdded, setCustomList, addItem,
                   spellCheck="false"
                   variant="secondary"
                   value={item.defaultValue}
-                  placeholder="Enter default value..."
                   onChange={e => onDefaultValueChange(e.target.value)}
+                  placeholder={t('card.modals.arguments.enterDefaultValue', 'Enter default value...')}
                   fullWidth
                 />
               )}

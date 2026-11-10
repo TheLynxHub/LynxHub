@@ -3,6 +3,7 @@ import {topToast} from '@lynx/layouts/ToastProviders';
 import {ChosenArgumentsData} from '@lynx_common/types';
 import {ChosenArgument} from '@lynx_common/types/plugins/modules';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {
   ClipboardIcon,
   ClipboardListIcon,
@@ -31,6 +32,7 @@ type Props = {
  * Modal to import and auto-parse arguments from raw text.
  */
 function ImportArgumentsModal({importArgumentsModal, setChosenArguments, id}: Props) {
+  const {t} = useTranslation();
   const [rawText, setRawText] = useState<string>('');
   const [excludedNames, setExcludedNames] = useState<Set<string>>(new Set());
 
@@ -175,7 +177,13 @@ function ImportArgumentsModal({importArgumentsModal, setChosenArguments, id}: Pr
       return {...prevState, data: newData};
     });
 
-    topToast.success(`Successfully imported ${activeItems.length} argument${activeItems.length > 1 ? 's' : ''}.`);
+    topToast.success(
+      t(
+        'card.modals.arguments.importSuccess',
+        {count: activeItems.length},
+        `Successfully imported ${activeItems.length} argument(s).`,
+      ),
+    );
     onClose();
   }, [activeItems, id, setChosenArguments, onClose]);
 
@@ -194,26 +202,31 @@ function ImportArgumentsModal({importArgumentsModal, setChosenArguments, id}: Pr
       <Modal.Header className="flex flex-col gap-y-1">
         <div className="flex w-full flex-row items-center gap-x-2">
           <ImportIcon className="size-5 text-accent" />
-          <span className="font-bold text-base">Import Arguments</span>
+          <span className="font-bold text-base">{t('card.modals.arguments.importArgsTitle', 'Import Arguments')}</span>
         </div>
         <p className="text-xs text-muted">
-          Paste command-line arguments, environment variables, or script configurations to parse and import them.
+          {t(
+            'card.modals.arguments.importArgsSubtitle',
+            'Paste command-line arguments, environment variables, or script configurations to parse and import them.',
+          )}
         </p>
       </Modal.Header>
 
       <Modal.Body className="space-y-4 flex flex-col gap-y-2">
         <div className="flex flex-col gap-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-foreground/80">Raw Configuration Text</span>
+            <span className="text-xs font-semibold text-foreground/80">
+              {t('card.modals.arguments.rawConfigText', 'Raw Configuration Text')}
+            </span>
             <div className="flex items-center gap-x-1">
               <Button size="sm" variant="ghost" onPress={handlePasteClipboard}>
                 <ClipboardIcon />
-                Paste
+                {t('common.paste', 'Paste')}
               </Button>
               {!isEmpty(rawText) && (
                 <Button size="sm" variant="ghost" onPress={handleClear} className="text-danger">
                   <TrashBin2Icon />
-                  Clear
+                  {t('common.clear', 'Clear')}
                 </Button>
               )}
             </div>
@@ -243,16 +256,22 @@ function ImportArgumentsModal({importArgumentsModal, setChosenArguments, id}: Pr
         {/* Parsed summary & items preview */}
         <div className="flex flex-col gap-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-foreground/80">Parsed Arguments ({activeItems.length})</span>
+            <span className="text-xs font-semibold text-foreground/80">
+              {t(
+                'card.modals.arguments.parsedArgs',
+                {count: activeItems.length},
+                `Parsed Arguments (${activeItems.length})`,
+              )}
+            </span>
             <div className="flex items-center gap-1">
               {moduleArgsCount > 0 && (
                 <Chip size="sm" variant="soft" color="success">
-                  {moduleArgsCount} Module
+                  {moduleArgsCount} {t('card.modals.arguments.module', 'Module')}
                 </Chip>
               )}
               {customArgsCount > 0 && (
                 <Chip size="sm" variant="soft" color="warning">
-                  {customArgsCount} Custom
+                  {customArgsCount} {t('card.modals.arguments.custom', 'Custom')}
                 </Chip>
               )}
             </div>
@@ -262,8 +281,14 @@ function ImportArgumentsModal({importArgumentsModal, setChosenArguments, id}: Pr
             <EmptyStateCard
               description={
                 isEmpty(rawText)
-                  ? 'Paste configuration text above to see parsed arguments.'
-                  : 'No arguments could be recognized from the provided text.'
+                  ? t(
+                      'card.modals.arguments.emptyPasteConfig',
+                      'Paste configuration text above to see parsed arguments.',
+                    )
+                  : t(
+                      'card.modals.arguments.emptyNoRecognized',
+                      'No arguments could be recognized from the provided text.',
+                    )
               }
               variant="secondary"
               icon={<ClipboardListIcon className="size-8 text-muted/50" />}
@@ -317,11 +342,11 @@ function ImportArgumentsModal({importArgumentsModal, setChosenArguments, id}: Pr
 
       <Modal.Footer>
         <Button variant="ghost" onPress={onClose}>
-          Cancel
+          {t('common.cancel', 'Cancel')}
         </Button>
         <Button onPress={onImport} isDisabled={activeItems.length === 0}>
           <Plus className="size-4" />
-          Import {activeItems.length > 0 ? `(${activeItems.length})` : ''}
+          {t('common.import', 'Import')} {activeItems.length > 0 ? `(${activeItems.length})` : ''}
         </Button>
       </Modal.Footer>
     </TabModal>

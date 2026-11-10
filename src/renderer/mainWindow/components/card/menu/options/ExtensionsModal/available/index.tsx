@@ -1,5 +1,6 @@
 import {Description, Pagination, SearchField, Spinner} from '@heroui/react';
 import {validateGitRepoUrl} from '@lynx_common/utils';
+import {useTranslation} from '@lynx_shared/localization';
 import {InboxIcon} from '@solar-icons/react/bold-duotone';
 import Fuse from 'fuse.js';
 import {useEffect, useMemo, useState} from 'react';
@@ -18,6 +19,7 @@ type Props = {
 };
 
 const useAvailableExtensions = ({visible, updateTable, installedExtensions, id, dir}: Props) => {
+  const {t} = useTranslation();
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
   const [data, setData] = useState<ExtensionsInfo[]>([]);
@@ -79,7 +81,9 @@ const useAvailableExtensions = ({visible, updateTable, installedExtensions, id, 
           <SearchField className="w-full" variant="secondary" value={searchValue} onChange={setSearchValue} autoFocus>
             <SearchField.Group>
               <SearchField.SearchIcon />
-              <SearchField.Input placeholder="Search by title, description or url..." />
+              <SearchField.Input
+                placeholder={t('card.extensions.searchPlaceholder', 'Search by title, description or url...')}
+              />
               <SearchField.ClearButton />
             </SearchField.Group>
           </SearchField>
@@ -88,13 +92,15 @@ const useAvailableExtensions = ({visible, updateTable, installedExtensions, id, 
         {isLoading ? (
           <div className="flex flex-col size-full items-center justify-center text-center gap-y-2">
             <Spinner size="lg" />
-            <Description className="text-sm">Loading extensions list...</Description>
+            <Description className="text-sm">
+              {t('card.extensions.loadingList', 'Loading extensions list...')}
+            </Description>
           </div>
         ) : searchedData.length === 0 ? (
           <EmptyStateCard
             icon={<InboxIcon size={40} />}
             className="bg-surface-secondary"
-            description="There are no extensions available at the moment!"
+            description={t('card.extensions.noAvailable', 'There are no extensions available at the moment!')}
           />
         ) : (
           <div className="flex flex-1 flex-col gap-2">
@@ -112,7 +118,7 @@ const useAvailableExtensions = ({visible, updateTable, installedExtensions, id, 
             <Pagination.Item>
               <Pagination.Previous isDisabled={page === 1} onPress={() => setPage(p => p - 1)}>
                 <Pagination.PreviousIcon />
-                <span>Previous</span>
+                <span>{t('common.previous', 'Previous')}</span>
               </Pagination.Previous>
             </Pagination.Item>
             {Array.from({length: totalPages}, (_, i) => i + 1).map(p => (
@@ -124,7 +130,7 @@ const useAvailableExtensions = ({visible, updateTable, installedExtensions, id, 
             ))}
             <Pagination.Item>
               <Pagination.Next isDisabled={page === totalPages} onPress={() => setPage(p => p + 1)}>
-                <span>Next</span>
+                <span>{t('common.next', 'Next')}</span>
                 <Pagination.NextIcon />
               </Pagination.Next>
             </Pagination.Item>

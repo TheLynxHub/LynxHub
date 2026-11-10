@@ -1,5 +1,6 @@
 import LynxSwitch from '@lynx/components/LynxSwitch';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback, useEffect, useMemo, useState} from 'react';
 
 import SettingsFilterItem from '../../SettingsFilterItem';
@@ -10,6 +11,7 @@ import SettingsFilterItem from '../../SettingsFilterItem';
  * When disabled, displays the browser view directly and immediately.
  */
 export default function LoadingSkeletonSetting() {
+  const {t} = useTranslation();
   const [loadingSkeleton, setLoadingSkeleton] = useState(true);
 
   useEffect(() => {
@@ -23,9 +25,11 @@ export default function LoadingSkeletonSetting() {
     storageIpc.update('browser', {loadingSkeleton: enabled});
   }, []);
 
-  const title = 'Page Loading Skeleton';
-  const description =
-    'Show a skeleton placeholder while web pages load before first paint, preventing a white screen flash.';
+  const title = t('settings.browser.loadingSkeleton.title', 'Page Loading Skeleton');
+  const description = t(
+    'settings.browser.loadingSkeleton.desc',
+    'Show a skeleton placeholder while web pages load before first paint, preventing a white screen flash.',
+  );
 
   const searchTexts = useMemo(
     () => [

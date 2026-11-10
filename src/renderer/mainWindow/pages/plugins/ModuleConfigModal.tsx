@@ -5,6 +5,7 @@ import {CardModules, RendererModuleImportType} from '@lynx_common/types/plugins/
 import {isDev} from '@lynx_common/utils';
 import pluginsIpc from '@lynx_shared/ipc/plugins';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {DisketteIcon, SettingsMinimalisticIcon} from '@solar-icons/react/bold-duotone';
 import {compact} from 'lodash-es';
 import {useCallback, useEffect, useMemo, useState} from 'react';
@@ -137,6 +138,7 @@ function useModuleCardsLoader(isOpen: boolean) {
  * Modal component allowing users to manage loaded state of AI tool modules.
  */
 export default function ModuleConfigModal({isOpen, onClose}: ModuleConfigModalProps) {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const [saving, setSaving] = useState(false);
   const {loading, allAvailableCards, disabledCards, setDisabledCards} = useModuleCardsLoader(isOpen);
@@ -190,11 +192,11 @@ export default function ModuleConfigModal({isOpen, onClose}: ModuleConfigModalPr
     setSaving(true);
     try {
       await storageIpc.update('plugin', {disabledCards});
-      topToast.success('Module configuration saved');
+      topToast.success(t('plugins.configSaved', 'Module configuration saved'));
       onClose();
       showRestartModal(dispatch, 'To apply the changes, please restart the app.');
     } catch (e) {
-      topToast.danger('Failed to save configuration');
+      topToast.danger(t('plugins.configSaveError', 'Failed to save configuration'));
     } finally {
       setSaving(false);
     }
@@ -211,10 +213,10 @@ export default function ModuleConfigModal({isOpen, onClose}: ModuleConfigModalPr
         <Modal.Heading className="flex flex-col gap-1">
           <div className="flex items-center gap-2">
             <SettingsMinimalisticIcon className="size-5" />
-            <span>Module Configuration</span>
+            <span>{t('plugins.moduleConfig', 'Module Configuration')}</span>
           </div>
           <span className="text-sm font-normal text-muted">
-            Enable or disable individual AI tools. Disabled tools won't be loaded.
+            {t('plugins.moduleConfigDesc', "Enable or disable individual AI tools. Disabled tools won't be loaded.")}
           </span>
         </Modal.Heading>
       </Modal.Header>
@@ -225,14 +227,18 @@ export default function ModuleConfigModal({isOpen, onClose}: ModuleConfigModalPr
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between">
               <span className="text-sm text-muted">
-                {enabledCount} of {allAvailableCards.length} tools enabled
+                {t(
+                  'plugins.toolsEnabledCount',
+                  {enabled: enabledCount, total: allAvailableCards.length},
+                  `${enabledCount} of ${allAvailableCards.length} tools enabled`,
+                )}
               </span>
               <div className="flex gap-2">
                 <Button size="sm" variant="secondary" onPress={enableAll}>
-                  Enable All
+                  {t('plugins.enableAll', 'Enable All')}
                 </Button>
                 <Button size="sm" onPress={disableAll} variant="danger-soft">
-                  Disable All
+                  {t('plugins.disableAll', 'Disable All')}
                 </Button>
               </div>
             </div>
@@ -259,7 +265,7 @@ export default function ModuleConfigModal({isOpen, onClose}: ModuleConfigModalPr
       <Modal.Footer>
         <Button isPending={saving} onPress={handleSave}>
           {saving ? <Spinner size="sm" color="current" /> : <DisketteIcon />}
-          Save & Restart
+          {t('plugins.saveAndRestart', 'Save & Restart')}
         </Button>
       </Modal.Footer>
     </TabModal>

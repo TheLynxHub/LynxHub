@@ -41,7 +41,45 @@
     "reload": "Reload",
     "directory": "Directory",
     "openFolder": "Open Folder",
-    "changeFolder": "Change Folder"
+    "changeFolder": "Change Folder",
+    "name": "Name",
+    "agree": "Agree",
+    "decline": "Decline",
+    "restartRequired": "Restart Required",
+    "restartLater": "Restart Later",
+    "restartNow": "Restart Now",
+    "exitNow": "Exit Now",
+    "clear": "Clear",
+    "relaunch": "Relaunch",
+    "import": "Import",
+    "noData": "No data available to display!",
+    "copyToClipboard": "Copy to clipboard",
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "restore": "Restore",
+    "tabProgress": "Tab progress",
+    "chooseDirectory": "Choose directory",
+    "specifyDestDir": "Please specify a destination directory.",
+    "dirNotEmpty": "Selected directory is not empty. Please choose an empty directory.",
+    "appFolderWarning": "Selecting the app folder can be dangerous and may lead to data loss.",
+    "pleaseWait": "Please wait...",
+    "checkInternetConnection": "Please check your internet connection and try again.",
+    "copiedToClipboardWithName": "Copied to clipboard: {text}",
+    "docs": "Docs",
+    "website": "Website",
+    "value": "Value",
+    "type": "Type",
+    "finish": "Finish",
+    "previous": "Previous",
+    "next": "Next",
+    "download": "Download",
+    "tryAgain": "Try Again",
+    "report": "Report",
+    "continue": "Continue",
+    "paste": "Paste",
+    "noResults": "No results found",
+    "showLess": "Show Less",
+    "showAll": "Show All {count}"
   },
   "nav": {
     "home": "Home",
@@ -59,7 +97,8 @@
     "docs": "Documentation",
     "discord": "Discord",
     "patreon": "Patreon",
-    "twitter": "X (Twitter)"
+    "twitter": "X (Twitter)",
+    "about": "About"
   },
   "titleBar": {
     "closeTab": "Close tab",
@@ -90,7 +129,9 @@
     "searchPress": "Press",
     "searchEnter": "Enter",
     "searchOpenLink": "to open link in browser",
-    "searchGoogle": "to search Google in browser"
+    "searchGoogle": "to search Google in browser",
+    "recentSubtitle": "Your Most Recent AI Interactions",
+    "allSubtitle": "Explore the Complete List of AI Interfaces"
   },
   "card": {
     "by": "By {developer}",
@@ -116,7 +157,11 @@
       "duplicate": "Duplicate Card",
       "uninstall": "Uninstall Card",
       "unassign": "Unassign Card",
-      "session": "Open Session"
+      "session": "Open Session",
+      "more": "More",
+      "openMenu": "Open Card Menu",
+      "title": "Card Menu",
+      "removeDuplicate": "Remove Duplicate"
     },
     "modals": {
       "launchConfigTitle": "{title} Launch Configuration",
@@ -124,7 +169,24 @@
       "customRunTab": "Custom Run",
       "preCommandsTab": "Pre-commands",
       "preOpenTab": "Pre-open",
-      "presets": "Presets",
+      "presets": {
+        "title": "Presets",
+        "emptyError": "Please enter preset name!",
+        "existsError": "The chosen name already exists!",
+        "placeholder": "Preset",
+        "selectAria": "Select Preset",
+        "label": "Preset:",
+        "delete": "Delete",
+        "deleteTitle": "Delete Preset",
+        "deleteConfirm": "Are you sure you want to delete preset {{name}}? This action cannot be undone.",
+        "rename": "Rename",
+        "renameTitle": "Rename Preset",
+        "inputPlaceholder": "Preset name...",
+        "new": "New",
+        "newTitle": "New Preset",
+        "create": "Create",
+        "duplicate": "Duplicate"
+      },
       "savePreset": "Save Preset",
       "newPreset": "New Preset",
       "deletePreset": "Delete Preset",
@@ -149,7 +211,254 @@
       "cardInfoTitle": "About {title}",
       "author": "Author",
       "repository": "Repository",
-      "license": "License"
+      "license": "License",
+      "options": "Options",
+      "savePresetSuccess": "Preset and arguments saved successfully.",
+      "savePresetError": "An error occurred while saving the preset and arguments.",
+      "launchBehavior": {
+        "title": "Launch Behavior",
+        "description": "Configure custom startup commands and manage terminal, browser, and URL detection behaviors",
+        "terminalLabel": "Terminal",
+        "runScript": "Run Script",
+        "runScriptDesc": "Execute the designated script (e.g., webui.bat).",
+        "emptyTerminal": "Open Empty Terminal",
+        "emptyTerminalDesc": "Open an empty terminal without executing any commands.",
+        "browserLabel": "Browser",
+        "appBrowser": "In-App Browser",
+        "appBrowserDesc": "Open the web UI using the built-in LynxHub browser.",
+        "defaultBrowser": "Default Browser",
+        "defaultBrowserDesc": "Open the web UI using your default external browser.",
+        "noBrowser": "Do Not Open Browser",
+        "noBrowserDesc": "Do not open any browser after running the script.",
+        "terminalDescription": "Configure how the terminal behaves when launching the AI.",
+        "browserDescription": "Define what happens when the application detects an address to launch."
+      },
+      "urlCatch": {
+        "methodLabel": "URL Detection Method",
+        "methodDesc": "Choose how the application will detect the user interface (UI) URL from the terminal output.",
+        "moduleDefault": "Module Default Detection",
+        "moduleDefaultDesc": "Uses the default, built-in method provided by the module.",
+        "scanLine": "Scan for Specific Line",
+        "scanLineDesc": "Scans the terminal output for a specific line of text to locate and extract the URL.",
+        "customUrl": "Use Custom URL",
+        "customUrlDesc": "Define a fixed URL to be opened instead of relying on terminal output.",
+        "doNotOpen": "Do Not Open UI",
+        "doNotOpenDesc": "No browser will be opened, as no UI URL is needed.",
+        "moduleDelayLabel": "Module URL Open Delay: (Seconds)",
+        "moduleDelayDesc": "Set a delay before opening the URL detected by the module. This only affects Module Default Detection.",
+        "lineMustContain": "Line Must Contain:",
+        "linePlaceholder": "Enter text...",
+        "lineDesc": "Enter the unique text snippet the application should look for in the terminal output to identify the line containing the URL.",
+        "targetUrl": "Target URL:",
+        "targetUrlPlaceholder": "Enter url...",
+        "targetUrlDesc": "Specify the exact web address (URL) to be automatically opened in the browser.",
+        "openAfterDelay": "Open After Delay: (Seconds)",
+        "openAfterDelayDesc": "Set a delay before opening the custom URL. This can be useful for waiting until the application is fully ready."
+      },
+      "commands": {
+        "title": "AI Execution (Terminal Commands)",
+        "description": "Execute these commands when launching AI, overriding default settings",
+        "addTooltip": "Add New Command",
+        "command": "Command",
+        "cdFolder": "Cd Folder",
+        "empty": "No custom command available to execute!"
+      },
+      "preLaunch": {
+        "commandsTitle": "Terminal Commands",
+        "commandsDesc": "Execute these terminal commands before launching the AI.",
+        "openTitle": "Open",
+        "openDesc": "Launch AI after opening selected files or folders",
+        "addPathTooltip": "Add New Path",
+        "folder": "Folder",
+        "file": "File",
+        "emptyPaths": "No paths configured to open before launch."
+      },
+      "git": {
+        "settingsTitle": "Repository Settings",
+        "gatheringIntel": "Gathering the repository intel, one moment!",
+        "branch": "Branch",
+        "selectBranch": "Select a branch",
+        "switchBranch": "Switch Branch",
+        "switchBranchSuccess": "Successfully switched to branch: {{branch}}",
+        "switchBranchFail": "Failed to switch branch: {{error}}",
+        "resetHard": "Reset Hard",
+        "resetHardConfirm": "Reset Hard Confirmation",
+        "resetHardDesc": "Any changes will be discarded.",
+        "confirmReset": "Confirm Reset",
+        "resetSuccess": "Successfully reset the repository to its last committed state.",
+        "resetFail": "Failed to reset the repository.",
+        "unshallow": "UnShallow",
+        "unshallowConfirm": "UnShallow Confirmation.",
+        "unshallowDesc": "May increase disk/data usage. Proceed if needed.",
+        "confirmUnshallow": "Confirm Unshallow",
+        "unshallowSuccess": "Successfully unshallowed the repository.",
+        "unshallowFail": "Failed to unshallow the repository.",
+        "stashDrop": "Stash & Drop",
+        "commitInfo": "Commit Info",
+        "seeCommitList": "See Commit List",
+        "commitHistory": "Commit History",
+        "fetchingCommits": "Fetching commits history...",
+        "noCommits": "No commits found in this repository.",
+        "copiedHash": "Commit hash copied to clipboard!",
+        "currentBranch": "Current Branch",
+        "lastCommitHash": "Last Commit Hash",
+        "lastCommitMessage": "Last Commit Message",
+        "lastCommitTime": "Last Commit Time",
+        "loadCommitsFail": "Failed to load commit list: {error}",
+        "copyFail": "Failed to copy. Please try again.",
+        "getRepoInfoError": "Something went wrong while getting the repository info."
+      },
+      "extensions": {
+        "installedTab": "Installed",
+        "availableTab": "Available",
+        "cloneTab": "Clone",
+        "autoUpdateOnLaunch": "Auto Update on Launch",
+        "noUpdatesAvailable": "No Updates Available",
+        "updating": "Updating...",
+        "updateAll": "Update All",
+        "colName": "Name",
+        "colSize": "Size",
+        "colStatus": "Update Status",
+        "colRemove": "Remove",
+        "colDisable": "Disable",
+        "checkingInstalled": "Checking for installed extensions",
+        "noExtensionsInstalled": "No extension installed to display.",
+        "moveToTrash": "Move to trash",
+        "deletePermanently": "Delete permanently",
+        "removeExtension": "Remove Extension",
+        "deletePrompt": "Delete {{name}}",
+        "available": "Available",
+        "updated": "Updated",
+        "enableExtension": "Enable Extension",
+        "disableExtension": "Disable Extension",
+        "clonePlaceholder": "Enter a GitHub repository URL...",
+        "invalidGitUrl": "Please enter a valid GitHub repository URL",
+        "alreadyInstalled": "This extension has already been installed.",
+        "cloneSuccess": "Extension installed successfully.",
+        "cloneError": "Error: Unable to clone the extension.",
+        "stage": "Stage",
+        "item": "Item",
+        "total": "Total"
+      },
+      "arguments": {
+        "togglePathType": "Toggle path type",
+        "removeArgument": "Remove argument",
+        "removed": "Removed",
+        "addArgument": "Add Argument",
+        "clearAll": "Clear All",
+        "importText": "Import Text",
+        "searchPlaceholder": "Search by name or description...",
+        "selected": "Selected",
+        "notSelected": "Not Selected",
+        "moduleProvided": "Module Provided",
+        "argumentsList": "Arguments List",
+        "toggleBoolean": "Toggle boolean value",
+        "trueEnabled": "True (Enabled)",
+        "falseDisabled": "False (Disabled)",
+        "deprecatedTooltip": "\"{name}\" was removed or is no longer defined by this module. Remove it to avoid passing outdated arguments.",
+        "chooseFolder": "Click to choose folder...",
+        "chooseFile": "Click to choose file...",
+        "selectItem": "Select an item",
+        "changeToLineMode": "Change to {mode}",
+        "oneLine": "One line",
+        "multiline": "Multiline",
+        "enterArgValue": "Enter argument value here...",
+        "numberInputAria": "Argument number input",
+        "relativePathAutocomplete": "Relative Path Autocomplete",
+        "searchForPath": "Search for path",
+        "envVar": "Environment Variable",
+        "commandLine": "Command Line",
+        "comment": "Comment",
+        "useButtonToAdd": "Use button to add new item.",
+        "noCustomArgs": "No custom argument available to display",
+        "cardSpecified": "{title} Specified",
+        "localArgsDesc": "Local arguments belong to this card",
+        "global": "Global",
+        "globalArgsDesc": "Global arguments to access in all cards",
+        "defaultValue": "Default Value",
+        "defaultValues": "Default Values",
+        "folder": "Folder",
+        "file": "File",
+        "selectArgType": "Select the argument type",
+        "chooseArgProcessed": "Choose how this argument will be processed",
+        "enterDefaultValue": "Enter default value...",
+        "numberValue": "Number value",
+        "pressSetFolder": "Press to set default folder...",
+        "pressSetFile": "Press to set default file...",
+        "toggleBooleanDefault": "Toggle boolean default value",
+        "enterCommaSeparated": "Enter values comma separated (value1, value2)",
+        "commentText": "Comment Text",
+        "customData": "Custom Data",
+        "importArgsTitle": "Import Arguments",
+        "importArgsSubtitle": "Paste command-line arguments, environment variables, or script configurations to parse and import them.",
+        "rawConfigText": "Raw Configuration Text",
+        "parsedArgs": "Parsed Arguments ({count})",
+        "module": "Module",
+        "custom": "Custom",
+        "importSuccess": "Successfully imported {count} argument(s).",
+        "arguments": "Arguments",
+        "importArgsFromText": "Import Arguments from Text",
+        "addNewArguments": "Add New Arguments",
+        "configDesc": "Configure environments and command lines",
+        "noArgsSelected": "No argument selected to display!",
+        "importFromText": "Import from Text",
+        "addArguments": "Add Arguments"
+      }
+    },
+    "terminateProcess": "Terminate Process",
+    "sendExitSignal": "Send exit signal to the process",
+    "dangerZone": {
+      "unassignTitle": "Confirm Unassign",
+      "unassignMessage": "This action will remove the AI interface from LynxHub and all files and data will remain on disk.",
+      "areYouSure": "Are you sure you want to proceed?",
+      "unassign": "Unassign",
+      "unassignAndClear": "Unassign & Clear Configs",
+      "unassignSuccess": "Unassigned successfully.",
+      "unassignError": "An error occurred while unassigning.",
+      "uninstallTitle": "Confirm Uninstallation",
+      "uninstallMessage": "This action will remove the AI interface and all its associated data from your device.",
+      "moveToTrash": "Move to Trash",
+      "deletePermanently": "Delete Permanently",
+      "uninstalling": "Uninstalling...",
+      "movingToTrash": "Moving to trash...",
+      "uninstallSuccess": "Uninstalled successfully.",
+      "trashSuccess": "Moved to trash successfully.",
+      "uninstallError": "An error occurred while uninstalling.",
+      "trashError": "An error occurred while moving to trash."
+    },
+    "extensions": {
+      "searchPlaceholder": "Search by title, description or url...",
+      "loadingList": "Loading extensions list...",
+      "noAvailable": "There are no extensions available at the moment!",
+      "installedSuccess": "Extension installed successfully.",
+      "installError": "Error while installing extension: {error}",
+      "installErrorGeneric": "Error while installing extension!"
+    },
+    "installModal": {
+      "installDirTitle": "Installation Directory",
+      "installDirWarning": "Saving data to an application's installation directory can result in data loss. Please move your data to a different folder.",
+      "locate": "Locate",
+      "startInstall": "Start Installation",
+      "cloneOptions": "Clone Options",
+      "fetchingRepoInfo": "Fetching repository information...",
+      "unableRetrieveBranches": "Unable to retrieve repository branches",
+      "defaultBranchUsed": "The default repository branch will be used for cloning.",
+      "selectTargetBranch": "Select target branch",
+      "singleBranch": "Limit clone to a single branch",
+      "shallowClone": "Perform a shallow clone",
+      "depth": "Depth",
+      "unableCloneRepo": "Unable to clone repository.",
+      "checkInternet": "Please ensure you have a stable internet connection and try again.",
+      "issuePersistsReasons": "If the issue persists, it could be due to one of the following reasons:",
+      "reasonPerms": "The directory is empty and you have the necessary permissions to access it.",
+      "reasonLarge": "The repository is too large, and your network is unable to handle the file transfer.",
+      "reasonFirewall": "Firewalls or proxy settings are blocking the connection.",
+      "restartTerminal": "Restart Terminal",
+      "confirmRestartTitle": "Confirm Terminal Restart",
+      "confirmRestartDesc": "Are you sure you want to restart the terminal and run commands again?",
+      "installCompleteQuestion": "Installation complete?",
+      "installCompleteDesc": "Please confirm that all commands finished successfully without any errors.",
+      "allGood": "All good"
     }
   },
   "settings": {
@@ -211,7 +520,19 @@
       "confirmForceReload": "Confirm on Force Reload",
       "confirmForceReloadDesc": "Show a confirmation window before reloading a page that has unsaved changes.",
       "confirmExitSignal": "Confirm Sending Exit Signal",
-      "confirmExitSignalDesc": "Show a confirmation window when sending exit signal to process."
+      "confirmExitSignalDesc": "Show a confirmation window when sending exit signal to process.",
+      "confirmationsDescSuffix": "to bypass any of these confirmations.",
+      "newTabBehaviorDesc": "Choose whether newly created tabs and links automatically become active or open in the background",
+      "dockOptions": "Dock Options",
+      "dockDesc": "Select how the app should appear in the dock and system tray.",
+      "dockBoth": "Dock & Tray",
+      "dockDock": "Dock Only",
+      "dockMinimized": "Dock when focused, Tray when minimized",
+      "taskbarMinimized": "Taskbar when focused, Tray when minimized",
+      "dockMinimizedDesc": "Show in the dock when focused, move to tray when minimized.",
+      "taskbarMinimizedDesc": "Show in the taskbar when focused, move to tray when minimized.",
+      "themeSystemDesc": "Automatically switch theme based on system settings.",
+      "customFontPlaceholder": "e.g. Vazirmatn, Nunito, Rubik..."
     },
     "startup": {
       "title": "Startup & Recovery",
@@ -244,21 +565,130 @@
         "onStartup": "On Startup",
         "onStartupDesc": "Choose what to display when opening LynxHub.",
         "crashRecovery": "Crash Recovery",
-        "crashRecoveryDesc": "Configure how LynxHub handles restoring tabs after an unexpected shutdown or crash."
-      }
+        "crashRecoveryDesc": "Configure how LynxHub handles restoring tabs after an unexpected shutdown or crash.",
+        "openHomePage": "Open Home Page",
+        "openHomePageDesc": "Start fresh on the Home page every time LynxHub opens.",
+        "resumeLastPage": "Resume Last Active Page",
+        "resumeLastPageDesc": "Reopen the single internal page that was open when closing.",
+        "restorePreviousSession": "Restore Previous Session (Remember All Tabs)",
+        "restorePreviousSessionDesc": "Automatically restore all open tabs, sessions, and workspaces on startup.",
+        "askToRestore": "Ask to Restore (Recommended)",
+        "askToRestoreDesc": "Display a restore banner when LynxHub starts after an unexpected exit.",
+        "alwaysRestore": "Always Restore Automatically",
+        "alwaysRestoreDesc": "Immediately reopen all previously active tabs after a crash without asking.",
+        "neverRestore": "Never Restore",
+        "neverRestoreDesc": "Discard crashed session data and always start fresh.",
+        "tabTypesTitle": "Tab Types to Remember & Restore",
+        "tabTypesDesc": "Customize which types of tabs and sessions LynxHub should remember and restore.",
+        "browserTabs": "Standalone Browser Tabs",
+        "aiTabs": "AI Cards & Workspaces",
+        "terminalTabs": "Standalone Terminal Tabs",
+        "internalPages": "Internal App Pages",
+        "onlyPinned": "Only Restore Pinned Tabs on Startup",
+        "onlyPinnedDesc": "Skip unpinned tabs during normal startup and only restore tabs you have pinned."
+      },
+      "resumeLastSession": "Resume Last Session",
+      "resumeLastSessionDesc": "Resume the last active page when reopening the app.\nIf disabled, the Home page will be shown."
     },
     "performance": {
       "title": "Performance & Hardware",
-      "hwAcceleration": "Hardware Acceleration",
+      "hwAcceleration": {
+        "title": "Use Hardware Acceleration",
+        "desc": "Enables hardware acceleration to potentially improve performance. If you experience lagging or freezing, try disabling this option.",
+        "line1": "Enables hardware acceleration to potentially improve performance.",
+        "line2": "If you experience lagging or freezing, try disabling this option."
+      },
       "hwAccelerationDesc": "Enable GPU-accelerated rendering for animations and WebGL graphics.",
-      "highDpi": "High DPI Support",
+      "highDpi": {
+        "title": "High DPI Support",
+        "desc": "Enables better scaling on high-resolution displays. Useful for 4K monitors."
+      },
       "highDpiDesc": "Optimize font and layout rendering on high-resolution displays.",
-      "gpuRasterization": "GPU Rasterization",
+      "gpuRasterization": {
+        "title": "GPU Rasterization",
+        "desc": "Uses GPU for page rendering. Improves scrolling and animation performance."
+      },
       "gpuRasterizationDesc": "Offload UI rasterization to the graphics card for smoother scrolling.",
       "disableFrameLimit": "Disable Frame Rate Limit",
       "disableFrameLimitDesc": "Unlock rendering frame rates for high-refresh-rate monitors.",
-      "skiaGraphite": "Enable Skia Graphite",
-      "skiaGraphiteDesc": "Next-generation Chromium rendering backend for modern GPUs."
+      "skiaGraphite": {
+        "title": "Enable Skia Graphite",
+        "desc": "Enable Skia Graphite. This will use the Dawn backend by default."
+      },
+      "skiaGraphiteDesc": "Next-generation Chromium rendering backend for modern GPUs.",
+      "restartNotice": "To apply performance changes, please restart the app.",
+      "autoplay": {
+        "title": "Media Autoplay Policy",
+        "desc": "Controls autoplay behavior for audio and video elements in web pages.",
+        "default": "Default",
+        "defaultDesc": "Use browser default autoplay behavior.",
+        "allow": "Allow Autoplay",
+        "allowDesc": "Allow autoplay without user interaction.",
+        "gesture": "Require Gesture",
+        "gestureDesc": "Require user gesture before playing audio or video.",
+        "activation": "Require Page Activation",
+        "activationDesc": "Require page interaction before playback.",
+        "requireGesture": "Require Gesture",
+        "requireGestureDesc": "Require user gesture (click/tap) before playing media.",
+        "requireActivation": "Require Page Activation",
+        "requireActivationDesc": "Require user to activate the document before autoplay."
+      },
+      "colorProfile": {
+        "title": "Force Color Profile",
+        "desc": "Forces a specific color output profile. Use sRGB for standard displays.",
+        "default": "Default",
+        "defaultDesc": "Use system default color profile.",
+        "srgb": "sRGB",
+        "srgbDesc": "Standard color profile for most displays.",
+        "displayP3": "Display P3",
+        "displayP3Desc": "Wide color gamut for modern Apple and HDR displays.",
+        "colorSpin": "Color Spin (Gamma 2.4)",
+        "colorSpinDesc": "Testing profile with color primaries rotated."
+      },
+      "diskCache": {
+        "title": "Disk Cache Size",
+        "desc": "Amount of disk space for caching web content. Larger cache may improve loading times.",
+        "defaultDesc": "Use browser default cache size.",
+        "smallDesc": "Small cache for limited disk space.",
+        "mediumDesc": "Medium cache for balanced usage.",
+        "largeDesc": "Large cache for frequently visited sites."
+      },
+      "frameRate": {
+        "title": "Disable Frame Rate Limit",
+        "desc": "Disables frame rate limits for high refresh rate monitors."
+      },
+      "gpuBlacklist": {
+        "title": "Ignore GPU Blocklist",
+        "desc": "Overrides software rendering list and enables GPU features on unsupported GPUs."
+      },
+      "gpuSelection": {
+        "title": "GPU Selection",
+        "desc": "Select which GPU to use for hardware acceleration."
+      },
+      "jsMemory": {
+        "title": "JavaScript Memory Limit",
+        "desc": "Maximum memory allocation for V8 JavaScript engine (MB)."
+      },
+      "parallelDownloading": {
+        "title": "Parallel Downloading",
+        "desc": "Enable parallel downloading to accelerate download speed."
+      },
+      "videoDecoding": {
+        "title": "Hardware Video Decoding",
+        "desc": "Uses GPU for video decoding. Disable if experiencing video playback issues or crashes."
+      },
+      "vsync": {
+        "title": "Disable VSync",
+        "desc": "May cause screen tearing but reduces input latency."
+      },
+      "wasm": {
+        "title": "WebAssembly SIMD",
+        "desc": "Enables SIMD optimizations for WebAssembly applications. Improves WASM performance."
+      },
+      "zeroCopy": {
+        "title": "Zero-Copy Video Streams",
+        "desc": "Optimizes GPU memory transfers. Disable if experiencing rendering artifacts."
+      }
     },
     "card": {
       "title": "AI Card Settings",
@@ -271,35 +701,260 @@
     },
     "terminal": {
       "title": "Terminal Emulator",
-      "fontSize": "Font Size",
-      "cursorStyle": "Cursor Style",
+      "fontSize": {
+        "title": "Font Size",
+        "desc": "Adjust the terminal text display size."
+      },
+      "cursorStyle": {
+        "title": "Cursor Style",
+        "desc": "Select the appearance of cursor.",
+        "bar": "Bar",
+        "block": "Block",
+        "underline": "Underline"
+      },
       "cursorBar": "Bar",
       "cursorBlock": "Block",
       "cursorUnderline": "Underline",
       "cursorBlink": "Blink Cursor",
-      "ligatures": "Enable Font Ligatures",
-      "closeOnExit": "Close Tab on Process Exit",
-      "sendY": "Send 'Y' Confirmation on Exit"
+      "ligatures": {
+        "title": "Font Ligatures",
+        "desc": "Enable programming ligatures."
+      },
+      "closeOnExit": {
+        "title": "Close Tab on Terminal Exit",
+        "desc": "Automatically close the tab containing the terminal when its assigned process exits."
+      },
+      "sendY": "Send 'Y' Confirmation on Exit",
+      "autoExitSignal": {
+        "title": "Send Exit Signal Before Kill",
+        "desc": "Attempts graceful termination of processes before force killing."
+      },
+      "blinkCursor": {
+        "title": "Cursor Blink",
+        "desc": "Whether the cursor blinks."
+      },
+      "conpty": {
+        "title": "Use Conpty (Windows)",
+        "desc": "Use the ConPTY system on Windows.",
+        "auto": "Auto",
+        "yes": "Yes",
+        "no": "No"
+      },
+      "cursorInactive": {
+        "title": "Cursor Inactive Style",
+        "desc": "Select the appearance of cursor when inactive."
+      },
+      "fontLoadTimeout": {
+        "title": "Font Load Timeout (ms)",
+        "desc": "Timeout for loading custom terminal fonts."
+      },
+      "openLinks": {
+        "title": "Open Links Directly",
+        "desc": "Allow clicking web links directly in the terminal output."
+      },
+      "outputColor": {
+        "title": "Colorize Terminal Output",
+        "desc": "Enhances visibility by applying syntax colors to paths, URLs, and commands.",
+        "descPrefix": "Whether colorize output of terminal text based on:",
+        "errors": "Errors",
+        "warnings": "Warnings",
+        "success": "Success",
+        "info": "Info",
+        "debug": "Debug"
+      },
+      "quickCommands": {
+        "title": "Quick Commands",
+        "desc": "Configure one-click terminal commands.",
+        "labelPlaceholder": "Quick Command {{index}} Label",
+        "commandPlaceholder": "Quick Command {{index}}"
+      },
+      "reset": {
+        "title": "Reset Terminal Settings",
+        "desc": "Restore all terminal settings to default values."
+      },
+      "resizeDelay": {
+        "title": "Resize Delay (ms)",
+        "desc": "Delay before recalculating terminal dimensions on window resize."
+      },
+      "scrollBack": {
+        "title": "Scrollback (lines)",
+        "desc": "Maximum number of lines kept in terminal buffer."
+      },
+      "sendYWithExit": {
+        "title": "Send \"Y\" on Exit",
+        "desc": "Automatically sends \"Y\" confirmation when terminating batch processes."
+      },
+      "cursorStyles": {
+        "bar": "Bar",
+        "block": "Block",
+        "underline": "Underline",
+        "outline": "Outline",
+        "none": "None"
+      }
     },
     "browser": {
       "title": "Built-in Browser",
-      "userAgent": "Browser User Agent",
-      "bookmarksBar": "Bookmarks Bar Visibility",
+      "userAgent": {
+        "title": "User Agent",
+        "desc": "Configure browser User-Agent header identity",
+        "lynxhubDefault": "LynxHub (Default)",
+        "custom": "Custom",
+        "inputAria": "Custom User Agent Input",
+        "inputPlaceholder": "Enter custom User-Agent string...",
+        "saveAria": "Save custom user agent",
+        "saveSuccess": "Custom user agent saved successfully!"
+      },
+      "bookmarksBar": {
+        "title": "Bookmarks Bar",
+        "desc": "Choose when the bookmarks bar is shown under the address bar",
+        "always": "Always show (Default)",
+        "whenOpen": "When browser is open",
+        "never": "Never show"
+      },
       "bookmarksAlways": "Always Show",
       "bookmarksNewTab": "Show on New Tab Only",
       "bookmarksNever": "Never Show",
       "downloadLocation": "Download Directory",
       "downloadBehavior": "Download Behavior",
       "downloadAsk": "Always Ask Where to Save",
-      "downloadDefault": "Save to Download Directory Automatically"
+      "downloadDefault": "Save to Download Directory Automatically",
+      "bookmarkNewTab": "Bookmark New Tab Behavior",
+      "bookmarkNewTabDesc": "Choose whether opening a bookmark in a new tab creates a browser-only tab or a dual terminal & browser tab",
+      "browserOnly": "Browser only (Default)",
+      "terminalBrowser": "Terminal & Browser",
+      "bookmarksBarDesc": "Choose when the bookmarks bar is shown under the address bar",
+      "bookmarksWhenOpen": "When Browser Open",
+      "audioControl": {
+        "title": "Global Audio & Mute",
+        "desc": "Manage audio playback and mute status across all browser sessions",
+        "toggleAria": "Global mute toggle",
+        "allMuted": "All audio muted",
+        "audioEnabled": "Audio enabled",
+        "saveFailed": "Failed to save volume settings!",
+        "toggleFailed": "Failed to toggle global mute"
+      },
+      "audioControlDesc": "Manage audio playback and mute status across all browser sessions",
+      "globalMute": "Global Mute",
+      "clearBrowserData": {
+        "title": "Clear Browser Browsing Data",
+        "desc": "Select browser data to clear",
+        "cache": "Cache",
+        "cookies": "Cookies",
+        "favorites": "Favorites",
+        "history": "History",
+        "favIcons": "Fav Icons",
+        "success": "Selected data cleared successfully!",
+        "error": "Failed to clear data, please try again later!"
+      },
+      "downloads": {
+        "title": "Downloads",
+        "location": "Download Location",
+        "askWhereToSave": "Always ask where to save files",
+        "autoOpenFolder": "Open folder after download completes",
+        "changeLocation": "Change Location",
+        "locationDesc": "Choose where downloaded files are saved",
+        "behaviorTitle": "Download Behavior",
+        "behaviorDesc": "Control how downloads are handled",
+        "useDefaultLocation": "Use default location",
+        "loadError": "Failed to load download settings!",
+        "locationSuccess": "Download location updated successfully!",
+        "locationError": "Failed to open location dialog!",
+        "behaviorSuccess": "Download behavior updated successfully!",
+        "behaviorError": "Failed to update download behavior!"
+      },
+      "externalLinks": {
+        "title": "Open External Links",
+        "desc": "Determine whether external URLs open in LynxHub or default system browser."
+      },
+      "historyLimits": {
+        "title": "History Limits",
+        "desc": "Configure maximum number of URLs stored per browser list",
+        "historyAddress": "History Limit",
+        "historyAddressDesc": "Maximum number of visited URLs stored in history",
+        "recentAddress": "Recent Addresses Limit",
+        "recentAddressDesc": "Maximum number of recently typed addresses kept in the address bar dropdown",
+        "favoriteAddress": "Favorites Limit",
+        "favoriteAddressDesc": "Maximum number of saved favorite URLs",
+        "favIcons": "Fav Icons Limit",
+        "favIconsDesc": "Maximum number of cached site favicons stored locally",
+        "updatedSuccess": "History limits updated!",
+        "updatedFail": "Failed to update history limits!"
+      },
+      "loadingSkeleton": {
+        "title": "Page Loading Placeholder",
+        "desc": "Display an animated skeleton screen while pages load."
+      }
     },
     "quickWeb": {
       "title": "Quick Web Overlay",
       "enabled": "Enable Quick Web",
       "enabledDesc": "Quickly toggle a floating browser window over any running app.",
-      "hotkey": "Global Hotkey",
+      "hotkey": "Global Shortcut",
       "alwaysOnTop": "Always on Top",
-      "keepAlive": "Keep Alive on Close"
+      "keepAlive": "Keep in Background",
+      "floatingDesc": "Quickly toggle a floating browser window over any running app.",
+      "general": "General Configuration",
+      "hideOnBlur": "Hide on Focus Lost",
+      "sessionMode": "Session Mode",
+      "sharedSession": "Shared Session",
+      "isolatedSession": "Isolated Session",
+      "websitesTitle": "Configured Websites & Preloading",
+      "addWebsite": "Add Website",
+      "importBookmarks": "Import from Bookmarks",
+      "importHistory": "Import from History",
+      "preload": "Preload",
+      "toggleWindow": "Toggle Window",
+      "noWebsites": "No Quick Websites Configured",
+      "websitesDesc": "Manage URLs accessible in the Quick Web floating window and configure startup preloading",
+      "websitesCount": "websites",
+      "preloadedCount": "preloaded",
+      "dragToReorder": "Drag to reorder",
+      "preloaded": "Preloaded",
+      "preloadActiveTooltip": "Webview preloaded in background on startup",
+      "preloadInactiveTooltip": "Click to preload in background for instant opening",
+      "launchTooltip": "Launch in Quick Window",
+      "disabledTooltip": "Quick Web is currently disabled",
+      "editWebsiteTooltip": "Edit Website",
+      "emptyWebsitesDesc": "Add websites or import existing bookmarks to access them instantaneously with your global shortcut.",
+      "addWebsiteModalTitle": "Add Quick Website",
+      "editWebsiteModalTitle": "Edit Quick Website",
+      "websiteTitleLabel": "Website Title",
+      "websiteTitlePlaceholder": "e.g. GitHub, ChatGPT, Linear",
+      "websiteUrlLabel": "Website URL",
+      "preloadStartup": "Preload in background on startup",
+      "preloadStartupDesc": "Preload this webpage when LynxHub launches for instantaneous zero-delay opening.",
+      "saveChanges": "Save Changes",
+      "hotkeyDesc": "Open or toggle the floating window from anywhere across your desktop.",
+      "pressKeyCombination": "Press key combination... (Esc to cancel)",
+      "clickToChange": "(Click to change)",
+      "recordTooltip": "Click to record a new keyboard shortcut",
+      "resetHotkey": "Reset shortcut to Alt + W",
+      "hotkeyActive": "Global shortcut is active",
+      "hotkeyDisabled": "Global shortcut is disabled",
+      "behaviorTitle": "Window Behavior & Session Isolation",
+      "behaviorDesc": "Configure browser profile sharing, background persistence, and window focus rules",
+      "sessionModeTitle": "Browser Session & Storage Profile",
+      "sessionModeDesc": "Choose whether Quick Web shares logins, cookies, and cache with LynxHub's browser or runs isolated.",
+      "sharedSessionDesc": "Shares cookies, logins, and storage with LynxHub's main browser.",
+      "isolatedSessionDesc": "Runs with its own sandboxed profile. Cookies and history won't affect LynxHub.",
+      "keepInBackgroundTitle": "Keep in Background",
+      "keepInBackgroundDesc": "Preload Quick Web and keep it hidden in background when closed for instantaneous reopening.",
+      "hideOnBlurTitle": "Hide on Focus Lost",
+      "hideOnBlurDesc": "Automatically hide the Quick Web floating window whenever clicking outside or switching apps.",
+      "alwaysOnTopTitle": "Always on Top",
+      "alwaysOnTopDesc": "Keep the Quick Web window floating above all other desktop applications and games.",
+      "recommended": "Recommended",
+      "importBookmarksTitle": "Import from LynxHub Bookmarks",
+      "importHistoryTitle": "Import from Browser History & Favorites",
+      "searchBookmarks": "Search bookmarks by title or URL...",
+      "searchHistory": "Search history and favorites by URL...",
+      "selectedCount": "{count} of {total} selected",
+      "readyToImport": "{count} ready to import",
+      "selectAll": "Select All",
+      "deselectAll": "Deselect All",
+      "noBookmarksFound": "No matching bookmarks found.",
+      "noHistoryFound": "No browser history or favorites found.",
+      "importSelected": "Import Selected ({count})"
     },
     "hotkeys": {
       "title": "Keyboard Shortcuts",
@@ -307,7 +962,96 @@
       "resetAll": "Reset All to Default",
       "recordPrompt": "Press desired key combination...",
       "command": "Action",
-      "shortcut": "Shortcut"
+      "shortcut": "Shortcut",
+      "sections": {
+        "app": "Application",
+        "tab": "Tabs",
+        "browser": "Browser",
+        "terminal": "Terminal"
+      },
+      "pressKeys": "Press keys...",
+      "actions": {
+        "fullscreen": {
+          "title": "Toggle Fullscreen",
+          "desc": "Switch between fullscreen and windowed view."
+        },
+        "toggleNav": {
+          "title": "Toggle Navigation Bar",
+          "desc": "Show or hide the main sidebar navigation."
+        },
+        "toggleAiView": {
+          "title": "Toggle View",
+          "desc": "Toggle between browser-only and split terminal view."
+        },
+        "closeTab": {
+          "title": "Close Active Tab",
+          "desc": "Close currently open tab."
+        },
+        "newTab": {
+          "title": "New Tab",
+          "desc": "Open default new tab."
+        },
+        "newBrowserTab": {
+          "title": "New Browser Tab",
+          "desc": "Open a new browser tab directly."
+        },
+        "newTerminalTab": {
+          "title": "New Terminal Tab",
+          "desc": "Open a new standalone terminal tab."
+        },
+        "newBrowserTerminalTab": {
+          "title": "New Dual Tab",
+          "desc": "Open a new combined terminal & browser tab."
+        },
+        "refreshTab": {
+          "title": "Refresh Active Tab",
+          "desc": "Reload current page or session."
+        },
+        "switchTab": {
+          "title": "Switch Tab",
+          "desc": "Switch to previous active tab."
+        },
+        "nextTab": {
+          "title": "Next Tab",
+          "desc": "Navigate to next tab in list."
+        },
+        "prevTab": {
+          "title": "Previous Tab",
+          "desc": "Navigate to previous tab in list."
+        },
+        "findInPage": {
+          "title": "Find in Page",
+          "desc": "Open in-page text search bar."
+        },
+        "toggleDevTools": {
+          "title": "Toggle DevTools",
+          "desc": "Inspect web elements and console."
+        },
+        "terminalQuick1": {
+          "title": "Terminal Quick Command 1",
+          "desc": "Send command 1 to active terminal."
+        },
+        "terminalQuick2": {
+          "title": "Terminal Quick Command 2",
+          "desc": "Send command 2 to active terminal."
+        },
+        "terminalQuick3": {
+          "title": "Terminal Quick Command 3",
+          "desc": "Send command 3 to active terminal."
+        },
+        "terminalQuick4": {
+          "title": "Terminal Quick Command 4",
+          "desc": "Send command 4 to active terminal."
+        },
+        "terminalQuick5": {
+          "title": "Terminal Quick Command 5",
+          "desc": "Send command 5 to active terminal."
+        },
+        "terminalQuick6": {
+          "title": "Terminal Quick Command 6",
+          "desc": "Send command 6 to active terminal."
+        }
+      }
     },
     "data": {
       "title": "Data & Workspace Storage",
@@ -329,8 +1073,48 @@
     },
     "clear": {
       "imageCache": "Image Cache",
-      "imageCacheDesc": "Image cache stores remote images locally for faster loading. Cache is automatically cleaned periodically based on your settings."
-    }
+      "imageCacheDesc": "Image cache stores remote images locally for faster loading. Cache is automatically cleaned periodically based on your settings.",
+      "resetSettings": {
+        "title": "Reset Settings (Restart Required)",
+        "desc": "Restore all settings to factory default values.",
+        "resetBtn": "Reset All Settings",
+        "confirmTitle": "Reset Settings Confirmation",
+        "confirmDesc": "Are you sure you want to reset all LynxHub settings to their default values? The app will restart immediately."
+      },
+      "imageCacheDetails": {
+        "cachedItems": "Cached Items:",
+        "cacheSize": "Cache Size:",
+        "lastCleanup": "Last Cleanup:",
+        "autoInterval": "Auto Cleanup Interval",
+        "autoIntervalDesc": "How often the image cache is automatically cleaned. Set to Never to disable automatic clearing.",
+        "weekly": "Weekly (7 days)",
+        "weeklyDesc": "Clear expired cache every 7 days.",
+        "monthly": "Monthly (30 days)",
+        "monthlyDesc": "Clear expired cache every 30 days.",
+        "quarterly": "Quarterly (90 days)",
+        "quarterlyDesc": "Clear expired cache every 90 days.",
+        "never": "Never",
+        "neverDesc": "Disable automatic periodic clearing.",
+        "maxSizeLimit": "Max Cache Size Limit",
+        "maxSizeDesc": "The maximum amount of disk space allocated for cached images.",
+        "smallLimit": "Small cache size limit.",
+        "mediumLowLimit": "Medium-low cache size limit.",
+        "standardLimit": "Standard cache size limit.",
+        "largeLimit": "Large cache size limit.",
+        "veryLargeLimit": "Very large cache size limit.",
+        "maximumLimit": "Maximum cache size limit.",
+        "clearNow": "Clear Image Cache",
+        "confirmMessage": "Clear {{count}} cached images ({{size}})?",
+        "failedLoadInfo": "Failed to load cache information",
+        "loadStatsFailed": "Failed to load cache statistics",
+        "intervalUpdated": "Cache cleanup interval updated",
+        "maxSizeUpdated": "Max cache size limit updated",
+        "clearedSuccess": "Image cache cleared successfully: {{count}} files deleted",
+        "clearedFailed": "Failed to clear image cache"
+      }
+    },
+    "searching": "Searching...",
+    "noMatch": "No sections match \"{query}\"."
   },
   "plugins": {
     "title": "Plugins & Extensions",
@@ -348,7 +1132,58 @@
     "author": "Author",
     "changelog": "Changelog",
     "emptyTitle": "No plugins available",
-    "emptyDesc": "Check your internet connection or try refreshing the plugin catalog."
+    "emptyDesc": "Check your internet connection or try refreshing the plugin catalog.",
+    "cardView": "Default Card View",
+    "compactView": "Compact List View",
+    "syncAll": "Sync All",
+    "syncing": "Syncing...",
+    "filterList": "Filter List",
+    "selectPrompt": "Select a plugin from the list to begin your exploration.",
+    "homePage": "Home Page",
+    "configure": "Configure",
+    "installing": "Installing...",
+    "uninstalling": "Uninstalling...",
+    "notCompatible": "Not Compatible",
+    "readme": "Readme",
+    "securityNotice": "Security Notice",
+    "securityNoticeDesc1": "LynxHub grants plugins full access, similar to standalone applications, to maximize their potential.",
+    "dontShowAgain": "Do not show this warning again",
+    "moduleConfig": "Module Configuration",
+    "enableAll": "Enable All",
+    "disableAll": "Disable All",
+    "saveRestart": "Save & Restart",
+    "by": "By",
+    "unloaded": "Unloaded",
+    "totalDownloads": "Total downloads",
+    "configureTools": "Configure Tools",
+    "incompatible": "Incompatible",
+    "configSaved": "Module configuration saved",
+    "configSaveError": "Failed to save configuration",
+    "moduleConfigDesc": "Enable or disable individual AI tools. Disabled tools won't be loaded.",
+    "toolsEnabledCount": "{enabled} of {total} tools enabled",
+    "saveAndRestart": "Save & Restart",
+    "securityGrantNotice": "LynxHub grants plugins full access, similar to standalone applications, to maximize their potential.",
+    "securityReviewNotice": "When a plugin is initially submitted, its code is reviewed for security and potential vulnerabilities. However, after the initial review, plugins can update their functionality with commits, and developers can add any code they want.",
+    "securityCautionNotice": "Please exercise caution and only install trusted plugins. LynxHub is not responsible for vulnerabilities that may arise after the initial review and subsequent updates.",
+    "decline": "Decline",
+    "agree": "Agree",
+    "noPluginsAvailable": "It looks like there are no plugins available right now.",
+    "noMatchingPlugins": "Couldn't find any plugins matching your search.",
+    "noPluginsDesc": "This could be temporary. Please try again later or check your internet connection.",
+    "refineSearchDesc": "Try refining your search terms or checking for typos.",
+    "loadingList": "Loading list",
+    "syncedSuccess": "{synced} of {total} plugins synced successfully!",
+    "syncFailed": "Failed to sync plugins. Please try again later.",
+    "installingProgress": "Installing progress",
+    "openModuleConfig": "Open module configuration",
+    "uninstallPlugin": "Uninstall plugin",
+    "installPlugin": "Install plugin",
+    "notCompatibleWithPlatform": "Plugin not compatible with your platform",
+    "latestRelease": "Latest Release",
+    "openHomePage": "Open plugin home page",
+    "selectTargetVersion": "Select target version",
+    "targetVersion": "Target v{version}",
+    "pluginsPage": "Plugins Page"
   },
   "modals": {
     "restartTitle": "Restart Required",
@@ -582,7 +1417,8 @@
         "cacheDirTitle": "Pip Cache Directory",
         "cacheDirDesc": "Storage path for cached Python wheels and tarballs."
       }
-    }
+    },
+    "updating": "Updating Extensions"
   },
   "browser": {
     "urlPlaceholder": "Search or enter web address...",
@@ -595,14 +1431,78 @@
     "clearHistory": "Clear History",
     "zoomIn": "Zoom In",
     "zoomOut": "Zoom Out",
-    "resetZoom": "Reset Zoom"
+    "resetZoom": "Reset Zoom",
+    "addressPlaceholder": "Type here to start browsing...",
+    "showDownloads": "Show Downloads",
+    "findInPage": "Find in Page",
+    "zoomControl": "Zoom Control",
+    "scaleTitle": "Browser Scale",
+    "decreaseZoom": "Decrease zoom by 10%",
+    "increaseZoom": "Increase zoom by 10%",
+    "volumeControl": "Volume Control",
+    "unmute": "Unmute",
+    "mute": "Mute",
+    "muted": "Muted",
+    "volume": "Volume",
+    "noMatchesFound": "No matches found",
+    "matchCount": "Match {current} of {total}",
+    "searching": "Searching...",
+    "previousMatch": "Previous",
+    "nextMatch": "Next",
+    "matchCase": "Match Case",
+    "nextMatchLabel": "Next match:",
+    "previousMatchLabel": "Previous match:",
+    "closeLabel": "Close:",
+    "cancelClearAll": "Cancel & Clear All",
+    "openFile": "Open File",
+    "openPath": "Open Path",
+    "pause": "Pause",
+    "resume": "Resume",
+    "retry": "Retry",
+    "home": {
+      "bookmarks": "Bookmarks",
+      "bookmarksDesc": "Quick access to your saved pages",
+      "noBookmarks": "No bookmarks yet",
+      "noBookmarksDesc": "Bookmark sites to quickly access them here",
+      "recent": "Recent",
+      "recentDesc": "Your browsing history",
+      "noRecent": "No recent visits",
+      "noRecentDesc": "Your history will appear here",
+      "waitingAddress": "Waiting for address...",
+      "switchToTerminal": "Switch to Terminal"
+    },
+    "error": {
+      "title": "This page isn't available",
+      "couldNotLoad": "Could not load {url}",
+      "suggestionsTitle": "Try these suggestions:",
+      "suggestion1": "Check your internet connection",
+      "suggestion2": "Make sure the URL is spelled correctly",
+      "suggestion3": "If the problem persists, the site may be down",
+      "details": "Details",
+      "copyDetails": "Copy error details to clipboard"
+    },
+    "decreaseVolume": "Decrease volume by 10%",
+    "setVolumeFifty": "Set volume to 50%",
+    "increaseVolume": "Increase volume by 10%"
   },
   "bookmarks": {
     "barTitle": "Bookmarks Bar",
     "newFolder": "New Folder",
     "editBookmark": "Edit Bookmark",
     "deleteBookmark": "Delete Bookmark",
-    "openInNewTab": "Open in New Tab"
+    "openInNewTab": "Open in New Tab",
+    "openAllInNewTabs": "Open All in New Tabs",
+    "rename": "Rename...",
+    "deleteFolder": "Delete Folder",
+    "addBookmark": "Add Bookmark...",
+    "addFolder": "Add Folder...",
+    "editFolder": "Edit Folder",
+    "addFolderTitle": "Add Folder",
+    "addBookmarkTitle": "Add Bookmark",
+    "folder": "Folder",
+    "backTo": "Back to {name}",
+    "emptyFolder": "Empty folder",
+    "emptyBar": "No bookmarks yet. Right click to add."
   },
   "contextMenu": {
     "cut": "Cut",
@@ -635,10 +1535,341 @@
     "alwaysSendExitSignalWithoutConfirm": "Always send exit signal without confirmation",
     "confirmTerminateMultipleTabs": "Confirm Terminate {count} Tabs",
     "terminateMultipleTabsPrompt": "Are you sure you want to close and terminate all selected tabs?",
-    "terminateAll": "Terminate All"
+    "terminateAll": "Terminate All",
+    "openImageTab": "Open Image in New Tab",
+    "copyImage": "Copy Image",
+    "saveImage": "Save Image",
+    "copyImageAddress": "Copy Image Address",
+    "searchImage": "Search Web for Image",
+    "openLinkNewTab": "Open link in new tab",
+    "openLinkDefaultBrowser": "Open link in default browser",
+    "copyLinkAddress": "Copy Link Address",
+    "searchWithGoogle": "Search with Google",
+    "unpinTab": "Unpin Tab",
+    "pinTab": "Pin Tab",
+    "showIconOnly": "Show Icon Only",
+    "reopenClosedTab": "Reopen Closed Tab",
+    "closeTab": "Close Tab",
+    "closeForce": "Close (Bypass Confirm)",
+    "closeOtherTabs": "Close Other Tabs",
+    "closeTabsRight": "Close Tabs to the Right",
+    "confirmExitTitle": "Confirm Exit",
+    "confirmExitButton": "Exit",
+    "confirmExitStay": "Stay",
+    "confirmExitRestart": "Restart",
+    "confirmForceReloadTitle": "Confirm Force Reload",
+    "confirmForceReloadButton": "Force Reload",
+    "confirmExitSignalTitle": "Confirm Send Exit Signal",
+    "alwaysExitSignalWithoutConfirm": "Always send without confirmation",
+    "confirmCloseTabsTitle": "Confirm Terminate Tabs",
+    "confirmCloseTabsButton": "Terminate All",
+    "alwaysCloseTabsWithoutConfirm": "Always terminate without confirmation",
+    "confirmTerminateTitle": "Confirm Terminate Process",
+    "confirmTerminateButton": "Terminate",
+    "inspectElement": "Inspect Element"
   },
   "cards": {
     "emptyTitle": "Oops! No cards to display right now",
     "emptyDesc": "Please install related modules to see cards"
+  },
+  "terminal": {
+    "searchSelectedBy": "Search selected text by",
+    "searchSelected": "Search selected text",
+    "clearAll": "Clear all",
+    "copyAll": "Copy all to clipboard",
+    "exportAll": "Export all to file",
+    "copyError": "Terminal is not ready or content cannot be copied.",
+    "copyFail": "Failed to copy terminal text to clipboard!",
+    "exportSuccess": "Successfully saved terminal data.",
+    "exportFail": "Failed to save terminal text to file!"
+  },
+  "quickWeb": {
+    "title": "Quick Websites",
+    "savedCount": "{count} saved",
+    "noWebsites": "No quick websites configured yet. Add websites in LynxHub Settings → Quick Web.",
+    "preload": "Preload",
+    "windowTitle": "Quick Web",
+    "switcher": "Quick Websites Switcher",
+    "searchPlaceholder": "Search or enter web address...",
+    "openInMainTab": "Open in LynxHub tab",
+    "openExternal": "Open in external browser",
+    "toggleDevTools": "Toggle DevTools",
+    "pinWindow": "Always on top",
+    "unpinWindow": "Unpin window",
+    "minimize": "Minimize"
+  },
+  "shareScreen": {
+    "title": "Select window or screen to share",
+    "applicationWindow": "Application Window",
+    "entireScreen": "Entire Screen",
+    "detecting": "Detecting available windows and screens...",
+    "nothingToShare": "Nothing to share",
+    "noSources": "No {type} available to capture.",
+    "shareAudio": "Share audio",
+    "share": "Share",
+    "sourceIcon": "Source Icon",
+    "noPreview": "No Preview"
+  },
+  "dashboard": {
+    "manageAccount": "Manage Account",
+    "sync": "Sync",
+    "logout": "Logout",
+    "login": "Login",
+    "patreonNotConnected": "Patreon Not Connected",
+    "patreonNotConnectedDesc": "Connect your Patreon account on the website to unlock Early Access or Insider updates.",
+    "connectPatreon": "Connect Patreon",
+    "feedbackTitle": "Help & Feedback",
+    "feedbackType": "Feedback Type",
+    "reportIssue": "Report Issue",
+    "featureRequest": "Feature Request",
+    "generalFeedback": "General Feedback",
+    "connectPatreonDesc": "Connect your Patreon account on the website to unlock Early Access or Insider updates.",
+    "noActiveSupporterTier": "No Active Supporter Tier",
+    "upgradePatreonDesc": "Upgrade your Patreon membership to get access to Early Access or Insider updates.",
+    "upgradeToAccess": "Upgrade to Access",
+    "primary": "Primary",
+    "linked": "Linked",
+    "notLinked": "Not Linked",
+    "issueTitle": "Issue Title",
+    "featureTitle": "Feature Title",
+    "subject": "Subject",
+    "issueTitlePlaceholder": "e.g. App crashes when clicking sync button…",
+    "featureTitlePlaceholder": "e.g. Add dark theme option to main settings…",
+    "generalTitlePlaceholder": "e.g. Question about support tiers…",
+    "description": "Description",
+    "featureDesc": "Feature Description",
+    "message": "Message",
+    "issueDescPlaceholder": "What happened? Describe the issue you encountered…",
+    "featureDescPlaceholder": "Describe the feature you would like to see…",
+    "generalDescPlaceholder": "Write your general feedback or question here…",
+    "stepsToReproduce": "Steps to Reproduce",
+    "stepsPlaceholder": "1. Go to settings page\n2. Click on the sync button\n3. See the error dialog",
+    "expectedActual": "Expected vs. Actual Behavior",
+    "expectedActualPlaceholder": "Expected: profile syncs and updates successfully.\nActual: progress bar freezes at 50%.",
+    "includeDiagnostics": "Include system diagnostic information (OS, App Version, Login Tier)",
+    "useCaseTitle": "Use Case / Why is this useful?",
+    "useCasePlaceholder": "How would this improve your experience or solve a workflow problem?",
+    "submitFeedback": "Submit Feedback",
+    "openOnGitHub": "Open on GitHub",
+    "githubTipLogged": "Tip: Link your GitHub account in profile settings to automatically submit feedback directly from the app.",
+    "githubTipGuest": "Tip: Log in and link your GitHub account in profile settings to automatically submit feedback directly from the app.",
+    "feedbackSuccessTitle": "Feedback Submitted Successfully",
+    "feedbackPrefilledTitle": "Issue Prefilled for Submission",
+    "feedbackFailedTitle": "Failed to Submit Feedback",
+    "feedbackSuccessDesc": "An issue was opened on your behalf on GitHub.",
+    "feedbackPrefilledDesc": "GitHub page has been opened in your browser with your prefilled details.",
+    "feedbackFailedDesc": "Please try again or submit directly on GitHub.",
+    "updates": "Updates",
+    "insider": "Insider",
+    "latest": "Latest",
+    "earlyAccess": "Early Access",
+    "preview": "Preview",
+    "public": "Public",
+    "update": "Update",
+    "account": "Account",
+    "info": "Info",
+    "credits": "Credits"
+  },
+  "about": {
+    "build": "Build {number}"
+  },
+  "welcome": {
+    "tagline": "Next-Gen AI Workspace",
+    "title": "Welcome to {appName}",
+    "subtitle": "The unified environment for AI power users — bridging local terminals, intelligent browsing, and extensible workflows.",
+    "localCloud": "Local & Cloud AI",
+    "modular": "Modular Ecosystem",
+    "nativeSpeed": "Native Speed",
+    "getStarted": "Get Started",
+    "allSet": "You're All Set!",
+    "launchApp": "Launch LynxHub",
+    "localCloudDesc": "Orchestrate local LLMs and cloud APIs seamlessly",
+    "modularDesc": "Expand workflows with one-click community extensions",
+    "nativeSpeedDesc": "Fast, responsive execution built for power users",
+    "systemExtensions": "System & Extensions",
+    "systemExtensionsDesc": "Verify core dependencies and optionally pre-install starter plugins for your AI workspace.",
+    "reqsSatisfied": "Core requirements satisfied. Ready to proceed.",
+    "installingExtensions": "Installing chosen extensions, please wait...",
+    "reqsMustPass": "Core requirements must pass before continuing.",
+    "sysReqUpdate": "System Requirement Update",
+    "welcomeBack": "Welcome back to {appName}",
+    "coreReqsUpgraded": "Some core system requirements have been upgraded. To ensure optimal performance and compatibility with modern terminal features, PowerShell 7+ is required on Windows.",
+    "pwshDesc": "Required for modern Windows scripting and automation (pwsh v7 or later)",
+    "pwshMissing": "PowerShell 7+ is Missing",
+    "pwshMissingDesc": "PowerShell 7 or later is required to run new terminal features. Please download and install it.",
+    "getPwsh7": "Get PowerShell 7",
+    "pwshDetected": "PowerShell 7+ detected. Ready to restart.",
+    "waitingPwsh": "Waiting for PowerShell 7+ verification...",
+    "finishRestart": "Finish & Restart {appName}",
+    "awaitingReq": "Awaiting Requirement...",
+    "allStarterInstalled": "All Starter Extensions Installed!",
+    "noOptionalExts": "No Optional Extensions Available",
+    "selectedExtsReady": "Your selected extensions are already set up and ready to go.",
+    "discoverMoreMarketplace": "You can discover and install more extensions from the Marketplace later.",
+    "starterExtensions": "Starter Extensions",
+    "enhanceWorkspace": "Enhance your workspace with optional plugins",
+    "countAvailable": "{count} Available",
+    "installingExtensionsCount": "Installing Extensions...",
+    "completeReqsToInstall": "Complete Requirements to Install",
+    "selectExtsToInstall": "Select Extensions to Install",
+    "installSelected": "Install Selected ({count})",
+    "gitRequired": "Git is Required",
+    "gitRequiredDesc": "Git is required for version control and module synchronization.",
+    "downloadGit": "Download Git",
+    "pwshRequired": "PowerShell 7+ Required",
+    "pwshRequiredDesc": "PowerShell 7 (pwsh) or later is required for Windows scripting.",
+    "mainModuleSetup": "Main Module Setup",
+    "mainModuleSetupDesc": "Could not auto-install the main AI module right now. You can skip and install later.",
+    "skipForNow": "Skip for now",
+    "allSatisfied": "All Satisfied",
+    "attentionNeeded": "Attention Needed",
+    "checking": "Checking...",
+    "coreRequirements": "Core Requirements",
+    "essentialTools": "Essential runtime tools & environments",
+    "gitVersionControl": "Git Version Control",
+    "reqForExts": "Required for extensions & modules",
+    "reqForPwsh": "Required for Windows terminal scripts",
+    "mainAiModule": "Main AI Module",
+    "localAiRuntime": "Local AI & execution runtime"
+  },
+  "topBar": {
+    "cdTo": {
+      "tooltip": "Change terminal directory (cd)",
+      "aria": "Change Directory",
+      "header": "Change Directory",
+      "chooseFolder": "Choose folder…",
+      "noRecent": "No recent directories",
+      "noDirSelected": "No directory selected",
+      "errorOpening": "Error opening directory"
+    },
+    "searchText": {
+      "tooltip": "Search for text",
+      "header": "Search",
+      "placeholder": "Search for...",
+      "noMatches": "No matches found",
+      "next": "Next",
+      "previous": "Previous",
+      "clearAria": "Clear search (Escape)",
+      "regex": "Regex",
+      "matchCase": "Match Case",
+      "matchWord": "Match Whole Word"
+    },
+    "scroll": {
+      "toTop": "Scroll to top",
+      "toBottom": "Scroll to bottom"
+    },
+    "viewSwitch": {
+      "switchToTerminal": "Switch to Terminal",
+      "switchToBrowser": "Switch to Browser"
+    },
+    "browserAction": {
+      "goBackTooltip": "Click to go back",
+      "goBackAria": "Go Back",
+      "goForwardTooltip": "Click to go forward",
+      "goForwardAria": "Go Forward",
+      "stopLoadingTooltip": "Stop loading",
+      "stopLoadingAria": "Stop Loading",
+      "reloadTooltip": "Reload page",
+      "reloadAria": "Reload Page",
+      "goHomeTooltip": "Go to Home",
+      "goHomeAria": "Go Home"
+    },
+    "volume": {
+      "ariaMuted": "Volume control (muted)",
+      "ariaPlaying": "Volume control (playing)",
+      "ariaDefault": "Volume control",
+      "tooltip": "Click to adjust volume"
+    }
+  },
+  "session": {
+    "restore": {
+      "title": "Restore Previous Session",
+      "message": "LynxHub closed unexpectedly. Would you like to restore your {count} previous tab?",
+      "messagePlural": "LynxHub closed unexpectedly. Would you like to restore your {count} previous tabs?",
+      "restoreTabs": "Restore Tabs",
+      "dismiss": "Dismiss"
+    }
+  },
+  "app": {
+    "error": {
+      "title": "Oops! Something went wrong.",
+      "copyError": "Copy full error message",
+      "retry": "Retry",
+      "reload": "Reload",
+      "restart": "Restart",
+      "exit": "Exit",
+      "reportNotice": "If the issue persists, please consider reporting it on GitHub issues.",
+      "githubIssues": "GitHub Issues"
+    },
+    "star": {
+      "title": "Support LynxHub on GitHub",
+      "body": "I hope you are enjoying your experience with LynxHub! If you do, please consider starring LynxHub official repository on GitHub. It helps increase project visibility and supports my ongoing development.",
+      "freeNote": "Starring is completely free and takes just a second.",
+      "maybeLater": "Maybe Later",
+      "starOnGitHub": "Star on GitHub",
+      "starManually": "star it manually in the browser",
+      "thankYou": "Thank you for supporting LynxHub!"
+    },
+    "update": {
+      "retrievingReleaseNotes": "Retrieving release notes...",
+      "downloadPage": "Download Page",
+      "download": "Download",
+      "downloadProgressAria": "Downloading update",
+      "percentage": "Percentage",
+      "size": "Size",
+      "speed": "Speed",
+      "downloadSuccessTitle": "Update Successfully Downloaded",
+      "downloadSuccessDesc": "The update will be installed when you restart the application.",
+      "downloadFailedTitle": "Download Failed",
+      "tryAgain": "Try Again",
+      "updateWhenClosed": "App will be updated when closed.",
+      "buildNumber": "Build Number",
+      "releaseDate": "Release Date",
+      "releaseNotes": "Release Notes"
+    }
+  },
+  "toast": {
+    "closeToast": "Close Toast",
+    "restartApp": "Restart LynxHub",
+    "exitApp": "Exit LynxHub"
+  },
+  "credits": {
+    "backerCommunity": "Backer Community",
+    "supportingDev": "Supporting Open Development",
+    "supportingDevDesc": "I'm a solo developer working on this app, its extensions, and modules full-time. Your support helps keep this project going and allows me to focus on releasing regular updates and improvements.",
+    "joinPatrons": "Join the Patrons",
+    "profileBadge": "Profile Badge",
+    "discordRole": "Discord Role",
+    "membersActive": "{count} active",
+    "joinThisTier": "Join this tier",
+    "beTheFirst": "Be the first {tier}",
+    "claimSlot": "Claim this card slot"
+  },
+  "pages": {
+    "agents": {
+      "subtitle": "Work smarter with specialized AI agents."
+    },
+    "audio": {
+      "subtitle": "Compose and Manipulate Audio Effortlessly with AI"
+    },
+    "games": {
+      "subtitle": "Enjoy Games, Hobbies, and Fun AI Tools"
+    },
+    "image": {
+      "subtitle": "Create Stunning Visuals with AI-Powered Tools"
+    },
+    "others": {
+      "subtitle": "Explore miscellaneous tools and other AI features."
+    },
+    "text": {
+      "subtitle": "Unleash Your Creativity with AI-Assisted Writing"
+    },
+    "tools": {
+      "subtitle": "Essential AI Utilities for Your Daily Tasks"
+    }
+  },
+  "notification": {
+    "title": "Notifications",
+    "empty": "No notifications yet!"
   }
 }

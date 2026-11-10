@@ -1,5 +1,6 @@
 import {Description, Link, Spinner, Table} from '@heroui/react';
 import filesIpc from '@lynx_shared/ipc/files';
+import {useTranslation} from '@lynx_shared/localization';
 import {InboxIcon} from '@solar-icons/react/bold-duotone';
 import {motion} from 'framer-motion';
 import {startCase} from 'lodash-es';
@@ -38,6 +39,7 @@ const Installed = memo(
     disableExtension,
     updateExtension,
   }: Props) => {
+    const {t} = useTranslation();
     // Local state for delete confirmation modals
     const [deleteModalStates, setDeleteModalStates] = useState<Map<string, boolean>>(new Map());
 
@@ -61,7 +63,6 @@ const Installed = memo(
 
     const onDoubleClick = useCallback(
       (name: string) => {
-        console.log('double clicked');
         filesIpc.openPath(`${dir}/${name}`);
       },
       [dir],
@@ -81,7 +82,7 @@ const Installed = memo(
 
         return {
           key: ext.name,
-          name: ext.name, // We render the link in the cell
+          name: ext.name,
           size: ext.size,
           remoteUrl: ext.remoteUrl,
           status,
@@ -121,7 +122,7 @@ const Installed = memo(
             </Table.Cell>
             <Table.Cell>
               <DisableButton
-                isLoading={false} // Loading state not fully tracked for disable in hook yet, or we can add it
+                isLoading={false}
                 isDisabled={status.isDisabled}
                 onPress={() => disableExtension(row.name, status.isDisabled, status.resultDir || `${dir}/${row.name}`)}
               />
@@ -137,13 +138,15 @@ const Installed = memo(
     const emptyContent = isLoading ? (
       <div className="flex flex-col gap-y-2 items-center">
         <Spinner size="lg" />
-        <Description className="text-sm">Checking for installed extensions</Description>
+        <Description className="text-sm">
+          {t('card.modals.extensions.checkingInstalled', 'Checking for installed extensions')}
+        </Description>
       </div>
     ) : (
       <EmptyStateCard
         icon={<InboxIcon size={40} />}
         bodyClassName="py-8 bg-surface-secondary"
-        description="No extension installed to display."
+        description={t('card.modals.extensions.noExtensionsInstalled', 'No extension installed to display.')}
       />
     );
 
@@ -153,11 +156,11 @@ const Installed = memo(
           <Table.ScrollContainer>
             <Table.Content>
               <Table.Header>
-                <Table.Column isRowHeader>Name</Table.Column>
-                <Table.Column>Size</Table.Column>
-                <Table.Column>Update Status</Table.Column>
-                <Table.Column>Remove</Table.Column>
-                <Table.Column>Disable</Table.Column>
+                <Table.Column isRowHeader>{t('card.modals.extensions.colName', 'Name')}</Table.Column>
+                <Table.Column>{t('card.modals.extensions.colSize', 'Size')}</Table.Column>
+                <Table.Column>{t('card.modals.extensions.colStatus', 'Update Status')}</Table.Column>
+                <Table.Column>{t('card.modals.extensions.colRemove', 'Remove')}</Table.Column>
+                <Table.Column>{t('card.modals.extensions.colDisable', 'Disable')}</Table.Column>
               </Table.Header>
               <Table.Body renderEmptyState={() => emptyContent}>
                 {rows.map(row => (

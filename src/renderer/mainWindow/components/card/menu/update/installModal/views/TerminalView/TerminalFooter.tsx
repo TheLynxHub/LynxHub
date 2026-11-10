@@ -1,5 +1,6 @@
 import {Button, Description, Popover} from '@heroui/react';
 import ptyIpc from '@lynx_shared/ipc/pty';
+import {useTranslation} from '@lynx_shared/localization';
 import {RestartIcon} from '@solar-icons/react/bold-duotone';
 import {ArrowRightIcon, CheckReadIcon} from '@solar-icons/react/line-duotone';
 import {memo, RefObject, useEffect, useRef, useState} from 'react';
@@ -17,6 +18,7 @@ export interface TerminalFooterProps {
  * Terminal-specific footer actions containing restart and completion confirmation popovers.
  */
 function TerminalFooter({cardID, xtermRef, onDoneTerminal, restartTerminal}: TerminalFooterProps) {
+  const {t} = useTranslation();
   const [isRestartOpen, setIsRestartOpen] = useState<boolean>(false);
   const [isNextOpen, setIsNextOpen] = useState<boolean>(false);
 
@@ -56,18 +58,21 @@ function TerminalFooter({cardID, xtermRef, onDoneTerminal, restartTerminal}: Ter
       <Popover isOpen={isRestartOpen} onOpenChange={setIsRestartOpen}>
         <Button variant="danger" className="flex-1">
           <RestartIcon className="size-4" />
-          Restart Terminal
+          {t('card.installModal.restartTerminal', 'Restart Terminal')}
         </Button>
         <Popover.Content placement="top" className="max-w-xs gap-y-2">
           <Popover.Dialog>
             <Popover.Arrow />
-            <Popover.Heading>Confirm Terminal Restart</Popover.Heading>
+            <Popover.Heading>{t('card.installModal.confirmRestartTitle', 'Confirm Terminal Restart')}</Popover.Heading>
             <Description className="mt-2">
-              Are you sure you want to restart the terminal and run commands again?
+              {t(
+                'card.installModal.confirmRestartDesc',
+                'Are you sure you want to restart the terminal and run commands again?',
+              )}
             </Description>
             <Button size="sm" className="mt-2" variant="danger" onPress={handleRestart} fullWidth>
               <RestartIcon className="size-3.5" />
-              Restart
+              {t('common.restart', 'Restart')}
             </Button>
           </Popover.Dialog>
         </Popover.Content>
@@ -75,19 +80,24 @@ function TerminalFooter({cardID, xtermRef, onDoneTerminal, restartTerminal}: Ter
 
       <Popover isOpen={isNextOpen} onOpenChange={setIsNextOpen}>
         <Button variant="primary" className="flex-1">
-          Next
+          {t('common.next', 'Next')}
           <ArrowRightIcon className="size-4" />
         </Button>
         <Popover.Content placement="top" className="max-w-xs gap-y-2">
           <Popover.Dialog>
             <Popover.Arrow />
-            <Popover.Heading>Installation complete?</Popover.Heading>
+            <Popover.Heading>
+              {t('card.installModal.installCompleteQuestion', 'Installation complete?')}
+            </Popover.Heading>
             <Description className="mt-2">
-              Please confirm that all commands finished successfully without any errors.
+              {t(
+                'card.installModal.installCompleteDesc',
+                'Please confirm that all commands finished successfully without any errors.',
+              )}
             </Description>
             <Button size="sm" className="mt-2" variant="primary" onPress={handleNext} fullWidth>
               <CheckReadIcon className="size-4" />
-              All good
+              {t('card.installModal.allGood', 'All good')}
             </Button>
           </Popover.Dialog>
         </Popover.Content>

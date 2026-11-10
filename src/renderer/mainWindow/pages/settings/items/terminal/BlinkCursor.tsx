@@ -1,6 +1,7 @@
 import LynxSwitch from '@lynx/components/LynxSwitch';
 import {terminalActions, useTerminalState} from '@lynx/redux/reducers/terminal';
 import {AppDispatch} from '@lynx/redux/store';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback} from 'react';
 import {useDispatch} from 'react-redux';
 
@@ -11,6 +12,7 @@ import SettingsFilterItem from '../../SettingsFilterItem';
  * Updates the 'blinkCursor' terminal setting in REDUX state.
  */
 export default function BlinkCursor() {
+  const {t} = useTranslation();
   const blinkCursor = useTerminalState('blinkCursor');
   const dispatch = useDispatch<AppDispatch>();
 
@@ -21,8 +23,8 @@ export default function BlinkCursor() {
     [dispatch],
   );
 
-  const titleText = 'Blink Cursor';
-  const descriptionText = 'Whether the cursor blinks.';
+  const titleText = t('settings.terminal.blinkCursor.title', 'Blink Cursor');
+  const descriptionText = t('settings.terminal.blinkCursor.desc', 'Whether the cursor blinks.');
 
   return (
     <SettingsFilterItem

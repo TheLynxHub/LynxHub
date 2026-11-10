@@ -1,4 +1,5 @@
 import {ProgressBar as Progress, ProgressBarProps} from '@heroui/react';
+import {useTranslation} from '@lynx_shared/localization';
 import {memo} from 'react';
 
 type ProgressState = 0 | 1 | 2 | 3 | 4;
@@ -19,6 +20,7 @@ const ProgressColors: Record<number, ProgressBarProps['color']> = {
  * Supports different states (normal, error, indeterminate, paused).
  */
 const ProgressBar = memo(({progress}: Props) => {
+  const {t} = useTranslation();
   if (!progress || progress.state === 0) {
     return null;
   }
@@ -33,9 +35,9 @@ const ProgressBar = memo(({progress}: Props) => {
       <Progress
         size="sm"
         color={color}
-        aria-label="Tab progress"
         isIndeterminate={isIndeterminate}
-        value={isIndeterminate ? undefined : value}>
+        value={isIndeterminate ? undefined : value}
+        aria-label={t('common.tabProgress', 'Tab progress')}>
         <Progress.Track>
           <Progress.Fill />
         </Progress.Track>

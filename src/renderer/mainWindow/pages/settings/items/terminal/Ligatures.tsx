@@ -1,6 +1,7 @@
 import LynxSwitch from '@lynx/components/LynxSwitch';
 import {terminalActions, useTerminalState} from '@lynx/redux/reducers/terminal';
 import {AppDispatch} from '@lynx/redux/store';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback} from 'react';
 import {useDispatch} from 'react-redux';
 
@@ -11,6 +12,7 @@ import SettingsFilterItem from '../../SettingsFilterItem';
  * Updates the 'enableLigatures' state in REDUX.
  */
 export default function Ligatures() {
+  const {t} = useTranslation();
   const enableLigatures = useTerminalState('enableLigatures');
   const dispatch = useDispatch<AppDispatch>();
 
@@ -21,8 +23,8 @@ export default function Ligatures() {
     [dispatch],
   );
 
-  const titleText = 'Font Ligatures';
-  const descriptionText = 'Enable programming ligatures.';
+  const titleText = t('settings.terminal.ligatures.title', 'Font Ligatures');
+  const descriptionText = t('settings.terminal.ligatures.desc', 'Enable programming ligatures.');
 
   return (
     <SettingsFilterItem

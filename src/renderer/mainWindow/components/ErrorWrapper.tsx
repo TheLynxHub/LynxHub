@@ -4,6 +4,7 @@ import {GitHub_Icon} from '@lynx_assets/icons';
 import {ISSUE_PAGE} from '@lynx_common/consts';
 import {isDev} from '@lynx_common/utils';
 import applicationIpc from '@lynx_shared/ipc/application';
+import {useTranslation} from '@lynx_shared/localization';
 import {DangerIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useEffect} from 'react';
 import {FallbackProps} from 'react-error-boundary';
@@ -15,6 +16,7 @@ import CopyClipboard from './CopyClipboard';
  * Displays the error message and provides options to retry, reload, or restart the app.
  */
 export default function ErrorWrapper({error, resetErrorBoundary}: FallbackProps) {
+  const {t} = useTranslation();
   const errorObj = error instanceof Error ? error : new Error(String(error));
 
   const handleReload = useCallback(() => {
@@ -45,7 +47,7 @@ export default function ErrorWrapper({error, resetErrorBoundary}: FallbackProps)
         {/* Error Icon & Title */}
         <div className="flex flex-col items-center gap-4 text-center">
           <DangerIcon className="size-16 text-danger" />
-          <h1 className="text-2xl font-bold">Oops! Something went wrong.</h1>
+          <h1 className="text-2xl font-bold">{t('app.error.title', 'Oops! Something went wrong.')}</h1>
         </div>
 
         {/* Error Message & Details */}
@@ -54,7 +56,7 @@ export default function ErrorWrapper({error, resetErrorBoundary}: FallbackProps)
             <span className="font-medium">{errorObj.message}</span>
             <CopyClipboard
               className="notDraggable"
-              tooltipTitle="Copy full error message"
+              tooltipTitle={t('app.error.copyError', 'Copy full error message')}
               contentToCopy={`Message:\n${errorObj.message}\n\n\nStack:\n${errorObj.stack}`}
             />
           </div>
@@ -64,10 +66,10 @@ export default function ErrorWrapper({error, resetErrorBoundary}: FallbackProps)
         <div className="flex flex-col gap-4 w-full max-w-md items-center">
           <ButtonGroup fullWidth>
             <Button size="sm" key="retry" className="notDraggable" onPress={resetErrorBoundary}>
-              Retry
+              {t('app.error.retry', 'Retry')}
             </Button>
             <Button size="sm" key="reload" variant="danger-soft" onPress={handleReload} className="notDraggable">
-              Reload
+              {t('app.error.reload', 'Reload')}
             </Button>
             <Button
               size="sm"
@@ -75,18 +77,18 @@ export default function ErrorWrapper({error, resetErrorBoundary}: FallbackProps)
               variant="danger"
               className="notDraggable"
               onPress={isLinuxPortable ? handleClose : handleRestart}>
-              {isLinuxPortable ? 'Exit' : 'Restart'}
+              {isLinuxPortable ? t('app.error.exit', 'Exit') : t('app.error.restart', 'Restart')}
             </Button>
           </ButtonGroup>
         </div>
 
         <div className="flex flex-col gap-y-2 w-full text-center absolute bottom-0">
           <span className="text-warning text-sm">
-            If the issue persists, please consider reporting it on GitHub issues.
+            {t('app.error.reportNotice', 'If the issue persists, please consider reporting it on GitHub issues.')}
           </span>
           <Button onPress={openIssues} className="notDraggable w-full rounded-none">
             <GitHub_Icon />
-            GitHub Issues
+            {t('app.error.githubIssues', 'GitHub Issues')}
           </Button>
         </div>
       </div>

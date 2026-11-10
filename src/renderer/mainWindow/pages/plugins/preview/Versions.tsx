@@ -1,6 +1,7 @@
 import {Chip, Description, Key, Label, ListBox, Select} from '@heroui/react';
 import {usePluginsState} from '@lynx/redux/reducers/plugins';
 import pluginsIpc from '@lynx_shared/ipc/plugins';
+import {useTranslation} from '@lynx_shared/localization';
 import {BoxMinimalisticIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useMemo} from 'react';
 
@@ -19,6 +20,7 @@ interface PluginVersionSelectorProps {
  * Primarily used for upgrading, downgrading, or switching between release tracks.
  */
 export default function PluginVersionSelector({currentVersion}: PluginVersionSelectorProps) {
+  const {t} = useTranslation();
   const selectedPlugin = usePluginsState('selectedPlugin');
   const syncList = usePluginsState('syncList');
 
@@ -62,12 +64,12 @@ export default function PluginVersionSelector({currentVersion}: PluginVersionSel
       value={activeVersion}
       onChange={handleSelectionChange}
       disabledKeys={disabledVersionKeys}
-      aria-label="Select target version">
+      aria-label={t('plugins.selectTargetVersion', 'Select target version')}>
       <Select.Trigger>
         <Select.Value>
           <span className="flex items-center gap-x-1.5 font-medium">
             <BoxMinimalisticIcon className="size-3.5 shrink-0" />
-            Target v{activeVersion}
+            {t('plugins.targetVersion', {version: activeVersion}, `Target v${activeVersion}`)}
           </span>
         </Select.Value>
         <Select.Indicator className="size-3" />

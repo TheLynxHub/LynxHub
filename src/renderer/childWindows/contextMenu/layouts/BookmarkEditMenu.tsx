@@ -2,6 +2,7 @@ import {Button, FieldError, Form, Input, Label, ListBox, Select, TextField} from
 import {BookmarkNode} from '@lynx_common/types/bookmarks';
 import {formatWebAddress} from '@lynx_common/utils';
 import bookmarksIpc from '@lynx_shared/ipc/bookmarks';
+import {useTranslation} from '@lynx_shared/localization';
 import {BookmarkIcon, FolderIcon, TrashBinTrashIcon} from '@solar-icons/react/bold-duotone';
 import {X} from 'lucide-react';
 import {FormEvent, KeyboardEvent, memo, useCallback, useEffect, useMemo, useState} from 'react';
@@ -14,6 +15,7 @@ import {hideContextWindow} from './Shared';
  * Displays a popup context menu interface to add or edit bookmarks and folders.
  */
 const BookmarkEditMenu = memo(function BookmarkEditMenu() {
+  const {t} = useTranslation();
   const payload = useContextState('bookmarkEditMenu');
 
   const mode = payload?.mode || 'add';
@@ -129,9 +131,9 @@ const BookmarkEditMenu = memo(function BookmarkEditMenu() {
 
   const menuTitle = useMemo(() => {
     if (mode === 'edit') {
-      return isFolder ? 'Edit Folder' : 'Edit Bookmark';
+      return isFolder ? t('bookmarks.editFolder', 'Edit Folder') : t('bookmarks.editBookmark', 'Edit Bookmark');
     }
-    return isFolder ? 'Add Folder' : 'Add Bookmark';
+    return isFolder ? t('bookmarks.addFolderTitle', 'Add Folder') : t('bookmarks.addBookmarkTitle', 'Add Bookmark');
   }, [mode, isFolder]);
 
   const showDelete = mode === 'edit' && Boolean(item?.id);
@@ -151,8 +153,8 @@ const BookmarkEditMenu = memo(function BookmarkEditMenu() {
         <Button
           size="sm"
           variant="ghost"
-          aria-label="Close"
           onPress={hideContextWindow}
+          aria-label={t('common.close', 'Close')}
           className="size-6 min-w-6 text-muted-foreground hover:text-foreground"
           isIconOnly>
           <X className="size-3.5" />
@@ -161,14 +163,14 @@ const BookmarkEditMenu = memo(function BookmarkEditMenu() {
 
       <Form onSubmit={handleFormSubmit} className="flex flex-col gap-y-3 w-full">
         <TextField value={title} variant="secondary" onChange={setTitle} fullWidth isRequired>
-          <Label className="text-xs font-medium">Name</Label>
-          <Input placeholder="e.g. GitHub" onKeyDown={handleInputKeyDown} autoFocus />
+          <Label className="text-xs font-medium">{t('common.name', 'Name')}</Label>
+          <Input onKeyDown={handleInputKeyDown} placeholder={t('bookmarks.namePlaceholder', 'e.g. GitHub')} autoFocus />
           <FieldError />
         </TextField>
 
         {!isFolder && (
           <TextField value={url} onChange={setUrl} variant="secondary" fullWidth isRequired>
-            <Label className="text-xs font-medium">URL</Label>
+            <Label className="text-xs font-medium">{t('common.url', 'URL')}</Label>
             <Input onKeyDown={handleInputKeyDown} placeholder="https://example.com" />
             <FieldError />
           </TextField>
@@ -176,26 +178,26 @@ const BookmarkEditMenu = memo(function BookmarkEditMenu() {
 
         <Select
           variant="secondary"
-          aria-label="Folder"
-          placeholder="Folder"
           selectionMode="single"
           selectedKey={selectedParentId}
+          aria-label={t('bookmarks.folder', 'Folder')}
+          placeholder={t('bookmarks.folder', 'Folder')}
           onSelectionChange={key => setSelectedParentId((key as string) || 'bookmarks_bar')}
           fullWidth>
-          <Label className="text-xs font-medium">Folder</Label>
+          <Label className="text-xs font-medium">{t('bookmarks.folder', 'Folder')}</Label>
           <Select.Trigger>
             <Select.Value>
               {selectedParentId === 'bookmarks_bar'
-                ? 'Bookmarks Bar'
-                : folderOptions.find(f => f.id === selectedParentId)?.title || 'Bookmarks Bar'}
+                ? t('bookmarks.barTitle', 'Bookmarks Bar')
+                : folderOptions.find(f => f.id === selectedParentId)?.title || t('bookmarks.barTitle', 'Bookmarks Bar')}
             </Select.Value>
             <Select.Indicator />
           </Select.Trigger>
           <Select.Popover>
             <ListBox>
-              <ListBox.Item id="bookmarks_bar" key="bookmarks_bar" textValue="Bookmarks Bar">
+              <ListBox.Item id="bookmarks_bar" key="bookmarks_bar" textValue={t('bookmarks.barTitle', 'Bookmarks Bar')}>
                 <ListBox.ItemIndicator />
-                Bookmarks Bar
+                {t('bookmarks.barTitle', 'Bookmarks Bar')}
               </ListBox.Item>
               {folderOptions.map(folder => (
                 <ListBox.Item id={folder.id} key={folder.id} textValue={folder.title}>
@@ -218,14 +220,14 @@ const BookmarkEditMenu = memo(function BookmarkEditMenu() {
                 isDisabled={isSubmitting}
                 className="text-danger hover:bg-danger/10">
                 <TrashBinTrashIcon className="size-4" />
-                Delete
+                {t('common.delete', 'Delete')}
               </Button>
             )}
           </div>
 
           <div className="flex items-center gap-2 ml-auto">
             <Button size="sm" type="button" variant="secondary" isDisabled={isSubmitting} onPress={hideContextWindow}>
-              Cancel
+              {t('common.cancel', 'Cancel')}
             </Button>
             <Button
               size="sm"
@@ -233,7 +235,7 @@ const BookmarkEditMenu = memo(function BookmarkEditMenu() {
               variant="primary"
               isPending={isSubmitting}
               isDisabled={!isValid || isSubmitting}>
-              Save
+              {t('common.save', 'Save')}
             </Button>
           </div>
         </div>

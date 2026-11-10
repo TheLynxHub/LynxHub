@@ -1,5 +1,6 @@
 import {Avatar, Button, Checkbox, Chip, cn, Description, Skeleton, Spinner} from '@heroui/react';
 import {getFallbackString} from '@lynx_common/utils';
+import {useTranslation} from '@lynx_shared/localization';
 import {CheckReadIcon, DownloadMinimalisticIcon, Widget5Icon} from '@solar-icons/react/bold-duotone';
 import {isEmpty} from 'lodash-es';
 import {Dispatch, SetStateAction, useState} from 'react';
@@ -24,6 +25,7 @@ export default function PluginSelector({
   setInstalledPlugins,
   installedPlugins,
 }: Props) {
+  const {t} = useTranslation();
   const {plugins, setPlugins, isLoading} = useAvailablePlugins();
   const [selectedPlugins, setSelectedPlugins] = useState<Set<string>>(new Set());
 
@@ -46,12 +48,12 @@ export default function PluginSelector({
   };
 
   const emptyMsg = !isEmpty(installedPlugins)
-    ? 'All Starter Extensions Installed!'
-    : 'No Optional Extensions Available';
+    ? t('welcome.allStarterInstalled', 'All Starter Extensions Installed!')
+    : t('welcome.noOptionalExts', 'No Optional Extensions Available');
 
   const emptyDesc = !isEmpty(installedPlugins)
-    ? 'Your selected extensions are already set up and ready to go.'
-    : 'You can discover and install more extensions from the Marketplace later.';
+    ? t('welcome.selectedExtsReady', 'Your selected extensions are already set up and ready to go.')
+    : t('welcome.discoverMoreMarketplace', 'You can discover and install more extensions from the Marketplace later.');
 
   const hasSelection = !isEmpty(selectedPlugins);
 
@@ -64,13 +66,19 @@ export default function PluginSelector({
             <Widget5Icon className="size-5" />
           </div>
           <div>
-            <h2 className="font-bold text-sm text-foreground">Starter Extensions</h2>
-            <p className="text-[11px] text-muted">Enhance your workspace with optional plugins</p>
+            <h2 className="font-bold text-sm text-foreground">
+              {t('welcome.starterExtensions', 'Starter Extensions')}
+            </h2>
+            <p className="text-[11px] text-muted">
+              {t('welcome.enhanceWorkspace', 'Enhance your workspace with optional plugins')}
+            </p>
           </div>
         </div>
 
         <Chip variant="soft" color="default" className="text-xs font-semibold">
-          {isLoading ? 'Loading...' : `${plugins.length} Available`}
+          {isLoading
+            ? t('common.pleaseWait', 'Loading...')
+            : t('welcome.countAvailable', {count: plugins.length}, `${plugins.length} Available`)}
         </Chip>
       </div>
 
@@ -153,16 +161,22 @@ export default function PluginSelector({
         {isInstalling ? (
           <div className="flex items-center gap-2">
             <Spinner size="sm" color="current" />
-            <span>Installing Extensions...</span>
+            <span>{t('welcome.installingExtensionsCount', 'Installing Extensions...')}</span>
           </div>
         ) : !requirementsSatisfied ? (
-          'Complete Requirements to Install'
+          t('welcome.completeReqsToInstall', 'Complete Requirements to Install')
         ) : !hasSelection ? (
-          'Select Extensions to Install'
+          t('welcome.selectExtsToInstall', 'Select Extensions to Install')
         ) : (
           <div className="flex items-center gap-2">
             <DownloadMinimalisticIcon className="size-4" />
-            <span>Install Selected ({selectedPlugins.size})</span>
+            <span>
+              {t(
+                'welcome.installSelected',
+                {count: selectedPlugins.size},
+                `Install Selected (${selectedPlugins.size})`,
+              )}
+            </span>
           </div>
         )}
       </Button>

@@ -1,6 +1,7 @@
 import {Accordion, buttonVariants, Card, Chip, Link, ScrollShadow, Separator} from '@heroui/react';
 import {APP_BUILD_NUMBER, APP_VERSION, RELEASES_PAGE} from '@lynx_common/consts';
 import {AppUpdateInfo} from '@lynx_common/types';
+import {useTranslation} from '@lynx_shared/localization';
 import {ShieldCrossIcon} from '@solar-icons/react/bold-duotone';
 import {AltArrowDownIcon, ArrowRightIcon} from '@solar-icons/react/linear';
 import {isEmpty} from 'lodash-es';
@@ -17,13 +18,14 @@ type Props = {
 
 /** Information and release notes about update */
 export default function Info({updateInfo, releaseNotes}: Props) {
+  const {t} = useTranslation();
   return (
     <div className="flex w-full flex-col items-center gap-4 size-full">
       <DescriptionGrid
         items={[
           {
             key: 'version',
-            label: 'Version',
+            label: t('common.version', 'Version'),
             content: (
               <div className="flex justify-center items-center gap-x-2">
                 <span>{APP_VERSION}</span>
@@ -34,7 +36,7 @@ export default function Info({updateInfo, releaseNotes}: Props) {
           },
           {
             key: 'buildNumber',
-            label: 'Build Number',
+            label: t('app.update.buildNumber', 'Build Number'),
             content: (
               <div className="flex justify-center items-center gap-x-2">
                 <span>{APP_BUILD_NUMBER}</span>
@@ -45,7 +47,7 @@ export default function Info({updateInfo, releaseNotes}: Props) {
           },
           {
             key: 'releaseDate',
-            label: 'Release Date',
+            label: t('app.update.releaseDate', 'Release Date'),
             content: <span className="text-success font-semibold">{updateInfo?.releaseDate}</span>,
           },
         ]}
@@ -54,7 +56,7 @@ export default function Info({updateInfo, releaseNotes}: Props) {
 
       <Card variant="secondary" className="size-full">
         <Card.Header className="flex-row items-center gap-x-2">
-          Release Notes
+          {t('app.update.releaseNotes', 'Release Notes')}
           <Chip size="sm">{releaseNotes.length}</Chip>
         </Card.Header>
         <Card.Content className="size-full pb-8 pt-2">

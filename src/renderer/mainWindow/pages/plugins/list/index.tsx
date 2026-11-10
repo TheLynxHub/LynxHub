@@ -7,6 +7,7 @@ import {Circle_Icon, Grid_Icon, List_Icon} from '@lynx_assets/icons';
 import {PluginPage_Icon} from '@lynx_assets/icons/pages';
 import {PluginFilter} from '@lynx_common/types/plugins';
 import pluginsIpc from '@lynx_shared/ipc/plugins';
+import {useTranslation} from '@lynx_shared/localization';
 import {RefreshIcon} from '@solar-icons/react/bold-duotone';
 import Fuse from 'fuse.js';
 import {isEmpty} from 'lodash-es';
@@ -24,6 +25,7 @@ import {FilterMenu, useFetchExtensions, useFilteredList, useSortedList} from './
  * Supports both Default (Card) and Compact (List) view modes.
  */
 export default function PluginList() {
+  const {t} = useTranslation();
   const [selectedFilters, setSelectedFilters] = useState<PluginFilter>('all');
   const [searchValue, setSearchValue] = useState<string>('');
 
@@ -75,16 +77,21 @@ export default function PluginList() {
         }
         title={
           isEmpty(searchValue)
-            ? 'It looks like there are no plugins available right now.'
-            : `Couldn't find any plugins matching your search.`
+            ? t('plugins.noPluginsAvailable', 'It looks like there are no plugins available right now.')
+            : t('plugins.noMatchingPlugins', "Couldn't find any plugins matching your search.")
         }
         description={
           isEmpty(searchValue) ? (
             <p className="text-sm text-muted">
-              This could be temporary. Please try again later or check your internet connection.
+              {t(
+                'plugins.noPluginsDesc',
+                'This could be temporary. Please try again later or check your internet connection.',
+              )}
             </p>
           ) : (
-            <p className="text-sm text-muted">Try refining your search terms or checking for typos.</p>
+            <p className="text-sm text-muted">
+              {t('plugins.refineSearchDesc', 'Try refining your search terms or checking for typos.')}
+            </p>
           )
         }
       />
@@ -99,7 +106,11 @@ export default function PluginList() {
       }
       variant="secondary">
       {refreshing && (
-        <ProgressBar size="sm" aria-label="Loading list" className="absolute -top-1 inset-x-0" isIndeterminate>
+        <ProgressBar
+          size="sm"
+          className="absolute -top-1 inset-x-0"
+          aria-label={t('plugins.loadingList', 'Loading list')}
+          isIndeterminate>
           <ProgressBar.Track>
             <ProgressBar.Fill />
           </ProgressBar.Track>
@@ -111,7 +122,7 @@ export default function PluginList() {
           <div className="flex w-full flex-row items-center justify-between">
             <div className="flex gap-x-2 items-center">
               <PluginPage_Icon className="size-5" />
-              <span>Plugins</span>
+              <span>{t('plugins.title', 'Plugins')}</span>
             </div>
             <SyncAllButton />
           </div>
@@ -119,7 +130,7 @@ export default function PluginList() {
             <SearchField name="search" value={searchValue} onChange={setSearchValue} fullWidth>
               <SearchField.Group>
                 <SearchField.SearchIcon />
-                <SearchField.Input placeholder="Search for Plugins..." />
+                <SearchField.Input placeholder={t('plugins.search', 'Search for Plugins...')} />
                 <SearchField.ClearButton />
               </SearchField.Group>
             </SearchField>
@@ -130,7 +141,7 @@ export default function PluginList() {
               className={
                 'flex items-center shrink-0 bg-surface rounded-3xl py-0.5 px-1 border border-surface/50 shadow-sm h-10'
               }>
-              <LynxTooltip content="Default Card View">
+              <LynxTooltip content={t('plugins.cardView', 'Default Card View')}>
                 <Button
                   className={`size-8 min-w-0 transition-colors duration-200 ${
                     layoutMode === 'default' ? 'bg-surface-secondary text-foreground' : 'bg-transparent text-muted'
@@ -141,7 +152,7 @@ export default function PluginList() {
                   <Grid_Icon />
                 </Button>
               </LynxTooltip>
-              <LynxTooltip content="Compact List View">
+              <LynxTooltip content={t('plugins.compactView', 'Compact List View')}>
                 <Button
                   className={`size-8 min-w-0 transition-colors duration-200 ${
                     layoutMode === 'compact' ? 'bg-surface-secondary text-foreground' : 'bg-transparent text-muted'
@@ -194,6 +205,7 @@ export default function PluginList() {
  * Button component to trigger syncing of all available updates for installed plugins.
  */
 function SyncAllButton() {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
 
   const syncList = usePluginsState('syncList');
@@ -207,7 +219,13 @@ function SyncAllButton() {
       .syncAll(syncList.map(item => ({id: item.id, version: item.version, commit: item.commit})))
       .then(synced => {
         if (!isEmpty(synced)) {
-          topToast.success(`${synced.length} of ${syncList.length} plugins synced successfully!`);
+          topToast.success(
+            t(
+              'plugins.syncedSuccess',
+              {synced: synced.length, total: syncList.length},
+              `${synced.length} of ${syncList.length} plugins synced successfully!`,
+            ),
+          );
           showRestartModal(dispatch, 'To apply the changes, please restart the app.');
 
           const updatedList = syncList
@@ -217,7 +235,7 @@ function SyncAllButton() {
           dispatch(pluginsActions.updateInstalledVersion(updatedList));
         }
       })
-      .catch(() => topToast.danger('Failed to sync plugins. Please try again later.'))
+      .catch(() => topToast.danger(t('plugins.syncFailed', 'Failed to sync plugins. Please try again later.')))
       .finally(() => {
         dispatch(pluginsActions.manageSet({key: 'updating', id: syncList.map(item => item.id), operation: 'remove'}));
         dispatch(pluginsActions.setUpdatingAll(false));
@@ -230,10 +248,11 @@ function SyncAllButton() {
     <Button size="sm" onPress={syncAll} isPending={updatingAll}>
       {updatingAll ? <Spinner size="sm" color="current" /> : <RefreshIcon />}
       {updatingAll ? (
-        'Syncing...'
+        t('plugins.syncing', 'Syncing...')
       ) : (
         <span>
-          Sync All <span className="bg-surface/50 text-xs rounded-full py-px px-1">{syncList.length}</span>
+          {t('plugins.syncAll', 'Sync All')}{' '}
+          <span className="bg-surface/50 text-xs rounded-full py-px px-1">{syncList.length}</span>
         </span>
       )}
     </Button>

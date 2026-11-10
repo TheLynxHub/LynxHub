@@ -1,4 +1,5 @@
 import contextMenuIpc from '@lynx_shared/ipc/contextMenu';
+import {useTranslation} from '@lynx_shared/localization';
 import {MagnifierIcon} from '@solar-icons/react/bold-duotone';
 import {memo} from 'react';
 
@@ -15,6 +16,7 @@ type TextSelectionProps = {
  * Currently allows searching the selection with Google.
  */
 const TextSelection = memo(function TextSelection({selection}: TextSelectionProps) {
+  const {t} = useTranslation();
   if (!selection) return null;
 
   return (
@@ -23,8 +25,8 @@ const TextSelection = memo(function TextSelection({selection}: TextSelectionProp
         onPress={createActionHandler(() => {
           contextMenuIpc.send.rightClickItems.searchWithGoogle(selection);
         })}
-        title={`Search with Google`}
         icon={<MagnifierIcon className="size-4" />}
+        title={t('contextMenu.searchWithGoogle', 'Search with Google')}
       />
       <Separator />
     </>

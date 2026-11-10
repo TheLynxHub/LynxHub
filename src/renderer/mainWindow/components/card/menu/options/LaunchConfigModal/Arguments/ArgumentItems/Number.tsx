@@ -1,5 +1,6 @@
 import {NumberField} from '@heroui/react';
 import {ChosenArgument} from '@lynx_common/types/plugins/modules';
+import {useTranslation} from '@lynx_shared/localization';
 import {TextFormatIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useEffect, useMemo, useState} from 'react';
 
@@ -23,6 +24,7 @@ type Props = {
  * Updates the value on blur to minimize re-renders in parent.
  */
 export default function NumberArgItem({argument, changeValue, removeArg, id}: Props) {
+  const {t} = useTranslation();
   const cardArgument = useGetArgumentsByID(id);
 
   const [inputValue, setInputValue] = useState<number>(
@@ -58,12 +60,15 @@ export default function NumberArgItem({argument, changeValue, removeArg, id}: Pr
         onChange={onChange}
         minValue={numberMin}
         maxValue={numberMax}
-        aria-label="Argument number input"
         formatOptions={{useGrouping: false}}
+        aria-label={t('card.modals.arguments.numberInputAria', 'Argument number input')}
         fullWidth>
         <NumberField.Group>
           <NumberField.DecrementButton />
-          <NumberField.Input className="w-full" placeholder="Enter argument value here..." />
+          <NumberField.Input
+            className="w-full"
+            placeholder={t('card.modals.arguments.enterArgValue', 'Enter argument value here...')}
+          />
           <NumberField.IncrementButton />
         </NumberField.Group>
       </NumberField>

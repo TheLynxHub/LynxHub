@@ -2,6 +2,7 @@ import {Button, ScrollShadow, Spinner, Switch, Tabs} from '@heroui/react';
 import EmptyStateCard from '@lynx/components/EmptyStateCard';
 import {ScreenShareSources, ScreenShareStart} from '@lynx_common/types/shareScreen';
 import shareScreenIpc from '@lynx_shared/ipc/shareScreen';
+import {useTranslation} from '@lynx_shared/localization';
 import {MonitorIcon, ScreencastIcon, VolumeLoudIcon, WindowFrameIcon} from '@solar-icons/react/bold-duotone';
 import isEmpty from 'lodash/isEmpty';
 import {X} from 'lucide-react';
@@ -17,6 +18,7 @@ type TabType = 'windows' | 'screens';
  * Allows users to select a window or screen to share.
  */
 export default function ShareScreen() {
+  const {t} = useTranslation();
   const [activeTab, setActiveTab] = useState<TabType>('windows');
   const [selectedItem, setSelectedItem] = useState<string | undefined>(undefined);
   const [shareAudio, setShareAudio] = useState<boolean>(false);
@@ -49,9 +51,9 @@ export default function ShareScreen() {
   const renderEmptyState = () => (
     <EmptyStateCard
       className="size-full"
-      title="Nothing to share"
       icon={<MonitorIcon className="size-12" />}
-      description={`No ${activeTab} available to capture.`}
+      title={t('shareScreen.nothingToShare', 'Nothing to share')}
+      description={t('shareScreen.noSources', 'No {type} available to capture.', {type: activeTab})}
     />
   );
 
@@ -65,7 +67,7 @@ export default function ShareScreen() {
         {/* Header */}
         <div className="shrink-0 border-b border-border px-4 py-2">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Select window or screen to share</h2>
+            <h2 className="text-lg font-semibold">{t('shareScreen.title', 'Select window or screen to share')}</h2>
           </div>
         </div>
 
@@ -73,15 +75,15 @@ export default function ShareScreen() {
         <div className="shrink-0 px-6 py-1.5">
           <Tabs className="w-full" selectedKey={activeTab} onSelectionChange={handleTabChange}>
             <Tabs.ListContainer>
-              <Tabs.List aria-label="Options">
+              <Tabs.List aria-label={t('common.options', 'Options')}>
                 <Tabs.Tab id="windows" className="gap-x-1">
                   <WindowFrameIcon className="size-4" />
-                  Application Window
+                  {t('shareScreen.applicationWindow', 'Application Window')}
                   <Tabs.Indicator />
                 </Tabs.Tab>
                 <Tabs.Tab id="screens" className="gap-x-1">
                   <MonitorIcon className="size-4" />
-                  Entire Screen
+                  {t('shareScreen.entireScreen', 'Entire Screen')}
                   <Tabs.Indicator />
                 </Tabs.Tab>
               </Tabs.List>
@@ -95,7 +97,9 @@ export default function ShareScreen() {
             <div className="flex size-full items-center justify-center">
               <div className="flex flex-col items-center gap-2">
                 <Spinner size="xl" />
-                <span className="text-xs text-muted">Detecting available windows and screens...</span>
+                <span className="text-xs text-muted">
+                  {t('shareScreen.detecting', 'Detecting available windows and screens...')}
+                </span>
               </div>
             </div>
           ) : (
@@ -131,16 +135,16 @@ export default function ShareScreen() {
                     </Switch.Icon>
                   </Switch.Thumb>
                 </Switch.Control>
-                Share audio
+                {t('shareScreen.shareAudio', 'Share audio')}
               </Switch.Content>
             </Switch>
             <div className="flex justify-between gap-x-3">
               <Button size="sm" variant="danger-soft" onPress={handleCancel}>
-                Cancel
+                {t('common.cancel', 'Cancel')}
               </Button>
               <Button size="sm" onPress={handleShare} isDisabled={!selectedItem}>
                 <ScreencastIcon className="size-4" />
-                Share
+                {t('shareScreen.share', 'Share')}
               </Button>
             </div>
           </div>

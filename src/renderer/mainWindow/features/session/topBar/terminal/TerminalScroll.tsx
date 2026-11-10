@@ -1,4 +1,5 @@
 import {Button} from '@heroui/react';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {AltArrowDownIcon, AltArrowUpIcon} from '@solar-icons/react/linear';
 import {IDisposable} from '@xterm/xterm';
@@ -11,6 +12,7 @@ import {XTermAPI} from '../../../../components/useXTerm';
 type Props = {xtermRef: RefObject<XTermAPI | null>};
 
 export default function TerminalScroll({xtermRef}: Props) {
+  const {t} = useTranslation();
   const [currentScroll, setCurrentScroll] = useState<number | undefined>(undefined);
   const [baseY, setBaseY] = useState<number | undefined>(undefined);
 
@@ -64,16 +66,26 @@ export default function TerminalScroll({xtermRef}: Props) {
   return (
     <>
       <AnimateChild show={currentScroll !== 0 && currentScroll !== undefined}>
-        <LynxTooltip delay={500} content="Scroll to top">
-          <Button size="sm" variant="ghost" onPress={scrollTop} aria-label="Scroll to top" isIconOnly>
+        <LynxTooltip delay={500} content={t('topBar.scroll.toTop', 'Scroll to top')}>
+          <Button
+            size="sm"
+            variant="ghost"
+            onPress={scrollTop}
+            aria-label={t('topBar.scroll.toTop', 'Scroll to top')}
+            isIconOnly>
             <AltArrowUpIcon />
           </Button>
         </LynxTooltip>
       </AnimateChild>
 
       <AnimateChild show={currentScroll !== undefined && currentScroll < (baseY || 0)}>
-        <LynxTooltip delay={500} content="Scroll to bottom">
-          <Button size="sm" variant="ghost" onPress={scrollBottom} aria-label="Scroll to bottom" isIconOnly>
+        <LynxTooltip delay={500} content={t('topBar.scroll.toBottom', 'Scroll to bottom')}>
+          <Button
+            size="sm"
+            variant="ghost"
+            onPress={scrollBottom}
+            aria-label={t('topBar.scroll.toBottom', 'Scroll to bottom')}
+            isIconOnly>
             <AltArrowDownIcon />
           </Button>
         </LynxTooltip>

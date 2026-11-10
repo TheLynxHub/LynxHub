@@ -2,6 +2,7 @@ import {Description, Key, Label, ListBox, Select} from '@heroui/react';
 import {AppDispatch} from '@lynx/redux/store';
 import {showRestartModal} from '@lynx/utils';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback, useEffect, useState} from 'react';
 import {useDispatch} from 'react-redux';
 
@@ -15,6 +16,7 @@ type ColorProfile = 'default' | 'srgb' | 'display-p3' | 'color-spin-gamma24';
  * Saves settings directly to storage via IPC and prompts for application restart.
  */
 export default function ColorProfile() {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const [selectedKey, setSelectedKey] = useState('default');
 
@@ -31,13 +33,19 @@ export default function ColorProfile() {
       const value = key as ColorProfile;
       storageIpc.update('performance', {forceColorProfile: value});
       setSelectedKey(value);
-      showRestartModal(dispatch, 'To apply performance changes, please restart the app.');
+      showRestartModal(
+        dispatch,
+        t('settings.performance.restartNotice', 'To apply performance changes, please restart the app.'),
+      );
     },
     [dispatch],
   );
 
-  const labelText = 'Force Color Profile';
-  const descriptionText = 'Forces a specific color output profile. Use sRGB for standard displays.';
+  const labelText = t('settings.performance.colorProfile.title', 'Force Color Profile');
+  const descriptionText = t(
+    'settings.performance.colorProfile.desc',
+    'Forces a specific color output profile. Use sRGB for standard displays.',
+  );
 
   return (
     <SettingsFilterItem
@@ -71,36 +79,47 @@ export default function ColorProfile() {
             <ListBox.Item id="default" textValue="Default">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">
-                <Label>Default</Label>
+                <Label>{t('settings.performance.colorProfile.default', 'Default')}</Label>
                 <Description>
-                  <SettingsSearchHighlight text="Use system default color profile." />
+                  <SettingsSearchHighlight
+                    text={t('settings.performance.colorProfile.defaultDesc', 'Use system default color profile.')}
+                  />
                 </Description>
               </div>
             </ListBox.Item>
             <ListBox.Item id="srgb" textValue="sRGB">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">
-                <Label>sRGB</Label>
+                <Label>{t('settings.performance.colorProfile.srgb', 'sRGB')}</Label>
                 <Description>
-                  <SettingsSearchHighlight text="Standard color profile for most displays." />
+                  <SettingsSearchHighlight
+                    text={t('settings.performance.colorProfile.srgbDesc', 'Standard color profile for most displays.')}
+                  />
                 </Description>
               </div>
             </ListBox.Item>
             <ListBox.Item id="display-p3" textValue="Display P3">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">
-                <Label>Display P3</Label>
+                <Label>{t('settings.performance.colorProfile.displayP3', 'Display P3')}</Label>
                 <Description>
-                  <SettingsSearchHighlight text="Wide color gamut for compatible displays." />
+                  <SettingsSearchHighlight
+                    text={t(
+                      'settings.performance.colorProfile.displayP3Desc',
+                      'Wide color gamut for compatible displays.',
+                    )}
+                  />
                 </Description>
               </div>
             </ListBox.Item>
             <ListBox.Item id="color-spin-gamma24" textValue="Color Spin (Gamma 2.4)">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">
-                <Label>Color Spin (Gamma 2.4)</Label>
+                <Label>{t('settings.performance.colorProfile.colorSpin', 'Color Spin (Gamma 2.4)')}</Label>
                 <Description>
-                  <SettingsSearchHighlight text="Alternative gamma curve." />
+                  <SettingsSearchHighlight
+                    text={t('settings.performance.colorProfile.colorSpinDesc', 'Alternative gamma curve.')}
+                  />
                 </Description>
               </div>
             </ListBox.Item>

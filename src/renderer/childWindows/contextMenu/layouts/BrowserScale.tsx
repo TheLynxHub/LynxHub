@@ -1,6 +1,7 @@
 import {Button, Label, Slider} from '@heroui/react';
 import browserIpc from '@lynx_shared/ipc/browser';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {MagnifierIcon, RefreshIcon} from '@solar-icons/react/bold-duotone';
 import {isArray} from 'lodash-es';
 import {memo, useCallback} from 'react';
@@ -14,6 +15,7 @@ import {ContextDispatch} from '../redux/store';
  * Allows the user to adjust the zoom level of the browser.
  */
 const BrowserScale = memo(function BrowserScale() {
+  const {t} = useTranslation();
   const {id, factor} = useContextState('browserScale');
 
   const dispatch = useDispatch<ContextDispatch>();
@@ -44,16 +46,16 @@ const BrowserScale = memo(function BrowserScale() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <MagnifierIcon aria-hidden="true" className="size-5 text-muted" />
-          <span className="text-sm font-semibold text-muted">Browser Scale</span>
+          <span className="text-sm font-semibold text-muted">{t('browser.scaleTitle', 'Browser Scale')}</span>
         </div>
         <Button
           size="sm"
           variant="secondary"
           onPress={handleReset}
           isDisabled={factor === 100}
-          aria-label="Reset zoom to 100%">
+          aria-label={t('common.reset', 'Reset')}>
           <RefreshIcon className="size-4" />
-          Reset
+          {t('common.reset', 'Reset')}
         </Button>
       </div>
 
@@ -65,7 +67,7 @@ const BrowserScale = memo(function BrowserScale() {
       {/* Slider */}
       <div className="flex flex-col gap-3">
         <Slider step={5} minValue={10} value={factor} maxValue={300} onChange={onChange} className="w-full max-w-xs">
-          <Label>Browser Scale</Label>
+          <Label>{t('browser.scaleTitle', 'Browser Scale')}</Label>
           <Slider.Output>
             {values => {
               return `${values.defaultChildren}%`;
@@ -100,25 +102,25 @@ const BrowserScale = memo(function BrowserScale() {
           size="sm"
           variant="tertiary"
           className="flex-1"
-          aria-label="Decrease zoom by 10%"
-          onPress={() => updateZoom(Math.max(10, factor - 10))}>
+          onPress={() => updateZoom(Math.max(10, factor - 10))}
+          aria-label={t('browser.decreaseZoom', 'Decrease zoom by 10%')}>
           −10%
         </Button>
         <Button
           size="sm"
           className="flex-1"
           variant="secondary"
-          aria-label="Reset to 100%"
           isDisabled={factor === 100}
-          onPress={() => updateZoom(100)}>
+          onPress={() => updateZoom(100)}
+          aria-label={t('common.reset', 'Reset to 100%')}>
           100%
         </Button>
         <Button
           size="sm"
           variant="tertiary"
           className="flex-1"
-          aria-label="Increase zoom by 10%"
-          onPress={() => updateZoom(Math.min(300, factor + 10))}>
+          onPress={() => updateZoom(Math.min(300, factor + 10))}
+          aria-label={t('browser.increaseZoom', 'Increase zoom by 10%')}>
           +10%
         </Button>
       </div>

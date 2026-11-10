@@ -6,6 +6,7 @@ import {AppDispatch} from '@lynx/redux/store';
 import {Terminal_Icon} from '@lynx_assets/icons';
 import {BookmarkItem as BookmarkItemType} from '@lynx_common/types/bookmarks';
 import {FavIcons} from '@lynx_common/types/ipc';
+import {useTranslation} from '@lynx_shared/localization';
 import {BookmarkIcon, HistoryIcon} from '@solar-icons/react/bold-duotone';
 import {AnimatePresence, motion} from 'framer-motion';
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
@@ -40,6 +41,7 @@ const itemFade = {
 };
 
 export default function BrowserHome({type}: Props) {
+  const {t} = useTranslation();
   const activeTab = useTabsState('activeTab');
   const reloadBrowserHomePage = useTriggerState('reloadBrowserHomePage');
   const dispatch = useDispatch<AppDispatch>();
@@ -125,13 +127,13 @@ export default function BrowserHome({type}: Props) {
               exit={{opacity: 0}}
               className={'flex flex-col items-center rounded-3xl px-6 py-8 text-center'}>
               <Spinner size="xl" color="accent" />
-              <span className="text-xs text-muted">Waiting for address...</span>
+              <span className="text-xs text-muted">{t('browser.home.waitingAddress', 'Waiting for address...')}</span>
 
               <div className="my-3" />
 
               <Button onPress={switchToTerminal}>
                 <Terminal_Icon className="size-4" />
-                Switch to Terminal
+                {t('browser.home.switchToTerminal', 'Switch to Terminal')}
               </Button>
             </MotionSurface>
           )}
@@ -145,8 +147,10 @@ export default function BrowserHome({type}: Props) {
                 <BookmarkIcon className="size-10 text-accent" />
               </div>
               <div>
-                <h2 className="text-lg font-semibold text-foreground">Bookmarks</h2>
-                <p className="text-xs text-muted">Quick access to your saved pages</p>
+                <h2 className="text-lg font-semibold text-foreground">{t('browser.home.bookmarks', 'Bookmarks')}</h2>
+                <p className="text-xs text-muted">
+                  {t('browser.home.bookmarksDesc', 'Quick access to your saved pages')}
+                </p>
               </div>
             </div>
 
@@ -175,23 +179,31 @@ export default function BrowserHome({type}: Props) {
                   <BookmarkIcon className="size-10 text-accent" />
                 </div>
               }
+              title={
+                <h3 className="text-base font-medium text-semi-muted">
+                  {t('browser.home.noBookmarks', 'No bookmarks yet')}
+                </h3>
+              }
+              description={
+                <p className="text-sm text-muted">
+                  {t('browser.home.noBookmarksDesc', 'Bookmark sites to quickly access them here')}
+                </p>
+              }
               variant="secondary"
               bodyClassName="gap-y-0 px-6 py-12"
-              title={<h3 className="text-base font-medium text-semi-muted">No bookmarks yet</h3>}
-              description={<p className="text-sm text-muted">Bookmark sites to quickly access them here</p>}
             />
           </motion.div>
         )}
 
         <HistorySection
-          title="Recent"
           itemType="recent"
           data={recentAddress}
           favIconMap={favIconMap}
-          emptyTitle="No recent visits"
           onRefresh={handleDataRefresh}
-          subtitle="Your browsing history"
-          emptyDescription="Your history will appear here"
+          title={t('browser.home.recent', 'Recent')}
+          emptyTitle={t('browser.home.noRecent', 'No recent visits')}
+          subtitle={t('browser.home.recentDesc', 'Your browsing history')}
+          emptyDescription={t('browser.home.noRecentDesc', 'Your history will appear here')}
           icon={<HistoryIcon id="empty_page_history" className="size-10 text-LynxPurple" />}
         />
       </motion.div>

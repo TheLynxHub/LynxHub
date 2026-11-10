@@ -1,4 +1,5 @@
 import {Button} from '@heroui/react';
+import {useTranslation} from '@lynx_shared/localization';
 import {CopyIcon} from '@solar-icons/react/bold-duotone';
 import {CheckReadIcon} from '@solar-icons/react/line-duotone';
 import {memo, useCallback, useEffect, useRef, useState} from 'react';
@@ -22,6 +23,7 @@ type Props = {
  * A reusable button component that copies text to clipboard and shows a success state.
  */
 const CopyClipboard = memo(({showTooltip = true, tooltipTitle, contentToCopy, className, onCopy}: Props) => {
+  const {t} = useTranslation();
   const [copied, setCopied] = useState<boolean>(false);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -49,12 +51,13 @@ const CopyClipboard = memo(({showTooltip = true, tooltipTitle, contentToCopy, cl
     }, 1000);
   }, [contentToCopy, onCopy]);
 
+  const tooltipLabel = copied
+    ? t('common.copied', 'Copied')
+    : tooltipTitle || t('common.copyToClipboard', 'Copy to clipboard');
+
   return (
-    <LynxTooltip
-      delay={500}
-      isDisabled={!showTooltip}
-      content={copied ? 'Copied!' : tooltipTitle || 'Copy to clipboard'}>
-      <Button size="sm" variant="ghost" onPress={handleCopy} className={className} isIconOnly>
+    <LynxTooltip delay={500} content={tooltipLabel} isDisabled={!showTooltip}>
+      <Button size="sm" variant="ghost" onPress={handleCopy} className={className} aria-label={tooltipLabel} isIconOnly>
         {copied ? (
           <CheckReadIcon className="size-5 animate-appearance-in" />
         ) : (

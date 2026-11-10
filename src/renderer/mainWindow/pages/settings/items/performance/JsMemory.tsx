@@ -2,6 +2,7 @@ import {Description, Key, Label, ListBox, Select} from '@heroui/react';
 import {AppDispatch} from '@lynx/redux/store';
 import {showRestartModal} from '@lynx/utils';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback, useEffect, useState} from 'react';
 import {useDispatch} from 'react-redux';
 
@@ -15,6 +16,7 @@ type JsMemorySize = 2048 | 4096 | 8192;
  * Saves settings directly to storage via IPC and prompts for application restart.
  */
 export default function JsMemory() {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const [selectedKey, setSelectedKey] = useState('4096');
 
@@ -31,14 +33,19 @@ export default function JsMemory() {
       const value = Number(key) as JsMemorySize;
       storageIpc.update('performance', {jsMaxOldSpaceSize: value});
       setSelectedKey(String(value));
-      showRestartModal(dispatch, 'To apply performance changes, please restart the app.');
+      showRestartModal(
+        dispatch,
+        t('settings.performance.restartNotice', 'To apply performance changes, please restart the app.'),
+      );
     },
     [dispatch],
   );
 
-  const labelText = 'JavaScript Memory Limit';
-  const descriptionText =
-    'Maximum heap size for the JavaScript engine. Higher values may improve performance with large web applications.';
+  const labelText = t('settings.performance.jsMemory.title', 'JavaScript Memory Limit');
+  const descriptionText = t(
+    'settings.performance.jsMemory.desc',
+    'Maximum memory allocation for V8 JavaScript engine (MB).',
+  );
 
   return (
     <SettingsFilterItem

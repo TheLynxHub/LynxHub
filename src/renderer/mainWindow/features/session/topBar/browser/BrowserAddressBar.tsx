@@ -1,5 +1,6 @@
 import {cn} from '@heroui/react';
 import {RunningCard} from '@lynx/types';
+import {useTranslation} from '@lynx_shared/localization';
 import {StarIcon} from '@solar-icons/react/bold';
 import {motion} from 'framer-motion';
 import {memo} from 'react';
@@ -21,6 +22,7 @@ type Props = {
  * The address bar for the browser, supporting autocomplete, favorites, and URL parsing.
  */
 const BrowserAddressBar = memo(({runningCard, setCustomAddress}: Props) => {
+  const {t} = useTranslation();
   const {
     editableRef,
     isAddress,
@@ -63,7 +65,9 @@ const BrowserAddressBar = memo(({runningCard, setCustomAddress}: Props) => {
             <span className="text-gray-500 dark:text-gray-400">{rest}</span>
           </p>
         ) : (
-          <p className="text-sm text-gray-500 dark:text-gray-400">Type here to start browsing...</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">
+            {t('browser.addressPlaceholder', 'Type here to start browsing...')}
+          </p>
         )}
       </div>
 

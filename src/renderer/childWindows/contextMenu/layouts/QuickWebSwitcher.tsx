@@ -2,6 +2,7 @@ import {Chip, ScrollShadow} from '@heroui/react';
 import type {QuickWebItem} from '@lynx_common/types/storage';
 import contextMenuIpc from '@lynx_shared/ipc/contextMenu';
 import quickWebIpc from '@lynx_shared/ipc/quickWeb';
+import {useTranslation} from '@lynx_shared/localization';
 import {BoltIcon, CheckCircleIcon, EarthIcon} from '@solar-icons/react/bold-duotone';
 import {memo, useCallback} from 'react';
 
@@ -12,6 +13,7 @@ import {useContextState} from '../redux/reducer';
  * Floats cleanly above all WebContentsViews and allows selecting quick websites.
  */
 const QuickWebSwitcher = memo(function QuickWebSwitcher() {
+  const {t} = useTranslation();
   const payload = useContextState('quickWebSwitcher');
   const items = payload?.items || [];
   const activeItemId = payload?.activeItemId;
@@ -24,16 +26,21 @@ const QuickWebSwitcher = memo(function QuickWebSwitcher() {
   return (
     <div className="w-80 p-1 flex flex-col gap-y-1 select-none font-sans text-foreground">
       <div className="px-2 py-1.5 flex items-center justify-between border-b border-border">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-muted">Quick Websites</span>
+        <span className="text-[11px] font-bold uppercase tracking-wider text-muted">
+          {t('quickWeb.title', 'Quick Websites')}
+        </span>
         <Chip size="sm" variant="secondary" className="text-[10px] h-5 px-1.5">
-          {items.length} saved
+          {t('quickWeb.savedCount', '{count} saved', {count: items.length})}
         </Chip>
       </div>
 
       <ScrollShadow className="max-h-72 flex flex-col gap-y-0.5 p-0.5">
         {items.length === 0 ? (
           <div className="p-4 text-center text-xs text-muted">
-            No quick websites configured yet. Add websites in LynxHub Settings &rarr; Quick Web.
+            {t(
+              'quickWeb.noWebsites',
+              'No quick websites configured yet. Add websites in LynxHub Settings → Quick Web.',
+            )}
           </div>
         ) : (
           items.map(item => {
@@ -79,7 +86,7 @@ const QuickWebSwitcher = memo(function QuickWebSwitcher() {
                   {item.preload && (
                     <Chip size="sm" variant="soft" color="warning" className="gap-x-0.5 text-[10px] px-1 py-0 h-4">
                       <BoltIcon className="size-2.5 text-warning" />
-                      Preload
+                      {t('quickWeb.preload', 'Preload')}
                     </Chip>
                   )}
 

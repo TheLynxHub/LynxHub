@@ -1,5 +1,6 @@
 import {ProgressBar} from '@heroui/react';
 import gitIpc from '@lynx_shared/ipc/git';
+import {useTranslation} from '@lynx_shared/localization';
 import {useEffect, useState} from 'react';
 import {SimpleGitProgressEvent} from 'simple-git';
 
@@ -9,6 +10,7 @@ interface InstallProgressProps {
 }
 
 export function InstallProgress({isInstalling, pluginUrl}: InstallProgressProps) {
+  const {t} = useTranslation();
   const [installProgress, setInstallProgress] = useState<number>(0);
 
   useEffect(() => {
@@ -43,8 +45,8 @@ export function InstallProgress({isInstalling, pluginUrl}: InstallProgressProps)
       size="sm"
       color="success"
       value={installProgress}
-      aria-label="Installing progress"
-      className="absolute bottom-0 inset-x-0 px-[1.1rem]">
+      className="absolute bottom-0 inset-x-0 px-[1.1rem]"
+      aria-label={t('plugins.installingProgress', 'Installing progress')}>
       <ProgressBar.Track className="h-0.5">
         <ProgressBar.Fill />
       </ProgressBar.Track>

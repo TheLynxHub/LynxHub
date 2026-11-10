@@ -5,6 +5,7 @@ import {formatNumber} from '@lynx/utils';
 import {PluginInstalledItem} from '@lynx_common/types/plugins';
 import {extractGitUrl, getCacheUrl, getFallbackString} from '@lynx_common/utils';
 import {getPluginIconUrl} from '@lynx_common/utils/plugins';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {
   BoxMinimalisticIcon,
@@ -33,6 +34,7 @@ interface PluginPreviewHeaderProps {
  * and exposes action buttons for install/uninstall/update operations.
  */
 export default function PluginPreviewHeader({installedPlugin}: PluginPreviewHeaderProps) {
+  const {t} = useTranslation();
   const selectedPlugin = usePluginsState('selectedPlugin');
   const syncList = usePluginsState('syncList');
 
@@ -132,9 +134,9 @@ export default function PluginPreviewHeader({installedPlugin}: PluginPreviewHead
             variant="ghost"
             className="text-xs"
             onPress={handleOpenHomePage}
-            aria-label="Open plugin home page">
+            aria-label={t('plugins.openHomePage', 'Open plugin home page')}>
             <HomeAngle2Icon className="size-3.5" />
-            Home Page
+            {t('plugins.homePage', 'Home Page')}
             <SquareTopDownIcon className="size-2.5" />
           </Button>
         </div>

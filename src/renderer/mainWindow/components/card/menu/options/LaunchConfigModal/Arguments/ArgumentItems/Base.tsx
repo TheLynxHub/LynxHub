@@ -1,4 +1,5 @@
 import {Button, Separator, Surface} from '@heroui/react';
+import {useTranslation} from '@lynx_shared/localization';
 import {TrashBin2Icon} from '@solar-icons/react/bold-duotone';
 import {Reorder, useDragControls} from 'framer-motion';
 import {GripVertical} from 'lucide-react';
@@ -34,6 +35,7 @@ export default function ArgumentItemBase({
   extra,
   id,
 }: Props) {
+  const {t} = useTranslation();
   const cardArgument = useGetArgumentsByID(id);
   const tooltipText = useMemo(() => getArgumentDescription(name, cardArgument), [name, cardArgument]);
 
@@ -73,8 +75,8 @@ export default function ArgumentItemBase({
                 size="sm"
                 variant="ghost"
                 onPress={removeArg}
-                aria-label="Remove argument"
                 className="text-danger-soft-foreground hover:bg-danger-soft-hover"
+                aria-label={t('card.modals.arguments.removeArgument', 'Remove argument')}
                 isIconOnly>
                 <TrashBin2Icon className="size-3.5" />
               </Button>

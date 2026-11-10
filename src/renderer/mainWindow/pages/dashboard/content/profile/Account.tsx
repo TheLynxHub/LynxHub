@@ -8,6 +8,7 @@ import {getCacheUrl, getFallbackString} from '@lynx_common/utils';
 import applicationIpc from '@lynx_shared/ipc/application';
 import pluginsIpc from '@lynx_shared/ipc/plugins';
 import userIpc from '@lynx_shared/ipc/user';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {CrownIcon, Login3Icon, Logout3Icon, RefreshIcon, SettingsIcon} from '@solar-icons/react/bold-duotone';
 import {X} from 'lucide-react';
@@ -17,6 +18,7 @@ import {useDispatch} from 'react-redux';
 import {bottomToast} from '../../../../layouts/ToastProviders';
 
 const Profile_Account = memo(() => {
+  const {t} = useTranslation();
   const isLoggedIn = useUserState('isLoggedIn');
   const userData = useUserState('userData');
   const isOnline = useAppState('isOnline');
@@ -145,7 +147,7 @@ const Profile_Account = memo(() => {
                 onPress={() => window.open(`${LYNXHUB_WEBSITE}/account`)}>
                 <div className="flex items-center gap-2">
                   <SettingsIcon className="size-3.5 shrink-0" />
-                  <span>Manage Account</span>
+                  <span>{t('dashboard.manageAccount', 'Manage Account')}</span>
                 </div>
               </Button>
               <Button
@@ -159,7 +161,7 @@ const Profile_Account = memo(() => {
                 ) : (
                   <div className="flex items-center gap-2">
                     <RefreshIcon className="size-3.5 shrink-0" />
-                    <span>Sync</span>
+                    <span>{t('dashboard.sync', 'Sync')}</span>
                   </div>
                 )}
               </Button>
@@ -174,7 +176,7 @@ const Profile_Account = memo(() => {
                 ) : (
                   <div className="flex items-center gap-2">
                     <Logout3Icon className="size-3.5 shrink-0" />
-                    <span>Logout</span>
+                    <span>{t('dashboard.logout', 'Logout')}</span>
                   </div>
                 )}
               </Button>
@@ -186,7 +188,7 @@ const Profile_Account = memo(() => {
               ) : (
                 <div className="flex items-center gap-2">
                   <Login3Icon className="size-3.5 shrink-0" />
-                  <span>Login</span>
+                  <span>{t('dashboard.login', 'Login')}</span>
                 </div>
               )}
             </Button>
@@ -195,7 +197,7 @@ const Profile_Account = memo(() => {
             <Button size="sm" variant="danger-soft" onPress={cancelLoading}>
               <div className="flex items-center gap-2">
                 <X className="size-3.5 shrink-0" />
-                <span>Cancel</span>
+                <span>{t('common.cancel', 'Cancel')}</span>
               </div>
             </Button>
           )}
@@ -209,9 +211,12 @@ const Profile_Account = memo(() => {
             'flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-orange-600 dark:text-orange-400'
           }>
           <div className="space-y-0.5">
-            <p className="text-xs font-bold">Patreon Not Connected</p>
+            <p className="text-xs font-bold">{t('dashboard.patreonNotConnected', 'Patreon Not Connected')}</p>
             <p className="text-[11px] text-muted-foreground/80 leading-normal">
-              Connect your Patreon account on the website to unlock Early Access or Insider updates.
+              {t(
+                'dashboard.connectPatreonDesc',
+                'Connect your Patreon account on the website to unlock Early Access or Insider updates.',
+              )}
             </p>
           </div>
           <Button
@@ -221,7 +226,7 @@ const Profile_Account = memo(() => {
             className="font-bold shrink-0 self-start sm:self-center cursor-pointer bg-surface hover:bg-surface-hover">
             <div className="flex items-center gap-2">
               <SiPatreon className="size-3.5 shrink-0 text-LynxPurple" />
-              <span>Connect Patreon</span>
+              <span>{t('dashboard.connectPatreon', 'Connect Patreon')}</span>
             </div>
           </Button>
         </div>
@@ -234,9 +239,12 @@ const Profile_Account = memo(() => {
             'flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-purple-600 dark:text-purple-400'
           }>
           <div className="space-y-0.5">
-            <p className="text-xs font-bold">No Active Supporter Tier</p>
+            <p className="text-xs font-bold">{t('dashboard.noActiveSupporterTier', 'No Active Supporter Tier')}</p>
             <p className="text-[11px] text-muted-foreground/80 leading-normal">
-              Upgrade your Patreon membership to get access to Early Access or Insider updates.
+              {t(
+                'dashboard.upgradePatreonDesc',
+                'Upgrade your Patreon membership to get access to Early Access or Insider updates.',
+              )}
             </p>
           </div>
           <Button
@@ -246,7 +254,7 @@ const Profile_Account = memo(() => {
             className="font-bold shrink-0 self-start sm:self-center cursor-pointer">
             <div className="flex items-center gap-1">
               <CrownIcon className="size-3.5 shrink-0" />
-              <span>Upgrade to Access</span>
+              <span>{t('dashboard.upgradeToAccess', 'Upgrade to Access')}</span>
             </div>
           </Button>
         </div>
@@ -264,7 +272,7 @@ const Profile_Account = memo(() => {
                   'text-[9px] font-bold text-success/80 bg-success/5 px-1.5 py-px ' +
                   'rounded-md border border-success/20'
                 }>
-                Primary
+                {t('dashboard.primary', 'Primary')}
               </span>
             </div>
 
@@ -281,7 +289,9 @@ const Profile_Account = memo(() => {
                     ? 'text-success/80 bg-success/5 border-success/20'
                     : 'text-muted/65 border-border/20'
                 }`}>
-                {userData.connectedProviders?.includes('github') ? 'Linked' : 'Not Linked'}
+                {userData.connectedProviders?.includes('github')
+                  ? t('dashboard.linked', 'Linked')
+                  : t('dashboard.notLinked', 'Not Linked')}
               </span>
             </div>
 
@@ -298,7 +308,9 @@ const Profile_Account = memo(() => {
                     ? 'text-success/80 bg-success/5 border-success/20'
                     : 'text-muted/65 border-border/20'
                 }`}>
-                {userData.connectedProviders?.includes('patreon') ? 'Linked' : 'Not Linked'}
+                {userData.connectedProviders?.includes('patreon')
+                  ? t('dashboard.linked', 'Linked')
+                  : t('dashboard.notLinked', 'Not Linked')}
               </span>
             </div>
           </div>

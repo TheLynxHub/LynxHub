@@ -2,6 +2,7 @@ import {Button} from '@heroui/react';
 import {ChosenArgument} from '@lynx_common/types/plugins/modules';
 import {replaceSlashes} from '@lynx_common/utils';
 import filesIpc from '@lynx_shared/ipc/files';
+import {useTranslation} from '@lynx_shared/localization';
 import {RestartIcon} from '@solar-icons/react/bold-duotone';
 import {ReactNode, useCallback, useEffect, useMemo, useState} from 'react';
 
@@ -34,6 +35,7 @@ type PathArgItemProps = {
  * Supports both absolute paths (via system dialog) and relative paths (via autocomplete).
  */
 export default function PathArgItem({type, icon, placeholder, argument, changeValue, removeArg, id}: PathArgItemProps) {
+  const {t} = useTranslation();
   const installedCards = useCardsState('installedCards');
   const cardArgument = useGetArgumentsByID(id);
 
@@ -97,7 +99,12 @@ export default function PathArgItem({type, icon, placeholder, argument, changeVa
       extra={
         baseDir ? (
           <LynxTooltip delay={800} content={`Change to ${isRelative ? 'Absolute' : 'Relative'}`}>
-            <Button size="sm" variant="ghost" onPress={changePathType} aria-label="Toggle path type" isIconOnly>
+            <Button
+              size="sm"
+              variant="ghost"
+              onPress={changePathType}
+              aria-label={t('card.modals.arguments.togglePathType', 'Toggle path type')}
+              isIconOnly>
               <RestartIcon
                 onAnimationEnd={() => setRotateEffect(false)}
                 className={`${rotateEffect && 'animate-[spin_0.5s]'} size-3.5`}

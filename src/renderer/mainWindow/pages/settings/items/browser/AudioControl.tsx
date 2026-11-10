@@ -5,6 +5,7 @@ import {useVolumeState, volumeActions} from '@lynx/redux/reducers/volume';
 import {AppDispatch} from '@lynx/redux/store';
 import browserIpc from '@lynx_shared/ipc/browser';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {VolumeCrossIcon, VolumeIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useEffect, useMemo, useRef} from 'react';
 import {useDispatch} from 'react-redux';
@@ -17,6 +18,7 @@ import SettingsSearchHighlight from '../../SettingsSearchHighlight';
  * Synchronizes the setting with browser tabs dynamically.
  */
 function useAudioControlSettings() {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const globalMuted = useVolumeState('globalMuted');
   const tabMuted = useVolumeState('tabMuted');
@@ -66,7 +68,7 @@ function useAudioControlSettings() {
         });
       } catch (error) {
         console.error('Failed to save volume settings:', error);
-        topToast.danger('Failed to save volume settings!');
+        topToast.danger(t('settings.browser.audioControl.saveFailed', 'Failed to save volume settings!'));
       }
     }, 500);
   }, []);
@@ -88,7 +90,7 @@ function useAudioControlSettings() {
         applyGlobalMuteToAllTabs(checked);
       } catch (error) {
         console.error('Failed to toggle global mute:', error);
-        topToast.danger('Failed to toggle global mute');
+        topToast.danger(t('settings.browser.audioControl.toggleFailed', 'Failed to toggle global mute'));
       }
     },
     [dispatch, saveToStorage, applyGlobalMuteToAllTabs],
@@ -104,12 +106,14 @@ function useAudioControlSettings() {
  * Settings component controlling global audio mute behavior.
  */
 export default function AudioControl() {
+  const {t} = useTranslation();
   const {globalMuted, handleMuteToggle} = useAudioControlSettings();
 
-  const muteTitle = 'Global Mute';
-  const muteDescription =
-    'Mute all browser audio. Individual tab mute controls remain functional' +
-    ' but have no audible effect when global mute is enabled.';
+  const muteTitle = t('settings.browser.audioControl.title', 'Global Audio & Mute');
+  const muteDescription = t(
+    'settings.browser.audioControl.desc',
+    'Manage audio playback and mute status across all browser sessions',
+  );
 
   const muteSearchTexts = useMemo(
     () => [
@@ -143,7 +147,10 @@ export default function AudioControl() {
         </Card.Header>
 
         <Card.Content>
-          <Switch isSelected={globalMuted} onChange={handleMuteToggle} aria-label="Global mute toggle">
+          <Switch
+            isSelected={globalMuted}
+            onChange={handleMuteToggle}
+            aria-label={t('settings.browser.audioControl.toggleAria', 'Global mute toggle')}>
             <Switch.Content className="flex flex-row items-center gap-x-2">
               <Switch.Control>
                 <Switch.Thumb />
@@ -153,7 +160,13 @@ export default function AudioControl() {
               ) : (
                 <VolumeIcon aria-hidden="true" className="size-5 shrink-0 text-muted" />
               )}
-              <SettingsSearchHighlight text={globalMuted ? 'All audio muted' : 'Audio enabled'} />
+              <SettingsSearchHighlight
+                text={
+                  globalMuted
+                    ? t('settings.browser.audioControl.allMuted', 'All audio muted')
+                    : t('settings.browser.audioControl.audioEnabled', 'Audio enabled')
+                }
+              />
             </Switch.Content>
           </Switch>
         </Card.Content>

@@ -1,4 +1,5 @@
 import {Button, Popover, Spinner} from '@heroui/react';
+import {useTranslation} from '@lynx_shared/localization';
 import {
   DownloadMinimalisticIcon,
   InfoCircleIcon,
@@ -20,9 +21,12 @@ type RemoveButtonProps = {
 
 export const RemoveButton = memo(
   ({isDisabled, name, isOpen, onOpenChange, onDeletePerman, onMoveToTrash}: RemoveButtonProps) => {
+    const {t} = useTranslation();
+    const removeLabel = t('card.modals.extensions.removeExtension', 'Remove Extension');
+
     if (isDisabled) {
       return (
-        <Button size="sm" isDisabled={true} variant="danger-soft" aria-label="Remove Extension" isIconOnly>
+        <Button size="sm" isDisabled={true} variant="danger-soft" aria-label={removeLabel} isIconOnly>
           <TrashBin2Icon className="size-4" />
         </Button>
       );
@@ -30,20 +34,20 @@ export const RemoveButton = memo(
 
     return (
       <Popover isOpen={isOpen} onOpenChange={onOpenChange}>
-        <Button size="sm" variant="danger-soft" aria-label="Remove Extension" isIconOnly>
+        <Button size="sm" variant="danger-soft" aria-label={removeLabel} isIconOnly>
           <TrashBin2Icon className="size-4" />
         </Button>
         <Popover.Content>
           <Popover.Dialog>
-            <Popover.Heading>Delete {name}</Popover.Heading>
+            <Popover.Heading>{t('card.modals.extensions.deletePrompt', 'Delete {{name}}', {name})}</Popover.Heading>
             <div className="mt-2 flex gap-x-1">
               <Button size="sm" variant="secondary" onPress={onMoveToTrash}>
                 <TrashBin2Icon />
-                Move to trash
+                {t('card.modals.extensions.moveToTrash', 'Move to trash')}
               </Button>
               <Button size="sm" variant="danger-soft" onPress={onDeletePerman}>
                 <X className="size-3.5" />
-                Delete permanently
+                {t('card.modals.extensions.deletePermanently', 'Delete permanently')}
               </Button>
             </div>
           </Popover.Dialog>
@@ -59,12 +63,14 @@ type UpdateButtonProps = {
 };
 
 export const UpdateButton = memo(({status, onPress}: UpdateButtonProps) => {
+  const {t} = useTranslation();
+
   switch (status) {
     case 'available':
       return (
         <Button size="sm" variant="primary" onPress={onPress}>
           <DownloadMinimalisticIcon />
-          Available
+          {t('card.modals.extensions.available', 'Available')}
         </Button>
       );
     case 'initializing':
@@ -72,7 +78,7 @@ export const UpdateButton = memo(({status, onPress}: UpdateButtonProps) => {
     case 'updated':
       return (
         <Button size="sm" variant="secondary" isDisabled>
-          Updated
+          {t('card.modals.extensions.updated', 'Updated')}
         </Button>
       );
     case 'updating':
@@ -92,6 +98,8 @@ type DisableButtonProps = {
 };
 
 export const DisableButton = memo(({isDisabled, isLoading, onPress, isActionDisabled}: DisableButtonProps) => {
+  const {t} = useTranslation();
+
   if (isActionDisabled) {
     return (
       <Button
@@ -99,7 +107,7 @@ export const DisableButton = memo(({isDisabled, isLoading, onPress, isActionDisa
         isDisabled={true}
         variant="tertiary"
         isPending={isLoading}
-        aria-label="Extension Information"
+        aria-label={t('common.info', 'Extension Information')}
         isIconOnly>
         {isLoading ? <Spinner size="sm" color="current" /> : <InfoCircleIcon className="size-5" />}
       </Button>
@@ -108,10 +116,14 @@ export const DisableButton = memo(({isDisabled, isLoading, onPress, isActionDisa
 
   return (
     <Button
+      aria-label={
+        isDisabled
+          ? t('card.modals.extensions.enableExtension', 'Enable Extension')
+          : t('card.modals.extensions.disableExtension', 'Disable Extension')
+      }
       size="sm"
       onPress={onPress}
       variant={isDisabled ? 'tertiary' : 'secondary'}
-      aria-label={isDisabled ? 'Enable Extension' : 'Disable Extension'}
       isIconOnly>
       {isDisabled ? <LockIcon className="size-4" /> : <LockUnlockedIcon className="size-4" />}
     </Button>

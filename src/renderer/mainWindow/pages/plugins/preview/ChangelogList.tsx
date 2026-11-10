@@ -2,6 +2,7 @@ import {Chip, ScrollShadow} from '@heroui/react';
 import {usePluginsState} from '@lynx/redux/reducers/plugins';
 import {SubscribeStages} from '@lynx_common/types';
 import {ChangelogItem, ChangelogSubItem, PluginChangelog} from '@lynx_common/types/plugins';
+import {useTranslation} from '@lynx_shared/localization';
 import {motion} from 'framer-motion';
 import {Bug, ChevronRight, HelpCircle, Sparkles, Zap} from 'lucide-react';
 import {memo} from 'react';
@@ -162,6 +163,7 @@ interface VersionHistoryCardProps {
  * Micro-density Version Card utilizing core Tailwind variables to support Light and Dark mode flawlessly.
  */
 function VersionHistoryCard({versionData, index, isInstalledVersion, stage}: VersionHistoryCardProps) {
+  const {t} = useTranslation();
   const isLatest = index === 0;
 
   return (
@@ -194,7 +196,7 @@ function VersionHistoryCard({versionData, index, isInstalledVersion, stage}: Ver
                 size="sm"
                 variant="secondary"
                 className="font-bold text-[9px] uppercase tracking-wider h-4 px-1.5 min-w-0">
-                Latest Release
+                {t('plugins.latestRelease', 'Latest Release')}
               </Chip>
             )}
 
@@ -204,7 +206,7 @@ function VersionHistoryCard({versionData, index, isInstalledVersion, stage}: Ver
                 variant="soft"
                 color="success"
                 className="font-bold text-[9px] uppercase tracking-wider h-4 px-1.5 min-w-0">
-                Installed
+                {t('plugins.installed', 'Installed')}
               </Chip>
             )}
           </div>

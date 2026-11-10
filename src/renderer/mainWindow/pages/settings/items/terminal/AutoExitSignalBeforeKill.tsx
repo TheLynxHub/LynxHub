@@ -1,6 +1,7 @@
 import LynxSwitch from '@lynx/components/LynxSwitch';
 import {terminalActions, useTerminalState} from '@lynx/redux/reducers/terminal';
 import {AppDispatch} from '@lynx/redux/store';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback} from 'react';
 import {useDispatch} from 'react-redux';
 
@@ -11,6 +12,7 @@ import SettingsFilterItem from '../../SettingsFilterItem';
  * to the terminal process before terminating/killing it.
  */
 export default function AutoExitSignalBeforeKill() {
+  const {t} = useTranslation();
   const autoExitSignalBeforeKill = useTerminalState('autoExitSignalBeforeKill');
   const dispatch = useDispatch<AppDispatch>();
 
@@ -21,9 +23,11 @@ export default function AutoExitSignalBeforeKill() {
     [dispatch],
   );
 
-  const titleText = 'Auto Send Exit Signal Before Killing';
-  const descriptionText =
-    'Automatically send an exit signal (Ctrl+C) to the terminal process before terminating or killing it.';
+  const titleText = t('settings.terminal.autoExitSignal.title', 'Auto Send Exit Signal Before Killing');
+  const descriptionText = t(
+    'settings.terminal.autoExitSignal.desc',
+    'Attempts graceful termination of processes before force killing.',
+  );
 
   return (
     <SettingsFilterItem

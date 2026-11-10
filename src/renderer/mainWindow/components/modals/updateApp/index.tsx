@@ -1,4 +1,5 @@
 import {Button, Description, Modal, Spinner} from '@heroui/react';
+import {useTranslation} from '@lynx_shared/localization';
 
 import TabModal from '../../TabModal';
 import Downloaded from './Downloaded';
@@ -8,6 +9,7 @@ import {useUpdateApp} from './useUpdateApp';
 
 /** Manage updating application */
 const UpdateApp = () => {
+  const {t} = useTranslation();
   const {
     isOpen,
     onClose,
@@ -43,7 +45,9 @@ const UpdateApp = () => {
         ) : (
           <div className="flex size-full flex-col gap-y-2 items-center my-4">
             <Spinner size="xl" />
-            <Description className="text-sm">Retrieving release notes...</Description>
+            <Description className="text-sm">
+              {t('app.update.retrievingReleaseNotes', 'Retrieving release notes...')}
+            </Description>
           </div>
         )}
       </Modal.Body>
@@ -51,12 +55,12 @@ const UpdateApp = () => {
         <Modal.Footer>
           {downloadState === undefined && (
             <Button onPress={autoDownload ? openDownloadPage : startDownload}>
-              {autoDownload ? 'Download Page' : 'Download'}
+              {autoDownload ? t('app.update.downloadPage', 'Download Page') : t('app.update.download', 'Download')}
             </Button>
           )}
           {downloadState === 'progress' && (
             <Button variant="danger-soft" onPress={cancelDownload}>
-              Cancel
+              {t('common.cancel', 'Cancel')}
             </Button>
           )}
         </Modal.Footer>

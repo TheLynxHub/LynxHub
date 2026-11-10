@@ -2,6 +2,7 @@ import {Description, Key, Label, ListBox, Select} from '@heroui/react';
 import {terminalActions, useTerminalState} from '@lynx/redux/reducers/terminal';
 import {AppDispatch} from '@lynx/redux/store';
 import {TerminalCursorStyle} from '@lynx_common/types/ipc';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback} from 'react';
 import {useDispatch} from 'react-redux';
 
@@ -13,6 +14,7 @@ import SettingsSearchHighlight from '../../SettingsSearchHighlight';
  * Updates the 'cursorStyle' state in REDUX.
  */
 export default function CursorStyle() {
+  const {t} = useTranslation();
   const cursorStyle = useTerminalState('cursorStyle');
   const dispatch = useDispatch<AppDispatch>();
 
@@ -26,8 +28,8 @@ export default function CursorStyle() {
     [dispatch],
   );
 
-  const labelText = 'Cursor Style';
-  const descriptionText = 'Select the appearance of cursor.';
+  const labelText = t('settings.terminal.cursorStyle.title', 'Cursor Style');
+  const descriptionText = t('settings.terminal.cursorStyle.desc', 'Select the appearance of cursor.');
 
   return (
     <SettingsFilterItem
@@ -59,19 +61,19 @@ export default function CursorStyle() {
             <ListBox.Item id="bar" textValue="Bar">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">
-                <Label>Bar</Label>
+                <Label>{t('settings.terminal.cursorStyles.bar', 'Bar')}</Label>
               </div>
             </ListBox.Item>
             <ListBox.Item id="block" textValue="Block">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">
-                <Label>Block</Label>
+                <Label>{t('settings.terminal.cursorStyles.block', 'Block')}</Label>
               </div>
             </ListBox.Item>
             <ListBox.Item id="underline" textValue="Underline">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">
-                <Label>Underline</Label>
+                <Label>{t('settings.terminal.cursorStyles.underline', 'Underline')}</Label>
               </div>
             </ListBox.Item>
           </ListBox>

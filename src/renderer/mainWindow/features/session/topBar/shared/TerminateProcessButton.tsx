@@ -5,6 +5,7 @@ import {Stop_Icon} from '@lynx_assets/icons';
 import {terminalLineEnding} from '@lynx_common/utils/platform';
 import contextMenuIpc from '@lynx_shared/ipc/contextMenu';
 import ptyIpc from '@lynx_shared/ipc/pty';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {ExitIcon} from '@solar-icons/react/bold-duotone';
 import {memo, useCallback, useRef} from 'react';
@@ -24,6 +25,7 @@ type Props = {
  * Checks for confirmation settings and hotkeys.
  */
 const TerminateProcessButton = memo(({id}: Props) => {
+  const {t} = useTranslation();
   const isCtrlPressed = useHotkeysState('isCtrlPressed');
   const showTerminateConfirm = useSettingsState('terminateAIConfirm');
   const exitSignalConfirm = useSettingsState('exitSignalConfirm');
@@ -60,23 +62,24 @@ const TerminateProcessButton = memo(({id}: Props) => {
 
   return (
     <>
-      <LynxTooltip delay={500} content="Send exit signal to the process">
+      <LynxTooltip delay={500} content={t('card.sendExitSignal', 'Send exit signal to the process')}>
         <Button
           size="sm"
           ref={exitBtnRef}
           onPress={handleExit}
+          aria-label={t('card.sendExitSignal', 'Send exit signal to the process')}
           className="text-warning-soft-foreground bg-warning-soft hover:bg-warning-soft-hover"
           isIconOnly>
           <ExitIcon size={16} />
         </Button>
       </LynxTooltip>
-      <LynxTooltip delay={500} content="Terminate Process">
+      <LynxTooltip delay={500} content={t('card.terminateProcess', 'Terminate Process')}>
         <Button
           size="sm"
           ref={stopBtnRef}
           onPress={handleStop}
           variant="danger-soft"
-          aria-label="Terminate Process"
+          aria-label={t('card.terminateProcess', 'Terminate Process')}
           isIconOnly>
           <Stop_Icon className="size-4" />
         </Button>

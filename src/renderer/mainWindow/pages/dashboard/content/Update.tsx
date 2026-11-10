@@ -5,6 +5,7 @@ import {useSettingsState} from '@lynx/redux/reducers/settings';
 import {useUserState} from '@lynx/redux/reducers/user';
 import {AppDispatch} from '@lynx/redux/store';
 import staticsIpc from '@lynx_shared/ipc/statics';
+import {useTranslation} from '@lynx_shared/localization';
 import {DownloadIcon} from '@solar-icons/react/bold-duotone';
 import {memo, useCallback, useEffect, useState} from 'react';
 import {useDispatch} from 'react-redux';
@@ -14,6 +15,7 @@ export const DashboardUpdateId = 'settings_update_elem';
 type UpdateStatus = {version: string; build: number; date: string};
 
 const DashboardUpdate = memo(() => {
+  const {t} = useTranslation();
   const userData = useUserState('userData');
 
   const appUpdateAvailable = useSettingsState('updateAvailable');
@@ -60,16 +62,20 @@ const DashboardUpdate = memo(() => {
   const selection = userData.subscribeStage || 'public';
 
   return (
-    <SettingsSection title="Updates" id={DashboardUpdateId} icon={<DownloadIcon className="size-5" />} itemsCenter>
+    <SettingsSection
+      id={DashboardUpdateId}
+      title={t('dashboard.updates', 'Updates')}
+      icon={<DownloadIcon className="size-5" />}
+      itemsCenter>
       <div className="w-full">
         <div className="grid grid-cols-3 gap-4">
           {/* Insider Card */}
           <Card className={`${selection === 'insider' && 'border-2'} border-LynxPurple/50`}>
             <Card.Header>
               <div className="flex justify-between items-center">
-                <h3 className="text-LynxPurple">Insider</h3>
+                <h3 className="text-LynxPurple">{t('dashboard.insider', 'Insider')}</h3>
                 <Chip size="sm" color="accent">
-                  Latest
+                  {t('dashboard.latest', 'Latest')}
                 </Chip>
               </div>
             </Card.Header>
@@ -96,9 +102,9 @@ const DashboardUpdate = memo(() => {
           <Card className={`${selection === 'early_access' && 'border-2'} border-warning/50`}>
             <Card.Header>
               <div className="flex justify-between items-center">
-                <h3 className="text-warning">Early Access</h3>
+                <h3 className="text-warning">{t('dashboard.earlyAccess', 'Early Access')}</h3>
                 <Chip size="sm" color="warning">
-                  Preview
+                  {t('dashboard.preview', 'Preview')}
                 </Chip>
               </div>
             </Card.Header>
@@ -124,7 +130,7 @@ const DashboardUpdate = memo(() => {
           {/* Public Card */}
           <Card className={`${selection === 'public' && 'border-2'} border-success/50`}>
             <Card.Header>
-              <h3 className="text-success">Public</h3>
+              <h3 className="text-success">{t('dashboard.public', 'Public')}</h3>
             </Card.Header>
 
             <Card.Content>
@@ -148,7 +154,7 @@ const DashboardUpdate = memo(() => {
 
         {appUpdateAvailable && (
           <Button className="mt-4" onPress={openUpdate} fullWidth>
-            Update
+            {t('dashboard.update', 'Update')}
           </Button>
         )}
       </div>

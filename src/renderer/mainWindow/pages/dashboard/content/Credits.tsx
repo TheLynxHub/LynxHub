@@ -4,6 +4,7 @@ import {useUserState} from '@lynx/redux/reducers/user';
 import {PATREON_URL} from '@lynx_common/consts';
 import {PatreonSupporter, PatreonSupporterTier} from '@lynx_common/types';
 import staticsIpc from '@lynx_shared/ipc/statics';
+import {useTranslation} from '@lynx_shared/localization';
 import {
   CrownStarIcon,
   CupFirstIcon,
@@ -64,6 +65,7 @@ const formatMemberSince = (dateString: string) => {
 };
 
 const DashboardCredits = memo(() => {
+  const {t} = useTranslation();
   const [expandedTier, setExpandedTier] = useState<PatreonSupporterTier | null>(null);
   const [supporters, setSupporters] = useState<PatreonSupporter[]>([]);
 
@@ -124,14 +126,17 @@ const DashboardCredits = memo(() => {
                 ' dark:text-blue-400 text-[11px] font-semibold mb-3'
               }>
               <HeartAngleIcon className="size-3.5" />
-              <span>Backer Community</span>
+              <span>{t('credits.backerCommunity', 'Backer Community')}</span>
             </div>
             <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
-              Supporting Open Development
+              {t('credits.supportingDev', 'Supporting Open Development')}
             </h2>
             <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
-              I'm a solo developer working on this app, its extensions, and modules full-time. Your support helps keep
-              this project going and allows me to focus on releasing regular updates and improvements.
+              {t(
+                'credits.supportingDevDesc',
+                "I'm a solo developer working on this app, its extensions, and modules full-time. Your support helps" +
+                  ' keep this project going and allows me to focus on releasing regular updates and improvements.',
+              )}
             </p>
           </div>
 
@@ -163,7 +168,7 @@ const DashboardCredits = memo(() => {
                 }
                 onPress={handleBecomePatron}>
                 <span className="flex items-center justify-center gap-2 w-full">
-                  Join the Patrons <SquareTopDownIcon className="size-4" />
+                  {t('credits.joinPatrons', 'Join the Patrons')} <SquareTopDownIcon className="size-4" />
                 </span>
               </Button>
 
@@ -174,12 +179,12 @@ const DashboardCredits = memo(() => {
                 }>
                 <span className="flex items-center gap-1.5">
                   <span className="size-1.5 rounded-full bg-rose-500" />
-                  Profile Badge
+                  {t('credits.profileBadge', 'Profile Badge')}
                 </span>
                 <span className="text-zinc-300 dark:text-zinc-700">|</span>
                 <span className="flex items-center gap-1.5">
                   <span className="size-1.5 rounded-full bg-indigo-500" />
-                  Discord Role
+                  {t('credits.discordRole', 'Discord Role')}
                 </span>
               </div>
             </div>
@@ -210,7 +215,7 @@ const DashboardCredits = memo(() => {
                   <div>
                     <h3 className="text-base font-extrabold text-zinc-900 dark:text-zinc-100 leading-none">{tier}s</h3>
                     <p className="text-[10px] font-medium text-zinc-400 dark:text-zinc-500 mt-1">
-                      {list.length} {list.length === 1 ? 'member' : 'members'} active
+                      {t('credits.membersActive', {count: list.length}, `${list.length} active`)}
                     </p>
                   </div>
                 </div>
@@ -221,7 +226,9 @@ const DashboardCredits = memo(() => {
                     variant="tertiary"
                     className={'font-semibold text-xs'}
                     onPress={() => setExpandedTier(isExpanded ? null : tier)}>
-                    {isExpanded ? 'Show Less' : `Show All ${list.length}`}
+                    {isExpanded
+                      ? t('common.showLess', 'Show Less')
+                      : t('common.showAll', {count: list.length}, `Show All ${list.length}`)}
                   </Button>
                 )}
               </div>
@@ -314,7 +321,7 @@ const DashboardCredits = memo(() => {
                           'text-zinc-500 dark:text-zinc-350 group-hover:text-zinc-850' +
                           ' dark:group-hover:text-white font-bold text-xs transition-colors duration-300'
                         }>
-                        Join this tier
+                        {t('credits.joinThisTier', 'Join this tier')}
                       </span>
                     </button>
                   </>
@@ -342,10 +349,14 @@ const DashboardCredits = memo(() => {
                           'font-bold text-xs text-zinc-700 dark:text-zinc-200 group-hover:text-zinc-900' +
                           ' dark:group-hover:text-white transition-colors'
                         }>
-                        Be the first {tier.replace('Sponsor', '')}
+                        {t(
+                          'credits.beTheFirst',
+                          {tier: tier.replace('Sponsor', '').trim()},
+                          `Be the first ${tier.replace('Sponsor', '')}`,
+                        )}
                       </span>
                       <span className="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5 font-medium">
-                        Claim this card slot
+                        {t('credits.claimSlot', 'Claim this card slot')}
                       </span>
                     </div>
                   </button>

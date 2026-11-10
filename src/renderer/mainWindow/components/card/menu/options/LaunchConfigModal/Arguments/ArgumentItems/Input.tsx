@@ -1,5 +1,6 @@
 import {Button, Input, TextArea} from '@heroui/react';
 import {ChosenArgument} from '@lynx_common/types/plugins/modules';
+import {useTranslation} from '@lynx_shared/localization';
 import {RestartIcon, TextFormatIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useEffect, useMemo, useState} from 'react';
 
@@ -26,6 +27,7 @@ type Props = {
  * @returns The rendered InputArgItem component.
  */
 export default function InputArgItem({argument, changeValue, removeArg, id}: Props) {
+  const {t} = useTranslation();
   const cardArgument = useGetArgumentsByID(id);
 
   const [isInputBox, setIsInputBox] = useState<boolean>(false);
@@ -59,8 +61,19 @@ export default function InputArgItem({argument, changeValue, removeArg, id}: Pro
   return (
     <ArgumentItemBase
       extra={
-        <LynxTooltip delay={800} content={`Change to ${isInputBox ? 'One line' : 'Multiline'}`}>
-          <Button size="sm" variant="ghost" onPress={toggleInput} aria-label="Toggle path type" isIconOnly>
+        <LynxTooltip
+          content={t('card.modals.arguments.changeToLineMode', 'Change to {mode}', {
+            mode: isInputBox
+              ? t('card.modals.arguments.oneLine', 'One line')
+              : t('card.modals.arguments.multiline', 'Multiline'),
+          })}
+          delay={800}>
+          <Button
+            size="sm"
+            variant="ghost"
+            onPress={toggleInput}
+            aria-label={t('card.modals.arguments.togglePathType', 'Toggle path type')}
+            isIconOnly>
             <RestartIcon
               onAnimationEnd={() => setRotateEffect(false)}
               className={`${rotateEffect && 'animate-[spin_0.5s]'} size-3.5`}
@@ -80,7 +93,7 @@ export default function InputArgItem({argument, changeValue, removeArg, id}: Pro
           spellCheck="false"
           variant="secondary"
           onChange={e => onChange(e.target.value)}
-          placeholder="Enter argument value here..."
+          placeholder={t('card.modals.arguments.enterArgValue', 'Enter argument value here...')}
           fullWidth
         />
       ) : (
@@ -90,7 +103,7 @@ export default function InputArgItem({argument, changeValue, removeArg, id}: Pro
           value={inputValue}
           variant="secondary"
           onChange={e => onChange(e.target.value)}
-          placeholder="Enter argument value here..."
+          placeholder={t('card.modals.arguments.enterArgValue', 'Enter argument value here...')}
           fullWidth
         />
       )}

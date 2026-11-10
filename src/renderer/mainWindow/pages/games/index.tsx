@@ -3,6 +3,7 @@ import {GetComponentsByPath} from '@lynx/components/card';
 import {extensionsData} from '@lynx/plugins/extensions/loader';
 import {GamePage_Icon} from '@lynx_assets/icons/pages';
 import {PageID} from '@lynx_common/consts';
+import {useTranslation} from '@lynx_shared/localization';
 import {memo} from 'react';
 
 import CardsContainer, {CardContainerClasses} from '../CardsContainer';
@@ -13,6 +14,7 @@ import Page from '../Page';
  * Renders the Games page with customized sections from extensions.
  */
 const GamesPage = memo(() => {
+  const {t} = useTranslation();
   const {top, scrollTop, scrollBottom, bottom, cardsContainer} = extensionsData.customizePages.games.add;
 
   return (
@@ -27,10 +29,10 @@ const GamesPage = memo(() => {
         ))}
 
         <CardsContainer
-          title="Games"
           extraClassNames="mr-3"
-          subTitle="Enjoy Games, Hobbies, and Fun AI Tools"
-          icon={<GamePage_Icon className={CardContainerClasses} />}>
+          title={t('nav.games', 'Games')}
+          icon={<GamePage_Icon className={CardContainerClasses} />}
+          subTitle={t('pages.games.subtitle', 'Enjoy Games, Hobbies, and Fun AI Tools')}>
           <GetComponentsByPath routePath={PageID.games} extensionsElements={cardsContainer} />
         </CardsContainer>
 

@@ -2,6 +2,7 @@ import {Button, Card, Chip, Dropdown, Label, ScrollShadow, Switch, Tooltip} from
 import EmptyStateCard from '@lynx/components/EmptyStateCard';
 import type {QuickWebItem, QuickWebStorage} from '@lynx_common/types/storage';
 import quickWebIpc from '@lynx_shared/ipc/quickWeb';
+import {useTranslation} from '@lynx_shared/localization';
 import {PlayIcon} from '@solar-icons/react/bold';
 import {
   AddCircleIcon,
@@ -51,6 +52,7 @@ function UrlListItem({
   onDelete,
   onDragEnd,
 }: ItemProps) {
+  const {t} = useTranslation();
   const dragControls = useDragControls();
 
   return (
@@ -78,9 +80,9 @@ function UrlListItem({
             'p-1 -ml-0.5 text-muted/60 hover:text-foreground active:text-foreground cursor-grab ' +
             'active:cursor-grabbing transition-colors rounded-lg flex items-center justify-center shrink-0'
           }
-          title="Drag to reorder"
-          aria-label="Drag to reorder"
-          onPointerDown={e => dragControls.start(e)}>
+          onPointerDown={e => dragControls.start(e)}
+          title={t('settings.quickWeb.dragToReorder', 'Drag to reorder')}
+          aria-label={t('settings.quickWeb.dragToReorder', 'Drag to reorder')}>
           <GripVertical className="size-4" />
         </div>
 
@@ -104,7 +106,7 @@ function UrlListItem({
             {item.preload && (
               <Chip size="sm" variant="soft" color="warning" className="gap-x-1 text-[10px] h-4.5 px-1.5 font-medium">
                 <BoltIcon className="size-2.5 text-warning" />
-                Preloaded
+                {t('settings.quickWeb.preloaded', 'Preloaded')}
               </Chip>
             )}
           </div>
@@ -128,12 +130,14 @@ function UrlListItem({
                   </Switch.Control>
                 </Switch.Content>
               </Switch>
-              <span className="text-xs text-muted font-medium hidden md:inline">Preload</span>
+              <span className="text-xs text-muted font-medium hidden md:inline">
+                {t('settings.quickWeb.preload', 'Preload')}
+              </span>
             </div>
             <Tooltip.Content>
               {item.preload
-                ? 'Webview preloaded in background on startup'
-                : 'Click to preload in background for instant opening'}
+                ? t('settings.quickWeb.preloadActiveTooltip', 'Webview preloaded in background on startup')
+                : t('settings.quickWeb.preloadInactiveTooltip', 'Click to preload in background for instant opening')}
             </Tooltip.Content>
           </Tooltip>
         </div>
@@ -143,29 +147,41 @@ function UrlListItem({
             <Button
               size="sm"
               variant="tertiary"
-              aria-label="Open in Quick Web"
               isDisabled={!isQuickWebEnabled}
               onPress={() => onLaunch(item.id)}
+              aria-label={t('settings.quickWeb.launchTooltip', 'Launch in Quick Window')}
               isIconOnly>
               <PlayIcon className="size-3.5 text-accent-foreground" />
             </Button>
             <Tooltip.Content>
-              {isQuickWebEnabled ? 'Launch in Quick Window' : 'Quick Web is currently disabled'}
+              {isQuickWebEnabled
+                ? t('settings.quickWeb.launchTooltip', 'Launch in Quick Window')
+                : t('settings.quickWeb.disabledTooltip', 'Quick Web is currently disabled')}
             </Tooltip.Content>
           </Tooltip>
 
           <Tooltip delay={200}>
-            <Button size="sm" aria-label="Edit" variant="tertiary" onPress={() => onEdit(item)} isIconOnly>
+            <Button
+              size="sm"
+              variant="tertiary"
+              onPress={() => onEdit(item)}
+              aria-label={t('common.edit', 'Edit')}
+              isIconOnly>
               <PenIcon className="size-3.5" />
             </Button>
-            <Tooltip.Content>Edit Website</Tooltip.Content>
+            <Tooltip.Content>{t('settings.quickWeb.editWebsiteTooltip', 'Edit Website')}</Tooltip.Content>
           </Tooltip>
 
           <Tooltip delay={200}>
-            <Button size="sm" aria-label="Delete" variant="danger-soft" onPress={() => onDelete(item.id)} isIconOnly>
+            <Button
+              size="sm"
+              variant="danger-soft"
+              onPress={() => onDelete(item.id)}
+              aria-label={t('common.delete', 'Delete')}
+              isIconOnly>
               <TrashBin2Icon className="size-3.5" />
             </Button>
-            <Tooltip.Content>Delete</Tooltip.Content>
+            <Tooltip.Content>{t('common.delete', 'Delete')}</Tooltip.Content>
           </Tooltip>
         </div>
       </div>
@@ -174,6 +190,7 @@ function UrlListItem({
 }
 
 export default function UrlList({config, onUpdateConfig}: Props) {
+  const {t} = useTranslation();
   const [editingItem, setEditingItem] = useState<QuickWebItem | null>(null);
   const [isAddEditOpen, setIsAddEditOpen] = useState(false);
   const [isBookmarksOpen, setIsBookmarksOpen] = useState(false);
@@ -267,7 +284,7 @@ export default function UrlList({config, onUpdateConfig}: Props) {
     quickWebIpc.send.selectItem(itemId);
   };
 
-  const title = 'Configured Websites & Preloading';
+  const title = t('settings.quickWeb.websitesTitle', 'Configured Websites & Preloading');
   const description = 'Manage URLs accessible in the Quick Web floating window and configure startup preloading';
 
   return (
@@ -314,7 +331,7 @@ export default function UrlList({config, onUpdateConfig}: Props) {
               <Dropdown.Trigger>
                 <Button size="sm" variant="secondary">
                   <ImportIcon className="size-4" />
-                  Import
+                  {t('common.import', 'Import')}
                   <AltArrowDownIcon className="size-3 text-muted ml-0.5" />
                 </Button>
               </Dropdown.Trigger>
@@ -324,16 +341,18 @@ export default function UrlList({config, onUpdateConfig}: Props) {
                     if (key === 'bookmarks') setIsBookmarksOpen(true);
                     if (key === 'history') setIsHistoryOpen(true);
                   }}>
-                  <Dropdown.Item id="bookmarks" textValue="Import from Bookmarks">
+                  <Dropdown.Item
+                    id="bookmarks"
+                    textValue={t('settings.quickWeb.importBookmarks', 'Import from Bookmarks')}>
                     <div className="flex items-center gap-x-2">
                       <BookmarkIcon className="size-4 text-accent-foreground" />
-                      <Label>From Bookmarks</Label>
+                      <Label>{t('settings.quickWeb.importBookmarks', 'From Bookmarks')}</Label>
                     </div>
                   </Dropdown.Item>
-                  <Dropdown.Item id="history" textValue="Import from History">
+                  <Dropdown.Item id="history" textValue={t('settings.quickWeb.importHistory', 'Import from History')}>
                     <div className="flex items-center gap-x-2">
                       <History2Icon className="size-4 text-accent-foreground" />
-                      <Label>From Browser History</Label>
+                      <Label>{t('settings.quickWeb.importHistory', 'From Browser History')}</Label>
                     </div>
                   </Dropdown.Item>
                 </Dropdown.Menu>
@@ -342,7 +361,7 @@ export default function UrlList({config, onUpdateConfig}: Props) {
 
             <Button size="sm" variant="primary" onPress={handleOpenAdd}>
               <AddCircleIcon className="size-4" />
-              Add Website
+              {t('settings.quickWeb.addWebsite', 'Add Website')}
             </Button>
           </div>
         </Card.Header>
@@ -358,16 +377,16 @@ export default function UrlList({config, onUpdateConfig}: Props) {
                 <div className="flex items-center gap-x-2 mt-2">
                   <Button size="sm" variant="secondary" onPress={() => setIsBookmarksOpen(true)}>
                     <BookmarkIcon className="size-4" />
-                    Import Bookmarks
+                    {t('settings.quickWeb.importBookmarks', 'Import Bookmarks')}
                   </Button>
                   <Button size="sm" variant="primary" onPress={handleOpenAdd}>
                     <AddCircleIcon className="size-4" />
-                    Add Website
+                    {t('settings.quickWeb.addWebsite', 'Add Website')}
                   </Button>
                 </div>
               }
-              title="No Quick Websites Configured"
               icon={<EarthIcon className="size-12 text-accent-foreground/60 mb-1" />}
+              title={t('settings.quickWeb.noWebsites', 'No Quick Websites Configured')}
             />
           ) : (
             <ScrollShadow orientation="vertical" className="max-h-96 flex flex-col gap-y-2 overflow-x-hidden">

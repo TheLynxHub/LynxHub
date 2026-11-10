@@ -2,6 +2,7 @@ import LynxSwitch from '@lynx/components/LynxSwitch';
 import {AppDispatch} from '@lynx/redux/store';
 import {showRestartModal} from '@lynx/utils';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback, useEffect, useState} from 'react';
 import {useDispatch} from 'react-redux';
 
@@ -12,6 +13,7 @@ import SettingsFilterItem from '../../SettingsFilterItem';
  * Saves settings directly to storage via IPC and prompts for application restart.
  */
 export default function ZeroCopy() {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const [enabled, setEnabled] = useState(true);
 
@@ -25,13 +27,19 @@ export default function ZeroCopy() {
     (selected: boolean) => {
       storageIpc.update('performance', {enableZeroCopy: selected});
       setEnabled(selected);
-      showRestartModal(dispatch, 'To apply performance changes, please restart the app.');
+      showRestartModal(
+        dispatch,
+        t('settings.performance.restartNotice', 'To apply performance changes, please restart the app.'),
+      );
     },
     [dispatch],
   );
 
-  const titleText = 'Zero-Copy GPU Buffers';
-  const descriptionText = 'Optimizes GPU memory transfers. Disable if experiencing rendering artifacts.';
+  const titleText = t('settings.performance.zeroCopy.title', 'Zero-Copy Video Streams');
+  const descriptionText = t(
+    'settings.performance.zeroCopy.desc',
+    'Optimizes GPU memory transfers. Disable if experiencing rendering artifacts.',
+  );
 
   return (
     <SettingsFilterItem

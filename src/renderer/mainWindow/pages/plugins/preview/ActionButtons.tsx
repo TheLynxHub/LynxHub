@@ -10,6 +10,7 @@ import {showRestartModal} from '@lynx/utils';
 import {extractGitUrl} from '@lynx_common/utils';
 import applicationIpc from '@lynx_shared/ipc/application';
 import pluginsIpc from '@lynx_shared/ipc/plugins';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {DownloadMinimalisticIcon, SettingsMinimalisticIcon, TrashBin2Icon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useEffect, useMemo, useState} from 'react';
@@ -96,6 +97,7 @@ interface PluginActionButtonsProps {
  * Provides install, uninstall, update, configure, and version selection controls.
  */
 export default function PluginActionButtons({isInstalled, currentVersion}: PluginActionButtonsProps) {
+  const {t} = useTranslation();
   const selectedPlugin = usePluginsState('selectedPlugin');
   const configModal = useOverlayState();
 
@@ -148,9 +150,13 @@ export default function PluginActionButtons({isInstalled, currentVersion}: Plugi
       <div className="flex flex-row items-center gap-x-2">
         {/* Module configuration button – only visible for installed modules */}
         {isModuleType && isInstalled && (
-          <Button size="sm" variant="secondary" onPress={configModal.open} aria-label="Open module configuration">
+          <Button
+            size="sm"
+            variant="secondary"
+            onPress={configModal.open}
+            aria-label={t('plugins.openModuleConfig', 'Open module configuration')}>
             <SettingsMinimalisticIcon />
-            Configure
+            {t('plugins.configure', 'Configure')}
           </Button>
         )}
 
@@ -163,20 +169,28 @@ export default function PluginActionButtons({isInstalled, currentVersion}: Plugi
             variant="danger"
             onPress={uninstallPlugin}
             isPending={isUninstalling}
-            aria-label="Uninstall plugin">
+            aria-label={t('plugins.uninstallPlugin', 'Uninstall plugin')}>
             {isUninstalling ? <Spinner size="sm" color="current" /> : <TrashBin2Icon />}
-            {isUninstalling ? 'Uninstalling...' : 'Uninstall'}
+            {isUninstalling ? t('plugins.uninstalling', 'Uninstalling...') : t('plugins.uninstall', 'Uninstall')}
           </Button>
         ) : (
           <Button
+            aria-label={
+              isPlatformCompatible
+                ? t('plugins.installPlugin', 'Install plugin')
+                : t('plugins.notCompatibleWithPlatform', 'Plugin not compatible with your platform')
+            }
             size="sm"
             isPending={isInstalling}
             onPress={handleInstallRequest}
             isDisabled={!isPlatformCompatible}
-            variant={isPlatformCompatible ? 'primary' : 'danger-soft'}
-            aria-label={isPlatformCompatible ? 'Install plugin' : 'Plugin not compatible with your platform'}>
+            variant={isPlatformCompatible ? 'primary' : 'danger-soft'}>
             {isInstalling ? <Spinner size="sm" color="current" /> : <DownloadMinimalisticIcon />}
-            {!isPlatformCompatible ? 'Not Compatible' : isInstalling ? 'Installing...' : 'Install'}
+            {!isPlatformCompatible
+              ? t('plugins.notCompatible', 'Not Compatible')
+              : isInstalling
+                ? t('plugins.installing', 'Installing...')
+                : t('plugins.install', 'Install')}
           </Button>
         )}
       </div>

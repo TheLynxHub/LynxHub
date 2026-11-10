@@ -1,6 +1,7 @@
 import {Avatar, Button, Chip, Description, Link, Spinner, useOverlayState} from '@heroui/react';
 import {extractGitUrl, getFallbackString} from '@lynx_common/utils';
 import gitIpc from '@lynx_shared/ipc/git';
+import {useTranslation} from '@lynx_shared/localization';
 import {StarIcon} from '@solar-icons/react/bold';
 import {Home2Icon} from '@solar-icons/react/bold-duotone';
 import {capitalize} from 'lodash-es';
@@ -23,6 +24,7 @@ type Props = {
 
 /** Render available modules to install. */
 const RenderItem = memo(({item, updateTable, dir, searchValue}: Props) => {
+  const {t} = useTranslation();
   const [installing, setInstalling] = useState<boolean>(false);
 
   const {owner, repo, avatarUrl} = extractGitUrl(item.url);
@@ -37,7 +39,7 @@ const RenderItem = memo(({item, updateTable, dir, searchValue}: Props) => {
         depth: 1,
       })
       .then(() => {
-        topToast.success('Extension installed successfully.');
+        topToast.success(t('card.extensions.installedSuccess', 'Extension installed successfully.'));
         updateTable();
       })
       .catch(e => {
@@ -47,7 +49,7 @@ const RenderItem = memo(({item, updateTable, dir, searchValue}: Props) => {
                 "Error invoking remote method 'git:clone-shallow-promise': ",
                 '',
               )}`
-            : 'Error while installing extension!',
+            : t('card.extensions.installErrorGeneric', 'Error while installing extension!'),
         );
       })
       .finally(() => {

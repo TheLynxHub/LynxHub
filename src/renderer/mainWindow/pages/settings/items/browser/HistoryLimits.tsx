@@ -1,6 +1,7 @@
 import {Card, Description, FieldError, Label, NumberField} from '@heroui/react';
 import {topToast} from '@lynx/layouts/ToastProviders';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback, useEffect, useState} from 'react';
 
 import SettingsFilterItem from '../../SettingsFilterItem';
@@ -12,6 +13,7 @@ const DEFAULT_LIMITS = {recentAddress: 100, historyAddress: 1000, favoriteAddres
  * Custom hook to load and persist browser history size limits from storage.
  */
 function useHistoryLimits() {
+  const {t} = useTranslation();
   const [limits, setLimits] = useState(DEFAULT_LIMITS);
 
   useEffect(() => {
@@ -31,9 +33,9 @@ function useHistoryLimits() {
     try {
       await storageIpc.update('browser', {historyLimits: updated});
       setLimits(updated);
-      topToast.success('History limits updated!');
+      topToast.success(t('settings.browser.historyLimits.updatedSuccess', 'History limits updated!'));
     } catch {
-      topToast.danger('Failed to update history limits!');
+      topToast.danger(t('settings.browser.historyLimits.updatedFail', 'Failed to update history limits!'));
     }
   }, []);
 
@@ -85,6 +87,7 @@ const LIMIT_FIELDS: {key: keyof typeof DEFAULT_LIMITS; label: string; descriptio
  * URL storage array (history, recent addresses, favorites).
  */
 export default function HistoryLimits() {
+  const {t} = useTranslation();
   const {limits, handleChange} = useHistoryLimits();
 
   const filterSearchTexts = [
@@ -109,10 +112,15 @@ export default function HistoryLimits() {
       <Card>
         <Card.Header>
           <Card.Title>
-            <SettingsSearchHighlight text="History Limits" />
+            <SettingsSearchHighlight text={t('settings.browser.historyLimits.title', 'History Limits')} />
           </Card.Title>
           <Card.Description>
-            <SettingsSearchHighlight text="Configure maximum number of URLs stored per browser list" />
+            <SettingsSearchHighlight
+              text={t(
+                'settings.browser.historyLimits.desc',
+                'Configure maximum number of URLs stored per browser list',
+              )}
+            />
           </Card.Description>
         </Card.Header>
 
@@ -128,7 +136,7 @@ export default function HistoryLimits() {
               onChange={value => handleChange(key, value)}
               fullWidth>
               <Label>
-                <SettingsSearchHighlight text={label} />
+                <SettingsSearchHighlight text={t(`settings.browser.historyLimits.${key}`, label)} />
               </Label>
               <NumberField.Group>
                 <NumberField.DecrementButton />
@@ -136,7 +144,7 @@ export default function HistoryLimits() {
                 <NumberField.IncrementButton />
               </NumberField.Group>
               <Description className="text-xs">
-                <SettingsSearchHighlight text={description} />
+                <SettingsSearchHighlight text={t(`settings.browser.historyLimits.${key}Desc`, description)} />
               </Description>
               <FieldError />
             </NumberField>

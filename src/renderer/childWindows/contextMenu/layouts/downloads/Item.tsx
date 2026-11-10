@@ -1,6 +1,7 @@
 import {Button, ButtonGroup, Card, Label, ProgressBar, Separator, Tooltip} from '@heroui/react';
 import {DownloadItemInfo} from '@lynx_common/types/downloadManager';
 import downloadManagerIpc from '@lynx_shared/ipc/downloadManager';
+import {useTranslation} from '@lynx_shared/localization';
 import {PauseIcon, PlayIcon, RestartIcon} from '@solar-icons/react/bold';
 import {FileDownloadIcon, FolderOpenIcon, TrashBin2Icon} from '@solar-icons/react/bold-duotone';
 import {X} from 'lucide-react';
@@ -18,6 +19,7 @@ type DownloadItemProps = {
  * DownloadItem component displays a single download item with progress and actions.
  */
 const DownloadItem = memo(({item}: DownloadItemProps) => {
+  const {t} = useTranslation();
   const dispatch = useDispatch();
 
   const handleAction = useCallback(
@@ -83,9 +85,9 @@ const DownloadItem = memo(({item}: DownloadItemProps) => {
         <Card.Content>
           <ProgressBar
             size="sm"
-            aria-label="Downloading Progress"
             color={getStatusColor(item.status)}
-            value={getProgress(item.receivedBytes, item.totalBytes)}>
+            value={getProgress(item.receivedBytes, item.totalBytes)}
+            aria-label={t('app.update.downloadProgressAria', 'Downloading Progress')}>
             <Label className="flex flex-row gap-x-2 items-center">
               <span>
                 {formatBytes(item.receivedBytes)} / {formatBytes(item.totalBytes)}
@@ -115,17 +117,17 @@ const DownloadItem = memo(({item}: DownloadItemProps) => {
             <>
               <Button size="sm" onPress={onOpen} variant="secondary" fullWidth>
                 <FileDownloadIcon className="size-3.5" />
-                Open File
+                {t('browser.openFile', 'Open File')}
               </Button>
 
               <Button size="sm" variant="secondary" onPress={onOpenFolder} fullWidth>
                 <FolderOpenIcon className="size-3.5" />
-                Open Path
+                {t('browser.openPath', 'Open Path')}
               </Button>
 
               <Button size="sm" onPress={onClear} variant="secondary" fullWidth>
                 <TrashBin2Icon className="size-3.5" />
-                Clear
+                {t('common.clear', 'Clear')}
               </Button>
             </>
           ) : (
@@ -133,12 +135,12 @@ const DownloadItem = memo(({item}: DownloadItemProps) => {
               {item.status === 'downloading' ? (
                 <Button size="sm" onPress={onPause} className="w-full" variant="danger-soft">
                   <PauseIcon className="size-3.5" />
-                  Pause
+                  {t('browser.pause', 'Pause')}
                 </Button>
               ) : item.status === 'paused' ? (
                 <Button size="sm" className="w-full" onPress={onResume}>
                   <PlayIcon className="size-3.5" />
-                  Resume
+                  {t('browser.resume', 'Resume')}
                 </Button>
               ) : null}
 
@@ -147,22 +149,22 @@ const DownloadItem = memo(({item}: DownloadItemProps) => {
                 <>
                   <Button size="sm" className="w-full" onPress={onResume} variant="secondary" fullWidth>
                     <RestartIcon className="size-3.5" />
-                    Retry
+                    {t('browser.retry', 'Retry')}
                   </Button>
                   <Button size="sm" onPress={onClear} className="w-full" variant="danger-soft" fullWidth>
                     <TrashBin2Icon className="size-3.5" />
-                    Clear
+                    {t('common.clear', 'Clear')}
                   </Button>
                 </>
               ) : item.status === 'cancelled' ? (
                 <Button size="sm" onPress={onClear} className="w-full" fullWidth>
                   <TrashBin2Icon className="size-3.5" />
-                  Clear
+                  {t('common.clear', 'Clear')}
                 </Button>
               ) : (
                 <Button size="sm" variant="danger" onPress={onCancel} className={`w-full`}>
                   <X className="size-3.5" />
-                  Cancel
+                  {t('common.cancel', 'Cancel')}
                 </Button>
               )}
             </>

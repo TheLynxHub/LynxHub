@@ -128,7 +128,11 @@ export default function LanguageSetting() {
 
         <TextField className="mt-1" value={fontInputValue} onChange={setFontInputValue}>
           <Label className="text-xs text-muted">{t('settings.general.customFont', 'Custom Font Family')}</Label>
-          <Input onBlur={onFontBlur} className="text-xs" placeholder="e.g. Vazirmatn, Nunito, Rubik..." />
+          <Input
+            onBlur={onFontBlur}
+            className="text-xs"
+            placeholder={t('settings.general.customFontPlaceholder', 'e.g. Vazirmatn, Nunito, Rubik...')}
+          />
           <Description className="text-[11px] text-muted">
             {t('settings.general.customFontDesc', 'Override UI font family (leave empty to use language default)')}
           </Description>

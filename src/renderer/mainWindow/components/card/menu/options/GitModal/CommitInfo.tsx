@@ -2,6 +2,7 @@ import {Button, Description, Modal, Spinner} from '@heroui/react';
 import {RepositoryInfo} from '@lynx_common/types';
 import {CommitItem} from '@lynx_common/types/git';
 import gitIpc from '@lynx_shared/ipc/git';
+import {useTranslation} from '@lynx_shared/localization';
 import {Copy, ExternalLink, History} from 'lucide-react';
 import {memo, useCallback, useEffect, useState} from 'react';
 
@@ -15,6 +16,7 @@ interface CommitInfoProps {
 }
 
 const CommitInfo = memo(({repoInfo, dir}: CommitInfoProps) => {
+  const {t} = useTranslation();
   const [isCommitsModalOpen, setIsCommitsModalOpen] = useState(false);
   const [commits, setCommits] = useState<CommitItem[]>([]);
   const [loadingCommits, setLoadingCommits] = useState(false);
@@ -26,7 +28,11 @@ const CommitInfo = memo(({repoInfo, dir}: CommitInfoProps) => {
       const history = await gitIpc.getCommits(dir, 50);
       setCommits(history);
     } catch (err: any) {
-      topToast.danger(`Failed to load commit list: ${err.message || 'Unknown error'}`);
+      topToast.danger(
+        t('card.modals.git.loadCommitsFail', 'Failed to load commit list: {error}', {
+          error: err.message || 'Unknown error',
+        }),
+      );
     } finally {
       setLoadingCommits(false);
     }
@@ -39,18 +45,18 @@ const CommitInfo = memo(({repoInfo, dir}: CommitInfoProps) => {
   }, [isCommitsModalOpen, fetchCommits]);
 
   const commitItems: DescriptionGridItem[] = [
-    {key: 'branch', label: 'Current Branch', content: repoInfo.currentBranch},
+    {key: 'branch', label: t('card.modals.git.currentBranch', 'Current Branch'), content: repoInfo.currentBranch},
     {
       key: 'hash',
-      label: 'Last Commit Hash',
+      label: t('card.modals.git.lastCommitHash', 'Last Commit Hash'),
       content: <span className="break-all">{repoInfo.lastCommitHash}</span>,
     },
     {
       key: 'message',
-      label: 'Last Commit Message',
+      label: t('card.modals.git.lastCommitMessage', 'Last Commit Message'),
       content: <span className="whitespace-pre-wrap">{repoInfo.lastCommitMessage}</span>,
     },
-    {key: 'time', label: 'Last Commit Time', content: repoInfo.lastCommitTime},
+    {key: 'time', label: t('card.modals.git.lastCommitTime', 'Last Commit Time'), content: repoInfo.lastCommitTime},
   ];
 
   return (
@@ -58,10 +64,10 @@ const CommitInfo = memo(({repoInfo, dir}: CommitInfoProps) => {
       <DescriptionGrid
         title={
           <div className="flex items-center justify-between">
-            <span>Commit Info</span>
+            <span>{t('card.modals.git.commitInfo', 'Commit Info')}</span>
             <Button size="sm" variant="secondary" onPress={() => setIsCommitsModalOpen(true)}>
               <History className="size-4 mr-1.5" />
-              See Commit List
+              {t('card.modals.git.seeCommitList', 'See Commit List')}
             </Button>
           </div>
         }
@@ -80,17 +86,21 @@ const CommitInfo = memo(({repoInfo, dir}: CommitInfoProps) => {
         <Modal.Header>
           <Modal.Heading className="flex items-center gap-x-2">
             <History className="size-5 text-accent" />
-            Commit History
+            {t('card.modals.git.commitHistory', 'Commit History')}
           </Modal.Heading>
         </Modal.Header>
         <Modal.Body className="scrollbar-hide max-h-[60vh] overflow-y-auto pr-1">
           {loadingCommits ? (
             <div className="flex flex-col justify-center items-center gap-y-2 mt-2 py-8">
               <Spinner size="lg" />
-              <Description className="text-sm">Fetching commits history...</Description>
+              <Description className="text-sm">
+                {t('card.modals.git.fetchingCommits', 'Fetching commits history...')}
+              </Description>
             </div>
           ) : commits.length === 0 ? (
-            <div className="text-center py-8 text-muted">No commits found in this repository.</div>
+            <div className="text-center py-8 text-muted">
+              {t('card.modals.git.noCommits', 'No commits found in this repository.')}
+            </div>
           ) : (
             <div className="flex flex-col gap-y-3">
               {commits.map(commit => {
@@ -103,10 +113,10 @@ const CommitInfo = memo(({repoInfo, dir}: CommitInfoProps) => {
                 const handleCopyHash = async () => {
                   try {
                     await navigator.clipboard.writeText(commit.hash);
-                    topToast.success('Commit hash copied to clipboard!');
+                    topToast.success(t('card.modals.git.copiedHash', 'Commit hash copied to clipboard!'));
                   } catch (e) {
                     console.error('Failed to copy commit hash:', e);
-                    topToast.warning('Failed to copy. Please try again.');
+                    topToast.warning(t('card.modals.git.copyFail', 'Failed to copy. Please try again.'));
                   }
                 };
 
@@ -128,8 +138,8 @@ const CommitInfo = memo(({repoInfo, dir}: CommitInfoProps) => {
                 return (
                   <div
                     className={
-                      'flex flex-col rounded-3xl bg-surface-secondary/60 border transition' +
-                      'border-border p-4 pb-3 transition-all hover:bg-surface-secondary/90' +
+                      'flex flex-col rounded-3xl bg-surface-secondary/60 border ' +
+                      'p-4 pb-3 transition-all hover:bg-surface-secondary/90' +
                       ' hover:border-accent/20 duration-200'
                     }
                     key={commit.hash}>

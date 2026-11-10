@@ -1,6 +1,7 @@
 import {Button, Modal} from '@heroui/react';
 import {Power_Icon} from '@lynx_assets/icons';
 import applicationIpc from '@lynx_shared/ipc/application';
+import {useTranslation} from '@lynx_shared/localization';
 import {Forward2Icon, RestartIcon, ShieldWarningIcon} from '@solar-icons/react/bold-duotone';
 import {useDispatch} from 'react-redux';
 
@@ -14,6 +15,7 @@ import TabModal from '../TabModal';
  * Used when a configuration change requires a restart to take effect.
  */
 export function RestartModal() {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const {isOpen, message} = useModalsState('restartModal');
 
@@ -36,18 +38,18 @@ export function RestartModal() {
       <Modal.Header>
         <Modal.Heading className="flex items-center gap-x-1">
           <ShieldWarningIcon className="text-warning size-6" />
-          <span>Restart Required</span>
+          <span>{t('common.restartRequired', 'Restart Required')}</span>
         </Modal.Heading>
       </Modal.Header>
       <Modal.Body>{message}</Modal.Body>
       <Modal.Footer>
         <Button variant="secondary" onPress={handleClose}>
           <Forward2Icon className="rotate-180 size-4" />
-          Restart Later
+          {t('common.restartLater', 'Restart Later')}
         </Button>
         <Button onPress={isLinuxPortable ? handleExit : handleRestart}>
           {isLinuxPortable ? <Power_Icon className="size-3.5" /> : <RestartIcon className="size-4" />}
-          {isLinuxPortable ? 'Exit Now' : 'Restart Now'}
+          {isLinuxPortable ? t('common.exitNow', 'Exit Now') : t('common.restartNow', 'Restart Now')}
         </Button>
       </Modal.Footer>
     </TabModal>

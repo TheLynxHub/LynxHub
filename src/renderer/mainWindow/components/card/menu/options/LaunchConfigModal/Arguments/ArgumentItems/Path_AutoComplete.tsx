@@ -2,6 +2,7 @@ import {Autocomplete, Description, EmptyState, Key, Label, ListBox, SearchField}
 import {FolderListData} from '@lynx_common/types';
 import {replaceSlashes} from '@lynx_common/utils';
 import filesIpc from '@lynx_shared/ipc/files';
+import {useTranslation} from '@lynx_shared/localization';
 import {FileIcon, FolderIcon} from '@solar-icons/react/bold-duotone';
 import Fuse from 'fuse.js';
 import {useEffect, useState} from 'react';
@@ -22,6 +23,7 @@ type Props = {
  * Lists files and directories relative to a base directory.
  */
 export default function PathAutoComplete({baseDir, onValueChange, defaultValue = './', type = 'file'}: Props) {
+  const {t} = useTranslation();
   const [inputValue, setInputValue] = useState<string>(defaultValue);
   const [data, setData] = useState<FolderListData[]>([]);
   const [searchData, setSearchData] = useState<FolderListData[]>([]);
@@ -119,7 +121,7 @@ export default function PathAutoComplete({baseDir, onValueChange, defaultValue =
       variant="secondary"
       shouldCloseOnSelect={false}
       onChange={onSelectionChange}
-      aria-label="Relative Path Autocomplete">
+      aria-label={t('card.modals.arguments.relativePathAutocomplete', 'Relative Path Autocomplete')}>
       <Label />
       <Autocomplete.Trigger>
         <Autocomplete.Value className="text-xs text-foreground place-content-center">{inputValue}</Autocomplete.Value>
@@ -131,15 +133,15 @@ export default function PathAutoComplete({baseDir, onValueChange, defaultValue =
           <SearchField
             value={inputValue}
             variant="secondary"
-            aria-label="Search for path"
             onChange={handleInputChange}
+            aria-label={t('card.modals.arguments.searchForPath', 'Search for path')}
             autoFocus>
             <SearchField.Group>
               <SearchField.SearchIcon />
               <SearchField.Input />
             </SearchField.Group>
           </SearchField>
-          <ListBox renderEmptyState={() => <EmptyState>No results found</EmptyState>}>
+          <ListBox renderEmptyState={() => <EmptyState>{t('common.noResults', 'No results found')}</EmptyState>}>
             {searchData.map(item => (
               <ListBox.Item id={item.name} key={item.name} textValue={item.name}>
                 {item.type === 'folder' ? <FolderIcon className="size-4" /> : <FileIcon className="size-4" />}

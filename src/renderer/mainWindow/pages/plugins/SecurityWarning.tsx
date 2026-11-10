@@ -1,5 +1,6 @@
 import {Button, Checkbox, Modal} from '@heroui/react';
 import {APP_AUTHOR_NAME} from '@lynx_common/consts';
+import {useTranslation} from '@lynx_shared/localization';
 import {ShieldWarningIcon} from '@solar-icons/react/bold-duotone';
 import {Dispatch, SetStateAction, useCallback, useEffect, useMemo, useRef, useState} from 'react';
 
@@ -28,6 +29,7 @@ interface SecurityWarningProps {
  * Users can agree and choose to not show this notice again for specific types.
  */
 export default function SecurityWarning({isOpen, onAgree, setIsOpen, type, title, owner}: SecurityWarningProps) {
+  const {t} = useTranslation();
   const storeKey = useMemo(() => `dont_show-${type}-security_notice`, [type]);
   const [dontShow, setDontShow] = useState<boolean>(false);
 
@@ -74,24 +76,33 @@ export default function SecurityWarning({isOpen, onAgree, setIsOpen, type, title
       <Modal.Header>
         <Modal.Heading className="justify-center text-warning items-center gap-x-2 flex-row flex">
           <ShieldWarningIcon className="size-7" />
-          <span>Security Notice</span>
+          <span>{t('plugins.securityNotice', 'Security Notice')}</span>
         </Modal.Heading>
       </Modal.Header>
 
       <Modal.Body className="pt-4 scrollbar-hide flex flex-col gap-y-2 text-sm">
         <p className="font-semibold text-success">
-          LynxHub grants plugins full access, similar to standalone applications, to maximize their potential.
+          {t(
+            'plugins.securityGrantNotice',
+            'LynxHub grants plugins full access, similar to standalone applications, to maximize their potential.',
+          )}
         </p>
         <p>
           <p className="text-muted">
-            When a plugin is initially submitted, its code is reviewed for security and potential vulnerabilities.
-            <br />
-            However, after the initial review, plugins can update their functionality with commits, and developers can
-            add any code they want.
+            {t(
+              'plugins.securityReviewNotice',
+              'When a plugin is initially submitted, its code is reviewed for security and' +
+                ' potential vulnerabilities. However, after the initial review, plugins can update' +
+                ' their functionality' +
+                ' with commits, and developers can add any code they want.',
+            )}
           </p>
           <p className="text-muted">
-            Please exercise caution and only install trusted plugins. LynxHub is not responsible for vulnerabilities
-            that may arise after the initial review and subsequent updates.
+            {t(
+              'plugins.securityCautionNotice',
+              'Please exercise caution and only install trusted plugins. LynxHub is not responsible for ' +
+                'vulnerabilities that may arise after the initial review and subsequent updates.',
+            )}
           </p>
         </p>
         <p className="text-warning">
@@ -105,7 +116,7 @@ export default function SecurityWarning({isOpen, onAgree, setIsOpen, type, title
             <Checkbox.Control>
               <Checkbox.Indicator />
             </Checkbox.Control>
-            Do not show this warning again
+            {t('plugins.dontShowAgain', 'Do not show this warning again')}
           </Checkbox.Content>
         </Checkbox>
       </Modal.Body>
@@ -113,10 +124,10 @@ export default function SecurityWarning({isOpen, onAgree, setIsOpen, type, title
       <Modal.Footer>
         <div className="flex gap-x-2">
           <Button size="sm" variant="danger-soft" onPress={handleDecline}>
-            Decline
+            {t('plugins.decline', 'Decline')}
           </Button>
           <Button size="sm" variant="primary" onPress={handleAgree}>
-            Agree
+            {t('plugins.agree', 'Agree')}
           </Button>
         </div>
       </Modal.Footer>

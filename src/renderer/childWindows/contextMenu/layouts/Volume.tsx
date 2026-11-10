@@ -1,4 +1,5 @@
 import {Button, Label, Slider} from '@heroui/react';
+import {useTranslation} from '@lynx_shared/localization';
 import {VolumeCrossIcon, VolumeIcon, VolumeLoudIcon} from '@solar-icons/react/bold-duotone';
 import {memo, useMemo} from 'react';
 
@@ -9,6 +10,7 @@ import {useVolume} from './useVolume';
  * Uses useVolume hook for state management and IPC.
  */
 const VolumeMenu = memo(() => {
+  const {t} = useTranslation();
   const {volume, muted, globalMuted, handleVolumeChange, toggleMute} = useVolume();
 
   const effectiveMuted = useMemo(() => muted || globalMuted, [muted, globalMuted]);
@@ -19,15 +21,15 @@ const VolumeMenu = memo(() => {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <VolumeLoudIcon className="size-5 text-muted" />
-          <span className="text-sm font-semibold text-muted">Volume Control</span>
+          <span className="text-sm font-semibold text-muted">{t('browser.volumeControl', 'Volume Control')}</span>
         </div>
         <Button
           size="sm"
           onPress={toggleMute}
-          aria-label={muted ? 'Unmute audio' : 'Mute audio'}
-          variant={effectiveMuted ? 'danger-soft' : 'tertiary'}>
+          variant={effectiveMuted ? 'danger-soft' : 'tertiary'}
+          aria-label={muted ? t('browser.unmute', 'Unmute') : t('browser.mute', 'Mute')}>
           {effectiveMuted ? <VolumeCrossIcon className="size-4" /> : <VolumeLoudIcon className="size-4" />}
-          {effectiveMuted ? 'Unmute' : 'Mute'}
+          {effectiveMuted ? t('browser.unmute', 'Unmute') : t('browser.mute', 'Mute')}
         </Button>
       </div>
 
@@ -43,7 +45,9 @@ const VolumeMenu = memo(() => {
           ) : (
             <VolumeLoudIcon className="size-6 text-semi-muted" />
           )}
-          <span className="text-2xl font-bold text-muted">{effectiveMuted ? 'Muted' : `${volume}%`}</span>
+          <span className="text-2xl font-bold text-muted">
+            {effectiveMuted ? t('browser.muted', 'Muted') : `${volume}%`}
+          </span>
         </div>
       </div>
 
@@ -57,7 +61,7 @@ const VolumeMenu = memo(() => {
           className="w-full max-w-xs"
           onChange={handleVolumeChange}
           aria-valuetext={`${volume} percent`}>
-          <Label>Volume</Label>
+          <Label>{t('browser.volume', 'Volume')}</Label>
           <Slider.Output>
             {values => {
               return `${values.defaultChildren}%`;
@@ -89,9 +93,9 @@ const VolumeMenu = memo(() => {
           size="sm"
           className="flex-1"
           variant="tertiary"
-          aria-label="Decrease volume by 10%"
           isDisabled={effectiveMuted || volume === 0}
-          onPress={() => handleVolumeChange(Math.max(0, volume - 10))}>
+          onPress={() => handleVolumeChange(Math.max(0, volume - 10))}
+          aria-label={t('browser.decreaseVolume', 'Decrease volume by 10%')}>
           −10%
         </Button>
         <Button
@@ -99,17 +103,17 @@ const VolumeMenu = memo(() => {
           className="flex-1"
           variant="secondary"
           isDisabled={effectiveMuted}
-          aria-label="Set volume to 50%"
-          onPress={() => handleVolumeChange(50)}>
+          onPress={() => handleVolumeChange(50)}
+          aria-label={t('browser.setVolumeFifty', 'Set volume to 50%')}>
           50%
         </Button>
         <Button
           size="sm"
           className="flex-1"
           variant="tertiary"
-          aria-label="Increase volume by 10%"
           isDisabled={effectiveMuted || volume === 100}
-          onPress={() => handleVolumeChange(Math.min(100, volume + 10))}>
+          onPress={() => handleVolumeChange(Math.min(100, volume + 10))}
+          aria-label={t('browser.increaseVolume', 'Increase volume by 10%')}>
           +10%
         </Button>
       </div>

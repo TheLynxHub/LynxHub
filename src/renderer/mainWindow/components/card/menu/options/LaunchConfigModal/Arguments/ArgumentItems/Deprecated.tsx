@@ -1,5 +1,6 @@
 import {Button, Chip, Separator, Surface} from '@heroui/react';
 import {ChosenArgument} from '@lynx_common/types/plugins/modules';
+import {useTranslation} from '@lynx_shared/localization';
 import {DangerCircleIcon, TrashBin2Icon} from '@solar-icons/react/bold-duotone';
 import {Reorder, useDragControls} from 'framer-motion';
 import {GripVertical} from 'lucide-react';
@@ -23,13 +24,17 @@ type Props = {
  * Allows the user to see the deprecated/removed argument and remove it from their preset.
  */
 export default function DeprecatedArgItem({argument, removeArg}: Props) {
+  const {t} = useTranslation();
   const controls = useDragControls();
 
   const tooltipText = useMemo(
     () =>
-      `"${argument.name}" was removed or is no longer defined by this module.` +
-      ' Remove it to avoid passing outdated arguments.',
-    [argument.name],
+      t(
+        'card.modals.arguments.deprecatedTooltip',
+        '"{name}" was removed or is no longer defined by this module. Remove it to avoid passing outdated arguments.',
+        {name: argument.name},
+      ),
+    [argument.name, t],
   );
 
   const hasValue = argument.value !== undefined && argument.value !== null && argument.value !== '';
@@ -63,17 +68,17 @@ export default function DeprecatedArgItem({argument, removeArg}: Props) {
                 {argument.name}
               </span>
               <Chip size="sm" variant="soft" color="warning" className="text-[10px] h-4 px-1.5 font-sans">
-                Removed
+                {t('card.modals.arguments.removed', 'Removed')}
               </Chip>
             </div>
             <div className="flex flex-row items-center gap-x-1">
-              <LynxTooltip delay={400} content="Remove argument">
+              <LynxTooltip delay={400} content={t('card.modals.arguments.removeArgument', 'Remove argument')}>
                 <Button
                   size="sm"
                   variant="ghost"
                   onPress={removeArg}
-                  aria-label="Remove argument"
                   className="text-danger-soft-foreground hover:bg-danger-soft-hover"
+                  aria-label={t('card.modals.arguments.removeArgument', 'Remove argument')}
                   isIconOnly>
                   <TrashBin2Icon className="size-3.5" />
                 </Button>
@@ -83,7 +88,7 @@ export default function DeprecatedArgItem({argument, removeArg}: Props) {
 
           {hasValue && (
             <div className="pb-1.5 pt-0.5 px-0.5 text-[11px] font-JetBrainsMono text-muted flex items-center gap-x-1">
-              <span className="opacity-70">Value:</span>
+              <span className="opacity-70">{t('common.value', 'Value')}:</span>
               <span className="font-semibold text-foreground/70 bg-surface/50 px-1 py-0.5 rounded text-[10px]">
                 {String(argument.value)}
               </span>

@@ -1,4 +1,5 @@
 import {ChosenArgument} from '@lynx_common/types/plugins/modules';
+import {useTranslation} from '@lynx_shared/localization';
 import {MoveToFolderIcon} from '@solar-icons/react/bold-duotone';
 
 import PathArgItem from './Path';
@@ -21,6 +22,7 @@ type Props = {
  * @returns {JSX.Element} The rendered DirectoryArgItem component.
  */
 export default function DirectoryArgItem({argument, changeValue, removeArg, id}: Props) {
+  const {t} = useTranslation();
   return (
     <PathArgItem
       id={id}
@@ -28,8 +30,8 @@ export default function DirectoryArgItem({argument, changeValue, removeArg, id}:
       argument={argument}
       removeArg={removeArg}
       changeValue={changeValue}
-      placeholder="Click to choose folder..."
       icon={<MoveToFolderIcon className="size-4" />}
+      placeholder={t('card.modals.arguments.chooseFolder', 'Click to choose folder...')}
     />
   );
 }

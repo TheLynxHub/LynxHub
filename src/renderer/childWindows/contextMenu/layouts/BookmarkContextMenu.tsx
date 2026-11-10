@@ -1,6 +1,7 @@
 import {Checkbox} from '@heroui/react';
 import bookmarksIpc from '@lynx_shared/ipc/bookmarks';
 import contextMenuIpc from '@lynx_shared/ipc/contextMenu';
+import {useTranslation} from '@lynx_shared/localization';
 import {
   AddFolderIcon,
   BookmarkIcon,
@@ -24,6 +25,7 @@ import {ActionButton, createActionHandler} from './right_click/Utils';
  * Supports context actions for Bookmark items, Folder items, and empty bar area.
  */
 const BookmarkContextMenu = memo(function BookmarkContextMenu() {
+  const {t} = useTranslation();
   const dispatch = useDispatch<ContextDispatch>();
   const payload = useContextState('bookmarkContextMenu');
 
@@ -114,7 +116,7 @@ const BookmarkContextMenu = memo(function BookmarkContextMenu() {
           item: {
             id: '',
             type: 'folder',
-            title: 'New folder',
+            title: t('bookmarks.newFolder', 'New folder'),
             parentId: folderId || 'bookmarks_bar',
             order: 0,
             createdAt: Date.now(),
@@ -131,14 +133,14 @@ const BookmarkContextMenu = memo(function BookmarkContextMenu() {
       {targetType === 'bookmark' && url && (
         <>
           <ActionButton
-            title="Open in New Tab"
             onPress={handleOpenInNewTab}
+            title={t('bookmarks.openInNewTab', 'Open in New Tab')}
             icon={<SquareShareLineIcon className="size-4 text-accent" />}
           />
           <ActionButton
             onPress={handleCopyLink}
-            title="Copy Link Address"
             icon={<CopyIcon className="size-4 text-muted" />}
+            title={t('contextMenu.copyLinkAddress', 'Copy Link Address')}
           />
           <Checkbox className="w-full" variant="secondary" isSelected={isIconOnly} onChange={handleToggleShowIconOnly}>
             <Checkbox.Content
@@ -149,11 +151,19 @@ const BookmarkContextMenu = memo(function BookmarkContextMenu() {
               <Checkbox.Control>
                 <Checkbox.Indicator />
               </Checkbox.Control>
-              <span className="pointer-events-none text-nowrap">Show Icon Only</span>
+              <span className="pointer-events-none text-nowrap">{t('contextMenu.showIconOnly', 'Show Icon Only')}</span>
             </Checkbox.Content>
           </Checkbox>
-          <ActionButton title="Edit..." onPress={handleEdit} icon={<PenIcon className="size-4 text-warning" />} />
-          <ActionButton title="Delete" onPress={handleDelete} icon={<TrashBin2Icon className="size-4 text-danger" />} />
+          <ActionButton
+            onPress={handleEdit}
+            title={t('common.edit', 'Edit...')}
+            icon={<PenIcon className="size-4 text-warning" />}
+          />
+          <ActionButton
+            onPress={handleDelete}
+            title={t('common.delete', 'Delete')}
+            icon={<TrashBin2Icon className="size-4 text-danger" />}
+          />
           <Separator />
         </>
       )}
@@ -161,14 +171,18 @@ const BookmarkContextMenu = memo(function BookmarkContextMenu() {
       {targetType === 'folder' && (
         <>
           <ActionButton
-            title="Open All in New Tabs"
             onPress={handleOpenAllInNewTabs}
             icon={<FolderOpenIcon className="size-4 text-accent" />}
+            title={t('bookmarks.openAllInNewTabs', 'Open All in New Tabs')}
           />
-          <ActionButton title="Rename..." onPress={handleEdit} icon={<PenIcon className="size-4 text-warning" />} />
           <ActionButton
-            title="Delete Folder"
+            onPress={handleEdit}
+            title={t('bookmarks.rename', 'Rename...')}
+            icon={<PenIcon className="size-4 text-warning" />}
+          />
+          <ActionButton
             onPress={handleDelete}
+            title={t('bookmarks.deleteFolder', 'Delete Folder')}
             icon={<TrashBin2Icon className="size-4 text-danger" />}
           />
           <Separator />
@@ -176,13 +190,13 @@ const BookmarkContextMenu = memo(function BookmarkContextMenu() {
       )}
 
       <ActionButton
-        title="Add Bookmark..."
         onPress={handleAddBookmark}
+        title={t('bookmarks.addBookmark', 'Add Bookmark...')}
         icon={<BookmarkIcon className="size-4 text-success" />}
       />
       <ActionButton
-        title="Add Folder..."
         onPress={handleAddFolder}
+        title={t('bookmarks.addFolder', 'Add Folder...')}
         icon={<AddFolderIcon className="size-4 text-amber-500" />}
       />
     </div>

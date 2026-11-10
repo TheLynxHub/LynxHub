@@ -8,6 +8,7 @@ import {NotificationAction, NotificationData} from '@lynx_common/types';
 import {isValidURL} from '@lynx_common/utils';
 import staticsIpc from '@lynx_shared/ipc/statics';
 import storageIpc, {storageUtilsIpc} from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {
   BellIcon,
@@ -319,6 +320,7 @@ function NotificationItem({
  * Displays an icon with a badge, and opens a drawer containing all unread notifications.
  */
 export default function HomeNotificationDrawer() {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const state = useOverlayState();
   const shouldReduceMotion = useReducedMotion();
@@ -386,7 +388,7 @@ export default function HomeNotificationDrawer() {
                 <Drawer.Heading className="flex justify-between">
                   <div className="flex items-center gap-x-1">
                     <BellIcon className="size-4" />
-                    <Label>Notifications</Label>
+                    <Label>{t('notification.title', 'Notifications')}</Label>
                   </div>
                   <Button onPress={readAll} variant="tertiary" isIconOnly>
                     <CheckReadIcon className="size-4.5" />
@@ -406,7 +408,7 @@ export default function HomeNotificationDrawer() {
                         <EmptyStateCard
                           className="mt-4"
                           variant="secondary"
-                          description="No notifications yet!"
+                          description={t('notification.empty', 'No notifications yet!')}
                           icon={<BellIcon size={30} className="text-surface-secondary-foreground" />}
                         />
                       </motion.div>
@@ -432,7 +434,7 @@ export default function HomeNotificationDrawer() {
               </Drawer.Body>
               <Drawer.Footer className="px-6">
                 <Button variant="secondary" onPress={state.close}>
-                  Close
+                  {t('common.close', 'Close')}
                 </Button>
               </Drawer.Footer>
             </Drawer.Dialog>

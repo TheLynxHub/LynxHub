@@ -1,5 +1,6 @@
 import {Card, Description, Header, Label, ListBox, Selection} from '@heroui/react';
 import {ArgumentItem, ArgumentSection} from '@lynx_common/types/plugins/modules';
+import {useTranslation} from '@lynx_shared/localization';
 import Fuse from 'fuse.js';
 import {isEmpty} from 'lodash-es';
 import {Dispatch, SetStateAction, useCallback, useMemo} from 'react';
@@ -37,6 +38,7 @@ export default function ArgumentSelectionList({
   setSelectedArguments,
   title,
 }: Props) {
+  const {t} = useTranslation();
   const filteredData = useMemo(() => {
     let result: ArgumentSection[] | ArgumentItem[] = listData;
 
@@ -137,10 +139,10 @@ export default function ArgumentSelectionList({
         {!isEmpty(filteredData) && 'items' in filteredData[0] ? (
           <ListBox
             selectionMode="multiple"
-            aria-label="Arguments List"
             selectedKeys={selectedArguments}
             key={`${searchValue}_argumentList`}
-            onSelectionChange={onSelectionChange}>
+            onSelectionChange={onSelectionChange}
+            aria-label={t('card.modals.arguments.argumentsList', 'Arguments List')}>
             {(filteredData as ArgumentSection[]).map(section =>
               section.items.length > 0 ? (
                 <ListBox.Section id={section.section} key={section.section}>
@@ -153,11 +155,11 @@ export default function ArgumentSelectionList({
         ) : (
           <ListBox
             selectionMode="multiple"
-            aria-label="Arguments List"
             selectedKeys={selectedArguments}
             key={`${searchValue}_argumentList`}
             onSelectionChange={onSelectionChange}
-            items={filteredData as ArgumentItem[]}>
+            items={filteredData as ArgumentItem[]}
+            aria-label={t('card.modals.arguments.argumentsList', 'Arguments List')}>
             {item => renderItem(item)}
           </ListBox>
         )}

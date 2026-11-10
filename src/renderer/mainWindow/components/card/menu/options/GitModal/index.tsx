@@ -1,6 +1,7 @@
 import {Description, Link, Modal, Separator, Spinner} from '@heroui/react';
 import {RepositoryInfo} from '@lynx_common/types';
 import gitIpc from '@lynx_shared/ipc/git';
+import {useTranslation} from '@lynx_shared/localization';
 import {useDebounceBreadcrumb} from '@lynx_shared/sentry/Breadcrumbs';
 import {useCallback, useEffect, useMemo, useState} from 'react';
 
@@ -15,12 +16,13 @@ import CommitInfo from './CommitInfo';
 import ResetShallow from './Reset_Shallow';
 
 function GitManagerModalContent({state}: CommonProps) {
+  const {t} = useTranslation();
   const id = useCardStore(st => st.id);
   const cardTitle = useCardStore(st => st.title);
 
   const card = useInstalledCard(id);
   const dir = card ? card.dir : undefined;
-  const title = `${cardTitle} Repository Settings`;
+  const title = `${cardTitle} ${t('card.modals.git.settingsTitle', 'Repository Settings')}`;
 
   const [repoInfo, setRepoInfo] = useState<RepositoryInfo | undefined>(undefined);
   const [loading, setLoading] = useState<boolean>(true);
@@ -41,7 +43,7 @@ function GitManagerModalContent({state}: CommonProps) {
       const repositoryInfo = await gitIpc.getRepoInfo(dir);
       setRepoInfo(repositoryInfo);
     } catch (e) {
-      topToast.danger('Something went wrong while getting the repository info.');
+      topToast.danger(t('card.modals.git.getRepoInfoError', 'Something went wrong while getting the repository info.'));
       console.error(e);
     } finally {
       setLoading(false);
@@ -81,7 +83,9 @@ function GitManagerModalContent({state}: CommonProps) {
         {loading ? (
           <div className="flex flex-col justify-center items-center gap-y-2 mt-2 py-6 card card--secondary">
             <Spinner size="lg" />
-            <Description className="text-sm">Gathering the repository intel, one moment!</Description>
+            <Description className="text-sm">
+              {t('card.modals.git.gatheringIntel', 'Gathering the repository intel, one moment!')}
+            </Description>
           </div>
         ) : (
           <div className="flex flex-col gap-y-4 size-full">

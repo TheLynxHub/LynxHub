@@ -2,6 +2,7 @@ import {Button} from '@heroui/react';
 import {sessionActions, useSessionState} from '@lynx/redux/reducers/session';
 import {AppDispatch} from '@lynx/redux/store';
 import {restoreSessionSnapshot} from '@lynx/utils/sessionRestoreHelper';
+import {useTranslation} from '@lynx_shared/localization';
 import {HistoryIcon, RefreshIcon} from '@solar-icons/react/bold-duotone';
 import {AnimatePresence, motion} from 'framer-motion';
 import {X} from 'lucide-react';
@@ -12,6 +13,7 @@ import {useDispatch} from 'react-redux';
  * Interactive banner displayed when an unexpected app crash/termination is detected on startup.
  */
 const CrashRestoreBanner = memo(() => {
+  const {t} = useTranslation();
   const showCrashBanner = useSessionState('showCrashBanner');
   const crashedSession = useSessionState('crashedSession');
   const config = useSessionState('config');
@@ -53,10 +55,21 @@ const CrashRestoreBanner = memo(() => {
               <HistoryIcon className="size-5 text-warning" />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="text-sm font-semibold text-foreground truncate">Restore Previous Session</span>
+              <span className="text-sm font-semibold text-foreground truncate">
+                {t('session.restore.title', 'Restore Previous Session')}
+              </span>
               <span className="text-xs text-foreground/70 truncate">
-                {`LynxHub closed unexpectedly. Would you like to restore your ${tabCount} ` +
-                  `previous tab${tabCount > 1 ? 's' : ''}?`}
+                {tabCount > 1
+                  ? t(
+                      'session.restore.messagePlural',
+                      'LynxHub closed unexpectedly. Would you like to restore your {count} previous tabs?',
+                      {count: tabCount},
+                    )
+                  : t(
+                      'session.restore.message',
+                      'LynxHub closed unexpectedly. Would you like to restore your {count} previous tab?',
+                      {count: tabCount},
+                    )}
               </span>
             </div>
           </div>
@@ -64,11 +77,11 @@ const CrashRestoreBanner = memo(() => {
           <div className="flex items-center gap-x-2 shrink-0">
             <Button size="sm" variant="primary" onPress={handleRestore}>
               <RefreshIcon className="size-4" />
-              <span>Restore Tabs</span>
+              <span>{t('session.restore.restoreTabs', 'Restore Tabs')}</span>
             </Button>
             <Button size="sm" variant="ghost" onPress={handleDismiss}>
               <X className="size-4 text-foreground/60" />
-              <span>Dismiss</span>
+              <span>{t('session.restore.dismiss', 'Dismiss')}</span>
             </Button>
           </div>
         </div>

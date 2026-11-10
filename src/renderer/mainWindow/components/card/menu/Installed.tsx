@@ -1,6 +1,7 @@
 import {Button, Dropdown, Separator, Spinner, useOverlayState} from '@heroui/react';
 import {extensionsData} from '@lynx/plugins/extensions/loader';
 import {useUpdatingCard} from '@lynx/utils/hooks';
+import {useTranslation} from '@lynx_shared/localization';
 import {MenuDotsIcon} from '@solar-icons/react/bold-duotone';
 import {memo, useEffect, useMemo} from 'react';
 
@@ -21,6 +22,7 @@ import LaunchConfigModal from './options/LaunchConfigModal';
 import {AutoUpdateMenuItem, CheckForUpdateMenuItem, UpdateMenuItem} from './update';
 
 export const InstalledMenu = memo(({setType, state}: {setType: (type: 'install' | 'update') => void} & CommonProps) => {
+  const {t} = useTranslation();
   const id = useCardStore(state => state.id);
   const title = useCardStore(state => state.title);
   const url = useCardStore(state => state.repoUrl);
@@ -65,7 +67,11 @@ export const InstalledMenu = memo(({setType, state}: {setType: (type: 'install' 
           setMenuIsOpen(isOpen);
         }}
         isOpen={menuIsOpen}>
-        <Button variant="tertiary" isPending={updating} aria-label="Open Card Menu" isIconOnly>
+        <Button
+          variant="tertiary"
+          isPending={updating}
+          aria-label={t('card.menu.openMenu', 'Open Card Menu')}
+          isIconOnly>
           {updating ? (
             <Spinner size="sm" color="current" />
           ) : (
@@ -75,7 +81,7 @@ export const InstalledMenu = memo(({setType, state}: {setType: (type: 'install' 
           )}
         </Button>
         <Dropdown.Popover>
-          <Dropdown.Menu aria-label="Card Menu" shouldCloseOnSelect={false}>
+          <Dropdown.Menu shouldCloseOnSelect={false} aria-label={t('card.menu.title', 'Card Menu')}>
             {first.map((Comp, index) => {
               return <Comp key={index} useCardStore={useCardStore} useCardOverlayState={useCardOverlayState} />;
             })}
@@ -103,7 +109,7 @@ export const InstalledMenu = memo(({setType, state}: {setType: (type: 'install' 
             <Dropdown.Section>
               <Dropdown.SubmenuTrigger>
                 <Dropdown.Item>
-                  More
+                  {t('card.menu.more', 'More')}
                   <Dropdown.SubmenuIndicator />
                 </Dropdown.Item>
                 <Dropdown.Popover className="min-h-fit">

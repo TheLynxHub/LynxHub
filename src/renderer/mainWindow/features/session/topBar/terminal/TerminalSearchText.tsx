@@ -4,6 +4,7 @@ import {useIsActiveTab} from '@lynx/layouts/tabs/utils';
 import {useHotkeysState} from '@lynx/redux/reducers/hotkeys';
 import {formatHotkey} from '@lynx/utils';
 import {Hotkey_Names} from '@lynx_common/consts/hotkeys';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {MagnifierIcon} from '@solar-icons/react/bold-duotone';
 import {AltArrowDownIcon, AltArrowUpIcon} from '@solar-icons/react/line-duotone';
@@ -30,6 +31,7 @@ type Props = {
  * A search input for the terminal.
  */
 const TerminalSearchText = memo(({searchAddon, tabId}: Props) => {
+  const {t} = useTranslation();
   const [searchText, setSearchText] = useState<string>('');
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const hotkeys = useHotkeysState('hotkeys');
@@ -163,7 +165,7 @@ const TerminalSearchText = memo(({searchAddon, tabId}: Props) => {
           content={
             hasHotkey ? (
               <div className="flex flex-row items-center gap-x-1">
-                <span>Search for text</span>
+                <span>{t('topBar.searchText.tooltip', 'Search for text')}</span>
                 <span
                   className={
                     'h-4 font-semibold text-xs rounded-sm bg-surface-secondary p-1 flex items-center justify-center'
@@ -176,7 +178,7 @@ const TerminalSearchText = memo(({searchAddon, tabId}: Props) => {
             )
           }
           delay={500}>
-          <Button size="sm" variant="ghost" aria-label="Search for text" isIconOnly>
+          <Button size="sm" variant="ghost" aria-label={t('topBar.searchText.tooltip', 'Search for text')} isIconOnly>
             <MagnifierIcon className="size-3.5" />
           </Button>
         </LynxTooltip>
@@ -184,7 +186,7 @@ const TerminalSearchText = memo(({searchAddon, tabId}: Props) => {
 
       <Popover.Content>
         <Popover.Dialog className="gap-y-4 flex flex-col">
-          <Popover.Heading>Search</Popover.Heading>
+          <Popover.Heading>{t('topBar.searchText.header', 'Search')}</Popover.Heading>
           <SearchField
             name="search"
             spellCheck="false"
@@ -196,7 +198,7 @@ const TerminalSearchText = memo(({searchAddon, tabId}: Props) => {
             fullWidth>
             <SearchField.Group>
               <SearchField.SearchIcon />
-              <SearchField.Input placeholder="Search for..." />
+              <SearchField.Input placeholder={t('topBar.searchText.placeholder', 'Search for...')} />
               <SearchField.ClearButton />
             </SearchField.Group>
           </SearchField>
@@ -241,7 +243,7 @@ const TerminalSearchText = memo(({searchAddon, tabId}: Props) => {
               onPress={clear}
               variant="danger-soft"
               isDisabled={isEmpty(searchText)}
-              aria-label="Clear search (Escape)"
+              aria-label={t('topBar.searchText.clearAria', 'Clear search (Escape)')}
               isIconOnly>
               <X className="size-4" />
             </Button>

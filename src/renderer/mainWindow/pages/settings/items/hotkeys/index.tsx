@@ -148,13 +148,14 @@ export default function SettingsHotkeys() {
       const safeHotkeys = Array.isArray(hotkeys) ? hotkeys : [];
       const config = safeHotkeys.map(hot => {
         const {name, ...hotkey} = hot;
-        const baseLabel = Hotkey_Titles[name];
+        const defaultLabel = Hotkey_Titles[name];
+        const baseLabel = t(`settings.hotkeys.actions.${name}.title`, defaultLabel);
         const dynamicLabel = quickCommandLabelMap[name];
 
         return {
           hotkey,
           name,
-          description: Hotkey_Desc[name],
+          description: t(`settings.hotkeys.actions.${name}.desc`, Hotkey_Desc[name]),
           label: dynamicLabel || baseLabel,
         };
       });
@@ -197,9 +198,9 @@ export default function SettingsHotkeys() {
                   }}
                   onBlur={() => handleBlur(name)}
                   variant={isRecording ? 'primary' : 'secondary'}
-                  value={isRecording ? 'Press keys...' : formatHotkey(hotkey)}
                   onKeyDown={isRecording ? e => handleKeyDown(e, name) : undefined}
-                  placeholder={isRecording ? 'Press keys...' : formatHotkey(hotkey)}
+                  value={isRecording ? t('settings.hotkeys.pressKeys', 'Press keys...') : formatHotkey(hotkey)}
+                  placeholder={isRecording ? t('settings.hotkeys.pressKeys', 'Press keys...') : formatHotkey(hotkey)}
                   readOnly
                 />
               </div>
@@ -221,7 +222,7 @@ export default function SettingsHotkeys() {
           {Hotkey_Sections.map(section => {
             return (
               <ListBox.Section key={section.kind}>
-                <Header>{section.title}</Header>
+                <Header>{t(`settings.hotkeys.sections.${section.kind}`, section.title)}</Header>
                 {renderItems(section.includes)}
               </ListBox.Section>
             );
