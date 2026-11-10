@@ -1,6 +1,7 @@
 import {appActions, useAppState} from '@lynx/redux/reducers/app';
 import {useBookmarksState} from '@lynx/redux/reducers/bookmarks';
 import {cardsActions, useCardsState} from '@lynx/redux/reducers/cards';
+import {useSettingsState} from '@lynx/redux/reducers/settings';
 import {tabsActions, useTabsState} from '@lynx/redux/reducers/tabs';
 import {AppDispatch} from '@lynx/redux/store';
 import {defaultTabItem} from '@lynx/utils/constants';
@@ -79,6 +80,7 @@ export const useNewTabEvents = () => {
   const dispatch = useDispatch<AppDispatch>();
   const tabs = useTabsState('tabs');
   const newTabBehavior = useBookmarksState('newTabBehavior');
+  const newTabOpenBehavior = useSettingsState('newTabBehavior');
 
   const [pendingTab, setPendingTab] = useState<{url: string; background: boolean} | null>(null);
   const prevTabsLength = useRef(tabs.length);
@@ -117,11 +119,12 @@ export const useNewTabEvents = () => {
   }, [tabs.length, pendingTab, tabs, newTabBehavior, dispatch]);
 
   useEffect(() => {
-    const offNewTab = applicationIpc.on.onNewTab((url, background = false) => {
-      setPendingTab({url, background});
-      dispatch(tabsActions.addTab({...defaultTabItem, background}));
+    const offNewTab = applicationIpc.on.onNewTab((url, background) => {
+      const isBackground = typeof background === 'boolean' ? background : newTabOpenBehavior === 'background';
+      setPendingTab({url, background: isBackground});
+      dispatch(tabsActions.addTab({...defaultTabItem, background: isBackground}));
     });
 
     return () => offNewTab();
-  }, [dispatch]);
+  }, [dispatch, newTabOpenBehavior]);
 };

@@ -1,4 +1,5 @@
 import {Button} from '@heroui/react';
+import {useSettingsState} from '@lynx/redux/reducers/settings';
 import {tabsActions} from '@lynx/redux/reducers/tabs';
 import {AppDispatch} from '@lynx/redux/store';
 import {defaultTabItem} from '@lynx/utils/constants';
@@ -14,11 +15,12 @@ import {useDispatch} from 'react-redux';
  */
 const NewTab = memo(() => {
   const dispatch = useDispatch<AppDispatch>();
+  const newTabBehavior = useSettingsState('newTabBehavior');
 
   const addTab = useCallback(() => {
     AddBreadcrumb_Renderer('Tabs: Add new tab');
-    dispatch(tabsActions.addTab(defaultTabItem));
-  }, [dispatch]);
+    dispatch(tabsActions.addTab({...defaultTabItem, background: newTabBehavior === 'background'}));
+  }, [dispatch, newTabBehavior]);
 
   return (
     <motion.div

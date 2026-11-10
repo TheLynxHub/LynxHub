@@ -138,6 +138,7 @@ const buildPreloadedState = (): PreloadState | undefined => {
       openLinkExternal: storage.app.openLinkExternal,
       hardwareAcceleration: storage.app.hardwareAcceleration,
       disableLoadingAnimations: storage.app.disableLoadingAnimations,
+      newTabBehavior: storage.app.newTabBehavior ?? 'active',
       checkCustomUpdate: false,
       searchValue: '',
       searchWords: [],

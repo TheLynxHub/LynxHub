@@ -1,6 +1,7 @@
 import {appActions} from '@lynx/redux/reducers/app';
 import {cardsActions, useCardsState} from '@lynx/redux/reducers/cards';
 import {hotkeysActions, useHotkeysState} from '@lynx/redux/reducers/hotkeys';
+import {useSettingsState} from '@lynx/redux/reducers/settings';
 import {tabsActions, useTabsState} from '@lynx/redux/reducers/tabs';
 import {useTerminalState} from '@lynx/redux/reducers/terminal';
 import {AppDispatch} from '@lynx/redux/store';
@@ -85,6 +86,7 @@ export function useRegisterHotkeys() {
   const activeTab = useTabsState('activeTab');
   const runningCards = useCardsState('runningCard');
   const quickCommands = useTerminalState('quickCommands');
+  const newTabBehavior = useSettingsState('newTabBehavior');
   const dispatch = useDispatch<AppDispatch>();
   const [addEmpty, setAddEmpty] = useState<boolean>(false);
   const [emptyType, setEmptyType] = useState<'browser' | 'terminal' | 'both'>('both');
@@ -102,8 +104,8 @@ export function useRegisterHotkeys() {
   }, [dispatch, activeTab]);
 
   const handleNewTab = useCallback(() => {
-    dispatch(tabsActions.addTab(defaultTabItem));
-  }, []);
+    dispatch(tabsActions.addTab({...defaultTabItem, background: newTabBehavior === 'background'}));
+  }, [newTabBehavior]);
 
   const switchTab = useCallback((direction: 'next' | 'prev') => {
     dispatch(tabsActions.switchTab({direction}));

@@ -1,10 +1,11 @@
 import {Kbd} from '@heroui/react';
 import SettingsSection from '@lynx/components/SettingsSection';
 import {SettingPage_Icon} from '@lynx_assets/icons/pages';
-import {ShieldIcon} from '@solar-icons/react/bold-duotone';
+import {ShieldIcon, WindowFrameIcon} from '@solar-icons/react/bold-duotone';
 
 import CollectErrors from './CollectErrors';
 import Confirm from './Confirm';
+import NewTabBehaviorSetting from './NewTabBehavior';
 import Taskbar from './Taskbar';
 import Theme from './Theme';
 import TitleName from './TitleName';
@@ -23,6 +24,9 @@ export default function SettingsGeneral() {
         <Taskbar />
         <TitleName />
         <CollectErrors />
+      </SettingsSection>
+      <SettingsSection title="Tabs" id={SettingsGeneralId} icon={<WindowFrameIcon className="size-5" />}>
+        <NewTabBehaviorSetting />
       </SettingsSection>
       <SettingsSection
         description={

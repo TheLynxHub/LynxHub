@@ -78,6 +78,7 @@ class BaseStorage {
       },
       dynamicAppTitle: true,
       openLinkExternal: false,
+      newTabBehavior: 'active',
       hotkeys: Get_Default_Hotkeys(),
       initialized: false,
       inited: false,

@@ -343,7 +343,9 @@ export default class BrowserManager {
       } else {
         // background-tab = middle-click = open in background (don't switch)
         // foreground-tab = Shift+middle-click = switch to new tab
-        const openInBackground = disposition === 'background-tab';
+        const newTabBehavior = storageManager.getData('app')?.newTabBehavior ?? 'active';
+        const openInBackground =
+          disposition === 'background-tab' || (newTabBehavior === 'background' && disposition !== 'foreground-tab');
         applicationIpc.send.onNewTab(url, openInBackground);
 
         // Track URLs opened in new tabs (like real browsers)

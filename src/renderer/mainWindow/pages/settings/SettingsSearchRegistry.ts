@@ -23,6 +23,7 @@ export const BUILTIN_SECTION_SEARCH_TEXTS: Record<string, string> = {
     'Dynamic App Title active AI tool name window title ' +
     'Help Improve LynxHub anonymous error reporting telemetry crash reports ' +
     'Include Interactions user interactions breadcrumbs ' +
+    'Tabs New Tab Behavior Auto-focus and activate Open in background switch to new tab ' +
     'Confirmations Close App confirmation Close Tab confirmation ' +
     'Terminate Process confirmation stop AI Send Exit Signal terminal exit signal Ctrl+C ' +
     'Browser Reload Confirmation force reload unsaved changes page reload',

@@ -5,7 +5,7 @@ import {
   BookmarkNode,
 } from '@lynx_common/types/bookmarks';
 import {LynxHotkey, LynxInput, OnUpdatingExtensions, TooltipStatus} from '@lynx_common/types/ipc';
-import StorageTypes, {InstalledCards} from '@lynx_common/types/storage';
+import StorageTypes, {InstalledCards, NewTabBehavior} from '@lynx_common/types/storage';
 
 import type {SessionState} from '../redux/reducers/session';
 import type {RunningCard, UpdatingCards} from './index';
@@ -81,6 +81,7 @@ export type SettingState = {
   openLinkExternal: boolean;
   hardwareAcceleration: boolean;
   disableLoadingAnimations: boolean;
+  newTabBehavior: NewTabBehavior;
 
   updatedModules: string[];
   newModules: string[];

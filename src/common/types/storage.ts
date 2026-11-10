@@ -66,6 +66,8 @@ export type CardsConfigStorage = {
 /**
  * Storage section for general application settings.
  */
+export type NewTabBehavior = 'active' | 'background';
+
 export type AppConfigStorage = {
   closeConfirm: boolean;
   terminateAIConfirm: boolean;
@@ -76,6 +78,7 @@ export type AppConfigStorage = {
   dynamicAppTitle: boolean;
   openLinkExternal: boolean;
   hardwareAcceleration: boolean;
+  newTabBehavior: NewTabBehavior;
   lastSize:
     | {
         maximized: boolean;

@@ -24,6 +24,7 @@ const initialState: SettingState = {
   openLinkExternal: false,
   hardwareAcceleration: true,
   disableLoadingAnimations: false,
+  newTabBehavior: 'active',
   checkCustomUpdate: false,
 
   searchValue: '',
