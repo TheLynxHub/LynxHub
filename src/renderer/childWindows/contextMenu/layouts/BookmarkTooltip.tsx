@@ -31,7 +31,7 @@ export default function BookmarkTooltip() {
       }
       ref={containerRef}
       style={{maxWidth: '480px'}}>
-      {data.title && <div className="text-xs font-semibold truncate leading-tight">{data.title}</div>}
+      {data.title && <div className="text-xs font-semibold truncate leading-normal">{data.title}</div>}
       {data.url && <div className="text-[11px] text-muted font-JetBrainsMono truncate leading-tight">{data.url}</div>}
     </div>
   );

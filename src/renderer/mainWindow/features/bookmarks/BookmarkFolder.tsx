@@ -57,7 +57,7 @@ const BookmarkFolder = memo(({folder, isOrdering}: Props) => {
       onContextMenu={handleContextMenu}>
       <div className="flex items-center gap-1.5 min-w-0">
         <FolderIcon className="size-3.5 text-warning shrink-0" />
-        <span className="truncate text-xs font-medium leading-none">{folder.title}</span>
+        <span className="truncate text-xs font-medium leading-normal">{folder.title}</span>
       </div>
     </div>
   );

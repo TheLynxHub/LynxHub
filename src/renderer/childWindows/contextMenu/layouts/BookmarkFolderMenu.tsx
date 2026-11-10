@@ -82,7 +82,7 @@ const BookmarkRow = memo(function BookmarkRow({item}: BookmarkRowProps) {
           <EarthIcon className="size-3.5 text-muted-foreground" />
         )}
       </div>
-      <span className="truncate text-xs font-normal leading-none flex-1 min-w-0">{item.title || item.url}</span>
+      <span className="truncate text-xs font-normal leading-normal flex-1 min-w-0">{item.title || item.url}</span>
     </div>
   );
 });
@@ -125,7 +125,7 @@ const FolderRow = memo(function FolderRow({folder, onDrillDown}: FolderRowProps)
       onClick={handleClick}
       onContextMenu={handleContextMenu}>
       <FolderIcon className="size-4 text-warning shrink-0" />
-      <span className="truncate text-xs font-medium leading-none flex-1 min-w-0">{folder.title}</span>
+      <span className="truncate text-xs font-medium leading-normal flex-1 min-w-0">{folder.title}</span>
       <AltArrowRightIcon className="size-3.5 text-muted-foreground shrink-0" />
     </div>
   );

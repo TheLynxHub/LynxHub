@@ -136,7 +136,7 @@ const BookmarkItem = memo(({item, inDropdown, isOrdering}: Props) => {
         )}
       </div>
 
-      {!isIconOnly && <span className="truncate text-xs font-normal leading-none">{item.title || item.url}</span>}
+      {!isIconOnly && <span className="truncate text-xs font-normal leading-normal">{item.title || item.url}</span>}
     </div>
   );
 });
