@@ -1,0 +1,12 @@
+{
+  "id": "fil",
+  "name": "Filipino / Tagalog",
+  "nativeName": "Filipino",
+  "direction": "ltr",
+  "author": "LynxHub Community",
+  "version": "1.0.0",
+  "font": {
+    "family": "Nunito",
+    "sansStack": "Nunito, system-ui, sans-serif"
+  }
+}

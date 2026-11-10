@@ -1,0 +1,12 @@
+{
+  "id": "fr-CA",
+  "name": "French (Canada)",
+  "nativeName": "Français (Canada)",
+  "direction": "ltr",
+  "author": "LynxHub Community",
+  "version": "1.0.0",
+  "font": {
+    "family": "Nunito",
+    "sansStack": "Nunito, system-ui, sans-serif"
+  }
+}

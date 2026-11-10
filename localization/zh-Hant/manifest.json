@@ -1,0 +1,12 @@
+{
+  "id": "zh-Hant",
+  "name": "Chinese (Traditional)",
+  "nativeName": "繁體中文",
+  "direction": "ltr",
+  "author": "LynxHub Community",
+  "version": "1.0.0",
+  "font": {
+    "family": "NotoSansTC",
+    "sansStack": "NotoSansTC, Nunito, system-ui, sans-serif"
+  }
+}

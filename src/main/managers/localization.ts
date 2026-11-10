@@ -12,10 +12,80 @@ import {getWebContentsIfAvailable} from '@lynx_main/utils';
 import {decompress} from '@lynxhub/7zip';
 import {app, dialog, shell} from 'electron';
 
+import arManifest from '../../../localization/ar/manifest.json';
+import arTranslations from '../../../localization/ar/translations.json';
+import bnManifest from '../../../localization/bn/manifest.json';
+import bnTranslations from '../../../localization/bn/translations.json';
+import csManifest from '../../../localization/cs/manifest.json';
+import csTranslations from '../../../localization/cs/translations.json';
+import daManifest from '../../../localization/da/manifest.json';
+import daTranslations from '../../../localization/da/translations.json';
+import deManifest from '../../../localization/de/manifest.json';
+import deTranslations from '../../../localization/de/translations.json';
+import elManifest from '../../../localization/el/manifest.json';
+import elTranslations from '../../../localization/el/translations.json';
 import enManifest from '../../../localization/en/manifest.json';
 import enTranslations from '../../../localization/en/translations.json';
+import esManifest from '../../../localization/es/manifest.json';
+import esTranslations from '../../../localization/es/translations.json';
+import es419Manifest from '../../../localization/es-419/manifest.json';
+import es419Translations from '../../../localization/es-419/translations.json';
 import faManifest from '../../../localization/fa/manifest.json';
 import faTranslations from '../../../localization/fa/translations.json';
+import fiManifest from '../../../localization/fi/manifest.json';
+import fiTranslations from '../../../localization/fi/translations.json';
+import filManifest from '../../../localization/fil/manifest.json';
+import filTranslations from '../../../localization/fil/translations.json';
+import frManifest from '../../../localization/fr/manifest.json';
+import frTranslations from '../../../localization/fr/translations.json';
+import frCaManifest from '../../../localization/fr-CA/manifest.json';
+import frCaTranslations from '../../../localization/fr-CA/translations.json';
+import heManifest from '../../../localization/he/manifest.json';
+import heTranslations from '../../../localization/he/translations.json';
+import hiManifest from '../../../localization/hi/manifest.json';
+import hiTranslations from '../../../localization/hi/translations.json';
+import huManifest from '../../../localization/hu/manifest.json';
+import huTranslations from '../../../localization/hu/translations.json';
+import idManifest from '../../../localization/id/manifest.json';
+import idTranslations from '../../../localization/id/translations.json';
+import itManifest from '../../../localization/it/manifest.json';
+import itTranslations from '../../../localization/it/translations.json';
+import jaManifest from '../../../localization/ja/manifest.json';
+import jaTranslations from '../../../localization/ja/translations.json';
+import koManifest from '../../../localization/ko/manifest.json';
+import koTranslations from '../../../localization/ko/translations.json';
+import msManifest from '../../../localization/ms/manifest.json';
+import msTranslations from '../../../localization/ms/translations.json';
+import nbManifest from '../../../localization/nb/manifest.json';
+import nbTranslations from '../../../localization/nb/translations.json';
+import nlManifest from '../../../localization/nl/manifest.json';
+import nlTranslations from '../../../localization/nl/translations.json';
+import plManifest from '../../../localization/pl/manifest.json';
+import plTranslations from '../../../localization/pl/translations.json';
+import ptBrManifest from '../../../localization/pt-BR/manifest.json';
+import ptBrTranslations from '../../../localization/pt-BR/translations.json';
+import ptPtManifest from '../../../localization/pt-PT/manifest.json';
+import ptPtTranslations from '../../../localization/pt-PT/translations.json';
+import roManifest from '../../../localization/ro/manifest.json';
+import roTranslations from '../../../localization/ro/translations.json';
+import ruManifest from '../../../localization/ru/manifest.json';
+import ruTranslations from '../../../localization/ru/translations.json';
+import svManifest from '../../../localization/sv/manifest.json';
+import svTranslations from '../../../localization/sv/translations.json';
+import thManifest from '../../../localization/th/manifest.json';
+import thTranslations from '../../../localization/th/translations.json';
+import trManifest from '../../../localization/tr/manifest.json';
+import trTranslations from '../../../localization/tr/translations.json';
+import ukManifest from '../../../localization/uk/manifest.json';
+import ukTranslations from '../../../localization/uk/translations.json';
+import urManifest from '../../../localization/ur/manifest.json';
+import urTranslations from '../../../localization/ur/translations.json';
+import viManifest from '../../../localization/vi/manifest.json';
+import viTranslations from '../../../localization/vi/translations.json';
+import zhHansManifest from '../../../localization/zh-Hans/manifest.json';
+import zhHansTranslations from '../../../localization/zh-Hans/translations.json';
+import zhHantManifest from '../../../localization/zh-Hant/manifest.json';
+import zhHantTranslations from '../../../localization/zh-Hant/translations.json';
 import {getAppDirectory} from './dataFolder';
 
 /**
@@ -24,6 +94,41 @@ import {getAppDirectory} from './dataFolder';
 const BUILT_IN_LANGUAGES: LanguagePack[] = [
   {manifest: enManifest as LanguageManifest, translations: enTranslations as TranslationDictionary},
   {manifest: faManifest as LanguageManifest, translations: faTranslations as TranslationDictionary},
+  {manifest: arManifest as LanguageManifest, translations: arTranslations as TranslationDictionary},
+  {manifest: bnManifest as LanguageManifest, translations: bnTranslations as TranslationDictionary},
+  {manifest: csManifest as LanguageManifest, translations: csTranslations as TranslationDictionary},
+  {manifest: daManifest as LanguageManifest, translations: daTranslations as TranslationDictionary},
+  {manifest: deManifest as LanguageManifest, translations: deTranslations as TranslationDictionary},
+  {manifest: elManifest as LanguageManifest, translations: elTranslations as TranslationDictionary},
+  {manifest: esManifest as LanguageManifest, translations: esTranslations as TranslationDictionary},
+  {manifest: es419Manifest as LanguageManifest, translations: es419Translations as TranslationDictionary},
+  {manifest: fiManifest as LanguageManifest, translations: fiTranslations as TranslationDictionary},
+  {manifest: filManifest as LanguageManifest, translations: filTranslations as TranslationDictionary},
+  {manifest: frManifest as LanguageManifest, translations: frTranslations as TranslationDictionary},
+  {manifest: frCaManifest as LanguageManifest, translations: frCaTranslations as TranslationDictionary},
+  {manifest: heManifest as LanguageManifest, translations: heTranslations as TranslationDictionary},
+  {manifest: hiManifest as LanguageManifest, translations: hiTranslations as TranslationDictionary},
+  {manifest: huManifest as LanguageManifest, translations: huTranslations as TranslationDictionary},
+  {manifest: idManifest as LanguageManifest, translations: idTranslations as TranslationDictionary},
+  {manifest: itManifest as LanguageManifest, translations: itTranslations as TranslationDictionary},
+  {manifest: jaManifest as LanguageManifest, translations: jaTranslations as TranslationDictionary},
+  {manifest: koManifest as LanguageManifest, translations: koTranslations as TranslationDictionary},
+  {manifest: msManifest as LanguageManifest, translations: msTranslations as TranslationDictionary},
+  {manifest: nbManifest as LanguageManifest, translations: nbTranslations as TranslationDictionary},
+  {manifest: nlManifest as LanguageManifest, translations: nlTranslations as TranslationDictionary},
+  {manifest: plManifest as LanguageManifest, translations: plTranslations as TranslationDictionary},
+  {manifest: ptBrManifest as LanguageManifest, translations: ptBrTranslations as TranslationDictionary},
+  {manifest: ptPtManifest as LanguageManifest, translations: ptPtTranslations as TranslationDictionary},
+  {manifest: roManifest as LanguageManifest, translations: roTranslations as TranslationDictionary},
+  {manifest: ruManifest as LanguageManifest, translations: ruTranslations as TranslationDictionary},
+  {manifest: svManifest as LanguageManifest, translations: svTranslations as TranslationDictionary},
+  {manifest: thManifest as LanguageManifest, translations: thTranslations as TranslationDictionary},
+  {manifest: trManifest as LanguageManifest, translations: trTranslations as TranslationDictionary},
+  {manifest: ukManifest as LanguageManifest, translations: ukTranslations as TranslationDictionary},
+  {manifest: urManifest as LanguageManifest, translations: urTranslations as TranslationDictionary},
+  {manifest: viManifest as LanguageManifest, translations: viTranslations as TranslationDictionary},
+  {manifest: zhHansManifest as LanguageManifest, translations: zhHansTranslations as TranslationDictionary},
+  {manifest: zhHantManifest as LanguageManifest, translations: zhHantTranslations as TranslationDictionary},
 ];
 
 /**

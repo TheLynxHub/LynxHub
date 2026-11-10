@@ -1,0 +1,12 @@
+{
+  "id": "pt-PT",
+  "name": "Portuguese (Portugal)",
+  "nativeName": "Português (Portugal)",
+  "direction": "ltr",
+  "author": "LynxHub Community",
+  "version": "1.0.0",
+  "font": {
+    "family": "Nunito",
+    "sansStack": "Nunito, system-ui, sans-serif"
+  }
+}

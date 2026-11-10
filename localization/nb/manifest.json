@@ -1,0 +1,12 @@
+{
+  "id": "nb",
+  "name": "Norwegian Bokmål",
+  "nativeName": "Norsk Bokmål",
+  "direction": "ltr",
+  "author": "LynxHub Community",
+  "version": "1.0.0",
+  "font": {
+    "family": "Nunito",
+    "sansStack": "Nunito, system-ui, sans-serif"
+  }
+}

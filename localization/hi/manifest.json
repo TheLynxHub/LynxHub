@@ -1,0 +1,12 @@
+{
+  "id": "hi",
+  "name": "Hindi",
+  "nativeName": "हिन्दी",
+  "direction": "ltr",
+  "author": "LynxHub Community",
+  "version": "1.0.0",
+  "font": {
+    "family": "Baloo 2",
+    "sansStack": "Baloo 2, Nunito, system-ui, sans-serif"
+  }
+}

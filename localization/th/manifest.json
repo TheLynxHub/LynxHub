@@ -1,0 +1,12 @@
+{
+  "id": "th",
+  "name": "Thai",
+  "nativeName": "ไทย",
+  "direction": "ltr",
+  "author": "LynxHub Community",
+  "version": "1.0.0",
+  "font": {
+    "family": "Prompt",
+    "sansStack": "Prompt, Nunito, system-ui, sans-serif"
+  }
+}

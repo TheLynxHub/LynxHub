@@ -1,0 +1,12 @@
+{
+  "id": "he",
+  "name": "Hebrew",
+  "nativeName": "עברית",
+  "direction": "rtl",
+  "author": "LynxHub Community",
+  "version": "1.0.0",
+  "font": {
+    "family": "Rubik",
+    "sansStack": "Rubik, Nunito, system-ui, sans-serif"
+  }
+}

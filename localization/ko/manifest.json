@@ -1,0 +1,12 @@
+{
+  "id": "ko",
+  "name": "Korean",
+  "nativeName": "한국어",
+  "direction": "ltr",
+  "author": "LynxHub Community",
+  "version": "1.0.0",
+  "font": {
+    "family": "NotoSansKR",
+    "sansStack": "NotoSansKR, Nunito, system-ui, sans-serif"
+  }
+}

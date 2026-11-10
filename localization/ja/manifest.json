@@ -1,0 +1,12 @@
+{
+  "id": "ja",
+  "name": "Japanese",
+  "nativeName": "日本語",
+  "direction": "ltr",
+  "author": "LynxHub Community",
+  "version": "1.0.0",
+  "font": {
+    "family": "MPLUSRounded1c",
+    "sansStack": "MPLUSRounded1c, Nunito, system-ui, sans-serif"
+  }
+}

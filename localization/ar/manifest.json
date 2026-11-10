@@ -1,0 +1,12 @@
+{
+  "id": "ar",
+  "name": "Arabic",
+  "nativeName": "العربية",
+  "direction": "rtl",
+  "author": "LynxHub Community",
+  "version": "1.0.0",
+  "font": {
+    "family": "Vazirmatn",
+    "sansStack": "Vazirmatn, Nunito, system-ui, sans-serif"
+  }
+}
