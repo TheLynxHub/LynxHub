@@ -10,16 +10,25 @@ export default function useInertRemover() {
   }, []);
 
   return (node: HTMLDivElement | null) => {
-    const observer = new MutationObserver(mutations => {
-      mutations.forEach(record => {
-        if (record.type === 'attributes') {
-          const changedAttrName = record.attributeName;
-          if (node && changedAttrName === 'inert') node.removeAttribute('inert');
-        }
-      });
-    });
+    if (observerRef.current) {
+      observerRef.current.disconnect();
+      observerRef.current = null;
+    }
 
     if (node) {
+      if (node.hasAttribute('inert')) node.removeAttribute('inert');
+      if (node.hasAttribute('aria-hidden')) node.removeAttribute('aria-hidden');
+
+      const observer = new MutationObserver(mutations => {
+        mutations.forEach(record => {
+          if (record.type === 'attributes') {
+            const changedAttrName = record.attributeName;
+            if (node && changedAttrName === 'inert') node.removeAttribute('inert');
+            if (node && changedAttrName === 'aria-hidden') node.removeAttribute('aria-hidden');
+          }
+        });
+      });
+
       observer.observe(node, {attributes: true});
       observerRef.current = observer;
     }

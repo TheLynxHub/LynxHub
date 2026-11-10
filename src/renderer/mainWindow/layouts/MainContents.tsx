@@ -4,6 +4,7 @@ import {useTabsState} from '@lynx/redux/reducers/tabs';
 import {PageID} from '@lynx_common/consts';
 import {memo} from 'react';
 
+import useInertRemover from '../utils/useInertRemover';
 import AppPages from './AppPages';
 import NavBar from './navBar';
 import StatusBar from './statusBar';
@@ -17,12 +18,13 @@ const MainContents = memo(() => {
   const tabs = useTabsState('tabs');
   const activeTab = useTabsState('activeTab');
   const navBar = useAppState('navBar');
+  const onNavRef = useInertRemover();
 
   return (
     <div className="absolute inset-0 top-10! flex flex-col transition duration-300">
       <CrashRestoreBanner />
       <div className="relative size-full flex-1 min-w-0 overflow-hidden">
-        <div className="absolute inset-y-0 left-0 h-full z-0">
+        <div ref={onNavRef} className="absolute inset-y-0 left-0 h-full z-0">
           <NavBar />
         </div>
         {tabs.map(tab => {
