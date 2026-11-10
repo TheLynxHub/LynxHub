@@ -582,7 +582,7 @@ export default class BrowserManager {
 
     // Remove from array first to prevent any callbacks from accessing stale data
     this.browsers.splice(browserIndex, 1);
-    this.bypassingUnload.delete(id);
+    this.bypassingUnload.add(id);
 
     if (browser.attachedWindow && !browser.attachedWindow.isDestroyed()) {
       try {
@@ -594,6 +594,10 @@ export default class BrowserManager {
 
     const webContents = browser.view.webContents;
     if (webContents && !webContents.isDestroyed()) {
+      // Detach listeners and bypass beforeunload so closing does not trigger force reload warning
+      webContents.removeAllListeners();
+      webContents.on('will-prevent-unload', event => event.preventDefault());
+
       // Navigate to blank page to stop any running scripts/workers before closing
       webContents
         .loadURL('about:blank')
@@ -601,13 +605,18 @@ export default class BrowserManager {
           // Ignore ERR_FAILED (-2) and similar errors when loading about:blank during cleanup
         })
         .finally(() => {
+          this.bypassingUnload.delete(id);
           if (!webContents.isDestroyed()) {
             webContents.removeAllListeners();
             // Forcefully close the webContents
             (webContents as any).close?.();
           }
         });
+    } else {
+      this.bypassingUnload.delete(id);
     }
+
+    classHolder.contextMenuManager?.hideContextMenu();
 
     // Cleanup orphaned service workers when all browsers are closed
     if (this.browsers.length === 0) {
