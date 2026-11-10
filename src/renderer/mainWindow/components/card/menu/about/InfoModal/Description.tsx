@@ -2,6 +2,7 @@ import {Button, Link, Spinner} from '@heroui/react';
 import {CardInfoDescriptions, CardInfoDescriptions_Items} from '@lynx_common/types/plugins/modules';
 import {isValidURL} from '@lynx_common/utils';
 import filesIpc from '@lynx_shared/ipc/files';
+import {useTranslation} from '@lynx_shared/localization';
 import {FolderOpenIcon} from '@solar-icons/react/bold-duotone';
 import {isEmpty, isNil} from 'lodash-es';
 import {memo, useCallback} from 'react';
@@ -13,37 +14,80 @@ interface CardInfoDescriptionProps {
   descriptions: CardInfoDescriptions;
 }
 
+const TITLE_TRANSLATION_KEYS: Record<string, string> = {
+  'Installation Data': 'card.info.installationData',
+  'Disk Usage': 'card.info.diskUsage',
+};
+
+const LABEL_TRANSLATION_KEYS: Record<string, string> = {
+  'Installed On': 'card.info.installedOn',
+  'Last Updated': 'card.info.lastUpdated',
+  'Update Tag': 'card.info.updateTag',
+  'Release Notes': 'card.info.releaseNotes',
+  'Install Date': 'card.info.installDate',
+  'Update Date': 'card.info.updateDate',
+  'Current Version': 'card.info.currentVersion',
+  'Latest Version': 'card.info.latestVersion',
+  'Total Size': 'card.info.totalSize',
+  'Extensions Size': 'card.info.extensionsSize',
+};
+
 function CardInfoDescription({folders, descriptions}: CardInfoDescriptionProps) {
-  const getItems = useCallback((items: CardInfoDescriptions_Items): DescriptionGridItem[] => {
-    return items
-      .map((item, index) => {
-        if (isNil(item.result)) return null;
+  const {t, locale} = useTranslation();
 
-        if (item.result === 'loading') {
-          return {key: index, label: item.label, content: <Spinner className="flex" />};
-        }
+  const translateTitle = useCallback(
+    (title: string | undefined) => {
+      if (!title) return title;
+      const key = TITLE_TRANSLATION_KEYS[title];
+      return key ? t(key, title) : title;
+    },
+    [t, locale],
+  );
 
-        if (isValidURL(item.result)) {
-          return {
-            key: index,
-            label: item.label,
-            content: (
-              <Link
-                onPress={() => {
-                  if (item.result) window.open(item.result);
-                }}
-                className="no-underline hover:underline w-full">
-                <span className="text-wrap w-full overflow-hidden">{item.result}</span>
-                <Link.Icon />
-              </Link>
-            ),
-          };
-        }
+  const translateLabel = useCallback(
+    (label: string | undefined) => {
+      if (!label) return label;
+      const key = LABEL_TRANSLATION_KEYS[label];
+      return key ? t(key, label) : label;
+    },
+    [t, locale],
+  );
 
-        return {key: index, label: item.label, content: item.result};
-      })
-      .filter((item): item is NonNullable<typeof item> => item !== null);
-  }, []);
+  const getItems = useCallback(
+    (items: CardInfoDescriptions_Items): DescriptionGridItem[] => {
+      return items
+        .map((item, index) => {
+          if (isNil(item.result)) return null;
+
+          const translatedLabel = translateLabel(item.label);
+
+          if (item.result === 'loading') {
+            return {key: index, label: translatedLabel, content: <Spinner className="flex" />};
+          }
+
+          if (isValidURL(item.result)) {
+            return {
+              key: index,
+              label: translatedLabel,
+              content: (
+                <Link
+                  onPress={() => {
+                    if (item.result) window.open(item.result);
+                  }}
+                  className="no-underline hover:underline w-full">
+                  <span className="text-wrap w-full overflow-hidden">{item.result}</span>
+                  <Link.Icon />
+                </Link>
+              ),
+            };
+          }
+
+          return {key: index, label: translatedLabel, content: item.result};
+        })
+        .filter((item): item is NonNullable<typeof item> => item !== null);
+    },
+    [translateLabel],
+  );
 
   const openDir = useCallback((dir: string) => {
     filesIpc.openPath(dir);
@@ -61,10 +105,10 @@ function CardInfoDescription({folders, descriptions}: CardInfoDescriptionProps) 
           <DescriptionGrid
             columns={2}
             items={items}
-            title={desc.title}
             key={`desc_${index}`}
             itemClassName="bg-surface"
             className="bg-surface-secondary"
+            title={translateTitle(desc.title)}
           />
         );
       })}

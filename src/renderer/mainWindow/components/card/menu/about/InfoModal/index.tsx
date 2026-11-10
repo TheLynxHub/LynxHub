@@ -1,6 +1,7 @@
 import {Avatar, Description, Label, Link, Modal} from '@heroui/react';
 import {CardInfoDescriptions} from '@lynx_common/types/plugins/modules';
 import {extractGitUrl, getCacheUrl, getFallbackString, validateGitRepoUrl} from '@lynx_common/utils';
+import {useTranslation} from '@lynx_shared/localization';
 import {useDebounceBreadcrumb} from '@lynx_shared/sentry/Breadcrumbs';
 import {InboxIcon} from '@solar-icons/react/bold-duotone';
 import {isEmpty, startCase} from 'lodash-es';
@@ -16,6 +17,7 @@ import CardInfoDescription from './Description';
 import useCardInfoApi from './useCardInfoApi';
 
 const CardInfoModalContent = ({state}: CommonProps) => {
+  const {t} = useTranslation();
   const cardId = useCardStore(st => st.id);
   const url = useCardStore(st => st.repoUrl);
 
@@ -69,7 +71,7 @@ const CardInfoModalContent = ({state}: CommonProps) => {
             bodyClassName="my-6"
             icon={<InboxIcon size={40} />}
             className="bg-surface-secondary"
-            title="No data available to display!"
+            title={t('common.noData', 'No data available to display!')}
           />
         ) : (
           <CardInfoDescription folders={openFolders} descriptions={cardInfoDescriptions} />
