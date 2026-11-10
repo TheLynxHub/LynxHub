@@ -24,13 +24,13 @@ const MainContents = memo(() => {
     <div className="absolute inset-0 top-10! flex flex-col transition duration-300">
       <CrashRestoreBanner />
       <div className="relative size-full flex-1 min-w-0 overflow-hidden">
-        <div ref={onNavRef} className="absolute inset-y-0 left-0 h-full z-0">
+        <div ref={onNavRef} className="absolute inset-y-0 start-0 h-full z-0">
           <NavBar />
         </div>
         {tabs.map(tab => {
           const isActive = tab.id === activeTab;
           const isSettingsOrDashboard = tab.pageID === PageID.settings || tab.pageID === PageID.dashboard;
-          const paddingClass = isSettingsOrDashboard && navBar ? 'pl-0' : '';
+          const paddingClass = isSettingsOrDashboard && navBar ? 'ps-0' : '';
           const contentClass =
             `size-full flex-1 min-w-0 pointer-events-auto p-3 pt-1.5 ${paddingClass} ` +
             'transition-all duration-300 overflow-hidden';

@@ -1,6 +1,7 @@
 import {Description, Kbd, SearchField} from '@heroui/react';
 import {formatWebAddress, isSearchQuery} from '@lynx_common/utils';
 import contextMenuIpc from '@lynx_shared/ipc/contextMenu';
+import {useTranslation} from '@lynx_shared/localization';
 import {Dispatch, memo, SetStateAction, useCallback, useMemo} from 'react';
 
 /**
@@ -21,6 +22,7 @@ interface HomeSearchBoxProps {
  * @returns {JSX.Element} The search input element.
  */
 const HomeSearchBox = memo(({searchValue, setSearchValue}: HomeSearchBoxProps) => {
+  const {t} = useTranslation();
   const trimmedValue = useMemo(() => searchValue.trim(), [searchValue]);
 
   const isUrl = useMemo(() => {
@@ -44,17 +46,22 @@ const HomeSearchBox = memo(({searchValue, setSearchValue}: HomeSearchBoxProps) =
       value={searchValue}
       onSubmit={handleSubmit}
       onChange={setSearchValue}
-      aria-label="Search interfaces"
+      aria-label={t('common.search', 'Search...')}
       fullWidth>
       <SearchField.Group>
         <SearchField.SearchIcon />
-        <SearchField.Input spellCheck="false" placeholder="Search interfaces..." />
+        <SearchField.Input
+          spellCheck="false"
+          placeholder={t('home.searchPlaceholder', 'Search AI tools, models, workflows...')}
+        />
         <SearchField.ClearButton />
       </SearchField.Group>
       {trimmedValue && (
         <Description className="mt-1 text-xs text-muted">
-          Press <Kbd className="text-xs px-1 h-5">Enter</Kbd> to
-          {isUrl ? ' open link in browser' : ' search Google in browser'}
+          {t('home.searchPress', 'Press')} <Kbd className="text-xs px-1 h-5">{t('home.searchEnter', 'Enter')}</Kbd>{' '}
+          {isUrl
+            ? t('home.searchOpenLink', 'to open link in browser')
+            : t('home.searchGoogle', 'to search Google in browser')}
         </Description>
       )}
     </SearchField>

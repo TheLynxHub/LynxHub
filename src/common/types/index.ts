@@ -2,7 +2,13 @@
 
 import type {ButtonProps} from '@heroui/react';
 
-import type {BINARIES_FOLDER_NAME, PLUGINS_FOLDER_NAME, REPOSITORIES_FOLDER_NAME, STATICS_FOLDER_NAME} from '../consts';
+import type {
+  BINARIES_FOLDER_NAME,
+  LOCALIZATIONS_FOLDER_NAME,
+  PLUGINS_FOLDER_NAME,
+  REPOSITORIES_FOLDER_NAME,
+  STATICS_FOLDER_NAME,
+} from '../consts';
 import {ArgumentType, CardModuleActions, ChosenArgument} from './plugins/modules';
 
 /**
@@ -155,7 +161,8 @@ export type FolderNames =
   | typeof PLUGINS_FOLDER_NAME
   | typeof BINARIES_FOLDER_NAME
   | typeof REPOSITORIES_FOLDER_NAME
-  | typeof STATICS_FOLDER_NAME;
+  | typeof STATICS_FOLDER_NAME
+  | typeof LOCALIZATIONS_FOLDER_NAME;
 
 export type UserAccountData = {
   tier: string;
@@ -319,4 +326,5 @@ export type ConfirmMenuTypes =
   'closeConfirm' | 'terminateAIConfirm' | 'closeTabConfirm' | 'exitSignalConfirm' | 'forceReloadConfirm';
 
 export * from './cli';
+export * from './localization';
 export * from './session';

@@ -4,6 +4,7 @@ import {AppDispatch} from '@lynx/redux/store';
 import {DarkModeTypes} from '@lynx_common/types/ipc';
 import applicationIpc from '@lynx_shared/ipc/application';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {DisplayIcon, MoonIcon, Sun2Icon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useEffect, useState} from 'react';
 import {useDispatch} from 'react-redux';
@@ -70,8 +71,10 @@ export default function Theme() {
     [dispatch, darkMode, toggleSwitchTheme],
   );
 
-  const labelText = 'Theme';
-  const descriptionText = 'Select the appearance theme.';
+  const {t} = useTranslation();
+
+  const labelText = t('settings.general.themeTitle', 'Appearance');
+  const descriptionText = t('settings.general.themeDesc', 'Select the appearance theme.');
 
   return (
     <SettingsFilterItem
@@ -101,30 +104,32 @@ export default function Theme() {
         </Description>
         <Select.Popover>
           <ListBox>
-            <ListBox.Item id="dark" textValue="dark">
+            <ListBox.Item id="dark" textValue={t('settings.general.themeDark', 'Dark')}>
               <ListBox.ItemIndicator />
               <MoonIcon className="size-4" />
               <Label>
-                <SettingsSearchHighlight text="Dark" />
+                <SettingsSearchHighlight text={t('settings.general.themeDark', 'Dark')} />
               </Label>
             </ListBox.Item>
-            <ListBox.Item id="light" textValue="light">
+            <ListBox.Item id="light" textValue={t('settings.general.themeLight', 'Light')}>
               <ListBox.ItemIndicator />
               <Sun2Icon className="size-4" />
               <Label>
-                <SettingsSearchHighlight text="Light" />
+                <SettingsSearchHighlight text={t('settings.general.themeLight', 'Light')} />
               </Label>
             </ListBox.Item>
-            <ListBox.Item id="system" textValue="system">
+            <ListBox.Item id="system" textValue={t('settings.general.themeSystem', 'System Default')}>
               <ListBox.ItemIndicator />
               <DisplayIcon className="size-4" />
 
               <div className="flex flex-col">
                 <Label>
-                  <SettingsSearchHighlight text="System Default" />
+                  <SettingsSearchHighlight text={t('settings.general.themeSystem', 'System Default')} />
                 </Label>
                 <Description>
-                  <SettingsSearchHighlight text="Automatically switch theme based on system settings." />
+                  <SettingsSearchHighlight
+                    text={t('settings.general.themeSystemDesc', 'Automatically switch theme based on system settings.')}
+                  />
                 </Description>
               </div>
             </ListBox.Item>

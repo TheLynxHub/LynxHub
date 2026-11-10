@@ -1,4 +1,5 @@
 import SettingsSection from '@lynx/components/SettingsSection';
+import {useTranslation} from '@lynx_shared/localization';
 import {SpeedometerMiddleIcon} from '@solar-icons/react/bold-duotone';
 
 import HWAcc from '../general/HWAcc';
@@ -25,8 +26,12 @@ export const SettingsPerformanceId = 'settings_performance_elem';
  * Allows users to tweak GPU usage, rendering modes, cache sizes, and memory limits.
  */
 export default function SettingsPerformance() {
+  const {t} = useTranslation();
   return (
-    <SettingsSection title="Performance" id={SettingsPerformanceId} icon={<SpeedometerMiddleIcon className="size-5" />}>
+    <SettingsSection
+      id={SettingsPerformanceId}
+      icon={<SpeedometerMiddleIcon className="size-5" />}
+      title={t('settings.nav.performance', 'Performance')}>
       <HWAcc />
       <HighDpi />
       <VideoDecoding />

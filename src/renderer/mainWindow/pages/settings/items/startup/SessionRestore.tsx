@@ -3,6 +3,7 @@ import {sessionActions, useSessionState} from '@lynx/redux/reducers/session';
 import {AppDispatch} from '@lynx/redux/store';
 import {Terminal_Icon} from '@lynx_assets/icons';
 import {SessionRestoreMode, StartupBehavior} from '@lynx_common/types';
+import {useTranslation} from '@lynx_shared/localization';
 import {
   DangerCircleIcon,
   GlobalIcon,
@@ -23,6 +24,7 @@ import SettingsSearchHighlight from '../../SettingsSearchHighlight';
  * Settings configuration for session persistence, crash recovery, and granular tab restoration.
  */
 const SessionRestore = memo(() => {
+  const {t} = useTranslation();
   const config = useSessionState('config');
   const dispatch = useDispatch<AppDispatch>();
 
@@ -51,11 +53,14 @@ const SessionRestore = memo(() => {
     [dispatch],
   );
 
-  const startupLabel = 'On Startup';
-  const startupDesc = 'Choose what to display when opening LynxHub.';
+  const startupLabel = t('settings.startup.session.onStartup', 'On Startup');
+  const startupDesc = t('settings.startup.session.onStartupDesc', 'Choose what to display when opening LynxHub.');
 
-  const crashLabel = 'Crash Recovery';
-  const crashDesc = 'Configure how LynxHub handles restoring tabs after an unexpected shutdown or crash.';
+  const crashLabel = t('settings.startup.session.crashRecovery', 'Crash Recovery');
+  const crashDesc = t(
+    'settings.startup.session.crashRecoveryDesc',
+    'Configure how LynxHub handles restoring tabs after an unexpected shutdown or crash.',
+  );
 
   const checkboxContentClass =
     'flex items-center gap-x-2 text-sm text-foreground py-2 px-3 ' +

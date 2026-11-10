@@ -4,6 +4,7 @@ import '@lynx_shared/sentry/init';
 
 import {isDev} from '@lynx_common/utils';
 import applicationIpc from '@lynx_shared/ipc/application';
+import {initLocalization} from '@lynx_shared/localization';
 import {onBreadcrumbStateChange} from '@lynx_shared/sentry/Breadcrumbs';
 import {reactErrorHandler} from '@sentry/react';
 import log from 'electron-log/renderer';
@@ -21,6 +22,10 @@ import {createStore} from './redux/store';
 
 // Initialize storage first (single IPC call for all data)
 await initializeStorage();
+
+// Initialize localization before components and plugins load
+const initialStorage = getStorageData();
+await initLocalization(initialStorage?.app.language, initialStorage?.app.customFont);
 
 // Now load modules and extensions
 try {

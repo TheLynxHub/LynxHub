@@ -2,6 +2,7 @@ import {Dropdown, Label, Selection} from '@heroui/react';
 import {Button} from '@heroui/react';
 import {Apps_Color_Icon, History_Color_Icon, Pin_Color_Icon} from '@lynx_assets/icons/Icons_Colorful';
 import {storageUtilsIpc} from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {FilterIcon} from '@solar-icons/react/bold-duotone';
 import {memo, useCallback} from 'react';
@@ -21,6 +22,7 @@ interface HomeFilterProps {
  * @returns {JSX.Element} A dropdown selection menu for filtering cards.
  */
 const HomeFilter = memo(({selectedCategories}: HomeFilterProps) => {
+  const {t} = useTranslation();
   /**
    * Handles selection changes from the DropdownMenu.
    * Modifies the global category preference using the storage IPC.
@@ -37,7 +39,7 @@ const HomeFilter = memo(({selectedCategories}: HomeFilterProps) => {
   }, []);
 
   return (
-    <Dropdown aria-label="Filter Categories">
+    <Dropdown aria-label={t('home.filterList', 'Filter Categories')}>
       <Button variant="tertiary" className="shrink-0" isIconOnly>
         <FilterIcon />
       </Button>
@@ -48,19 +50,19 @@ const HomeFilter = memo(({selectedCategories}: HomeFilterProps) => {
           selectedKeys={selectedCategories}
           onSelectionChange={handleSelectionChange}>
           <Dropdown.Section>
-            <Dropdown.Item id="Pin" textValue="Pinned">
+            <Dropdown.Item id="Pin" textValue={t('home.categoryPin', 'Pinned')}>
               <Pin_Color_Icon className="size-4" id="home_filter_pin" />
-              <Label>PINNED</Label>
+              <Label>{t('home.categoryPin', 'PINNED')}</Label>
               <Dropdown.ItemIndicator />
             </Dropdown.Item>
-            <Dropdown.Item id="Recently" textValue="Recently Used">
+            <Dropdown.Item id="Recently" textValue={t('home.recentlyUsed', 'Recently Used')}>
               <History_Color_Icon className="size-4" id="home_filter_history" />
-              <Label>RECENTLY USED</Label>
+              <Label>{t('home.recentlyUsed', 'RECENTLY USED')}</Label>
               <Dropdown.ItemIndicator />
             </Dropdown.Item>
-            <Dropdown.Item id="All" textValue="All">
+            <Dropdown.Item id="All" textValue={t('home.categoryAll', 'All')}>
               <Apps_Color_Icon className="size-4" id="home_filter_app_color" />
-              <Label>ALL</Label>
+              <Label>{t('home.categoryAll', 'ALL')}</Label>
               <Dropdown.ItemIndicator />
             </Dropdown.Item>
           </Dropdown.Section>

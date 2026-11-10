@@ -9,6 +9,7 @@ import {useAllCardDataWithPath, useHasArguments, useSearchCards} from '@lynx/plu
 import {toolsCardRegistry} from '@lynx/plugins/modules/toolsRegistry';
 import {useCardsState} from '@lynx/redux/reducers/cards';
 import {Apps_Color_Icon, History_Color_Icon, Pin_Color_Icon} from '@lynx_assets/icons/Icons_Colorful';
+import {useTranslation} from '@lynx_shared/localization';
 import {InboxIcon, PinCircleIcon} from '@solar-icons/react/bold-duotone';
 import {AnimatePresence, LayoutGroup, motion, Variants} from 'framer-motion';
 import Fuse from 'fuse.js';
@@ -118,6 +119,7 @@ const CardsByIds = ({cardIds, cat, children}: CardsByIdsProps) => {
 
 /** Renders every available card, delegating to the plugin replace-slot if present. */
 const AllCards = () => {
+  const {t} = useTranslation();
   const allCards = useAllCardDataWithPath();
   const tools = useSyncExternalStore(toolsCardRegistry.subscribe, toolsCardRegistry.getAll);
   // Extension point: plugins may add custom category content after the main list.
@@ -130,10 +132,10 @@ const AllCards = () => {
       <EmptyStateCard
         className="size-full"
         bodyClassName="gap-y-3"
-        title="No Card to Display!"
         icon={<InboxIcon size={40} />}
         action={<NavigateToPluginsButton />}
-        description="Please install at least one module in plugins page."
+        title={t('home.emptyTitle', 'No Card to Display!')}
+        description={t('home.emptyDescription', 'Please install at least one module in plugins page.')}
       />
     );
   }
@@ -185,6 +187,7 @@ const AllCards = () => {
 
 /** Renders the "PINNED" home page category section. */
 export const PinnedCars = memo(() => {
+  const {t} = useTranslation();
   const pinnedCards = useCardsState('pinnedCards');
 
   // Extension point: plugins may inject custom items alongside pinned cards.
@@ -194,17 +197,17 @@ export const PinnedCars = memo(() => {
 
   return (
     <HomeCategory
-      title="PINNED"
-      subTitle="Quick Access to Your Top AI Tools"
+      title={t('home.categoryPin', 'PINNED')}
+      subTitle={t('home.pinnedSubtitle', 'Quick Access to Your Top AI Tools')}
       icon={<Pin_Color_Icon id={'home_category_pin' + id} className={CardContainerClasses} />}>
       <div className="flex w-full flex-wrap gap-5 overflow-visible scrollbar-hide">
         {isEmpty(pinnedCards) && isEmpty(pinCategory) ? (
           <EmptyStateCard
             className="size-full"
             bodyClassName="gap-y-3"
-            title="No pinned card!"
             icon={<PinCircleIcon size={45} />}
-            description="Pin your favorite cards to easily access them here."
+            title={t('home.emptyTitle', 'No pinned card!')}
+            description={t('home.emptyDescription', 'Pin your favorite cards to easily access them here.')}
           />
         ) : (
           <CardsByIds cat="pinned" cardIds={pinnedCards}>
@@ -223,6 +226,7 @@ export const PinnedCars = memo(() => {
 
 /** Renders the "RECENTLY USED" home page category section. */
 export const RecentlyCards = memo(() => {
+  const {t} = useTranslation();
   const recentlyUsedCards = useCardsState('recentlyUsedCards');
 
   // Extension point: plugins may inject custom items alongside recently-used cards.
@@ -232,8 +236,8 @@ export const RecentlyCards = memo(() => {
 
   return (
     <HomeCategory
-      title="RECENTLY USED"
-      subTitle="Your Most Recent AI Interactions"
+      title={t('home.recentlyUsed', 'RECENTLY USED')}
+      subTitle={t('home.recentSubtitle', 'Your Most Recent AI Interactions')}
       icon={<History_Color_Icon className={CardContainerClasses} id={'home_category_history' + id} />}>
       <div className="flex w-full flex-wrap gap-5 overflow-visible scrollbar-hide">
         {isEmpty(recentlyUsedCards) && isEmpty(recentlyCategory) ? (
@@ -241,7 +245,7 @@ export const RecentlyCards = memo(() => {
             className="size-full"
             bodyClassName="gap-y-3"
             icon={<InboxIcon size={40} />}
-            description="No Recently Used Card to Display!"
+            description={t('home.emptyDescription', 'No Recently Used Card to Display!')}
           />
         ) : (
           <CardsByIds cat="recently" cardIds={recentlyUsedCards}>
@@ -260,12 +264,13 @@ export const RecentlyCards = memo(() => {
 
 /** Renders the "All" home page category section showing every available card. */
 export const AllCardsSection = memo(() => {
+  const {t} = useTranslation();
   const id = useId();
 
   return (
     <HomeCategory
-      title="All"
-      subTitle="Explore the Complete List of AI Interfaces"
+      title={t('home.categoryAll', 'All')}
+      subTitle={t('home.allSubtitle', 'Explore the Complete List of AI Interfaces')}
       icon={<Apps_Color_Icon className={CardContainerClasses} id={'home_category_app_color' + id} />}>
       <div className="flex w-full flex-wrap gap-5 overflow-visible scrollbar-hide">
         <AllCards />
@@ -285,6 +290,7 @@ export interface CardsBySearchProps {
  * Delegates to the plugin replace-slot when one is registered.
  */
 export function CardsBySearch({searchValue}: CardsBySearchProps) {
+  const {t} = useTranslation();
   const standardCards = useSearchCards(searchValue);
   const tools = useSyncExternalStore(toolsCardRegistry.subscribe, toolsCardRegistry.getAll);
   const installedCards = useCardsState('installedCards');
@@ -314,7 +320,10 @@ export function CardsBySearch({searchValue}: CardsBySearchProps) {
     <div className="size-full p-5 rounded-3xl bg-surface-secondary pr-1">
       <ScrollShadow className="flex content-start size-full flex-wrap gap-5 overflow-y-scroll pr-2">
         {isEmpty(items) ? (
-          <EmptyStateCard bodyClassName="gap-y-3" description="No cards match your search." />
+          <EmptyStateCard
+            bodyClassName="gap-y-3"
+            description={t('home.emptyDescription', 'No cards match your search.')}
+          />
         ) : isNil(ReplaceCards) ? (
           <>
             {items.map((item, index) => {

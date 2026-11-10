@@ -1,5 +1,6 @@
 import {rendererIpcEventsApi} from '@lynx_shared/ipc/ipcEvents';
 import {storageUtilsIpc} from '@lynx_shared/ipc/storage';
+import {i18n} from '@lynx_shared/localization';
 import {captureException} from '@sentry/electron/renderer';
 
 import {bottomToast, topToast} from '../../layouts/ToastProviders';
@@ -518,6 +519,7 @@ export const extensionRendererApi: ExtensionRendererApi = {
   initBrowserSentry: initPluginBrowserSentry,
 
   toast: {top: topToast, bottom: bottomToast},
+  i18n,
 };
 
 // ─── Extension Initializer ────────────────────────────────────────────────────

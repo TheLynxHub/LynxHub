@@ -1,5 +1,6 @@
 import {Avatar, CardHeader, Description, Label, Spinner, Tooltip} from '@heroui/react';
 import {extractGitUrl, getCacheUrl, getFallbackString} from '@lynx_common/utils';
+import {useTranslation} from '@lynx_shared/localization';
 import {ChatRoundIcon} from '@solar-icons/react/bold-duotone';
 import {ArrowDownIcon} from '@solar-icons/react/line-duotone';
 import {AnimatePresence, motion} from 'framer-motion';
@@ -21,6 +22,7 @@ type CardHeaderContentProps = {
  * Component to display the header of the card, including user info and update status.
  */
 export const CardHeaderContent = memo(({modifiedTitle, onTitleChange, updateAvailable}: CardHeaderContentProps) => {
+  const {t} = useTranslation();
   const updateChecking = useCardsState('updateChecking');
   const repoUrl = useCardStore(state => state.repoUrl);
   const isInstalled = useCardStore(state => state.installed);
@@ -84,13 +86,14 @@ export const CardHeaderContent = memo(({modifiedTitle, onTitleChange, updateAvai
                 onTitleChange('');
               }
             }}
+            dir="auto"
             spellCheck="false"
             onClick={e => e.stopPropagation()}
             contentEditable
             suppressContentEditableWarning>
             {modifiedTitle}
           </Label>
-          <Description>By {developer}</Description>
+          <Description dir="auto">{t('card.by', `By ${developer}`, {developer})}</Description>
         </div>
       </div>
 
@@ -110,7 +113,7 @@ export const CardHeaderContent = memo(({modifiedTitle, onTitleChange, updateAvai
                   <ArrowDownIcon className="size-3" />
                 </div>
               </Tooltip.Trigger>
-              <Tooltip.Content>Update available</Tooltip.Content>
+              <Tooltip.Content>{t('card.updateAvailable', 'Update available')}</Tooltip.Content>
             </Tooltip>
           </motion.div>
         )}

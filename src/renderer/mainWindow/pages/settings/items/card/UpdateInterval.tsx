@@ -2,6 +2,7 @@ import {Label, NumberField} from '@heroui/react';
 import {cardsActions, useCardsState} from '@lynx/redux/reducers/cards';
 import {AppDispatch} from '@lynx/redux/store';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {StopwatchIcon} from '@solar-icons/react/bold-duotone';
 import {useDispatch} from 'react-redux';
 
@@ -13,6 +14,7 @@ import SettingsSearchHighlight from '../../SettingsSearchHighlight';
  * the application checks for updates to their dashboard cards.
  */
 export default function UpdateInterval() {
+  const {t} = useTranslation();
   const updateInterval = useCardsState('checkUpdateInterval');
   const dispatch = useDispatch<AppDispatch>();
 
@@ -23,9 +25,12 @@ export default function UpdateInterval() {
     }
   };
 
+  const labelText = t('settings.card.updateInterval', 'Update Check Frequency (Minutes)');
+
   return (
     <SettingsFilterItem
       searchTexts={[
+        labelText,
         'Update Check Frequency (Minutes)',
         'Update check frequency:',
         'update interval',
@@ -36,15 +41,11 @@ export default function UpdateInterval() {
         'dashboard cards',
         'card refresh',
       ]}>
-      <NumberField
-        minValue={2}
-        value={updateInterval}
-        onChange={handleIntervalChange}
-        aria-label="Card Update Interval">
+      <NumberField minValue={2} value={updateInterval} aria-label={labelText} onChange={handleIntervalChange}>
         <Label>
           <div className="flex flex-row gap-x-1 items-center justify-start">
             <StopwatchIcon />
-            <SettingsSearchHighlight text="Update Check Frequency (Minutes)" />
+            <SettingsSearchHighlight text={labelText} />
           </div>
         </Label>
         <NumberField.Group>

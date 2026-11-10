@@ -2,6 +2,7 @@ import LynxSwitch from '@lynx/components/LynxSwitch';
 import {settingsActions, useSettingsState} from '@lynx/redux/reducers/settings';
 import {AppDispatch} from '@lynx/redux/store';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback} from 'react';
 import {useDispatch} from 'react-redux';
 
@@ -12,6 +13,7 @@ import SettingsFilterItem from '../../SettingsFilterItem';
  * such as closing the app, closing terminal tabs, or terminating the AI process.
  */
 export default function Confirm() {
+  const {t} = useTranslation();
   const closeConfirm = useSettingsState('closeConfirm');
   const closeTabConfirm = useSettingsState('closeTabConfirm');
   const terminateAIConfirm = useSettingsState('terminateAIConfirm');
@@ -73,10 +75,10 @@ export default function Confirm() {
           'bypass confirmation',
         ]}>
         <LynxSwitch
-          title="Close App"
           enabled={closeConfirm}
           onEnabledChange={onCloseConfirmChange}
-          description="Show a confirmation window when closing the app."
+          title={t('settings.general.confirmClose', 'Close App')}
+          description={t('settings.general.confirmCloseDesc', 'Show a confirmation window when closing the app.')}
         />
       </SettingsFilterItem>
       <SettingsFilterItem
@@ -90,10 +92,13 @@ export default function Confirm() {
           'bypass confirmation',
         ]}>
         <LynxSwitch
-          title="Close Tab"
+          description={t(
+            'settings.general.confirmCloseTabDesc',
+            'Show a confirmation window when closing tab with terminal open.',
+          )}
           enabled={closeTabConfirm}
           onEnabledChange={onCloseTabConfirmChange}
-          description="Show a confirmation window when closing tab with terminal open."
+          title={t('settings.general.confirmCloseTab', 'Close Tab')}
         />
       </SettingsFilterItem>
       <SettingsFilterItem
@@ -109,10 +114,13 @@ export default function Confirm() {
           'bypass confirmation',
         ]}>
         <LynxSwitch
-          title="Terminate Process"
+          description={t(
+            'settings.general.confirmTerminateAIDesc',
+            'Show a confirmation window when terminating running process.',
+          )}
           enabled={terminateAIConfirm}
           onEnabledChange={onTerminateAIConfirmChange}
-          description="Show a confirmation window when terminating running process."
+          title={t('settings.general.confirmTerminateAI', 'Terminate Process')}
         />
       </SettingsFilterItem>
 
@@ -129,10 +137,13 @@ export default function Confirm() {
           'bypass confirmation',
         ]}>
         <LynxSwitch
+          description={t(
+            'settings.general.confirmExitSignalDesc',
+            'Show a confirmation window when sending exit signal to process.',
+          )}
           enabled={exitSignalConfirm}
-          title="Send Exit Signal (Terminal)"
           onEnabledChange={onSendSignalConfirmChange}
-          description="Show a confirmation window when sending exit signal to process."
+          title={t('settings.general.confirmExitSignal', 'Send Exit Signal (Terminal)')}
         />
       </SettingsFilterItem>
 
@@ -148,10 +159,13 @@ export default function Confirm() {
           'bypass confirmation',
         ]}>
         <LynxSwitch
+          description={t(
+            'settings.general.confirmForceReloadDesc',
+            'Show a confirmation window before reloading a page that has unsaved changes.',
+          )}
           enabled={forceReloadConfirm}
-          title="Browser Reload Confirmation"
           onEnabledChange={onForceReloadConfirmChange}
-          description="Show a confirmation window before reloading a page that has unsaved changes."
+          title={t('settings.general.confirmForceReload', 'Browser Reload Confirmation')}
         />
       </SettingsFilterItem>
     </>

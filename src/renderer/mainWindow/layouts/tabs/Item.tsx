@@ -9,6 +9,7 @@ import {AppDispatch} from '@lynx/redux/store';
 import {Hotkey_Names} from '@lynx_common/consts/hotkeys';
 import {TabInfo} from '@lynx_common/types';
 import contextMenuIpc from '@lynx_shared/ipc/contextMenu';
+import {useTranslation} from '@lynx_shared/localization';
 import {DragControls} from 'framer-motion';
 import {memo, useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {useDispatch} from 'react-redux';
@@ -30,6 +31,7 @@ type Props = {
  * Handles selection, closing, and drag interactions.
  */
 const TabItem = memo(({tab, isOrdering, dragControls}: Props) => {
+  const {t} = useTranslation();
   const isCtrlPressed = useHotkeysState('isCtrlPressed');
   const isActiveTab = useIsActiveTab(tab.id);
   const runningCards = useCardsState('runningCard');
@@ -256,7 +258,6 @@ const TabItem = memo(({tab, isOrdering, dragControls}: Props) => {
                   (isCloseVisible ? 'pointer-events-auto' : 'pointer-events-none')
                 }
                 ref={closeBtnRef}
-                aria-label="Close tab"
                 onClick={stopPropagation}
                 onKeyUp={stopPropagation}
                 onMouseUp={stopPropagation}
@@ -265,6 +266,7 @@ const TabItem = memo(({tab, isOrdering, dragControls}: Props) => {
                 onPointerUp={stopPropagation}
                 onPointerDown={stopPropagation}
                 onPress={() => handleRemove(false)}
+                aria-label={t('titleBar.closeTab', 'Close tab')}
               />
             </div>
           )}

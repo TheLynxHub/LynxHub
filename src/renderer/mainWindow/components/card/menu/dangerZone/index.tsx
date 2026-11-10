@@ -1,4 +1,5 @@
 import {DropdownItem} from '@heroui/react';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {MinusSquareIcon, TrashBin2Icon} from '@solar-icons/react/bold-duotone';
 import {useCallback} from 'react';
@@ -10,6 +11,7 @@ import {CommonProps} from '../about/types';
  * Menu item to unassign the card.
  */
 export const UnAssignMenuItem = ({state}: CommonProps) => {
+  const {t} = useTranslation();
   const setMenuIsOpen = useCardStore(st => st.setMenuIsOpen);
   const title = useCardStore(st => st.title);
 
@@ -22,7 +24,7 @@ export const UnAssignMenuItem = ({state}: CommonProps) => {
   return (
     <DropdownItem key="unassign" onPress={onPress} className="text-warning">
       <MinusSquareIcon className="size-4" />
-      Unassign
+      {t('card.menu.unassign', 'Unassign')}
     </DropdownItem>
   );
 };
@@ -31,6 +33,7 @@ export const UnAssignMenuItem = ({state}: CommonProps) => {
  * Menu item to uninstall the card.
  */
 export const UninstallMenuItem = ({state}: CommonProps) => {
+  const {t} = useTranslation();
   const setMenuIsOpen = useCardStore(st => st.setMenuIsOpen);
   const title = useCardStore(st => st.title);
 
@@ -43,7 +46,7 @@ export const UninstallMenuItem = ({state}: CommonProps) => {
   return (
     <DropdownItem key="uninstall" onPress={onPress} className="text-danger">
       <TrashBin2Icon className="size-4" />
-      Uninstall
+      {t('card.menu.uninstall', 'Uninstall')}
     </DropdownItem>
   );
 };

@@ -4,6 +4,7 @@ import {useHotkeysState} from '@lynx/redux/reducers/hotkeys';
 import {getAccentColorAsHex} from '@lynx/utils/accentColorGenerator';
 import {useInstalledCard} from '@lynx/utils/hooks';
 import {extractGitUrl} from '@lynx_common/utils';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {motion} from 'framer-motion';
 import {CSSProperties, memo, useMemo, useState} from 'react';
@@ -24,6 +25,7 @@ type AccentStyle = CSSProperties & {'--accent-bg-color'?: string};
  * Main Card component for displaying a plugin/module.
  */
 const LynxCard = memo(() => {
+  const {t} = useTranslation();
   const isInstalled = useCardStore(state => state.installed);
   const title = useCardStore(state => state.title);
   const repoUrl = useCardStore(state => state.repoUrl);
@@ -41,6 +43,12 @@ const LynxCard = memo(() => {
     useCardActions(installModal, setInstallModalType);
 
   const {modifiedTitle, onTitleChange} = useCardTitle();
+
+  const localizedDescription =
+    t(`modules.${id}.description`, '') ||
+    t(`modules.${id.toLowerCase()}.description`, '') ||
+    t(`modules.${id.toLowerCase().replace(/[^a-z0-9]/g, '_')}.description`, '') ||
+    description;
 
   // Calculate accent color based on developer name and title
   const {developer} = useMemo(() => {
@@ -106,7 +114,9 @@ const LynxCard = memo(() => {
           <extensionsData.cards.customize.body useCardStore={useCardStore} useCardOverlayState={useCardOverlayState} />
         ) : (
           <Card.Content>
-            <Description className="line-clamp-3 text-xs">{description}</Description>
+            <Description dir="auto" className="line-clamp-3 text-xs">
+              {localizedDescription}
+            </Description>
           </Card.Content>
         )}
 

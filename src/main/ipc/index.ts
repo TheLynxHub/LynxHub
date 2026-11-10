@@ -7,6 +7,7 @@ import {listenBookmarkTooltip} from './bookmarkTooltip';
 import listenContextMenu from './contextMenu';
 import listenFiles from './filesIpc';
 import listenGit from './gitIpc';
+import listenLocalization from './localization';
 import listenModules, {listenModuleApi} from './plugins/modules';
 import listenPlugins from './plugins/plugins';
 import listenPty from './pty';
@@ -64,5 +65,6 @@ export async function listenToIpcChannels() {
   await listenBookmarkTooltip();
 
   await listenStatics();
+  await listenLocalization();
   listenQuickWeb();
 }

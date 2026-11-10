@@ -1,0 +1,12 @@
+{
+  "id": "template",
+  "name": "Template Language",
+  "nativeName": "Native Name",
+  "direction": "ltr",
+  "author": "Your Name",
+  "version": "1.0.0",
+  "font": {
+    "family": "Nunito",
+    "sansStack": "Nunito, system-ui, sans-serif"
+  }
+}

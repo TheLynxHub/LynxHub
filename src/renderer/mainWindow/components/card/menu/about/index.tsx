@@ -1,6 +1,7 @@
 import {DropdownItem} from '@heroui/react';
 import filesIpc from '@lynx_shared/ipc/files';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {
   CopyIcon,
@@ -25,6 +26,7 @@ import {CommonProps} from './types';
  * Displays 'Open Folder' if Ctrl is pressed and directory exists.
  */
 export const AboutMenuItem = ({state}: CommonProps) => {
+  const {t} = useTranslation();
   const id = useCardStore(st => st.id);
   const setMenuIsOpen = useCardStore(st => st.setMenuIsOpen);
 
@@ -51,7 +53,7 @@ export const AboutMenuItem = ({state}: CommonProps) => {
   return (
     <DropdownItem key="information" onPress={onPress}>
       {showOpenFolder ? <FolderOpenIcon className="size-4" /> : <InfoSquareIcon className="size-4" />}
-      {showOpenFolder ? 'Open Folder' : 'Information'}
+      {showOpenFolder ? t('common.openFolder', 'Open Folder') : t('card.menu.about', 'Information')}
     </DropdownItem>
   );
 };
@@ -61,6 +63,7 @@ export const AboutMenuItem = ({state}: CommonProps) => {
  * Opens in browser if Ctrl is pressed.
  */
 export function HomePageMenuItem({state}: CommonProps) {
+  const {t} = useTranslation();
   const repoUrl = useCardStore(st => st.repoUrl);
   const title = useCardStore(st => st.title);
   const setMenuIsOpen = useCardStore(st => st.setMenuIsOpen);
@@ -81,7 +84,7 @@ export function HomePageMenuItem({state}: CommonProps) {
   return (
     <DropdownItem key="homepage" onPress={onPress}>
       <HomeAngle2Icon className="size-4" />
-      HomePage
+      {t('card.menu.readme', 'HomePage')}
       {isCtrlPressed && <SquareTopDownIcon className="size-3.5" />}
     </DropdownItem>
   );
@@ -91,6 +94,7 @@ export function HomePageMenuItem({state}: CommonProps) {
  * Menu item to duplicate or remove a duplicate of the card.
  */
 export const DuplicateMenuItem = () => {
+  const {t} = useTranslation();
   const id = useCardStore(state => state.id);
 
   const duplicates = useCardsState('duplicates');
@@ -119,7 +123,7 @@ export const DuplicateMenuItem = () => {
   return (
     <DropdownItem onPress={onPress} key="duplicate_card">
       <CopyIcon className="size-4" />
-      {isDuplicated ? 'Remove Duplicate' : 'Duplicate'}
+      {isDuplicated ? t('card.menu.removeDuplicate', 'Remove Duplicate') : t('card.menu.duplicate', 'Duplicate')}
     </DropdownItem>
   );
 };

@@ -485,4 +485,9 @@ export type ExtensionRendererApi = {
   initBrowserSentry: (dsn: string) => Scope;
 
   toast: {top: typeof topToast; bottom: typeof bottomToast};
+
+  /**
+   * Localization engine for translating text and reacting to locale changes.
+   */
+  i18n?: typeof import('@lynx_shared/localization').i18n;
 };

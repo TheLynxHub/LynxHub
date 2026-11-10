@@ -21,6 +21,7 @@ import LinkPreviewManager from '../childWindows/linkPreview';
 import QuickWindowManager from '../childWindows/quickWeb';
 import ShareScreenManager from '../childWindows/shareScreen';
 import BrowserManager from './browser';
+import LocalizationManager from './localization';
 import StaticsManager from './statics';
 import TrayManager from './tray';
 
@@ -52,6 +53,7 @@ class ClassHolder {
   private _shareScreenManager?: ShareScreenManager;
   private _quickWindowManager?: QuickWindowManager;
   private _browserManager?: BrowserManager;
+  private _localizationManager?: LocalizationManager;
 
   private _toastWindow?: BrowserWindow;
 
@@ -141,6 +143,7 @@ class ClassHolder {
     this.linkPreviewManager = new LinkPreviewManager();
     this.bookmarkTooltipManager = new BookmarkTooltipManager();
     this.quickWindowManager = new QuickWindowManager();
+    this.localizationManager = new LocalizationManager();
   }
 
   /**
@@ -240,6 +243,9 @@ class ClassHolder {
   set browserManager(value: BrowserManager | undefined) {
     this._browserManager = value;
   }
+  set localizationManager(value: LocalizationManager | undefined) {
+    this._localizationManager = value;
+  }
 
   // ----------------> Getters
   get appStartTime(): number {
@@ -301,6 +307,9 @@ class ClassHolder {
   }
   get browserManager() {
     return this._browserManager;
+  }
+  get localizationManager() {
+    return this._localizationManager;
   }
 }
 

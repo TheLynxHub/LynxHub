@@ -316,6 +316,9 @@ export class SqliteStorageManager {
         if (!Array.isArray(appData.hotkeys) || appData.hotkeys.length === 0) {
           appData.hotkeys = this.baseStorage.DEFAULT_DATA.app.hotkeys;
         }
+        if (!appData.language) {
+          appData.language = 'en';
+        }
         return appData as AppStorageData[K];
       }
       case 'cards': {

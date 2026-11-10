@@ -3,6 +3,7 @@ import SettingsSection from '@lynx/components/SettingsSection';
 import {topToast} from '@lynx/layouts/ToastProviders';
 import applicationIpc from '@lynx_shared/ipc/application';
 import filesIpc from '@lynx_shared/ipc/files';
+import {useTranslation} from '@lynx_shared/localization';
 import {DatabaseIcon, MoveToFolderIcon, RepeatIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useEffect, useState} from 'react';
 
@@ -17,6 +18,7 @@ export const SettingsDataId = 'settings_data_elem';
  * where files like extensions, modules, and binaries are stored.
  */
 export default function SettingsData() {
+  const {t} = useTranslation();
   const [currentPath, setCurrentPath] = useState<string>('');
 
   const loadDataPath = async () => {
@@ -48,12 +50,16 @@ export default function SettingsData() {
     }
   }, [currentPath]);
 
-  const descriptionText = 'App data, including extensions, modules and binaries, will be saved here.';
+  const descriptionText = t(
+    'settings.data.desc',
+    'App data, including extensions, modules and binaries, will be saved here.',
+  );
+  const changeRestartText = t('settings.data.changeRestart', 'Change (Restart Required)');
 
   return (
     <SettingsSection
-      title="Data"
       id={SettingsDataId}
+      title={t('settings.nav.data', 'Data')}
       icon={<DatabaseIcon className="size-5" />}
       description={<SettingsSearchHighlight text={descriptionText} />}
       itemsCenter>
@@ -61,6 +67,7 @@ export default function SettingsData() {
         searchTexts={[
           'Data',
           descriptionText,
+          changeRestartText,
           'data directory',
           'storage folder',
           'extensions storage',
@@ -79,12 +86,12 @@ export default function SettingsData() {
             className="bg-surface hover:bg-surface/50"
             fullWidth>
             <MoveToFolderIcon />
-            <SettingsSearchHighlight text={currentPath || 'Loading path...'} />
+            <SettingsSearchHighlight text={currentPath || t('common.loading', 'Loading...')} />
           </Button>
 
           <Button variant="danger-soft" onPress={handleChangeDataPath} fullWidth>
             <RepeatIcon />
-            <SettingsSearchHighlight text="Change (Restart Required)" />
+            <SettingsSearchHighlight text={changeRestartText} />
           </Button>
         </div>
       </SettingsFilterItem>

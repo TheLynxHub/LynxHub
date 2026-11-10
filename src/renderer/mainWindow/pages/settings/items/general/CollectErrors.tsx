@@ -1,5 +1,6 @@
 import LynxSwitch from '@lynx/components/LynxSwitch';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {onBreadcrumbStateChange} from '@lynx_shared/sentry/Breadcrumbs';
 import {useCallback, useEffect, useState} from 'react';
 
@@ -10,6 +11,7 @@ import SettingsFilterItem from '../../SettingsFilterItem';
  * Saves settings directly to storage via IPC.
  */
 export default function CollectErrors() {
+  const {t} = useTranslation();
   const [collectErrors, setCollectErrors] = useState<boolean>(true);
   const [addBreadcrumbs, setAddBreadcrumbs] = useState<boolean>(true);
 
@@ -40,14 +42,18 @@ export default function CollectErrors() {
     [addBreadcrumbs, onBreadcrumbChange],
   );
 
-  const improveTitle = 'Help Improve LynxHub';
-  const improveDesc =
-    'Allow anonymous error reporting to help me identify issues and improve your experience in future updates.';
+  const improveTitle = t('settings.general.errorReport', 'Help Improve LynxHub');
+  const improveDesc = t(
+    'settings.general.errorReportDesc',
+    'Allow anonymous error reporting to help me identify issues and improve your experience in future updates.',
+  );
 
-  const interactionsTitle = 'Include Interactions';
-  const interactionsDesc =
-    'Collect minimal UI interactions reports. This data is anonymous ' +
-    'and helps to improve app and better trace what happened before an error.';
+  const interactionsTitle = t('settings.general.interactionsTitle', 'Include Interactions');
+  const interactionsDesc = t(
+    'settings.general.interactionsDesc',
+    'Collect minimal UI interactions reports. This data is anonymous and helps to ' +
+      'improve app and better trace what happened before an error.',
+  );
 
   return (
     <>

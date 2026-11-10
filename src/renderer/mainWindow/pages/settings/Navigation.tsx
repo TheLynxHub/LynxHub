@@ -3,6 +3,7 @@ import {extensionsData} from '@lynx/plugins/extensions/loader';
 import {settingsActions, useSettingsState} from '@lynx/redux/reducers/settings';
 import {Terminal_Icon} from '@lynx_assets/icons';
 import {SettingPage_Icon} from '@lynx_assets/icons/pages';
+import {useTranslation} from '@lynx_shared/localization';
 import {
   BoltIcon,
   CardIcon,
@@ -44,69 +45,75 @@ export type GroupProps = {
   danger?: boolean;
 };
 
-const groupSections: GroupProps[] = [
-  {
-    title: 'Application',
-    items: [
+export const useSettingsGroupSections = (): GroupProps[] => {
+  const {t} = useTranslation();
+  return useMemo(
+    () => [
       {
-        title: 'General',
-        icon: <SettingPage_Icon className="size-4 shrink-0 " />,
-        elementId: settingsSectionId.SettingsGeneralId,
+        title: t('settings.nav.application', 'Application'),
+        items: [
+          {
+            title: t('settings.nav.general', 'General'),
+            icon: <SettingPage_Icon className="size-4 shrink-0 " />,
+            elementId: settingsSectionId.SettingsGeneralId,
+          },
+          {
+            title: t('settings.nav.startup', 'Startup'),
+            icon: <RocketIcon className="size-4 shrink-0" />,
+            elementId: settingsSectionId.SettingsStartupId,
+          },
+          {
+            title: t('settings.nav.performance', 'Performance'),
+            icon: <SpeedometerMiddleIcon className="size-4 shrink-0" />,
+            elementId: settingsSectionId.SettingsPerformanceId,
+          },
+          {
+            title: t('settings.nav.card', 'Card'),
+            icon: <CardIcon className="size-4 shrink-0" />,
+            elementId: settingsSectionId.SettingsCardId,
+          },
+          {
+            title: t('settings.nav.terminal', 'Terminal'),
+            icon: <Terminal_Icon className="size-4 shrink-0" />,
+            elementId: settingsSectionId.SettingsTerminalId,
+          },
+          {
+            title: t('settings.nav.browser', 'Browser'),
+            icon: <EarthIcon className="size-4 shrink-0" />,
+            elementId: settingsSectionId.SettingsBrowserId,
+          },
+          {
+            title: t('settings.nav.quickWeb', 'Quick Web'),
+            icon: <BoltIcon className="size-4 shrink-0" />,
+            elementId: settingsSectionId.SettingsQuickWebId,
+          },
+          {
+            title: t('settings.nav.hotkeys', 'Hotkeys'),
+            icon: <KeyboardIcon className="size-4 shrink-0" />,
+            elementId: settingsSectionId.SettingsHotkeysId,
+          },
+        ],
       },
       {
-        title: 'Startup',
-        icon: <RocketIcon className="size-4 shrink-0" />,
-        elementId: settingsSectionId.SettingsStartupId,
-      },
-      {
-        title: 'Performance',
-        icon: <SpeedometerMiddleIcon className="size-4 shrink-0" />,
-        elementId: settingsSectionId.SettingsPerformanceId,
-      },
-      {
-        title: 'Card',
-        icon: <CardIcon className="size-4 shrink-0" />,
-        elementId: settingsSectionId.SettingsCardId,
-      },
-      {
-        title: 'Terminal',
-        icon: <Terminal_Icon className="size-4 shrink-0" />,
-        elementId: settingsSectionId.SettingsTerminalId,
-      },
-      {
-        title: 'Browser',
-        icon: <EarthIcon className="size-4 shrink-0" />,
-        elementId: settingsSectionId.SettingsBrowserId,
-      },
-      {
-        title: 'Quick Web',
-        icon: <BoltIcon className="size-4 shrink-0" />,
-        elementId: settingsSectionId.SettingsQuickWebId,
-      },
-      {
-        title: 'Hotkeys',
-        icon: <KeyboardIcon className="size-4 shrink-0" />,
-        elementId: settingsSectionId.SettingsHotkeysId,
+        title: t('settings.nav.dataManagement', 'Data Management'),
+        items: [
+          {
+            title: t('settings.nav.data', 'Data'),
+            icon: <DatabaseIcon className="size-4 shrink-0" />,
+            elementId: settingsSectionId.SettingsDataId,
+          },
+          {
+            title: t('settings.nav.clearData', 'Clear'),
+            icon: <TrashBin2Icon className="size-4 shrink-0" />,
+            className: 'text-danger',
+            elementId: settingsSectionId.SettingsClearId,
+          },
+        ],
       },
     ],
-  },
-  {
-    title: 'Data Management',
-    items: [
-      {
-        title: 'Data',
-        icon: <DatabaseIcon className="size-4 shrink-0" />,
-        elementId: settingsSectionId.SettingsDataId,
-      },
-      {
-        title: 'Clear',
-        icon: <TrashBin2Icon className="size-4 shrink-0" />,
-        className: 'text-danger',
-        elementId: settingsSectionId.SettingsClearId,
-      },
-    ],
-  },
-];
+    [t],
+  );
+};
 
 /** Navigation bar group and items */
 export const GroupSection = memo(({title, items, danger = false}: GroupProps) => {
@@ -205,6 +212,8 @@ const SettingsPageNav = memo(({sectionTexts}: SettingsPageNavProps) => {
   }, []);
 
   const buttons = extensionsData.customizePages.settings.add.navButton;
+  const groupSections = useSettingsGroupSections();
+  const {t} = useTranslation();
 
   const matchedItemsByElementId = useMemo(() => {
     if (!reduxSearchValue) return null;
@@ -240,7 +249,7 @@ const SettingsPageNav = memo(({sectionTexts}: SettingsPageNavProps) => {
     }
 
     return new Set<string>();
-  }, [reduxSearchValue, sectionTexts]);
+  }, [reduxSearchValue, sectionTexts, groupSections]);
 
   const groupsToRender = useMemo(() => {
     if (!matchedItemsByElementId) return groupSections;
@@ -251,7 +260,7 @@ const SettingsPageNav = memo(({sectionTexts}: SettingsPageNavProps) => {
         items: group.items.filter(item => matchedItemsByElementId.has(item.elementId)),
       }))
       .filter(group => group.items.length > 0);
-  }, [matchedItemsByElementId]);
+  }, [matchedItemsByElementId, groupSections]);
 
   const isProcessing = isPending || inputValue !== reduxSearchValue;
 
@@ -259,7 +268,7 @@ const SettingsPageNav = memo(({sectionTexts}: SettingsPageNavProps) => {
     <Card variant="secondary" className="h-full my-2 w-48 shrink-0 px-0">
       <Card.Header className="flex flex-row gap-x-2 items-center px-4">
         <SettingPage_Icon className="size-5" />
-        <SettingsSearchHighlight text="Settings" />
+        <SettingsSearchHighlight text={t('settings.title', 'Settings')} />
       </Card.Header>
       <Card.Content className="flex flex-col">
         <SearchField className="mx-1.5" value={inputValue} onChange={handleSearchChange}>
@@ -271,8 +280,8 @@ const SettingsPageNav = memo(({sectionTexts}: SettingsPageNavProps) => {
             )}
             <SearchField.Input
               spellCheck="false"
-              placeholder="Search settings..."
-              aria-label="Search settings sections"
+              aria-label={t('settings.search', 'Search settings...')}
+              placeholder={t('settings.search', 'Search settings...')}
             />
             <SearchField.ClearButton />
           </SearchField.Group>

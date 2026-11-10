@@ -4,6 +4,7 @@ import {useTabsState} from '@lynx/redux/reducers/tabs';
 import {AppDispatch} from '@lynx/redux/store';
 import {useInstalledCard} from '@lynx/utils/hooks';
 import {Extensions2_Icon, GitHub_Icon, Terminal_Icon} from '@lynx_assets/icons';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {SettingsMinimalisticIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback} from 'react';
@@ -17,6 +18,7 @@ import {CommonProps} from '../about/types';
  * Menu item to open the launch configuration modal.
  */
 export const LaunchConfigMenuItem = ({state}: CommonProps) => {
+  const {t} = useTranslation();
   const setMenuIsOpen = useCardStore(st => st.setMenuIsOpen);
   const title = useCardStore(st => st.title);
 
@@ -29,7 +31,7 @@ export const LaunchConfigMenuItem = ({state}: CommonProps) => {
   return (
     <DropdownItem onPress={onPress} key="launch-config">
       <SettingsMinimalisticIcon className="size-4" />
-      Launch Config
+      {t('card.menu.launchConfig', 'Launch Config')}
     </DropdownItem>
   );
 };
@@ -39,6 +41,7 @@ export const LaunchConfigMenuItem = ({state}: CommonProps) => {
  * Hidden if the card has no extensions directory.
  */
 export const ExtensionsMenuItem = ({state}: CommonProps) => {
+  const {t} = useTranslation();
   const setMenuIsOpen = useCardStore(st => st.setMenuIsOpen);
   const extensionsDir = useCardStore(st => st.extensionsDir);
   const title = useCardStore(st => st.title);
@@ -54,7 +57,7 @@ export const ExtensionsMenuItem = ({state}: CommonProps) => {
   return (
     <DropdownItem key="extensions" onPress={onPress}>
       <Extensions2_Icon className="size-4" />
-      Extensions
+      {t('card.menu.extensions', 'Extensions')}
     </DropdownItem>
   );
 };
@@ -64,6 +67,7 @@ export const ExtensionsMenuItem = ({state}: CommonProps) => {
  * Hidden if the install type is 'others'.
  */
 export const RepoConfigMenuItem = ({state}: CommonProps) => {
+  const {t} = useTranslation();
   const id = useCardStore(st => st.id);
   const setMenuIsOpen = useCardStore(st => st.setMenuIsOpen);
   const title = useCardStore(st => st.title);
@@ -81,7 +85,7 @@ export const RepoConfigMenuItem = ({state}: CommonProps) => {
   return (
     <DropdownItem key="repoSetting" onPress={onPress}>
       <GitHub_Icon className="ml-0.5 size-3.5" />
-      Repository
+      {t('card.menu.gitManager', 'Repository')}
     </DropdownItem>
   );
 };
@@ -91,6 +95,7 @@ export const RepoConfigMenuItem = ({state}: CommonProps) => {
  * Hidden if the card has no directory.
  */
 export const SessionMenuItem = () => {
+  const {t} = useTranslation();
   const id = useCardStore(st => st.id);
   const setMenuIsOpen = useCardStore(st => st.setMenuIsOpen);
   const title = useCardStore(st => st.title);
@@ -117,7 +122,7 @@ export const SessionMenuItem = () => {
   return (
     <DropdownItem key="session" onPress={onPress}>
       <Terminal_Icon className="size-4" />
-      Session
+      {t('card.menu.session', 'Session')}
     </DropdownItem>
   );
 };

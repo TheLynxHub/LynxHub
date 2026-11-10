@@ -2,6 +2,7 @@ import LynxSwitch from '@lynx/components/LynxSwitch';
 import {settingsActions, useSettingsState} from '@lynx/redux/reducers/settings';
 import {AppDispatch} from '@lynx/redux/store';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback} from 'react';
 import {useDispatch} from 'react-redux';
 
@@ -12,6 +13,7 @@ import SettingsFilterItem from '../../SettingsFilterItem';
  * When enabled, the app title updates based on the active AI task or tool.
  */
 export default function TitleName() {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const dynamicAppTitle = useSettingsState('dynamicAppTitle');
 
@@ -23,8 +25,11 @@ export default function TitleName() {
     [dispatch],
   );
 
-  const titleText = 'Dynamic App Title';
-  const descriptionText = "Automatically update the app's title and taskbar name based on the active AI or tool.";
+  const titleText = t('settings.general.windowTitle', 'Dynamic Window Title');
+  const descriptionText = t(
+    'settings.general.windowTitleDesc',
+    "Automatically update the app's title and taskbar name based on the active AI or tool.",
+  );
 
   return (
     <SettingsFilterItem

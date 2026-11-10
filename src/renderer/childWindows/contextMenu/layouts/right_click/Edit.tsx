@@ -1,4 +1,5 @@
 import contextMenuIpc from '@lynx_shared/ipc/contextMenu';
+import {useTranslation} from '@lynx_shared/localization';
 import {
   ClipboardTextIcon,
   CopyIcon,
@@ -27,6 +28,7 @@ type EditProps = {
  * based on the provided flags and selection.
  */
 export const Edit = memo(({flags, selection, id}: EditProps) => {
+  const {t} = useTranslation();
   const {canUndo, canCut, canRedo, canPaste, canSelectAll, canCopy} = flags;
 
   // Handlers
@@ -44,40 +46,50 @@ export const Edit = memo(({flags, selection, id}: EditProps) => {
     <>
       {canUndo && (
         <ActionButton
-          title="Undo"
           onPress={onUndo()}
           key="context_undo"
+          title={t('contextMenu.undo', 'Undo')}
           icon={<UndoLeftRoundIcon className="size-4" />}
         />
       )}
       {canRedo && (
         <ActionButton
-          title="Redo"
           onPress={onRedo()}
           key="context_redo"
+          title={t('contextMenu.redo', 'Redo')}
           icon={<UndoLeftRoundIcon className="size-4 scale-x-[-1]" />}
         />
       )}
       {canCut && !isEmpty(selection) && (
-        <ActionButton title="Cut" onPress={onCut()} key="context_cut" icon={<ScissorsIcon className="size-4" />} />
+        <ActionButton
+          onPress={onCut()}
+          key="context_cut"
+          title={t('contextMenu.cut', 'Cut')}
+          icon={<ScissorsIcon className="size-4" />}
+        />
       )}
       {canCopy && !isEmpty(selection) && (
-        <ActionButton title="Copy" onPress={onCopy()} key="context_copy" icon={<CopyIcon className="size-4" />} />
+        <ActionButton
+          onPress={onCopy()}
+          key="context_copy"
+          title={t('contextMenu.copy', 'Copy')}
+          icon={<CopyIcon className="size-4" />}
+        />
       )}
       {canPaste && (
         <ActionButton
-          title="Paste"
           onPress={onPaste()}
           key="context_paste"
+          title={t('contextMenu.paste', 'Paste')}
           icon={<ClipboardTextIcon className="size-4" />}
         />
       )}
       {canSelectAll && (
         <ActionButton
-          title="Select All"
           onPress={onSelectAll()}
           key="context_selectAll"
           icon={<TextSelectionIcon className="size-4" />}
+          title={t('contextMenu.selectAll', 'Select All')}
         />
       )}
       <Separator />

@@ -2,6 +2,7 @@ import {dirname, isAbsolute, join, resolve} from 'node:path';
 
 import {
   BINARIES_FOLDER_NAME,
+  LOCALIZATIONS_FOLDER_NAME,
   PLUGINS_FOLDER_NAME,
   REPOSITORIES_FOLDER_NAME,
   STATICS_FOLDER_NAME,
@@ -16,7 +17,13 @@ import fs from 'graceful-fs';
 
 import classHolder from './classHolder';
 
-const DIRECTORIES = [PLUGINS_FOLDER_NAME, BINARIES_FOLDER_NAME, REPOSITORIES_FOLDER_NAME, STATICS_FOLDER_NAME] as const;
+const DIRECTORIES = [
+  PLUGINS_FOLDER_NAME,
+  BINARIES_FOLDER_NAME,
+  REPOSITORIES_FOLDER_NAME,
+  STATICS_FOLDER_NAME,
+  LOCALIZATIONS_FOLDER_NAME,
+] as const;
 
 /**
  * Creates application directories in the app data path.

@@ -1,5 +1,6 @@
 import SettingsSection from '@lynx/components/SettingsSection';
 import {Terminal_Icon} from '@lynx_assets/icons';
+import {useTranslation} from '@lynx_shared/localization';
 
 import AutoExitSignalBeforeKill from './AutoExitSignalBeforeKill';
 import BlinkCursor from './BlinkCursor';
@@ -28,8 +29,12 @@ export const SettingsTerminalId = 'settings_terminal_elem';
  * Aggregates all specific configuration sub-components for terminal behavior.
  */
 export default function SettingsTerminal() {
+  const {t} = useTranslation();
   return (
-    <SettingsSection title="Terminal" id={SettingsTerminalId} icon={<Terminal_Icon className="size-5" />}>
+    <SettingsSection
+      id={SettingsTerminalId}
+      icon={<Terminal_Icon className="size-5" />}
+      title={t('settings.nav.terminal', 'Terminal')}>
       <Conpty />
       <ScrollBack />
       <ResizeDelay />

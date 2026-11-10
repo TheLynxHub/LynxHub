@@ -3,6 +3,7 @@ import {cardsActions} from '@lynx/redux/reducers/cards';
 import {useTabsState} from '@lynx/redux/reducers/tabs';
 import {AppDispatch} from '@lynx/redux/store';
 import {Terminal_Icon} from '@lynx_assets/icons';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {EarthIcon} from '@solar-icons/react/bold-duotone';
 import {motion, useReducedMotion, Variants} from 'framer-motion';
@@ -15,6 +16,7 @@ import {useDispatch} from 'react-redux';
  * Provides quick actions to open new terminals, browsers, or split views.
  */
 export default function HomeTopBar() {
+  const {t} = useTranslation();
   const activeTab = useTabsState('activeTab');
   const dispatch = useDispatch<AppDispatch>();
   const shouldReduceMotion = useReducedMotion();
@@ -84,14 +86,14 @@ export default function HomeTopBar() {
         <motion.div variants={itemVariants}>
           <Button size="sm" className="w-25" variant="tertiary" onPress={handleNewTerminal}>
             <Terminal_Icon />
-            Terminal
+            {t('statusBar.terminal', 'Terminal')}
           </Button>
         </motion.div>
 
         <motion.div variants={itemVariants}>
           <Button size="sm" className="w-25" variant="tertiary" onPress={handleNewBrowser}>
             <EarthIcon />
-            Browser
+            {t('statusBar.browser', 'Browser')}
           </Button>
         </motion.div>
 

@@ -59,6 +59,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('Vazirmatn/Vazirmatn-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
 /* Hebrew — Rubik is geometric, pairs well with Nunito */
 @font-face {
   font-family: 'Nunito';
@@ -178,4 +185,9 @@
 
 :lang(ko) {
   --font-sans-stack: Nunito, 'NotoSansKR-Bundled', system-ui, sans-serif;
+}
+
+:lang(fa),
+:lang(ar) {
+  --font-sans-stack: Vazirmatn, Nunito, system-ui, sans-serif;
 }

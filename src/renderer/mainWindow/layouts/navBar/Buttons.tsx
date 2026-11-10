@@ -19,6 +19,7 @@ import {
 } from '@lynx_assets/icons/pages';
 import {PageID, PageTitles} from '@lynx_common/consts';
 import {getCacheUrl, getFallbackString} from '@lynx_common/utils';
+import {useTranslation} from '@lynx_shared/localization';
 import {isEmpty} from 'lodash-es';
 import {useMemo} from 'react';
 
@@ -31,17 +32,18 @@ type Props = {tabID?: string; pageID?: string};
  * Dynamically renders items based on available modules and extensions.
  */
 export const ContentsNav = ({pageID}: Props = {}) => {
+  const {t} = useTranslation();
   const contentBar = useMemo(() => extensionsData.navBar.addButton.contentBar, []);
 
   const contentItems: NavItem[] = useMemo(() => {
     const result: NavItem[] = [
-      {icon: <HomePage_Icon className="size-full" />, title: PageTitles.home, path: PageID.home},
+      {icon: <HomePage_Icon className="size-full" />, title: t('nav.home', PageTitles.home), path: PageID.home},
     ];
 
     if (hasCardsByPath(PageID.imageGen) || !isEmpty(extensionsData.customizePages.image.add.cardsContainer)) {
       result.push({
         icon: <ImagePage_Icon className="size-full" />,
-        title: PageTitles.imageGen,
+        title: t('nav.imageGen', PageTitles.imageGen),
         path: PageID.imageGen,
       });
     }
@@ -49,7 +51,7 @@ export const ContentsNav = ({pageID}: Props = {}) => {
     if (hasCardsByPath(PageID.textGen) || !isEmpty(extensionsData.customizePages.text.add.cardsContainer)) {
       result.push({
         icon: <TextPage_Icon className="size-full scale-110" />,
-        title: PageTitles.textGen,
+        title: t('nav.textGen', PageTitles.textGen),
         path: PageID.textGen,
       });
     }
@@ -57,7 +59,7 @@ export const ContentsNav = ({pageID}: Props = {}) => {
     if (hasCardsByPath(PageID.audioGen) || !isEmpty(extensionsData.customizePages.audio.add.cardsContainer)) {
       result.push({
         icon: <AudioPage_Icon className="size-full" />,
-        title: PageTitles.audioGen,
+        title: t('nav.audioGen', PageTitles.audioGen),
         path: PageID.audioGen,
       });
     }
@@ -65,7 +67,7 @@ export const ContentsNav = ({pageID}: Props = {}) => {
     if (hasCardsByPath(PageID.agents) || !isEmpty(extensionsData.customizePages.agents.add.cardsContainer)) {
       result.push({
         icon: <AgentPage_Icon className="size-full" />,
-        title: PageTitles.agents,
+        title: t('nav.agents', PageTitles.agents),
         path: PageID.agents,
       });
     }
@@ -73,7 +75,7 @@ export const ContentsNav = ({pageID}: Props = {}) => {
     if (hasCardsByPath(PageID.tools) || !isEmpty(extensionsData.customizePages.tools.add.cardsContainer)) {
       result.push({
         icon: <ToolsPage_Icon className="size-full" />,
-        title: PageTitles.tools,
+        title: t('nav.tools', PageTitles.tools),
         path: PageID.tools,
       });
     }
@@ -81,7 +83,7 @@ export const ContentsNav = ({pageID}: Props = {}) => {
     if (hasCardsByPath(PageID.others) || !isEmpty(extensionsData.customizePages.others.add.cardsContainer)) {
       result.push({
         icon: <OthersPage_Icon className="size-full" />,
-        title: PageTitles.others,
+        title: t('nav.others', PageTitles.others),
         path: PageID.others,
       });
     }
@@ -89,7 +91,7 @@ export const ContentsNav = ({pageID}: Props = {}) => {
     if (hasCardsByPath(PageID.games) || !isEmpty(extensionsData.customizePages.games.add.cardsContainer)) {
       result.push({
         icon: <GamePage_Icon className="size-full" />,
-        title: PageTitles.games,
+        title: t('nav.games', PageTitles.games),
         path: PageID.games,
       });
     }
@@ -106,7 +108,7 @@ export const ContentsNav = ({pageID}: Props = {}) => {
     }
 
     return result;
-  }, []);
+  }, [t]);
 
   return (
     <>
@@ -121,6 +123,7 @@ export const ContentsNav = ({pageID}: Props = {}) => {
  * Displays badges for updates and sync status.
  */
 export function SettingsNav({pageID}: Props = {}) {
+  const {t} = useTranslation();
   const settingsBar = useMemo(() => extensionsData.navBar.addButton.settingsBar, []);
 
   const syncList = usePluginsState('syncList');
@@ -144,13 +147,13 @@ export function SettingsNav({pageID}: Props = {}) {
     const result: NavItem[] = [
       {
         icon: dashboardIcon,
-        title: PageTitles.dashboard,
+        title: t('nav.dashboard', PageTitles.dashboard),
         path: PageID.dashboard,
         badge: dashboardBadge,
       },
       {
         icon: <PluginPage_Icon className="size-full" />,
-        title: PageTitles.plugins,
+        title: t('nav.plugins', PageTitles.plugins),
         path: PageID.plugins,
         badge: pluginsBadge,
       },
@@ -168,10 +171,14 @@ export function SettingsNav({pageID}: Props = {}) {
       }
     }
 
-    result.push({icon: <SettingPage_Icon className="size-full" />, title: PageTitles.settings, path: PageID.settings});
+    result.push({
+      icon: <SettingPage_Icon className="size-full" />,
+      title: t('nav.settings', PageTitles.settings),
+      path: PageID.settings,
+    });
 
     return result;
-  }, [syncList, appUpdateAvailable, isLoggedIn, userData]);
+  }, [t, syncList, appUpdateAvailable, isLoggedIn, userData]);
 
   return (
     <>

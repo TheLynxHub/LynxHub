@@ -1,0 +1,644 @@
+{
+  "common": {
+    "appName": "LynxHub",
+    "search": "Search...",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "restart": "Restart",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "warning": "Warning",
+    "info": "Info",
+    "copy": "Copy",
+    "copied": "Copied",
+    "refresh": "Refresh",
+    "all": "All",
+    "none": "None",
+    "apply": "Apply",
+    "reset": "Reset",
+    "ok": "OK",
+    "browse": "Browse",
+    "version": "Version",
+    "status": "Status",
+    "options": "Options",
+    "details": "Details",
+    "manage": "Manage",
+    "install": "Install",
+    "uninstall": "Uninstall",
+    "update": "Update",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "yes": "Yes",
+    "no": "No",
+    "open": "Open",
+    "back": "Back",
+    "forward": "Forward",
+    "reload": "Reload",
+    "directory": "Directory",
+    "openFolder": "Open Folder",
+    "changeFolder": "Change Folder"
+  },
+  "nav": {
+    "home": "Home",
+    "imageGen": "Image Generation",
+    "textGen": "Text Generation",
+    "audioGen": "Audio Generation",
+    "agents": "Agents",
+    "tools": "Tools",
+    "others": "Others",
+    "games": "Games",
+    "dashboard": "Dashboard",
+    "plugins": "Plugins",
+    "settings": "Settings",
+    "website": "Website",
+    "docs": "Documentation",
+    "discord": "Discord",
+    "patreon": "Patreon",
+    "twitter": "X (Twitter)"
+  },
+  "titleBar": {
+    "closeTab": "Close tab",
+    "newTab": "New tab"
+  },
+  "statusBar": {
+    "terminal": "Terminal",
+    "browser": "Browser"
+  },
+  "home": {
+    "searchPlaceholder": "Search AI tools, models, workflows...",
+    "categoryAll": "All",
+    "categoryPin": "Pinned",
+    "categoryImage": "Image",
+    "categoryText": "Text",
+    "categoryAudio": "Audio",
+    "categoryTools": "Tools",
+    "categoryAgents": "Agents",
+    "categoryOthers": "Others",
+    "categoryGames": "Games",
+    "emptyTitle": "No AI tools found",
+    "emptyDescription": "Try adjusting your search terms or filter selection.",
+    "clearSearch": "Clear search",
+    "filterList": "Filter List",
+    "installedOnly": "Installed Only",
+    "recentlyUsed": "Recently Used",
+    "pinnedSubtitle": "Quick Access to Your Top AI Tools",
+    "searchPress": "Press",
+    "searchEnter": "Enter",
+    "searchOpenLink": "to open link in browser",
+    "searchGoogle": "to search Google in browser"
+  },
+  "card": {
+    "by": "By {developer}",
+    "running": "Running",
+    "updating": "Updating",
+    "session": "Session",
+    "updateAvailable": "Update available",
+    "pin": "Pin card",
+    "unpin": "Unpin card",
+    "launch": "Launch",
+    "stop": "Stop",
+    "openWebUI": "Open WebUI",
+    "openCardMenu": "Open Card Menu",
+    "menu": {
+      "launchConfig": "Launch Configuration",
+      "extensions": "Extensions",
+      "gitManager": "Git Repository",
+      "update": "Update",
+      "checkForUpdate": "Check for Updates",
+      "autoUpdate": "Auto-Update",
+      "readme": "Readme",
+      "about": "About",
+      "duplicate": "Duplicate Card",
+      "uninstall": "Uninstall Card",
+      "unassign": "Unassign Card",
+      "session": "Open Session"
+    },
+    "modals": {
+      "launchConfigTitle": "{title} Launch Configuration",
+      "argumentsTab": "Arguments",
+      "customRunTab": "Custom Run",
+      "preCommandsTab": "Pre-commands",
+      "preOpenTab": "Pre-open",
+      "presets": "Presets",
+      "savePreset": "Save Preset",
+      "newPreset": "New Preset",
+      "deletePreset": "Delete Preset",
+      "addArgument": "Add Argument",
+      "commandLine": "Command Line",
+      "envVars": "Environment Variables",
+      "preview": "Preview",
+      "uninstallTitle": "Uninstall {title}",
+      "uninstallMessage": "Are you sure you want to uninstall {title}? All files and associated data will be removed.",
+      "uninstallConfirm": "Uninstall",
+      "unassignTitle": "Unassign {title}",
+      "unassignMessage": "Are you sure you want to unassign this card from its module?",
+      "unassignConfirm": "Unassign",
+      "duplicateTitle": "Duplicate {title}",
+      "duplicateName": "New Card Name",
+      "duplicateConfirm": "Duplicate",
+      "gitTitle": "{title} Git Repository",
+      "currentBranch": "Current Branch",
+      "switchBranch": "Switch Branch",
+      "pullLatest": "Pull Latest Changes",
+      "commits": "Recent Commits",
+      "cardInfoTitle": "About {title}",
+      "author": "Author",
+      "repository": "Repository",
+      "license": "License"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "search": "Search settings...",
+    "nav": {
+      "application": "Application",
+      "dataManagement": "Data Management",
+      "general": "General",
+      "startup": "Startup",
+      "performance": "Performance",
+      "card": "Card",
+      "terminal": "Terminal",
+      "browser": "Browser",
+      "quickWeb": "Quick Web",
+      "hotkeys": "Hotkeys",
+      "data": "Data",
+      "clearData": "Clear Data"
+    },
+    "general": {
+      "title": "General Settings",
+      "languageTitle": "Language & Font",
+      "languageDesc": "Choose your display language and preferred font configuration.",
+      "languageSelect": "Display Language",
+      "customFont": "Custom Font Family",
+      "customFontDesc": "Override UI font family (leave empty to use language default)",
+      "direction": "Layout Direction",
+      "openLocalizationFolder": "Open Localizations Folder",
+      "importLanguage": "Import Language Pack",
+      "themeTitle": "Appearance",
+      "themeDesc": "Switch between dark, light, or system appearance mode.",
+      "themeDark": "Dark",
+      "themeLight": "Light",
+      "themeSystem": "System Default",
+      "taskbarTitle": "Taskbar & Tray",
+      "taskbarDesc": "Control visibility in the Windows taskbar and system tray.",
+      "taskbarBoth": "Taskbar & Tray",
+      "taskbarTaskbar": "Taskbar Only",
+      "taskbarTray": "Tray Only",
+      "taskbarNone": "Hide From Both",
+      "windowTitle": "Dynamic Window Title",
+      "windowTitleDesc": "Display the currently running card or page name in the titlebar.",
+      "errorReport": "Error Collection",
+      "errorReportDesc": "Send anonymous crash diagnostics to help improve LynxHub.",
+      "interactionsTitle": "Include Interactions",
+      "interactionsDesc": "Collect minimal UI interactions reports to trace issues.",
+      "tabsTitle": "Tab Behavior",
+      "newTabBehavior": "New Tab Focus",
+      "newTabActive": "Open and Focus Tab",
+      "newTabBackground": "Open in Background",
+      "confirmationsTitle": "Confirmations",
+      "confirmationsDesc": "Bypass any confirmation dialog by holding CTRL while triggering the action.",
+      "confirmClose": "Confirm on Application Close",
+      "confirmCloseDesc": "Show a confirmation window when closing the app.",
+      "confirmCloseTab": "Confirm on Tab Close",
+      "confirmCloseTabDesc": "Show a confirmation window when closing tab with terminal open.",
+      "confirmTerminateAI": "Confirm Terminating Running AI",
+      "confirmTerminateAIDesc": "Show a confirmation window when terminating running process.",
+      "confirmForceReload": "Confirm on Force Reload",
+      "confirmForceReloadDesc": "Show a confirmation window before reloading a page that has unsaved changes.",
+      "confirmExitSignal": "Confirm Sending Exit Signal",
+      "confirmExitSignalDesc": "Show a confirmation window when sending exit signal to process."
+    },
+    "startup": {
+      "title": "Startup & Recovery",
+      "launchAtStartup": "Launch at System Startup",
+      "launchAtStartupDesc": "Automatically start LynxHub when you log into your operating system.",
+      "startMinimized": "Start Minimized",
+      "startMinimizedDesc": "Launch LynxHub directly into the system tray or taskbar minimized.",
+      "startMaximized": "Start Maximized",
+      "startMaximizedDesc": "Open the LynxHub window maximized on startup.",
+      "restoreLastPage": "Restore Last Active Page",
+      "restoreLastPageDesc": "Reopen the page you were viewing when LynxHub was last closed.",
+      "sessionRestoreTitle": "Session Restore",
+      "sessionRestoreDesc": "Manage how tabs and workspaces are restored after a restart or crash.",
+      "restoreBehavior": "Startup Restore Behavior",
+      "restoreHome": "Always Open Home",
+      "restoreAsk": "Ask Before Restoring",
+      "restoreAlways": "Always Restore Previous Session",
+      "restoreBrowser": "Restore Browser Tabs",
+      "restoreTerminal": "Restore Terminal Tabs",
+      "restoreAi": "Restore Running AI Tabs",
+      "lastSize": {
+        "title": "Start in Last Window Size and Position",
+        "desc": "Start the app in the same window size and position as when it was last closed."
+      },
+      "disableLoadingAnim": {
+        "title": "Disable Loading Window Animations",
+        "desc": "Disables loading windows animations to reduce visual effects and improve performance"
+      },
+      "session": {
+        "onStartup": "On Startup",
+        "onStartupDesc": "Choose what to display when opening LynxHub.",
+        "crashRecovery": "Crash Recovery",
+        "crashRecoveryDesc": "Configure how LynxHub handles restoring tabs after an unexpected shutdown or crash."
+      }
+    },
+    "performance": {
+      "title": "Performance & Hardware",
+      "hwAcceleration": "Hardware Acceleration",
+      "hwAccelerationDesc": "Enable GPU-accelerated rendering for animations and WebGL graphics.",
+      "highDpi": "High DPI Support",
+      "highDpiDesc": "Optimize font and layout rendering on high-resolution displays.",
+      "gpuRasterization": "GPU Rasterization",
+      "gpuRasterizationDesc": "Offload UI rasterization to the graphics card for smoother scrolling.",
+      "disableFrameLimit": "Disable Frame Rate Limit",
+      "disableFrameLimitDesc": "Unlock rendering frame rates for high-refresh-rate monitors.",
+      "skiaGraphite": "Enable Skia Graphite",
+      "skiaGraphiteDesc": "Next-generation Chromium rendering backend for modern GPUs."
+    },
+    "card": {
+      "title": "AI Card Settings",
+      "autoUpdate": "Auto-Update Installed Cards",
+      "autoUpdateDesc": "Automatically check for and notify of upstream updates for AI cards.",
+      "updateInterval": "Update Check Interval",
+      "zoomFactor": "Card View Zoom Factor",
+      "resetDuplicates": "Reset Duplicated Cards",
+      "resetDuplicatesDesc": "Remove all created duplicate card instances and restore defaults."
+    },
+    "terminal": {
+      "title": "Terminal Emulator",
+      "fontSize": "Font Size",
+      "cursorStyle": "Cursor Style",
+      "cursorBar": "Bar",
+      "cursorBlock": "Block",
+      "cursorUnderline": "Underline",
+      "cursorBlink": "Blink Cursor",
+      "ligatures": "Enable Font Ligatures",
+      "closeOnExit": "Close Tab on Process Exit",
+      "sendY": "Send 'Y' Confirmation on Exit"
+    },
+    "browser": {
+      "title": "Built-in Browser",
+      "userAgent": "Browser User Agent",
+      "bookmarksBar": "Bookmarks Bar Visibility",
+      "bookmarksAlways": "Always Show",
+      "bookmarksNewTab": "Show on New Tab Only",
+      "bookmarksNever": "Never Show",
+      "downloadLocation": "Download Directory",
+      "downloadBehavior": "Download Behavior",
+      "downloadAsk": "Always Ask Where to Save",
+      "downloadDefault": "Save to Download Directory Automatically"
+    },
+    "quickWeb": {
+      "title": "Quick Web Overlay",
+      "enabled": "Enable Quick Web",
+      "enabledDesc": "Quickly toggle a floating browser window over any running app.",
+      "hotkey": "Global Hotkey",
+      "alwaysOnTop": "Always on Top",
+      "keepAlive": "Keep Alive on Close"
+    },
+    "hotkeys": {
+      "title": "Keyboard Shortcuts",
+      "reset": "Reset to Defaults",
+      "resetAll": "Reset All to Default",
+      "recordPrompt": "Press desired key combination...",
+      "command": "Action",
+      "shortcut": "Shortcut"
+    },
+    "data": {
+      "title": "Data & Workspace Storage",
+      "desc": "App data, including extensions, modules and binaries, will be saved here.",
+      "changeRestart": "Change (Restart Required)",
+      "appDataDir": "App Data Directory",
+      "appDataDirDesc": "Location where LynxHub stores plugins, workspace environments, and logs.",
+      "changeDir": "Change Directory",
+      "imageCache": "Image Cache Size",
+      "clearCache": "Clear Image Cache"
+    },
+    "clearData": {
+      "title": "Clear Data & Reset",
+      "clearHistory": "Clear Browser History",
+      "clearBookmarks": "Clear All Bookmarks",
+      "clearDownloads": "Clear Download History",
+      "resetAll": "Reset All Application Data",
+      "resetWarning": "This will erase all settings, history, and cached data. This cannot be undone."
+    },
+    "clear": {
+      "imageCache": "Image Cache",
+      "imageCacheDesc": "Image cache stores remote images locally for faster loading. Cache is automatically cleaned periodically based on your settings."
+    }
+  },
+  "plugins": {
+    "title": "Plugins & Extensions",
+    "search": "Search plugins, extensions, modules...",
+    "filter": "Filter",
+    "all": "All Plugins",
+    "modules": "Modules",
+    "extensions": "Extensions",
+    "installed": "Installed",
+    "install": "Install",
+    "uninstall": "Uninstall",
+    "installedBadge": "Installed",
+    "updateAvailable": "Update Available",
+    "version": "Version",
+    "author": "Author",
+    "changelog": "Changelog",
+    "emptyTitle": "No plugins available",
+    "emptyDesc": "Check your internet connection or try refreshing the plugin catalog."
+  },
+  "modals": {
+    "restartTitle": "Restart Required",
+    "restartMessage": "To apply changes, please restart LynxHub.",
+    "restartNow": "Restart Now",
+    "restartLater": "Later",
+    "exitTitle": "Exit LynxHub",
+    "exitMessage": "Are you sure you want to close LynxHub?",
+    "terminateAiTitle": "Terminate Running AI",
+    "terminateAiMessage": "One or more AI tools are currently running in background sessions. Do you want to terminate them and exit?",
+    "closeTabTitle": "Close Tab",
+    "closeTabMessage": "Are you sure you want to close this tab?",
+    "updateAppTitle": "LynxHub Update Available",
+    "updateAppMessage": "A new version of LynxHub is available for download."
+  },
+  "modules": {
+    "FlowiseAI_TG": {
+      "title": "Flowise",
+      "description": "Drag & drop visual builder for LLM orchestration and LangChain agents."
+    },
+    "Langflow_AI": {
+      "title": "Langflow",
+      "description": "Powerful visual framework for building multi-agent AI workflows and RAG pipelines."
+    },
+    "GeminiCli_TG": {
+      "title": "Gemini CLI",
+      "description": "Command-line tool for interacting directly with Google Gemini models."
+    },
+    "ClaudeCode_TG": {
+      "title": "Claude Code",
+      "description": "Agentic coding companion from Anthropic operating directly inside your terminal."
+    },
+    "AntigravityCli_TG": {
+      "title": "Antigravity CLI",
+      "description": "Advanced agentic coding CLI tool designed for pair programming and repository automation."
+    },
+    "HermesAgent_TG": {
+      "title": "Hermes Agent",
+      "description": "Autonomous AI agent architecture powered by Nous Hermes reasoning models."
+    },
+    "N8N_TG": {
+      "title": "n8n",
+      "description": "Workflow automation platform with native AI agent integration and 400+ nodes."
+    },
+    "Automatic1111_SD": {
+      "title": "Stable Diffusion WebUI",
+      "description": "The quintessential Stable Diffusion browser interface by AUTOMATIC1111."
+    },
+    "ComfyUI_SD": {
+      "title": "ComfyUI",
+      "description": "The most powerful and modular diffusion model GUI and backend with a node interface."
+    },
+    "comfyui": {
+      "title": "ComfyUI",
+      "description": "The most powerful and modular diffusion model GUI and backend with a node interface."
+    },
+    "automatic1111": {
+      "title": "Stable Diffusion WebUI",
+      "description": "The quintessential Stable Diffusion browser interface by AUTOMATIC1111."
+    },
+    "sd_forge": {
+      "title": "SD Forge",
+      "description": "Platform built on Stable Diffusion WebUI optimizing resource management and speeding up inference."
+    },
+    "sd_next": {
+      "title": "SD Next",
+      "description": "Advanced Stable Diffusion implementation featuring multiple backends and modern architectures."
+    },
+    "sd_uiux": {
+      "title": "SD UI-UX",
+      "description": "Redesigned, modern user interface for Stable Diffusion WebUI workflows."
+    },
+    "swarmui": {
+      "title": "SwarmUI",
+      "description": "Modular AI generation frontend with multi-backend clustering and advanced generation features."
+    },
+    "invokeai": {
+      "title": "InvokeAI",
+      "description": "Professional creative engine for generative AI artists with unified canvas."
+    },
+    "sillytavern": {
+      "title": "SillyTavern",
+      "description": "LLM frontend for power users with character card management, TTS, and extensions."
+    },
+    "open_webui": {
+      "title": "Open WebUI",
+      "description": "Extensible, self-hosted AI interface inspired by ChatGPT with full multimodal support."
+    },
+    "bolt_diy": {
+      "title": "bolt.diy",
+      "description": "Full-stack AI development sandbox to prompt, build, and run applications locally."
+    },
+    "lollms": {
+      "title": "LoLLMs",
+      "description": "Lord of Large Language Models: one tool to access all AI models across tasks."
+    },
+    "textgen": {
+      "title": "TextGen WebUI",
+      "description": "Gradio web UI for Large Language Models by Oobabooga with multi-loader support."
+    },
+    "llama_cpp": {
+      "title": "llama.cpp",
+      "description": "High-performance inference engine for LLMs with minimal dependencies."
+    },
+    "flowise": {
+      "title": "Flowise",
+      "description": "Drag & drop visual builder for LLM orchestration and LangChain agents."
+    },
+    "langflow": {
+      "title": "Langflow",
+      "description": "Powerful visual framework for building multi-agent AI workflows and RAG pipelines."
+    },
+    "gemini_cli": {
+      "title": "Gemini CLI",
+      "description": "Command-line tool for interacting directly with Google Gemini models."
+    },
+    "claude_code": {
+      "title": "Claude Code",
+      "description": "Agentic coding companion from Anthropic operating directly inside your terminal."
+    },
+    "antigravity_cli": {
+      "title": "Antigravity CLI",
+      "description": "Advanced agentic coding CLI tool designed for pair programming and repository automation."
+    },
+    "hermes_agent": {
+      "title": "Hermes Agent",
+      "description": "Autonomous AI agent architecture powered by Nous Hermes reasoning models."
+    },
+    "n8n": {
+      "title": "n8n",
+      "description": "Workflow automation platform with native AI agent integration and 400+ nodes."
+    },
+    "alltalk_tts": {
+      "title": "AllTalk TTS",
+      "description": "Versatile text-to-speech engine supporting Coqui, Piper, and multiple voice synthesis models."
+    },
+    "audio_webui": {
+      "title": "Audio Generation WebUI",
+      "description": "Audio generation interface with support for music, SFX, and voice conversion."
+    },
+    "applio": {
+      "title": "Applio",
+      "description": "Modern voice conversion and RVC fork focused on speed, quality, and simplicity."
+    },
+    "chat_tts": {
+      "title": "ChatTTS",
+      "description": "Conversational speech synthesis model optimized for dialogue and natural conversational flow."
+    },
+    "audio_cpp": {
+      "title": "audio.cpp WebUI",
+      "description": "C++ accelerated audio synthesis interface providing fast inference with low resource usage."
+    },
+    "voice_studio": {
+      "title": "VoiceStudio",
+      "description": "Comprehensive voice modeling studio for recording, preprocessing, and training."
+    },
+    "ai_toolkit": {
+      "title": "AI Toolkit",
+      "description": "Fast LoRA and full-finetune training suite for Flux, SDXL, and modern diffusion models."
+    },
+    "comfyui_lora_manager": {
+      "title": "ComfyUI LoRA Manager",
+      "description": "Standalone gallery and metadata browser to organize, preview, and tag LoRA models."
+    },
+    "onetrainer": {
+      "title": "OneTrainer",
+      "description": "All-in-one diffusion model training framework with advanced loss functions and validation."
+    },
+    "kohyas_gui": {
+      "title": "Kohya's GUI",
+      "description": "Popular graphical training suite for Stable Diffusion LoRA, LyCORIS, and Dreambooth."
+    },
+    "unsloth_studio": {
+      "title": "Unsloth Studio",
+      "description": "5x faster LLM fine-tuning environment with 80% less memory consumption."
+    },
+    "llama_factory": {
+      "title": "LLaMA Factory",
+      "description": "Unified fine-tuning and evaluation platform for 100+ Large Language Models."
+    },
+    "smart_gallery": {
+      "title": "SmartGallery",
+      "description": "High-speed visual media browser for images, videos, and generation metadata."
+    }
+  },
+  "extensions": {
+    "pythonToolkit": {
+      "title": "Python Toolkit",
+      "description": "Manage Python versions, virtual environments, packages, requirements and more.",
+      "tabs": {
+        "installations": "Installations",
+        "venv": "Virtual Environments",
+        "packages": "Packages"
+      },
+      "installations": {
+        "title": "Python Installations",
+        "detected": "Detected Pythons",
+        "installNew": "Install Python",
+        "official": "Official Python",
+        "conda": "Miniconda",
+        "version": "Version",
+        "path": "Path",
+        "default": "Default"
+      },
+      "venv": {
+        "title": "Virtual Environments",
+        "create": "Create Virtual Environment",
+        "name": "Environment Name",
+        "basePython": "Base Python",
+        "associate": "Associate with Card",
+        "associatedCard": "Associated Card"
+      },
+      "packageManager": {
+        "title": "{title} Dependencies",
+        "installed": "Installed Packages",
+        "installPackage": "Install Package",
+        "uninstallPackage": "Uninstall Package",
+        "requirements": "Install Requirements",
+        "unassignPython": "Unassign Python",
+        "unassignTitle": "Unassign {title}",
+        "unassignDesc": "This action will deselect {pythonVersion} for {title}.",
+        "unassignConfirm": "Are you sure?",
+        "unassignButton": "Unassign"
+      },
+      "settings": {
+        "title": "Python Toolkit Settings",
+        "retryTitle": "Network Retries",
+        "retryDesc": "Number of retry attempts when downloading packages.",
+        "concurrentTitle": "Concurrent Operations",
+        "concurrentDesc": "Maximum parallel downloads for package managers.",
+        "cacheDirTitle": "Pip Cache Directory",
+        "cacheDirDesc": "Storage path for cached Python wheels and tarballs."
+      }
+    }
+  },
+  "browser": {
+    "urlPlaceholder": "Search or enter web address...",
+    "bookmarks": "Bookmarks",
+    "history": "History",
+    "downloads": "Downloads",
+    "addBookmark": "Add to Bookmarks",
+    "newTab": "New Tab",
+    "closeTab": "Close Tab",
+    "clearHistory": "Clear History",
+    "zoomIn": "Zoom In",
+    "zoomOut": "Zoom Out",
+    "resetZoom": "Reset Zoom"
+  },
+  "bookmarks": {
+    "barTitle": "Bookmarks Bar",
+    "newFolder": "New Folder",
+    "editBookmark": "Edit Bookmark",
+    "deleteBookmark": "Delete Bookmark",
+    "openInNewTab": "Open in New Tab"
+  },
+  "contextMenu": {
+    "cut": "Cut",
+    "copy": "Copy",
+    "paste": "Paste",
+    "delete": "Delete",
+    "selectAll": "Select All",
+    "undo": "Undo",
+    "redo": "Redo",
+    "inspect": "Inspect Element",
+    "openLink": "Open Link in New Tab",
+    "copyLink": "Copy Link Address",
+    "confirmExit": "Confirm Exit",
+    "exitPrompt": "Are you sure you want to exit LynxHub?",
+    "stay": "Stay",
+    "restart": "Restart",
+    "exit": "Exit",
+    "alwaysExitWithoutConfirm": "Always exit without confirmation",
+    "confirmForceReload": "Confirm Force Reload",
+    "forceReloadPrompt": "Are you sure you want to force reload the application?",
+    "forceReload": "Force Reload",
+    "alwaysForceReloadWithoutConfirm": "Always force reload without confirmation",
+    "confirmTerminateProcess": "Confirm Terminate Process",
+    "terminateProcessPrompt": "Are you sure you want to terminate this process?",
+    "terminate": "Terminate",
+    "relaunch": "Relaunch",
+    "alwaysTerminateWithoutConfirm": "Always terminate without confirmation",
+    "confirmSendExitSignal": "Confirm Send Exit Signal",
+    "sendExitSignalPrompt": "Are you sure you want to send exit signal to this process?",
+    "alwaysSendExitSignalWithoutConfirm": "Always send exit signal without confirmation",
+    "confirmTerminateMultipleTabs": "Confirm Terminate {count} Tabs",
+    "terminateMultipleTabsPrompt": "Are you sure you want to close and terminate all selected tabs?",
+    "terminateAll": "Terminate All"
+  },
+  "cards": {
+    "emptyTitle": "Oops! No cards to display right now",
+    "emptyDesc": "Please install related modules to see cards"
+  }
+}

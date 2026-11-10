@@ -3,6 +3,7 @@ import {useSettingsState} from '@lynx/redux/reducers/settings';
 import {tabsActions} from '@lynx/redux/reducers/tabs';
 import {AppDispatch} from '@lynx/redux/store';
 import {defaultTabItem} from '@lynx/utils/constants';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {motion} from 'framer-motion';
 import {Plus} from 'lucide-react';
@@ -14,6 +15,7 @@ import {useDispatch} from 'react-redux';
  * Adds a new default tab when clicked.
  */
 const NewTab = memo(() => {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const newTabBehavior = useSettingsState('newTabBehavior');
 
@@ -28,7 +30,7 @@ const NewTab = memo(() => {
       className="shrink-0 notDraggable"
       transition={{duration: 0.37, type: 'spring'}}
       layout>
-      <Button size="sm" variant="ghost" onPress={addTab} aria-label="New tab" isIconOnly>
+      <Button size="sm" variant="ghost" onPress={addTab} aria-label={t('titleBar.newTab', 'New tab')} isIconOnly>
         <Plus size={18} />
       </Button>
     </motion.div>

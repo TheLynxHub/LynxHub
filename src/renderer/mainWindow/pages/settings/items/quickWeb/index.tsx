@@ -1,6 +1,7 @@
 import SettingsSection from '@lynx/components/SettingsSection';
 import type {QuickWebStorage} from '@lynx_common/types/storage';
 import quickWebIpc from '@lynx_shared/ipc/quickWeb';
+import {useTranslation} from '@lynx_shared/localization';
 import {BoltIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useEffect, useState} from 'react';
 
@@ -29,6 +30,7 @@ const DEFAULT_CONFIG: QuickWebStorage = {
 };
 
 export default function SettingsQuickWeb() {
+  const {t} = useTranslation();
   const [config, setConfig] = useState<QuickWebStorage>(DEFAULT_CONFIG);
 
   useEffect(() => {
@@ -52,8 +54,8 @@ export default function SettingsQuickWeb() {
 
   return (
     <SettingsSection
-      title="Quick Web"
       id={SettingsQuickWebId}
+      title={t('settings.nav.quickWeb', 'Quick Web')}
       icon={<BoltIcon className="size-5 text-accent-foreground" />}>
       <GeneralConfig config={config} onUpdateConfig={handleUpdateConfig} />
       <UrlList config={config} onUpdateConfig={handleUpdateConfig} />

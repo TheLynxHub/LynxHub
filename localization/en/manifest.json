@@ -1,0 +1,12 @@
+{
+  "id": "en",
+  "name": "English",
+  "nativeName": "English",
+  "direction": "ltr",
+  "author": "LynxHub Team",
+  "version": "1.0.0",
+  "font": {
+    "family": "Nunito",
+    "sansStack": "Nunito, system-ui, sans-serif"
+  }
+}

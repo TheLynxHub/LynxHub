@@ -14,6 +14,7 @@ import {
 } from '@lynx_common/consts/hotkeys';
 import {LynxHotkey} from '@lynx_common/types/ipc';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {KeyboardIcon, RefreshIcon} from '@solar-icons/react/bold-duotone';
 import {compact} from 'lodash-es';
 import {KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react';
@@ -33,6 +34,7 @@ const isModifierKey = (key: string): boolean => {
  * Allows the user to view, edit, and reset application shortcuts.
  */
 export default function SettingsHotkeys() {
+  const {t} = useTranslation();
   const hotkeys = useHotkeysState('hotkeys');
   const quickCommands = useTerminalState('quickCommands');
   const [recordingName, setRecordingName] = useState<string | null>(null);
@@ -210,7 +212,10 @@ export default function SettingsHotkeys() {
   );
 
   return (
-    <SettingsSection title="Hotkeys" id={SettingsHotkeysId} icon={<KeyboardIcon className="size-5" />}>
+    <SettingsSection
+      id={SettingsHotkeysId}
+      icon={<KeyboardIcon className="size-5" />}
+      title={t('settings.nav.hotkeys', 'Hotkeys')}>
       <Surface className="rounded-3xl p-1">
         <ListBox aria-label="hotkeys_list">
           {Hotkey_Sections.map(section => {
@@ -225,7 +230,7 @@ export default function SettingsHotkeys() {
       </Surface>
       <Button variant="danger-soft" onPress={resetToDefault} fullWidth>
         <RefreshIcon />
-        <SettingsSearchHighlight text="Reset to Defaults" />
+        <SettingsSearchHighlight text={t('settings.hotkeys.reset', 'Reset to Defaults')} />
       </Button>
     </SettingsSection>
   );

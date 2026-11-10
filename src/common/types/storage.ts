@@ -112,6 +112,8 @@ export type AppConfigStorage = {
   lastPromoShownActiveDaysCount?: number;
   imageCacheIntervalDays: number;
   imageCacheMaxSize: number;
+  language?: string;
+  customFont?: string;
 };
 
 /**

@@ -1,6 +1,7 @@
 import {Button, Chip} from '@heroui/react';
 import {terminalLineEnding} from '@lynx_common/utils';
 import ptyIpc from '@lynx_shared/ipc/pty';
+import {useTranslation} from '@lynx_shared/localization';
 import {ExitIcon, Forward2Icon} from '@solar-icons/react/bold-duotone';
 
 import {useContextState} from '../../redux/reducer';
@@ -8,6 +9,7 @@ import {hideContextWindow, useFocus} from '../Shared';
 import ConfirmElement from './ConfirmElement';
 
 export default function ProcessExitSignal() {
+  const {t} = useTranslation();
   const id = useContextState('targetID');
   const focusRef = useFocus();
 
@@ -29,16 +31,16 @@ export default function ProcessExitSignal() {
           <>
             <Button size="sm" className="w-20" variant="secondary" onPress={hideContextWindow}>
               <Forward2Icon className="rotate-180 shrink-0 size-3.5" />
-              Cancel
+              {t('common.cancel', 'Cancel')}
             </Button>
             <div className="space-x-2">
               <Button size="sm" onPress={exit} className="w-25" variant="danger-soft">
                 <ExitIcon className="shrink-0 size-3.5" />
-                Exit
+                {t('contextMenu.confirmExitButton', 'Exit')}
               </Button>
               <Button size="sm" ref={focusRef} variant="danger" className="w-25" onPress={exitWithY}>
                 <ExitIcon className="shrink-0 size-3.5" />
-                Exit
+                {t('contextMenu.confirmExitButton', 'Exit')}
                 <Chip size="sm" className="bg-surface/30 shrink-0">
                   Y
                 </Chip>
@@ -47,8 +49,8 @@ export default function ProcessExitSignal() {
           </>
         }
         confirmName="exitSignalConfirm"
-        title="Confirm Sending Exit Signal"
-        enabledTitle="Always send without confirmation"
+        title={t('contextMenu.confirmExitSignalTitle', 'Confirm Send Exit Signal')}
+        enabledTitle={t('contextMenu.alwaysExitSignalWithoutConfirm', 'Always send without confirmation')}
       />
     </>
   );

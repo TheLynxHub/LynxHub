@@ -1,0 +1,12 @@
+{
+  "id": "fa",
+  "name": "Persian",
+  "nativeName": "فارسی",
+  "direction": "rtl",
+  "author": "LynxHub Team",
+  "version": "1.0.0",
+  "font": {
+    "family": "Vazirmatn",
+    "sansStack": "Vazirmatn, Nunito, system-ui, sans-serif"
+  }
+}

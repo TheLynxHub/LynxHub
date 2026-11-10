@@ -114,6 +114,8 @@ export class BaseSqliteStorage {
       lastPromoShownActiveDaysCount: undefined,
       imageCacheIntervalDays: 30,
       imageCacheMaxSize: 536870912,
+      language: 'en',
+      customFont: '',
     },
     terminal: {
       outputColor: false,

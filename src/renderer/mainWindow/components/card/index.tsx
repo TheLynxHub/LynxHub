@@ -4,6 +4,7 @@ import {extensionsData} from '@lynx/plugins/extensions/loader';
 import {useGetCardsByPath} from '@lynx/plugins/modules';
 import {toolsCardRegistry} from '@lynx/plugins/modules/toolsRegistry';
 import {AvailablePageIDs} from '@lynx_common/consts';
+import {useTranslation} from '@lynx_shared/localization';
 import {LayoutGroup, motion, Variants} from 'framer-motion';
 import {isEmpty, isNil} from 'lodash-es';
 import {FC, memo, useMemo, useSyncExternalStore} from 'react';
@@ -32,6 +33,7 @@ const variants: Variants = {
  * It handles fetching cards, rendering empty states, and extension replacements.
  */
 export const GetComponentsByPath = memo(({routePath, extensionsElements}: GetComponentsByPathProps) => {
+  const {t} = useTranslation();
   const cards = useGetCardsByPath(routePath);
   const tools = useSyncExternalStore(toolsCardRegistry.subscribe, toolsCardRegistry.getAll);
 
@@ -44,9 +46,9 @@ export const GetComponentsByPath = memo(({routePath, extensionsElements}: GetCom
   const renderEmptyState = () => (
     <div className="size-full flex items-center justify-center">
       <EmptyStateCard
-        title="Oops! No cards to display right now"
         action={<NavigateToPluginsButton className="mt-2" />}
-        description="Please install related modules to see cards"
+        title={t('cards.emptyTitle', 'Oops! No cards to display right now')}
+        description={t('cards.emptyDesc', 'Please install related modules to see cards')}
       />
     </div>
   );

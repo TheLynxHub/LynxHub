@@ -6,6 +6,7 @@ import {useInstalledCard, useIsPinnedCard} from '@lynx/utils/hooks';
 import {Terminal_Icon} from '@lynx_assets/icons';
 import filesIpc from '@lynx_shared/ipc/files';
 import {storageUtilsIpc} from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {PinIcon, PlayIcon} from '@solar-icons/react/bold';
 import {DownloadMinimalisticIcon, FolderOpenIcon} from '@solar-icons/react/bold-duotone';
@@ -36,6 +37,7 @@ type Props = {
  * Displays actions like Pin, Play, Download, and status text.
  */
 const Footer = memo(({isRunning, updatingExtensions, updating, updateCount, id, setType, state}: Props) => {
+  const {t} = useTranslation();
   const darkMode = useAppState('darkMode');
 
   const isInstalled = useCardStore(state => state.installed);
@@ -92,16 +94,26 @@ const Footer = memo(({isRunning, updatingExtensions, updating, updateCount, id, 
         )}
       </div>
       {updating ? (
-        <ShinyText speed={2} text="Updating" darkMode={darkMode} className="text-xs font-bold text-success/70" />
+        <ShinyText
+          speed={2}
+          darkMode={darkMode}
+          text={t('card.updating', 'Updating')}
+          className="text-xs font-bold text-success/70"
+        />
       ) : updatingExtensions ? (
         <ShinyText
           speed={2}
           darkMode={darkMode}
-          text={`Updating Extensions ${updateCount}`}
           className="text-xs font-bold text-LynxPurple/70"
+          text={`${t('extensions.updating', 'Updating Extensions')} ${updateCount}`}
         />
       ) : isRunning ? (
-        <ShinyText speed={2} text="Running" darkMode={darkMode} className="text-xs font-bold text-accent/70" />
+        <ShinyText
+          speed={2}
+          darkMode={darkMode}
+          text={t('card.running', 'Running')}
+          className="text-xs font-bold text-accent/70"
+        />
       ) : (
         !isOnline && (
           <div
@@ -115,7 +127,7 @@ const Footer = memo(({isRunning, updatingExtensions, updating, updateCount, id, 
               isCtrlPressed && webUI?.dir ? (
                 <div className="flex items-center gap-1 text-xs font-semibold text-accent">
                   <Terminal_Icon className="size-4" />
-                  <span className="text-[11px]">Session</span>
+                  <span className="text-[11px]">{t('card.session', 'Session')}</span>
                 </div>
               ) : (
                 <PlayIcon className="size-4 text-accent" />

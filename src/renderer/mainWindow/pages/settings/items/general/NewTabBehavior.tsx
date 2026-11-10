@@ -3,6 +3,7 @@ import {settingsActions, useSettingsState} from '@lynx/redux/reducers/settings';
 import {AppDispatch} from '@lynx/redux/store';
 import {NewTabBehavior} from '@lynx_common/types/storage';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import {useDispatch} from 'react-redux';
 
@@ -13,6 +14,7 @@ import SettingsSearchHighlight from '../../SettingsSearchHighlight';
  * Settings component to configure focus and activation behavior for newly created tabs.
  */
 export default function NewTabBehaviorSetting() {
+  const {t} = useTranslation();
   const newTabBehavior = useSettingsState('newTabBehavior');
   const dispatch = useDispatch<AppDispatch>();
   const [selectedBehavior, setSelectedBehavior] = useState<NewTabBehavior>(newTabBehavior);
@@ -31,9 +33,11 @@ export default function NewTabBehaviorSetting() {
     [dispatch],
   );
 
-  const title = 'New Tab Behavior';
-  const description =
-    'Choose whether newly created tabs and links automatically become active or open in the background';
+  const title = t('settings.general.newTabBehavior', 'New Tab Behavior');
+  const description = t(
+    'settings.general.newTabBehaviorDesc',
+    'Choose whether newly created tabs and links automatically become active or open in the background',
+  );
 
   const searchTexts = useMemo(
     () => [
@@ -51,7 +55,7 @@ export default function NewTabBehaviorSetting() {
       'focus new tab',
       'browser tab',
     ],
-    [],
+    [title, description],
   );
 
   return (
@@ -74,7 +78,9 @@ export default function NewTabBehaviorSetting() {
                   <Radio.Control>
                     <Radio.Indicator />
                   </Radio.Control>
-                  <SettingsSearchHighlight text="Auto-focus and activate (Default)" />
+                  <SettingsSearchHighlight
+                    text={t('settings.general.newTabActive', 'Auto-focus and activate (Default)')}
+                  />
                 </Radio.Content>
               </Radio>
               <Radio className="mt-0" value="background">
@@ -82,7 +88,7 @@ export default function NewTabBehaviorSetting() {
                   <Radio.Control>
                     <Radio.Indicator />
                   </Radio.Control>
-                  <SettingsSearchHighlight text="Open in background" />
+                  <SettingsSearchHighlight text={t('settings.general.newTabBackground', 'Open in background')} />
                 </Radio.Content>
               </Radio>
             </div>

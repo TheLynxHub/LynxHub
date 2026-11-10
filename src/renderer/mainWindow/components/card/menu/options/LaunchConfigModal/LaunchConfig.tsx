@@ -1,6 +1,7 @@
 import {Button, Modal, ScrollShadow, Spinner, Tabs} from '@heroui/react';
 import {ChosenArgumentsData} from '@lynx_common/types';
 import {storageUtilsIpc} from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {useDebounceBreadcrumb} from '@lynx_shared/sentry/Breadcrumbs';
 import {DisketteIcon} from '@solar-icons/react/bold-duotone';
 import {Key, memo, useCallback, useEffect, useMemo, useState} from 'react';
@@ -20,11 +21,15 @@ const tabs = {
 };
 
 const LaunchConfig = memo(({state}: CommonProps) => {
+  const {t} = useTranslation();
   const id = useCardStore(st => st.id);
   const haveArguments = useCardStore(st => st.haveArguments);
   const cardTitle = useCardStore(st => st.title);
 
-  const title = useMemo(() => `${cardTitle} Launch Config`, [cardTitle]);
+  const title = useMemo(
+    () => t('card.modals.launchConfigTitle', `${cardTitle} Launch Config`, {title: cardTitle}),
+    [t, cardTitle],
+  );
 
   const [isSavingArgs, setIsSavingArgs] = useState<boolean>(false);
   const [chosenArguments, setChosenArguments] = useState<ChosenArgumentsData>({activePreset: '', data: []});
@@ -64,23 +69,23 @@ const LaunchConfig = memo(({state}: CommonProps) => {
       <Modal.CloseTrigger />
       <Modal.Header className="px-6 pt-6">
         <Modal.Heading className="flex-col gap-y-2 pb-0 text-center">
-          {title || 'Launch Config'}
+          {title || t('card.menu.launchConfig', 'Launch Config')}
 
           <Tabs className="w-full my-3" onSelectionChange={setCurrentTab} selectedKey={currentTab.toString()}>
             <Tabs.ListContainer>
               <Tabs.List aria-label="Options">
                 {haveArguments && (
                   <Tabs.Tab id={tabs.arguments}>
-                    Arguments
+                    {t('card.modals.argumentsTab', 'Arguments')}
                     <Tabs.Indicator />
                   </Tabs.Tab>
                 )}
                 <Tabs.Tab id={tabs.customRun}>
-                  Custom Run
+                  {t('card.modals.customRunTab', 'Custom Run')}
                   <Tabs.Indicator />
                 </Tabs.Tab>
                 <Tabs.Tab id={tabs.preLaunch}>
-                  Pre Launch
+                  {t('card.modals.preCommandsTab', 'Pre Launch')}
                   <Tabs.Indicator />
                 </Tabs.Tab>
               </Tabs.List>
@@ -102,7 +107,7 @@ const LaunchConfig = memo(({state}: CommonProps) => {
         <Modal.Footer className="px-6 pb-4">
           <Button onPress={saveArguments} isPending={isSavingArgs}>
             {isSavingArgs ? <Spinner size="sm" color="current" /> : <DisketteIcon className="size-4" />}
-            {isSavingArgs ? 'Saving...' : 'Save Arguments'}
+            {isSavingArgs ? t('common.loading', 'Saving...') : t('common.save', 'Save Arguments')}
           </Button>
         </Modal.Footer>
       )}

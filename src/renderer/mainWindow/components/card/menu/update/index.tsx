@@ -3,6 +3,7 @@ import {extractGitUrl} from '@lynx_common/utils';
 import gitIpc from '@lynx_shared/ipc/git';
 import moduleIpc from '@lynx_shared/ipc/plugins/module';
 import {storageUtilsIpc} from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {DownloadMinimalisticIcon, RefreshIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useEffect, useMemo, useState} from 'react';
@@ -19,6 +20,7 @@ import {CommonProps} from '../about/types';
  * Menu item to trigger an update for the card.
  */
 export const UpdateMenuItem = ({setType, state}: {setType: (type: 'install' | 'update') => void} & CommonProps) => {
+  const {t} = useTranslation();
   const id = useCardStore(state => state.id);
   const setMenuIsOpen = useCardStore(state => state.setMenuIsOpen);
   const repoUrl = useCardStore(state => state.repoUrl);
@@ -56,7 +58,7 @@ export const UpdateMenuItem = ({setType, state}: {setType: (type: 'install' | 'u
       className={`${updateAvailable && 'text-success'} justify-between`}>
       <div className="flex items-center gap-x-4">
         <DownloadMinimalisticIcon className="size-4" />
-        Update
+        {t('card.menu.update', 'Update')}
       </div>
       {updating && <Spinner size="sm" color="success" />}
     </DropdownItem>
@@ -67,6 +69,7 @@ export const UpdateMenuItem = ({setType, state}: {setType: (type: 'install' | 'u
  * Menu item to check for updates manually.
  */
 export const CheckForUpdateMenuItem = () => {
+  const {t} = useTranslation();
   const id = useCardStore(state => state.id);
   const checkingForUpdate = useCardStore(state => state.checkingForUpdate);
   const setCheckingForUpdate = useCardStore(state => state.setCheckingForUpdate);
@@ -96,7 +99,7 @@ export const CheckForUpdateMenuItem = () => {
   return (
     <DropdownItem onPress={onPress} key="check-update" isDisabled={checkingForUpdate}>
       {checkingForUpdate ? <Spinner size="sm" color="current" /> : <RefreshIcon className="size-4" />}
-      Check For Updates
+      {t('card.menu.checkForUpdate', 'Check For Updates')}
     </DropdownItem>
   );
 };
@@ -105,6 +108,7 @@ export const CheckForUpdateMenuItem = () => {
  * Menu item to toggle auto-update.
  */
 export const AutoUpdateMenuItem = () => {
+  const {t} = useTranslation();
   const id = useCardStore(state => state.id);
   const repoUrl = useCardStore(state => state.repoUrl);
   const title = useCardStore(state => state.title);
@@ -158,7 +162,7 @@ export const AutoUpdateMenuItem = () => {
           <Checkbox.Control>
             <Checkbox.Indicator />
           </Checkbox.Control>
-          Auto Update
+          {t('card.menu.autoUpdate', 'Auto Update')}
         </Checkbox.Content>
       </Checkbox>
     </DropdownItem>
