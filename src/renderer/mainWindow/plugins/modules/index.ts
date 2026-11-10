@@ -2,6 +2,7 @@ import {AvailablePageIDs} from '@lynx_common/consts';
 import {
   ArgumentsData,
   CardData,
+  CardModuleActions,
   CardModules,
   CardRendererMethods,
   LoadedArguments,
@@ -100,6 +101,9 @@ const useGetArgumentsByID = (id: string): ArgumentsData | undefined =>
   useAllCardArguments().find(card => card.id === id)?.arguments;
 
 const useSupportCustomArg = (id: string) => useAllCardArguments().find(card => card.id === id)?.supportCustomArguments;
+
+const useGetCardActionsByID = (id: string): CardModuleActions | undefined =>
+  useAllCardDataWithPath().find(card => card.id === id)?.actions;
 
 /**
  * Searches all loaded cards by title, description, and repository owner/name.
@@ -583,6 +587,7 @@ export {
   useAllCardMethods,
   useAllModules,
   useGetArgumentsByID,
+  useGetCardActionsByID,
   useGetCardsByPath,
   useGetInstallType,
   useGetUninstallType,

@@ -3,7 +3,7 @@
 import type {ButtonProps} from '@heroui/react';
 
 import type {BINARIES_FOLDER_NAME, PLUGINS_FOLDER_NAME, REPOSITORIES_FOLDER_NAME, STATICS_FOLDER_NAME} from '../consts';
-import {ArgumentType, ChosenArgument} from './plugins/modules';
+import {ArgumentType, CardModuleActions, ChosenArgument} from './plugins/modules';
 
 /**
  * Information about a git repository branch and status.
@@ -294,6 +294,7 @@ export type CardState = {
   logoUrl?: string;
   iconUrl?: string;
   developer?: string;
+  actions?: CardModuleActions;
 
   installed: boolean;
   menuIsOpen: boolean;

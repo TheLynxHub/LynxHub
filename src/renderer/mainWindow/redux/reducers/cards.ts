@@ -121,6 +121,33 @@ const cardsSlice = createSlice({
       if (type !== 'terminal') browserIpc.send.createBrowser(id);
       if (type !== 'browser') ptyIpc.emptyProcess(id, dir);
     },
+    addRunningTerminal: (
+      state,
+      action: PayloadAction<{
+        tabId: string;
+        dir?: string;
+        commands?: string | string[];
+        script?: string;
+      }>,
+    ) => {
+      const {tabId, dir, commands, script} = action.payload;
+      const id = `${tabId}_terminal`;
+
+      state.runningCard.push({
+        ...buildRunningCardBase(tabId, id),
+        type: 'terminal',
+        currentView: 'terminal',
+        isEmptyRunning: true,
+      });
+
+      if (script) {
+        ptyIpc.customProcess(id, dir, script);
+      } else if (commands) {
+        ptyIpc.customCommands(id, commands, dir);
+      } else {
+        ptyIpc.emptyProcess(id, dir);
+      }
+    },
 
     addRunningCard: (state, action: PayloadAction<{tabId: string; id: string}>) => {
       const {tabId, id} = action.payload;

@@ -440,6 +440,63 @@ export type ParsedPreviewItem = {
 export type ParsedPreview = string | ParsedPreviewItem[];
 
 /**
+ * Supported kinds of module card actions.
+ */
+export type CardActionKind =
+  'script' | 'command' | 'terminal' | 'openPath' | 'folder' | 'file' | 'link' | 'browser' | 'custom' | 'submenu';
+
+/**
+ * Context provided to dynamic card action callbacks.
+ */
+export type CardActionContext = {
+  cardId: string;
+  cardTitle: string;
+  cardDir?: string;
+  openPath: (path: string) => void;
+  openUrl: (url: string, inApp?: boolean) => void;
+  runCommands: (commands: string | string[], options?: {dir?: string; title?: string}) => void;
+  runScript: (script: string, options?: {dir?: string; title?: string}) => void;
+  showToast: (message: string, type?: 'default' | 'success' | 'warning' | 'danger') => void;
+};
+
+/**
+ * An individual action item or button provided by a module for a card.
+ */
+export type CardActionItem = {
+  id?: string;
+  title: string;
+  description?: string;
+  icon?: string | any;
+  type?: CardActionKind;
+
+  script?: string;
+  commands?: string | string[];
+  path?: string;
+  url?: string;
+  target?: 'external' | 'appBrowser';
+  dir?: string;
+  newTab?: boolean;
+
+  onPress?: (context: CardActionContext) => void | Promise<void>;
+  items?: CardActionItem[];
+
+  requiresInstall?: boolean;
+  disabled?: boolean | ((context: CardActionContext) => boolean);
+  hidden?: boolean | ((context: CardActionContext) => boolean);
+};
+
+/**
+ * Menu configuration for module card actions.
+ */
+export type CardModuleMenuConfig = {
+  title?: string;
+  icon?: string | any;
+  items: CardActionItem[];
+};
+
+export type CardModuleActions = CardActionItem[] | CardModuleMenuConfig;
+
+/**
  * Methods provided by the card renderer.
  */
 export type CardRendererMethods = {
@@ -462,6 +519,12 @@ export type CardRendererMethods = {
 
   /** Display card information. */
   cardInfo?: (api: CardInfoApi, callback: CardInfoCallback) => void;
+
+  /** Actions or action buttons provided by the module for this card */
+  actions?: CardModuleActions;
+
+  /** Dynamic getter for card actions */
+  getActions?: (context: CardActionContext) => CardModuleActions | Promise<CardModuleActions>;
 
   /** Installation manager methods. */
   manager?: {
@@ -517,6 +580,9 @@ export type CardData = {
    * @description This methods will be used when user interaction (Like recognizing URL to show in browser)
    */
   methods?: CardRendererMethods;
+
+  /** Actions or action buttons provided by the module for this card */
+  actions?: CardModuleActions;
 
   /** An optional URL or local path for the card's avatar or icon */
   logoUrl?: string;

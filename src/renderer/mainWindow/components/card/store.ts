@@ -26,6 +26,7 @@ export const createCardStore = (
     extensionsDir: initialData.extensionsDir,
     haveArguments: initialData.hasArguments,
     type: initialData.type || 'unknown',
+    actions: initialData.actions,
 
     // Component State
     menuIsOpen: false,

@@ -5,6 +5,7 @@ import {memo} from 'react';
 import ReadmeModal from '../../modals/ReadmeModal';
 import {useCardStore} from '../store';
 import {DuplicateMenuItem, HomePageMenuItem} from './about';
+import {ModuleActionsSection} from './moduleActions';
 
 const UninstalledMenu = memo(() => {
   const menuIsOpen = useCardStore(state => state.menuIsOpen);
@@ -32,6 +33,7 @@ const UninstalledMenu = memo(() => {
               <HomePageMenuItem state={readmeModal} />
               <DuplicateMenuItem />
             </Dropdown.Section>
+            <ModuleActionsSection />
           </Dropdown.Menu>
         </Dropdown.Popover>
       </Dropdown>
