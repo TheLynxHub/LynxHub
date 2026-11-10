@@ -15,6 +15,7 @@ import {Unicode11Addon} from '@xterm/addon-unicode11';
 import {WebLinksAddon} from '@xterm/addon-web-links';
 import {WebglAddon} from '@xterm/addon-webgl';
 import {Terminal as XTerminal} from '@xterm/xterm';
+import FontFaceObserver from 'fontfaceobserver';
 import {isEmpty, isEqual} from 'lodash-es';
 import {RefObject, useCallback, useEffect, useRef} from 'react';
 
@@ -25,7 +26,20 @@ import {triggerActions} from '../redux/reducers/triggers';
 import {RunningCard} from '../types';
 
 const FONT_FAMILY = 'JetBrainsMono';
-const FONT_STACK = `${FONT_FAMILY}, ui-monospace, monospace`;
+
+// Trim leading whitespace on CanvasRenderingContext2D.font to fix @xterm canvas/webgl atlas falling back to 10px sans-serif
+if (typeof CanvasRenderingContext2D !== 'undefined') {
+  const fontDescriptor = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font');
+  if (fontDescriptor?.set) {
+    const originalSet = fontDescriptor.set;
+    Object.defineProperty(CanvasRenderingContext2D.prototype, 'font', {
+      ...fontDescriptor,
+      set(value: unknown) {
+        return originalSet.call(this, typeof value === 'string' ? value.trimStart() : value);
+      },
+    });
+  }
+}
 
 export interface XTermAPI {
   terminal: XTerminal;
@@ -120,7 +134,7 @@ export const useXTerm = ({
     let rafId: number | null = null;
     let destroyed = false;
 
-    const loadTerminal = async (fontFamily: string = 'ui-monospace, monospace') => {
+    const loadTerminal = async (fontFamily: string = 'monospace') => {
       const sysInfo = await applicationIpc.invoke.getSystemInfo();
       const windowsPty = getWindowPty(sysInfo, useConpty);
       const renderMode = getRendererMode();
@@ -279,33 +293,14 @@ export const useXTerm = ({
       });
     };
 
-    const loadFont = async () => {
-      try {
-        if (document.fonts.check(`16px ${FONT_FAMILY}`)) {
-          await loadTerminal(FONT_STACK);
-          return;
-        }
-
-        const timeoutPromise = new Promise<never>((_, reject) => {
-          setTimeout(() => reject(new Error('Font load timeout')), fontLoadTimeout);
-        });
-        const fontPromise = document.fonts.load(`16px ${FONT_FAMILY}`);
-
-        await Promise.race([fontPromise, timeoutPromise]);
-
-        if (document.fonts.check(`16px ${FONT_FAMILY}`)) {
-          await loadTerminal(FONT_STACK);
-        } else {
-          await Promise.race([document.fonts.ready, timeoutPromise]);
-          await loadTerminal(document.fonts.check(`16px ${FONT_FAMILY}`) ? FONT_STACK : 'ui-monospace, monospace');
-        }
-      } catch {
+    const font = new FontFaceObserver(FONT_FAMILY);
+    font
+      .load(null, fontLoadTimeout)
+      .then(() => loadTerminal(FONT_FAMILY))
+      .catch(() => {
         void loadTerminal();
         topToast.warning('Terminal font failed to load. Using fallback.');
-      }
-    };
-
-    void loadFont();
+      });
 
     // Resize handler
     let resizeTimeoutId: NodeJS.Timeout;
