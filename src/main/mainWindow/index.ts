@@ -153,6 +153,11 @@ export default class MainWindowManager {
       return {action: 'deny'};
     });
 
+    // Prevent main renderer window from navigating away on dropped files or links
+    webContents.on('will-navigate', event => {
+      event.preventDefault();
+    });
+
     // Handle renderer crashes
     webContents.on('render-process-gone', (_event, details) => {
       const {reason, exitCode} = details;

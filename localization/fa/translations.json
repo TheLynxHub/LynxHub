@@ -2124,5 +2124,25 @@
     "audioPlaying": "صدا در حال پخش است",
     "audioIndicator": "نشانگر صدا",
     "tabLabel": "برگه: {title}"
+  },
+  "dragDrop": {
+    "title": "رها کردن فایل‌ها برای باز شدن یا اجرا",
+    "description": "باز کردن در مرورگر یا اجرای مستقیم در ترمینال",
+    "browserSection": "مرورگر",
+    "terminalSection": "ترمینال",
+    "typeDocuments": "پی‌دی‌اف و وب",
+    "typeImages": "تصاویر",
+    "typeAudioVideo": "صدا و ویدیو",
+    "typeCodeText": "کد و متن",
+    "typeScripts": "اسکریپت‌ها (.sh, .bat, .ps1, .py)",
+    "typeExecutables": "برنامه‌های اجرایی (.exe)",
+    "unsupportedFile": "فایل پشتیبانی‌نشده",
+    "unsupportedFileDesc": "فایل «{name}» به صورت مستقیم در لینکس‌هاب قابل باز شدن نیست.",
+    "unsupportedMultipleDesc": "{count} فایل به دلیل فرمت پشتیبانی‌نشده باز نشدند.",
+    "openedFile": "فایل باز شد",
+    "openedInBrowser": "در مرورگر باز شد",
+    "runningInTerminal": "در حال اجرا در ترمینال",
+    "openedFiles": "فایل‌ها باز شدند",
+    "openedFilesCount": "{count} فایل در زبانه‌های جدید باز شد"
   }
 }

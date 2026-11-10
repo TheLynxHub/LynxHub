@@ -2124,5 +2124,25 @@
     "audioPlaying": "Audio is currently playing",
     "audioIndicator": "Audio indicator",
     "tabLabel": "Tab: {title}"
+  },
+  "dragDrop": {
+    "title": "Drop Files to Open or Execute",
+    "description": "Open in Browser or run directly in Terminal",
+    "browserSection": "Browser",
+    "terminalSection": "Terminal",
+    "typeDocuments": "PDF & Web",
+    "typeImages": "Images",
+    "typeAudioVideo": "Audio & Video",
+    "typeCodeText": "Code & Text",
+    "typeScripts": "Scripts (.sh, .bat, .ps1, .py)",
+    "typeExecutables": "Executables (.exe)",
+    "unsupportedFile": "Unsupported File",
+    "unsupportedFileDesc": "The file \"{name}\" cannot be opened directly in LynxHub.",
+    "unsupportedMultipleDesc": "{count} files could not be opened (unsupported format).",
+    "openedFile": "File Opened",
+    "openedInBrowser": "Opened in Browser",
+    "runningInTerminal": "Running in Terminal",
+    "openedFiles": "Files Opened",
+    "openedFilesCount": "{count} files opened in tabs"
   }
 }

@@ -3,7 +3,7 @@ import '@sentry/electron/preload';
 import os from 'node:os';
 
 import {electronAPI} from '@electron-toolkit/preload';
-import {contextBridge} from 'electron';
+import {contextBridge, webUtils} from 'electron';
 
 import {APP_BUILD_NUMBER, APP_NAME, APP_VERSION} from '../common/consts';
 
@@ -19,9 +19,14 @@ const lynxHub = {
   buildNumber: APP_BUILD_NUMBER,
 };
 
+const webUtilsAPI = {
+  getPathForFile: file => webUtils.getPathForFile(file),
+};
+
 if (process.contextIsolated) {
   try {
     contextBridge.exposeInMainWorld('electron', electronAPI);
+    contextBridge.exposeInMainWorld('webUtils', webUtilsAPI);
     contextBridge.exposeInMainWorld('osPlatform', os.platform());
     contextBridge.exposeInMainWorld('isPortable', isPortable());
     contextBridge.exposeInMainWorld('appStartTime', Date.now());
@@ -31,6 +36,7 @@ if (process.contextIsolated) {
   }
 } else {
   window.electron = electronAPI;
+  window.webUtils = webUtilsAPI;
   window.osPlatform = os.platform();
   window.isPortable = isPortable();
   window.appStartTime = Date.now();

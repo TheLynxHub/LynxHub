@@ -9,6 +9,9 @@ import type {ElectronAPI} from '@electron-toolkit/preload';
 declare global {
   interface Window {
     electron: ElectronAPI;
+    webUtils?: {
+      getPathForFile: (file: File) => string;
+    };
     osPlatform: NodeJS.Platform;
     isPortable: 'win' | 'linux' | null;
     appStartTime: number;

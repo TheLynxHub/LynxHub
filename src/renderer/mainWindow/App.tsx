@@ -6,6 +6,7 @@ import ExtensionHooks from '@lynx/plugins/extensions/Hooks';
 import {useTranslation} from '@lynx_shared/localization';
 import {I18nProvider} from 'react-aria-components';
 
+import DragDropOverlay from './components/dragDrop';
 import Modals from './components/modals';
 import Initializer from './components/modals/welcome';
 import ToastProviders from './layouts/ToastProviders';
@@ -26,6 +27,7 @@ export default function App() {
       <MainContents />
       <ToastProviders />
       <Modals />
+      <DragDropOverlay />
     </I18nProvider>
   );
 }
