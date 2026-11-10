@@ -19,7 +19,7 @@ type Props = {
 };
 
 export function UrlCatch({value = initialUrlCatch, onUpdate}: Props) {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const {type, findLine, customUrl, delay, moduleDelay} = useMemo(() => {
     return value;
   }, [value]);
@@ -60,7 +60,7 @@ export function UrlCatch({value = initialUrlCatch, onUpdate}: Props) {
           <Select.Indicator />
         </Select.Trigger>
         <Select.Popover>
-          <ListBox>
+          <ListBox dir={direction}>
             <ListBox.Item id="module" textValue={t('card.modals.urlCatch.moduleDefault', 'Module Default Detection')}>
               <div className="flex flex-col">
                 <Label>{t('card.modals.urlCatch.moduleDefault', 'Module Default Detection')}</Label>

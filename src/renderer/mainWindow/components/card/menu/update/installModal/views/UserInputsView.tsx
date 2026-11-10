@@ -12,7 +12,7 @@ import {useInstallStore} from '../store';
  * Displays dynamic input fields defined by the card module or custom extension components.
  */
 function UserInputsView() {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const inputElements = useInstallStore(s => s.userInputElements);
   const extensionElements = useInstallStore(s => s.extensionUserInput);
   const updateResult = useInstallStore(s => s.updateUserElementResult);
@@ -124,7 +124,7 @@ function UserInputsView() {
                   <Select.Indicator />
                 </Select.Trigger>
                 <Select.Popover>
-                  <ListBox>
+                  <ListBox dir={direction}>
                     {selectOptions?.map(option => (
                       <ListBox.Item id={option} key={option} textValue={option}>
                         {option}

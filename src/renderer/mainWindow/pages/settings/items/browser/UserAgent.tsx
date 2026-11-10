@@ -121,7 +121,7 @@ function useUserAgentSettings() {
  * Lets users switch between basic built-in presets or define their own custom user agent header.
  */
 export default function UserAgent() {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const {selectedAgent, customValue, setCustomValue, agentDescriptions, handleAgentSelection, saveCustomAgent} =
     useUserAgentSettings();
 
@@ -156,7 +156,7 @@ export default function UserAgent() {
             <Select.Indicator />
           </Select.Trigger>
           <Select.Popover>
-            <ListBox>
+            <ListBox dir={direction}>
               <ListBox.Item id="lynxhub" textValue="LynxHub (Default)">
                 <ListBox.ItemIndicator />
                 <div className="flex flex-col">

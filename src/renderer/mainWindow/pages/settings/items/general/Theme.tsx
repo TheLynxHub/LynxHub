@@ -71,7 +71,7 @@ export default function Theme() {
     [dispatch, darkMode, toggleSwitchTheme],
   );
 
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
 
   const labelText = t('settings.general.themeTitle', 'Appearance');
   const descriptionText = t('settings.general.themeDesc', 'Select the appearance theme.');
@@ -103,7 +103,7 @@ export default function Theme() {
           <SettingsSearchHighlight text={descriptionText} />
         </Description>
         <Select.Popover>
-          <ListBox>
+          <ListBox dir={direction}>
             <ListBox.Item id="dark" textValue={t('settings.general.themeDark', 'Dark')}>
               <ListBox.ItemIndicator />
               <MoonIcon className="size-4" />

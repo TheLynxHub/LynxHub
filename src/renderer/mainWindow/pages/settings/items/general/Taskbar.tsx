@@ -13,7 +13,7 @@ import SettingsSearchHighlight from '../../SettingsSearchHighlight';
  * Component to configure how the app integrates with the OS taskbar, dock, and system tray.
  */
 export default function Taskbar() {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const [selectedKey, setSelectedKey] = useState<TaskbarStatus>('taskbar-tray');
 
   const onChange = useCallback((key: Key | null) => {
@@ -63,7 +63,7 @@ export default function Taskbar() {
           <SettingsSearchHighlight text={descriptionText} />
         </Description>
         <Select.Popover>
-          <ListBox>
+          <ListBox dir={direction}>
             <ListBox.Item
               textValue={
                 isMac

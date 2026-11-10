@@ -14,7 +14,7 @@ import SettingsSearchHighlight from '../../SettingsSearchHighlight';
  * for terminal sessions (Auto, Yes, or No). Updates the 'useConpty' state in REDUX.
  */
 export default function Conpty() {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const useConpty = useTerminalState('useConpty');
   const dispatch = useDispatch<AppDispatch>();
 
@@ -56,7 +56,7 @@ export default function Conpty() {
           <SettingsSearchHighlight text={descriptionText} />
         </Description>
         <Select.Popover>
-          <ListBox>
+          <ListBox dir={direction}>
             <ListBox.Item id="auto" textValue="Auto">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">

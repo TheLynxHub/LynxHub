@@ -27,7 +27,7 @@ export interface CloneOptionsProps {
  * Fetches branch metadata from GitHub API if the target URL is on GitHub.
  */
 function CloneOptions({url, setCloneOptionsResult}: CloneOptionsProps) {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const [loading, setLoading] = useState<boolean>(true);
   const [enabledDepth, setEnabledDepth] = useState<boolean>(false);
   const [depthValue, setDepthValue] = useState<number>(1);
@@ -184,7 +184,7 @@ function CloneOptions({url, setCloneOptionsResult}: CloneOptionsProps) {
                   <Select.Indicator />
                 </Select.Trigger>
                 <Select.Popover>
-                  <ListBox>
+                  <ListBox dir={direction}>
                     {branches.map(branch => (
                       <ListBox.Item id={branch.key} key={branch.key} textValue={branch.value}>
                         {branch.value}

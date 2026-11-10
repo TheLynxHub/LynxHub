@@ -32,7 +32,7 @@ type Props = {tabID?: string; pageID?: string};
  * Dynamically renders items based on available modules and extensions.
  */
 export const ContentsNav = ({pageID}: Props = {}) => {
-  const {t} = useTranslation();
+  const {t, locale} = useTranslation();
   const contentBar = useMemo(() => extensionsData.navBar.addButton.contentBar, []);
 
   const contentItems: NavItem[] = useMemo(() => {
@@ -108,7 +108,7 @@ export const ContentsNav = ({pageID}: Props = {}) => {
     }
 
     return result;
-  }, [t]);
+  }, [t, locale]);
 
   return (
     <>
@@ -123,7 +123,7 @@ export const ContentsNav = ({pageID}: Props = {}) => {
  * Displays badges for updates and sync status.
  */
 export function SettingsNav({pageID}: Props = {}) {
-  const {t} = useTranslation();
+  const {t, locale} = useTranslation();
   const settingsBar = useMemo(() => extensionsData.navBar.addButton.settingsBar, []);
 
   const syncList = usePluginsState('syncList');
@@ -178,7 +178,7 @@ export function SettingsNav({pageID}: Props = {}) {
     });
 
     return result;
-  }, [t, syncList, appUpdateAvailable, isLoggedIn, userData]);
+  }, [t, locale, syncList, appUpdateAvailable, isLoggedIn, userData]);
 
   return (
     <>

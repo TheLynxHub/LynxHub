@@ -15,7 +15,7 @@ import {hideContextWindow} from './Shared';
  * Displays a popup context menu interface to add or edit bookmarks and folders.
  */
 const BookmarkEditMenu = memo(function BookmarkEditMenu() {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const payload = useContextState('bookmarkEditMenu');
 
   const mode = payload?.mode || 'add';
@@ -194,7 +194,7 @@ const BookmarkEditMenu = memo(function BookmarkEditMenu() {
             <Select.Indicator />
           </Select.Trigger>
           <Select.Popover>
-            <ListBox>
+            <ListBox dir={direction}>
               <ListBox.Item id="bookmarks_bar" key="bookmarks_bar" textValue={t('bookmarks.barTitle', 'Bookmarks Bar')}>
                 <ListBox.ItemIndicator />
                 {t('bookmarks.barTitle', 'Bookmarks Bar')}

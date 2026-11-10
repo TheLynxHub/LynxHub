@@ -13,7 +13,7 @@ const logoContainerClass =
   'p-3.5 shadow-xl backdrop-blur-md flex items-center justify-center';
 
 export default function WelcomeHeroGraphic() {
-  const {t} = useTranslation();
+  const {t, locale} = useTranslation();
 
   const satellites = useMemo(
     () => [
@@ -45,7 +45,7 @@ export default function WelcomeHeroGraphic() {
         delay: 0.3,
       },
     ],
-    [t],
+    [t, locale],
   );
 
   return (

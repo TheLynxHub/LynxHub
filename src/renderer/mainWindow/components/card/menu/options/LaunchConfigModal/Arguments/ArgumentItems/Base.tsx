@@ -50,20 +50,20 @@ export default function ArgumentItemBase({
       <div
         className={
           'w-5 active:cursor-grabbing cursor-grab text-muted/70 hover:text-muted transition-all' +
-          ' duration-300 flex items-center justify-center bg-surface rounded-l-3xl relative'
+          ' duration-300 flex items-center justify-center bg-surface rounded-s-3xl relative'
         }
         onPointerDown={e => controls.start(e)}>
         <GripVertical className="size-4" />
         <Separator
           orientation="vertical"
-          className="absolute right-0 h-full bg-LynxWhiteSecond dark:bg-LynxRaisinBlack"
+          className="absolute end-0 h-full bg-LynxWhiteSecond dark:bg-LynxRaisinBlack"
         />
       </div>
       <LynxTooltip delay={700} content={tooltipText} triggerClassName="w-full" isDisabled={!tooltipText}>
         <Surface
           key={name}
           onClick={defaultCursor ? undefined : onClick}
-          className={`${!!onClick && !defaultCursor ? 'cursor-pointer' : ''} rounded-l-none px-2 py-0 rounded-r-3xl`}>
+          className={`${!!onClick && !defaultCursor ? 'cursor-pointer' : ''} rounded-s-none px-2 py-0 rounded-e-3xl`}>
           <div className={`justify-between ${children ? 'pb-0' : 'pb-1'} pt-1 text-xs flex flex-row items-center`}>
             <div className="flex gap-x-1 text-success-hover">
               <div className="flex items-center justify-center">{icon}</div>

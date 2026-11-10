@@ -12,7 +12,7 @@ type BrowserType = CustomRunBehaviorData['browser'];
 
 type Props = {id: string};
 export default function Behavior({id}: Props) {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const {behavior, updateBehavior} = useCustomRunBehavior(id);
   const {terminal = 'runScript', browser = 'appBrowser', urlCatch} = behavior;
 
@@ -61,7 +61,7 @@ export default function Behavior({id}: Props) {
             <Select.Indicator />
           </Select.Trigger>
           <Select.Popover>
-            <ListBox>
+            <ListBox dir={direction}>
               <ListBox.Item id="runScript" textValue={t('card.modals.launchBehavior.runScript', 'Run Script')}>
                 <div className="flex flex-col">
                   <Label>{t('card.modals.launchBehavior.runScript', 'Run Script')}</Label>
@@ -102,12 +102,15 @@ export default function Behavior({id}: Props) {
             <Select.Indicator />
           </Select.Trigger>
           <Select.Popover>
-            <ListBox>
+            <ListBox dir={direction}>
               <ListBox.Item id="appBrowser" textValue={t('card.modals.launchBehavior.appBrowser', 'In-App Browser')}>
                 <div className="flex flex-col">
                   <Label>{t('card.modals.launchBehavior.appBrowser', 'In-App Browser')}</Label>
                   <Description>
-                    {t('card.modals.launchBehavior.runScriptDesc', 'Execute the designated script (e.g., webui.bat).')}
+                    {t(
+                      'card.modals.launchBehavior.appBrowserDesc',
+                      'Open the web UI using the built-in LynxHub browser.',
+                    )}
                   </Description>
                 </div>
               </ListBox.Item>

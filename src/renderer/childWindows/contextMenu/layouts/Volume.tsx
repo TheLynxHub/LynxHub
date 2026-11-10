@@ -52,7 +52,7 @@ const VolumeMenu = memo(() => {
       </div>
 
       {/* Slider */}
-      <div className="flex flex-col gap-3">
+      <div dir="ltr" className="flex flex-col gap-3">
         <Slider
           step={1}
           minValue={0}
@@ -61,7 +61,9 @@ const VolumeMenu = memo(() => {
           className="w-full max-w-xs"
           onChange={handleVolumeChange}
           aria-valuetext={t('browser.volumePercent', '{volume} percent', {volume})}>
-          <Label>{t('browser.volume', 'Volume')}</Label>
+          <Label className="flex justify-between w-full">
+            <span dir="auto">{t('browser.volume', 'Volume')}</span>
+          </Label>
           <Slider.Output>
             {values => {
               return `${values.defaultChildren}%`;
@@ -88,7 +90,7 @@ const VolumeMenu = memo(() => {
       </div>
 
       {/* Quick volume buttons */}
-      <div className="flex gap-2">
+      <div dir="ltr" className="flex gap-2">
         <Button
           size="sm"
           className="flex-1"

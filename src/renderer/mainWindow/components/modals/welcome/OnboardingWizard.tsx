@@ -22,14 +22,14 @@ const logoBoxClass =
   'border-surface-secondary flex items-center justify-center p-1.5 shadow-sm';
 
 export default function OnboardingWizard({isUpgradeFlow}: Props) {
-  const {t} = useTranslation();
+  const {t, locale} = useTranslation();
   const steps = useMemo(
     () => [
       {id: 0, label: t('welcome.wizard.stepWelcome', 'Welcome')},
       {id: 1, label: t('welcome.wizard.stepSystemExtensions', 'System & Extensions')},
       {id: 2, label: t('welcome.wizard.stepReady', 'Ready')},
     ],
-    [t],
+    [t, locale],
   );
   const [step, setStep] = useState<number>(isUpgradeFlow ? 99 : 0); // 99 for upgrade flow
   const [installedPlugins, setInstalledPlugins] = useState<string[]>([]);

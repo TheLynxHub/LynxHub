@@ -6,6 +6,7 @@ import {useSessionState} from '@lynx/redux/reducers/session';
 import {useSettingsState} from '@lynx/redux/reducers/settings';
 import {tabsActions, useTabsState} from '@lynx/redux/reducers/tabs';
 import {AppDispatch} from '@lynx/redux/store';
+import {PageID, PageTitleByPageId} from '@lynx_common/consts';
 import {Hotkey_Names} from '@lynx_common/consts/hotkeys';
 import {TabInfo} from '@lynx_common/types';
 import contextMenuIpc from '@lynx_shared/ipc/contextMenu';
@@ -31,7 +32,16 @@ type Props = {
  * Handles selection, closing, and drag interactions.
  */
 const TabItem = memo(({tab, isOrdering, dragControls}: Props) => {
-  const {t} = useTranslation();
+  const {t, locale} = useTranslation();
+  const displayTitle = useMemo(() => {
+    if (tab.pageID && tab.pageID in PageTitleByPageId) {
+      const pageKey = Object.entries(PageID).find(([_, id]) => id === tab.pageID)?.[0];
+      if (pageKey) {
+        return t(`nav.${pageKey}`, PageTitleByPageId[tab.pageID as keyof typeof PageTitleByPageId]);
+      }
+    }
+    return tab.title;
+  }, [tab.pageID, tab.title, t, locale]);
   const isCtrlPressed = useHotkeysState('isCtrlPressed');
   const isActiveTab = useIsActiveTab(tab.id);
   const runningCards = useCardsState('runningCard');
@@ -232,13 +242,13 @@ const TabItem = memo(({tab, isOrdering, dragControls}: Props) => {
           onContextMenu={handleContextMenu}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
-          aria-label={t('tabs.tabLabel', 'Tab: {title}', {title: tab.title})}>
+          aria-label={t('tabs.tabLabel', 'Tab: {title}', {title: displayTitle})}>
           <div className="flex gap-x-1.5 flex-row items-center min-w-0 flex-1 overflow-hidden">
             <TabIcon tab={tab} currentView={runningCard?.currentView} />
 
             {runningCard && <AudioIndicator tabId={tab.id} id={runningCard.id} />}
 
-            {!isCompact && <TabTitle title={tab.title} setIsTruncated={setIsTruncated} />}
+            {!isCompact && <TabTitle title={displayTitle} setIsTruncated={setIsTruncated} />}
           </div>
 
           {!tab.isPinned && (
@@ -280,7 +290,7 @@ const TabItem = memo(({tab, isOrdering, dragControls}: Props) => {
 
       <Tooltip.Content placement="bottom" className="max-w-xs text-xs font-normal" showArrow>
         <Tooltip.Arrow />
-        <p className="truncate font-medium">{tab.title}</p>
+        <p className="truncate font-medium">{displayTitle}</p>
       </Tooltip.Content>
     </Tooltip>
   );

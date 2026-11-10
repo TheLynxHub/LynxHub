@@ -65,9 +65,11 @@ const BrowserScale = memo(function BrowserScale() {
       </div>
 
       {/* Slider */}
-      <div className="flex flex-col gap-3">
+      <div dir="ltr" className="flex flex-col gap-3">
         <Slider step={5} minValue={10} value={factor} maxValue={300} onChange={onChange} className="w-full max-w-xs">
-          <Label>{t('browser.scaleTitle', 'Browser Scale')}</Label>
+          <Label className="flex justify-between w-full">
+            <span dir="auto">{t('browser.scaleTitle', 'Browser Scale')}</span>
+          </Label>
           <Slider.Output>
             {values => {
               return `${values.defaultChildren}%`;
@@ -97,7 +99,7 @@ const BrowserScale = memo(function BrowserScale() {
       </div>
 
       {/* Quick zoom buttons */}
-      <div className="flex gap-2">
+      <div dir="ltr" className="flex gap-2">
         <Button
           size="sm"
           variant="tertiary"

@@ -24,7 +24,7 @@ import SettingsSearchHighlight from '../../SettingsSearchHighlight';
  * Settings configuration for session persistence, crash recovery, and granular tab restoration.
  */
 const SessionRestore = memo(() => {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const config = useSessionState('config');
   const dispatch = useDispatch<AppDispatch>();
 
@@ -144,7 +144,7 @@ const SessionRestore = memo(() => {
             <SettingsSearchHighlight text={startupDesc} />
           </Description>
           <Select.Popover>
-            <ListBox>
+            <ListBox dir={direction}>
               <ListBox.Item id="home" textValue={openHomeLabel}>
                 <ListBox.ItemIndicator />
                 <Home2Icon className="size-4 text-accent" />
@@ -216,7 +216,7 @@ const SessionRestore = memo(() => {
             <SettingsSearchHighlight text={crashDesc} />
           </Description>
           <Select.Popover>
-            <ListBox>
+            <ListBox dir={direction}>
               <ListBox.Item id="ask" textValue={askRestoreLabel}>
                 <ListBox.ItemIndicator />
                 <RefreshIcon className="size-4 text-warning" />

@@ -13,7 +13,7 @@ interface BranchesProps {
 }
 
 export default function Branches({dir, availableBranches, currentBranch, refreshData}: BranchesProps) {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const [loading, setLoading] = useState<boolean>(false);
   const [selectedBranch, setSelectedBranch] = useState<Key | null>(null);
 
@@ -65,7 +65,7 @@ export default function Branches({dir, availableBranches, currentBranch, refresh
           <Select.Indicator />
         </Select.Trigger>
         <Select.Popover>
-          <ListBox>
+          <ListBox dir={direction}>
             {availableBranches.map(branch => (
               <ListBox.Item id={branch} key={branch} textValue={branch}>
                 {branch}

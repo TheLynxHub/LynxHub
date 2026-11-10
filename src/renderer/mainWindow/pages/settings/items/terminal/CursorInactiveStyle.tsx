@@ -14,7 +14,7 @@ import SettingsSearchHighlight from '../../SettingsSearchHighlight';
  * Updates the 'cursorInactiveStyle' state in REDUX.
  */
 export default function CursorInactiveStyle() {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const cursorInactiveStyle = useTerminalState('cursorInactiveStyle');
   const dispatch = useDispatch<AppDispatch>();
 
@@ -58,7 +58,7 @@ export default function CursorInactiveStyle() {
           <SettingsSearchHighlight text={descriptionText} />
         </Description>
         <Select.Popover>
-          <ListBox>
+          <ListBox dir={direction}>
             <ListBox.Item id="bar" textValue="Bar">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">

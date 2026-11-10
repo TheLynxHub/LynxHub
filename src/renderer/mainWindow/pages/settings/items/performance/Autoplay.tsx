@@ -17,7 +17,7 @@ type AutoplayPolicy =
  * Saves settings directly to storage via IPC and prompts for application restart.
  */
 export default function Autoplay() {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const [selectedKey, setSelectedKey] = useState('default');
 
@@ -74,7 +74,7 @@ export default function Autoplay() {
           <SettingsSearchHighlight text={descriptionText} />
         </Description>
         <Select.Popover>
-          <ListBox>
+          <ListBox dir={direction}>
             <ListBox.Item id="default" textValue="Default">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">

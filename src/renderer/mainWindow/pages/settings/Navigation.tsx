@@ -46,7 +46,7 @@ export type GroupProps = {
 };
 
 export const useSettingsGroupSections = (): GroupProps[] => {
-  const {t} = useTranslation();
+  const {t, locale} = useTranslation();
   return useMemo(
     () => [
       {
@@ -111,7 +111,7 @@ export const useSettingsGroupSections = (): GroupProps[] => {
         ],
       },
     ],
-    [t],
+    [t, locale],
   );
 };
 

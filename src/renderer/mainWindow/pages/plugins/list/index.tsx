@@ -101,7 +101,7 @@ export default function PluginList() {
   return (
     <Card
       className={
-        `absolute inset-y-4 sm:w-76 lg:w-[24rem] 2xl:w-120 px-0 ` +
+        `h-full sm:w-76 lg:w-[24rem] 2xl:w-120 px-0 ` +
         ` flex shrink-0 flex-col overflow-hidden transition-[width] duration-500`
       }
       variant="secondary">

@@ -12,7 +12,7 @@ import SettingsSearchHighlight from '../../SettingsSearchHighlight';
  * Component to select the application language, view active font, and manage language packages.
  */
 export default function LanguageSetting() {
-  const {t, locale, availableLanguages, customFont, setLocale} = useTranslation();
+  const {t, locale, availableLanguages, customFont, setLocale, direction} = useTranslation();
   const [fontInputValue, setFontInputValue] = useState<string>(customFont || '');
 
   const onLanguageChange = useCallback(
@@ -95,7 +95,7 @@ export default function LanguageSetting() {
             <SettingsSearchHighlight text={descriptionText} />
           </Description>
           <Select.Popover>
-            <ListBox>
+            <ListBox dir={direction}>
               {availableLanguages.map(lang => (
                 <ListBox.Item id={lang.id} key={lang.id} textValue={`${lang.name} ${lang.nativeName}`}>
                   <ListBox.ItemIndicator />

@@ -27,7 +27,7 @@ type Props = {
  * @returns The rendered DropdownArgItem component.
  */
 export default function DropdownArgItem({argument, changeValue, removeArg, id}: Props) {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const cardArgument = useGetArgumentsByID(id);
 
   const items: ArgumentDropdownValues = useMemo(() => {
@@ -112,7 +112,7 @@ export default function DropdownArgItem({argument, changeValue, removeArg, id}: 
           <Select.Indicator />
         </Select.Trigger>
         <Select.Popover>
-          <ListBox>
+          <ListBox dir={direction}>
             {items.map(item => (
               <ListBox.Item id={item.value} key={item.value} textValue={item.value}>
                 <ListBox.ItemIndicator />

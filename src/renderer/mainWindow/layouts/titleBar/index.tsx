@@ -37,6 +37,7 @@ const TitleBar = memo(() => {
         `draggable absolute inset-x-0 top-0 z-50 flex ${TITLE_BAR_HEIGHT} flex-row items-center ` +
         ` justify-between overflow-hidden transition-colors duration-500 ${backgroundClass}`
       }
+      dir="ltr"
       ref={onRef}>
       {showWizard ? <div /> : <TabContainer />}
 

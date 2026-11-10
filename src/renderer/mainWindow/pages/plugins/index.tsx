@@ -42,7 +42,7 @@ const PluginsPage = memo(() => {
   useInitializePlugins();
 
   return (
-    <PageView className="gap-x-6">
+    <PageView className="flex size-full flex-row gap-x-4">
       <List />
       <Preview />
     </PageView>

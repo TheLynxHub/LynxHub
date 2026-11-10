@@ -41,13 +41,7 @@ const PluginPreviewPanel = memo(() => {
   const installedPlugin = installedList.find(item => item.id === selectedPlugin?.metadata.id);
 
   return (
-    <Card
-      className={
-        'absolute right-2 inset-y-4 overflow-hidden' +
-        ' transition-[left] duration-500 sm:left-104 lg:left-124 2xl:left-148' +
-        ` flex flex-col`
-      }
-      variant="secondary">
+    <Card variant="secondary" className="h-full flex-1 min-w-0 overflow-hidden flex flex-col">
       {isEmpty(selectedPlugin) ? (
         <EmptySelectionPlaceholder />
       ) : (

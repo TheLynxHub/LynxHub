@@ -24,7 +24,7 @@ type GroupProps = {
 };
 
 const useDashboardGroupSections = (): GroupProps[] => {
-  const {t} = useTranslation();
+  const {t, locale} = useTranslation();
   return useMemo(
     () => [
       {
@@ -63,7 +63,7 @@ const useDashboardGroupSections = (): GroupProps[] => {
         ],
       },
     ],
-    [t],
+    [t, locale],
   );
 };
 

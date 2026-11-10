@@ -48,17 +48,17 @@ export default function DeprecatedArgItem({argument, removeArg}: Props) {
       <div
         className={
           'w-5 active:cursor-grabbing cursor-grab text-muted/70 hover:text-muted transition-all' +
-          ' duration-300 flex items-center justify-center bg-surface rounded-l-3xl relative'
+          ' duration-300 flex items-center justify-center bg-surface rounded-s-3xl relative'
         }
         onPointerDown={e => controls.start(e)}>
         <GripVertical className="size-4" />
         <Separator
           orientation="vertical"
-          className="absolute right-0 h-full bg-LynxWhiteSecond dark:bg-LynxRaisinBlack"
+          className="absolute end-0 h-full bg-LynxWhiteSecond dark:bg-LynxRaisinBlack"
         />
       </div>
       <LynxTooltip delay={700} content={tooltipText} triggerClassName="w-full">
-        <Surface key={argument.name} className="rounded-l-none px-2 py-0 rounded-r-3xl bg-warning-soft/50">
+        <Surface key={argument.name} className="rounded-s-none px-2 py-0 rounded-e-3xl bg-warning-soft/50">
           <div className={`justify-between ${hasValue ? 'pb-0' : 'pb-1'} pt-1 text-xs flex flex-row items-center`}>
             <div className="flex items-center gap-x-1.5 text-warning-hover">
               <div className="flex items-center justify-center">

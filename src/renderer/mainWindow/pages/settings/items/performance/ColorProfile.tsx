@@ -16,7 +16,7 @@ type ColorProfile = 'default' | 'srgb' | 'display-p3' | 'color-spin-gamma24';
  * Saves settings directly to storage via IPC and prompts for application restart.
  */
 export default function ColorProfile() {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const [selectedKey, setSelectedKey] = useState('default');
 
@@ -75,7 +75,7 @@ export default function ColorProfile() {
           <SettingsSearchHighlight text={descriptionText} />
         </Description>
         <Select.Popover>
-          <ListBox>
+          <ListBox dir={direction}>
             <ListBox.Item id="default" textValue="Default">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">

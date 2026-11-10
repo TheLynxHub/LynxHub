@@ -31,7 +31,7 @@ type Props = {
  * Allows creating new presets, duplicating existing ones, renaming presets, and deleting presets.
  */
 export default function PresetsManager({chosenArguments, presets, setChosenArguments}: Props) {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const [inputValue, setInputValue] = useState<string>('');
   const [createIsOpen, setCreateIsOpen] = useState<boolean>(false);
   const [renameValue, setRenameValue] = useState<string>('');
@@ -159,7 +159,7 @@ export default function PresetsManager({chosenArguments, presets, setChosenArgum
             <Select.Indicator />
           </Select.Trigger>
           <Select.Popover>
-            <ListBox>
+            <ListBox dir={direction}>
               {sectionItems.map(item => (
                 <ListBox.Item id={item.name} key={item.name} textValue={item.name}>
                   <ListBox.ItemIndicator />

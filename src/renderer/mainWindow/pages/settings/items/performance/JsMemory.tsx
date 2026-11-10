@@ -16,7 +16,7 @@ type JsMemorySize = 2048 | 4096 | 8192;
  * Saves settings directly to storage via IPC and prompts for application restart.
  */
 export default function JsMemory() {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const [selectedKey, setSelectedKey] = useState('4096');
 
@@ -75,7 +75,7 @@ export default function JsMemory() {
           <SettingsSearchHighlight text={descriptionText} />
         </Description>
         <Select.Popover>
-          <ListBox>
+          <ListBox dir={direction}>
             <ListBox.Item id="2048" textValue="2 GB">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">

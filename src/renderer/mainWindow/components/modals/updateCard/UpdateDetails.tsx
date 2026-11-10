@@ -23,7 +23,7 @@ type Props = {details: PullResult; title: string; state: UseOverlayStateReturn};
  * Modal showing details and changes about updated card.
  */
 export default function UpdateDetails({state, details, title}: Props) {
-  const {t} = useTranslation();
+  const {t, locale} = useTranslation();
 
   const rows = useMemo<DetailsRow>(() => {
     return details.files.map((file, index) => ({
@@ -52,7 +52,7 @@ export default function UpdateDetails({state, details, title}: Props) {
         </ul>
       );
     },
-    [t],
+    [t, locale],
   );
 
   return (

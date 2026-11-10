@@ -20,7 +20,7 @@ interface PluginVersionSelectorProps {
  * Primarily used for upgrading, downgrading, or switching between release tracks.
  */
 export default function PluginVersionSelector({currentVersion}: PluginVersionSelectorProps) {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const selectedPlugin = usePluginsState('selectedPlugin');
   const syncList = usePluginsState('syncList');
 
@@ -75,7 +75,7 @@ export default function PluginVersionSelector({currentVersion}: PluginVersionSel
         <Select.Indicator className="size-3" />
       </Select.Trigger>
       <Select.Popover>
-        <ListBox>
+        <ListBox dir={direction}>
           {availableVersions.map(version => (
             <ListBox.Item
               id={version.version}

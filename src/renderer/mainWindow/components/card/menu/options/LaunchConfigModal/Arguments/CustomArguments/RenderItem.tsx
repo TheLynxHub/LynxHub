@@ -81,7 +81,7 @@ type RenderProps = {
 };
 
 export default function RenderCustomItem({item, isAdded, setCustomList, addItem, removeItem}: RenderProps) {
-  const {t} = useTranslation();
+  const {t, locale, direction} = useTranslation();
   const shouldReduceMotion = useReducedMotion();
 
   const itemTypes = useMemo<{id: string; label: string; description: string}[]>(
@@ -120,7 +120,7 @@ export default function RenderCustomItem({item, isAdded, setCustomList, addItem,
         description: t('card.modals.arguments.types.dropdown.desc', 'Select from a predefined list of values'),
       },
     ],
-    [t],
+    [t, locale],
   );
 
   const isTargetItem = (listItem: CustomArg) => (item.id ? listItem.id === item.id : listItem.name === item.name);
@@ -247,7 +247,7 @@ export default function RenderCustomItem({item, isAdded, setCustomList, addItem,
                   <Select.Indicator />
                 </Select.Trigger>
                 <Select.Popover>
-                  <ListBox>
+                  <ListBox dir={direction}>
                     {itemTypes.map(item => (
                       <ListBox.Item id={item.id} key={item.id} textValue={item.label}>
                         <div className="flex flex-col">

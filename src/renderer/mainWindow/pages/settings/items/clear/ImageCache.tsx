@@ -19,7 +19,7 @@ export type CacheStats = {
 };
 
 export default function ImageCache() {
-  const {t} = useTranslation();
+  const {t, locale, direction} = useTranslation();
   const [isClearCacheOpen, setIsClearCacheOpen] = useState<boolean>(false);
   const [cacheStats, setCacheStats] = useState<CacheStats | null>(null);
   const [isLoadingStats, setIsLoadingStats] = useState<boolean>(true);
@@ -67,7 +67,7 @@ export default function ImageCache() {
       storageIpc.update('app', {imageCacheIntervalDays: days});
       topToast.success(t('settings.clear.imageCacheDetails.intervalUpdated', 'Cache cleanup interval updated'));
     },
-    [t],
+    [t, locale],
   );
 
   const handleMaxSizeChange = useCallback(
@@ -78,7 +78,7 @@ export default function ImageCache() {
       storageIpc.update('app', {imageCacheMaxSize: bytes});
       topToast.success(t('settings.clear.imageCacheDetails.maxSizeUpdated', 'Max cache size limit updated'));
     },
-    [t],
+    [t, locale],
   );
 
   const handleClearImageCache = useCallback(async () => {
@@ -198,7 +198,7 @@ export default function ImageCache() {
                   />
                 </Description>
                 <Select.Popover>
-                  <ListBox>
+                  <ListBox dir={direction}>
                     <ListBox.Item id="7" textValue={t('settings.clear.imageCacheDetails.weekly', 'Weekly (7 days)')}>
                       <ListBox.ItemIndicator />
                       <div className="flex flex-col">
@@ -306,7 +306,7 @@ export default function ImageCache() {
                   />
                 </Description>
                 <Select.Popover>
-                  <ListBox>
+                  <ListBox dir={direction}>
                     <ListBox.Item id="104857600" textValue="100 MB">
                       <ListBox.ItemIndicator />
                       <div className="flex flex-col">

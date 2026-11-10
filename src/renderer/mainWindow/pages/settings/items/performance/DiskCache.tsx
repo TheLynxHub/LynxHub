@@ -16,7 +16,7 @@ type DiskCacheSize = 0 | 268435456 | 536870912 | 1073741824;
  * Saves settings directly to storage via IPC and prompts for application restart.
  */
 export default function DiskCache() {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const [selectedKey, setSelectedKey] = useState('0');
 
@@ -75,7 +75,7 @@ export default function DiskCache() {
           <SettingsSearchHighlight text={descriptionText} />
         </Description>
         <Select.Popover>
-          <ListBox>
+          <ListBox dir={direction}>
             <ListBox.Item id="0" textValue="Default">
               <ListBox.ItemIndicator />
               <div className="flex flex-col">
