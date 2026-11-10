@@ -89,7 +89,7 @@ const BrowserScale = memo(function BrowserScale() {
               }
               key={zoom}
               onClick={() => updateZoom(zoom)}
-              aria-label={`Set zoom to ${zoom}%`}>
+              aria-label={t('browser.setZoomTo', 'Set zoom to {zoom}%', {zoom})}>
               {zoom}%
             </button>
           ))}

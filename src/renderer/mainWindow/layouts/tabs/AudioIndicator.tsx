@@ -2,6 +2,7 @@ import {Button} from '@heroui/react';
 import {useVolumeState, volumeActions} from '@lynx/redux/reducers/volume';
 import {AppDispatch} from '@lynx/redux/store';
 import browserIpc from '@lynx_shared/ipc/browser';
+import {useTranslation} from '@lynx_shared/localization';
 import {VolumeCrossIcon, VolumeLoudIcon} from '@solar-icons/react/bold-duotone';
 import {memo, useCallback, useMemo} from 'react';
 import {useDispatch} from 'react-redux';
@@ -16,6 +17,7 @@ type Props = {
  * Allows toggling mute state for the tab.
  */
 const AudioIndicator = memo(({tabId, id}: Props) => {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const tabAudioPlaying = useVolumeState('tabAudioPlaying');
   const tabMuted = useVolumeState('tabMuted');
@@ -50,8 +52,10 @@ const AudioIndicator = memo(({tabId, id}: Props) => {
     e.stopPropagation();
   }, []);
 
-  const ariaLabel = isMuted ? 'Unmute tab audio' : 'Mute tab audio';
-  const ariaDescription = isPlaying ? 'Audio is currently playing' : 'Audio indicator';
+  const ariaLabel = isMuted ? t('tabs.unmuteAudio', 'Unmute tab audio') : t('tabs.muteAudio', 'Mute tab audio');
+  const ariaDescription = isPlaying
+    ? t('tabs.audioPlaying', 'Audio is currently playing')
+    : t('tabs.audioIndicator', 'Audio indicator');
 
   // Don't render if not playing and not muted
   if (!isPlaying && !isMuted) {

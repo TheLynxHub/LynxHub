@@ -83,8 +83,8 @@ const Profile_Account = memo(() => {
       }
     }
     if (!online) {
-      bottomToast.warning('Cannot sync while offline', {
-        description: 'Please check your internet connection and try again.',
+      bottomToast.warning(t('dashboard.accountSync.offlineSyncTitle', 'Cannot sync while offline'), {
+        description: t('dashboard.accountSync.offlineSyncDesc', 'Please check your internet connection and try again.'),
       });
       return;
     }
@@ -96,19 +96,19 @@ const Profile_Account = memo(() => {
           dispatch(userActions.setUserState({key: 'userData', value: data}));
           dispatch(userActions.setUserState({key: 'isLoggedIn', value: true}));
           pluginsIpc.checkForSync(data.subscribeStage);
-          bottomToast.success('Account synced successfully');
+          bottomToast.success(t('dashboard.accountSync.syncSuccess', 'Account synced successfully'));
         } else {
           dispatch(userActions.resetUserState('userData'));
           dispatch(userActions.resetUserState('isLoggedIn'));
           pluginsIpc.checkForSync('public');
-          bottomToast.warning('Session expired', {
-            description: 'Please log in again.',
+          bottomToast.warning(t('dashboard.accountSync.sessionExpiredTitle', 'Session expired'), {
+            description: t('dashboard.accountSync.sessionExpiredDesc', 'Please log in again.'),
           });
         }
       })
       .catch(e => {
         console.error(e);
-        bottomToast.danger('Failed to sync account');
+        bottomToast.danger(t('dashboard.accountSync.syncFailed', 'Failed to sync account'));
       })
       .finally(() => {
         setIsSyncing(false);

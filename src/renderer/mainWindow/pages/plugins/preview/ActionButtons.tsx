@@ -27,6 +27,7 @@ import VersionSelector from './Versions';
  * Manages dispatching breadcrumbs, managing loading states, and triggering restart prompts.
  */
 function usePluginActions() {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const selectedPlugin = usePluginsState('selectedPlugin');
 
@@ -44,8 +45,13 @@ function usePluginActions() {
         dispatch(pluginsActions.manageSet({key: 'installing', id: pluginId, operation: 'remove'}));
         if (wasInstalled) {
           AddBreadcrumb_Renderer(`Install Activity: Finished installing "${selectedPlugin.metadata.title}"`);
-          topToast.success(`${selectedPlugin.metadata.title} installed successfully`);
-          showRestartModal(dispatch, 'To apply the installation, please restart the app.');
+          topToast.success(
+            t('plugins.installedSuccess', '{title} installed successfully', {title: selectedPlugin.metadata.title}),
+          );
+          showRestartModal(
+            dispatch,
+            t('plugins.restartToApplyInstall', 'To apply the installation, please restart the app.'),
+          );
           if (matchedVersion) {
             dispatch(
               pluginsActions.addInstalled({
@@ -72,8 +78,13 @@ function usePluginActions() {
       dispatch(pluginsActions.manageSet({key: 'unInstalling', id: pluginId, operation: 'remove'}));
       if (wasUninstalled) {
         AddBreadcrumb_Renderer(`Install Activity: Finished uninstalling "${selectedPlugin.metadata.title}"`);
-        topToast.success(`${selectedPlugin.metadata.title} uninstalled successfully`);
-        showRestartModal(dispatch, 'To complete the uninstallation, please restart the app.');
+        topToast.success(
+          t('plugins.uninstalledSuccess', '{title} uninstalled successfully', {title: selectedPlugin.metadata.title}),
+        );
+        showRestartModal(
+          dispatch,
+          t('plugins.restartToCompleteUninstall', 'To complete the uninstallation, please restart the app.'),
+        );
         dispatch(pluginsActions.removeInstalled(pluginId));
       }
     });

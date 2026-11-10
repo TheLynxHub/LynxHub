@@ -293,7 +293,9 @@ const SettingsPageNav = memo(({sectionTexts}: SettingsPageNavProps) => {
 
         <ScrollShadow className="h-full flex flex-col gap-y-3 px-4" hideScrollBar>
           {groupsToRender.length === 0 && reduxSearchValue && (
-            <div className="px-3 text-xs text-muted">No sections match "{reduxSearchValue}".</div>
+            <div className="px-3 text-xs text-muted">
+              {t('settings.nav.noSectionsMatch', 'No sections match "{query}".', {query: reduxSearchValue})}
+            </div>
           )}
 
           {groupsToRender.map(section => (

@@ -1,4 +1,5 @@
 import {Label, ProgressBar, Skeleton} from '@heroui/react';
+import {useTranslation} from '@lynx_shared/localization';
 import {isNil} from 'lodash-es';
 import {memo} from 'react';
 
@@ -10,6 +11,7 @@ import {useInstallStore} from '../store';
  * Renders custom indeterminate or determinate progress bars triggered dynamically by module installation steps.
  */
 function ProgressBarView() {
+  const {t} = useTranslation();
   const progressBarState = useInstallStore(s => s.progressBarState);
   const currentStep = useInstallStore(s => s.steps[s.currentStep]);
 
@@ -42,7 +44,7 @@ function ProgressBarView() {
             ? `${Math.round(progressBarState.percentage!)}%`
             : progressBarState.title
               ? undefined
-              : 'Processing...'}
+              : t('common.processing', 'Processing...')}
         </Label>
         <ProgressBar.Output />
         <ProgressBar.Track>

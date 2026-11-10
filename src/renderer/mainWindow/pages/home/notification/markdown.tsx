@@ -1,3 +1,4 @@
+import {t} from '@lynx_shared/localization';
 import {Fragment, ReactNode} from 'react';
 
 /**
@@ -86,8 +87,8 @@ function parseLineContent(text: string): ReactNode {
             href={safeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Open link: ${label}`}
-            className="text-accent hover:underline font-semibold">
+            className="text-accent hover:underline font-semibold"
+            aria-label={t('common.openLinkNamed', 'Open link: {label}', {label})}>
             {label}
           </a>
         );

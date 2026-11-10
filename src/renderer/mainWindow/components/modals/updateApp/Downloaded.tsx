@@ -21,7 +21,7 @@ export default function Downloaded({errMsg, success, tryAgain, cancel, onClose}:
     dispatch(settingsActions.setSettingsState({key: 'updateAvailable', value: false}));
     topToast.info(t('app.update.updateWhenClosed', 'App will be updated when closed.'));
     onClose();
-  }, [onClose]);
+  }, [onClose, t, dispatch]);
 
   const install = useCallback(() => {
     applicationIpc.send.updateInstall();
@@ -61,9 +61,9 @@ export default function Downloaded({errMsg, success, tryAgain, cancel, onClose}:
           }
           className="w-90"
           variant="secondary"
-          description={errMsg || 'An unknown error occurred.'}
           icon={<ShieldCrossIcon className="size-18 text-danger" />}
           title={t('app.update.downloadFailedTitle', 'Download Failed')}
+          description={errMsg || t('common.unknownError', 'An unknown error occurred.')}
         />
       )}
     </div>

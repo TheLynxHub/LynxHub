@@ -65,12 +65,12 @@ export default function Info({updateInfo, releaseNotes}: Props) {
               <EmptyStateCard
                 action={
                   <Link onPress={() => window.open(RELEASES_PAGE)} className={buttonVariants({variant: 'secondary'})}>
-                    Releases Page
+                    {t('app.update.releasesPage', 'Releases Page')}
                     <Link.Icon />
                   </Link>
                 }
                 className="size-full"
-                title="Failed to fetch release notes"
+                title={t('app.update.failedFetchNotes', 'Failed to fetch release notes')}
                 icon={<ShieldCrossIcon className="size-14 text-warning-soft-foreground" />}
               />
             ) : (
@@ -83,7 +83,9 @@ export default function Info({updateInfo, releaseNotes}: Props) {
                   <Accordion.Item id={note.version} key={note.version}>
                     <Accordion.Heading>
                       <Accordion.Trigger>
-                        <span className="shrink-0 text-muted">Version {note.version}</span>
+                        <span className="shrink-0 text-muted">
+                          {t('app.update.versionNote', 'Version {version}', {version: note.version})}
+                        </span>
                         <Accordion.Indicator>
                           <AltArrowDownIcon />
                         </Accordion.Indicator>
@@ -108,6 +110,7 @@ export default function Info({updateInfo, releaseNotes}: Props) {
                         </div>
                       </Accordion.Body>
                     </Accordion.Panel>
+                    {releaseNotes.length - 1 !== index && <Separator />}
                   </Accordion.Item>
                 ))}
               </Accordion>

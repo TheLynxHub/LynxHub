@@ -2,6 +2,7 @@ import {validateGitRepoUrl} from '@lynx_common/utils';
 import filesIpc from '@lynx_shared/ipc/files';
 import gitIpc from '@lynx_shared/ipc/git';
 import utilsIpc from '@lynx_shared/ipc/utils';
+import {t} from '@lynx_shared/localization';
 import {isEmpty} from 'lodash-es';
 import {useCallback, useState} from 'react';
 
@@ -118,8 +119,12 @@ export const useInstalledExtensions = (dir: string) => {
       updateStatus(name, {isDeleting: true});
       try {
         await filesIpc[type](`${dir}/${name}`);
-        const action = type === 'removeDir' ? 'removed' : 'moved to trash';
-        topToast.success(`${name} extension ${action} successfully.`);
+
+        topToast.success(
+          type === 'removeDir'
+            ? t('card.modals.extensions.removedSuccess', '{name} extension removed successfully.', {name})
+            : t('card.modals.extensions.movedToTrashSuccess', '{name} extension moved to trash successfully.', {name}),
+        );
 
         setExtensions(prev => prev.filter(e => e.name !== name));
         setInstalledUrls(prev => {
@@ -133,8 +138,11 @@ export const useInstalledExtensions = (dir: string) => {
           return newMap;
         });
       } catch (error) {
-        const action = type === 'removeDir' ? 'remove' : 'move to trash';
-        topToast.danger(`Error: Unable to ${action} the folder.`);
+        topToast.danger(
+          type === 'removeDir'
+            ? t('card.modals.extensions.removeFolderError', 'Error: Unable to remove the folder.')
+            : t('card.modals.extensions.moveToTrashFolderError', 'Error: Unable to move the folder to trash.'),
+        );
         updateStatus(name, {isDeleting: false});
       }
     },
@@ -150,8 +158,11 @@ export const useInstalledExtensions = (dir: string) => {
         const resultDir = await utilsIpc.disableExtension(!isDisabled, targetDir);
         updateStatus(name, {isDisabled: !isDisabled, resultDir});
       } catch (error) {
-        const action = isDisabled ? 'enabling' : 'disabling';
-        topToast.danger(`Something went wrong when ${action} extension.`);
+        topToast.danger(
+          isDisabled
+            ? t('card.modals.extensions.toggleEnableError', 'Something went wrong when enabling extension.')
+            : t('card.modals.extensions.toggleDisableError', 'Something went wrong when disabling extension.'),
+        );
         // Revert on error
         updateStatus(name, {isDisabled: isDisabled});
       }
@@ -172,12 +183,12 @@ export const useInstalledExtensions = (dir: string) => {
 
           if (state === 'Failed') {
             removeListener();
-            topToast.danger(`Error: Unable to update ${name}.`);
+            topToast.danger(t('card.modals.extensions.updateFailed', 'Error: Unable to update {name}.', {name}));
             updateStatus(name, {isUpdating: false});
             reject(new Error(`Unable to update ${name}`));
           } else if (state === 'Completed') {
             removeListener();
-            topToast.success(`${name} updated successfully!`);
+            topToast.success(t('card.modals.extensions.updateSuccess', '{name} updated successfully!', {name}));
             updateStatus(name, {isUpdating: false, hasUpdate: false});
             setUpdatesAvailable(prev => prev.filter(u => u !== name));
             resolve();

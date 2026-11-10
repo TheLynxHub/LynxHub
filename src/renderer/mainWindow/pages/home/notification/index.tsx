@@ -119,6 +119,8 @@ interface NotificationItemProps {
  * A sub-component rendering a single notification card matching the website overlay rendering.
  */
 function NotificationItem({
+  // item
+
   notif,
   onRead,
   onNavigatePage,
@@ -126,6 +128,7 @@ function NotificationItem({
   delay,
   userEntitlement,
 }: NotificationItemProps) {
+  const {t} = useTranslation();
   const shouldReduceMotion = useReducedMotion();
   const {id, title, body, style, icon, iconColor, bgColor, textColor, image, actions, releaseType} = notif;
 
@@ -186,7 +189,7 @@ function NotificationItem({
   if (!hasReleaseAccess) {
     actionsList = [
       {
-        label: 'Upgrade to Get Access',
+        label: t('notification.upgradeToGetAccess', 'Upgrade to Get Access'),
         url: '/pricing',
         variant: 'solid',
       },
@@ -261,7 +264,11 @@ function NotificationItem({
 
             {image && (
               <div className="mt-3 overflow-hidden rounded-lg border border-default/30 max-h-36">
-                <img src={image} alt="Notification visual" className="w-full h-auto object-cover max-h-36" />
+                <img
+                  src={image}
+                  className="w-full h-auto object-cover max-h-36"
+                  alt={t('notification.imageAlt', 'Notification visual')}
+                />
               </div>
             )}
 
@@ -273,8 +280,11 @@ function NotificationItem({
                 }>
                 <ShieldWarningIcon className="size-3.5 mt-0.5 shrink-0" />
                 <span>
-                  This version is exclusive to {releaseType === 'INSIDER' ? 'Insider' : 'Early Access'} members. Upgrade
-                  your plan to unlock downloads.
+                  {t(
+                    'notification.exclusiveVersionNotice',
+                    'This version is exclusive to {tier} members. Upgrade your plan to unlock downloads.',
+                    {tier: releaseType === 'INSIDER' ? 'Insider' : 'Early Access'},
+                  )}
                 </span>
               </div>
             )}
@@ -320,9 +330,9 @@ function NotificationItem({
  * Displays an icon with a badge, and opens a drawer containing all unread notifications.
  */
 export default function HomeNotificationDrawer() {
-  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const state = useOverlayState();
+  const {t} = useTranslation();
   const shouldReduceMotion = useReducedMotion();
 
   const {notifications, isRefreshing, markAsRead} = useNotificationsData();

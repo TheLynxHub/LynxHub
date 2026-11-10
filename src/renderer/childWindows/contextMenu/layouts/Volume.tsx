@@ -60,7 +60,7 @@ const VolumeMenu = memo(() => {
           maxValue={100}
           className="w-full max-w-xs"
           onChange={handleVolumeChange}
-          aria-valuetext={`${volume} percent`}>
+          aria-valuetext={t('browser.volumePercent', '{volume} percent', {volume})}>
           <Label>{t('browser.volume', 'Volume')}</Label>
           <Slider.Output>
             {values => {
@@ -78,9 +78,9 @@ const VolumeMenu = memo(() => {
           {[0, 25, 50, 75, 100].map(val => (
             <button
               key={val}
-              aria-label={`Set volume to ${val}%`}
               onClick={() => handleVolumeChange(val)}
-              className="transition-colors duration-200 text-muted hover:text-foreground">
+              className="transition-colors duration-200 text-muted hover:text-foreground"
+              aria-label={t('browser.setVolumeTo', 'Set volume to {volume}%', {volume: val})}>
               {val}%
             </button>
           ))}

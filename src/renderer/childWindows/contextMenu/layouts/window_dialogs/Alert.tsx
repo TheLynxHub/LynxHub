@@ -24,7 +24,7 @@ const AlertWindow = memo(function AlertWindow() {
       </div>
 
       <div className="flex justify-end">
-        <Button aria-label="OK" className="notDraggable" onPress={hideContextWindow}>
+        <Button className="notDraggable" onPress={hideContextWindow} aria-label={t('common.ok', 'OK')}>
           <Check className="size-4" />
           {t('common.ok', 'OK')}
         </Button>

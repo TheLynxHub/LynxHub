@@ -184,7 +184,9 @@ export default function QuickWebApp() {
             ) : (
               <EarthIcon className="size-3.5 shrink-0 text-accent-foreground" />
             )}
-            <span className="truncate text-xs font-medium">{activeItem?.title || navState.title || 'Sites'}</span>
+            <span className="truncate text-xs font-medium">
+              {activeItem?.title || navState.title || t('quickWeb.defaultSitesTitle', 'Sites')}
+            </span>
             <AltArrowDownIcon className="size-3 shrink-0 text-muted" />
           </Button>
 

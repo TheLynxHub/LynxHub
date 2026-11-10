@@ -105,7 +105,8 @@ export default function LanguageSetting() {
                       {lang.name !== lang.nativeName && <span className="text-xs text-muted">({lang.name})</span>}
                     </Label>
                     <Description className="text-xs text-muted">
-                      {lang.direction.toUpperCase()} • {lang.font?.family || 'Default Font'}
+                      {lang.direction.toUpperCase()} •{' '}
+                      {lang.font?.family || t('settings.general.defaultFont', 'Default Font')}
                     </Description>
                   </div>
                 </ListBox.Item>

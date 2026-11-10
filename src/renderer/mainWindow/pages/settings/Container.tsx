@@ -1,5 +1,6 @@
 import {extensionsData} from '@lynx/plugins/extensions/loader';
 import {useSettingsState} from '@lynx/redux/reducers/settings';
+import {useTranslation} from '@lynx_shared/localization';
 import Fuse from 'fuse.js';
 import {compact} from 'lodash-es';
 import {type ComponentType, memo, useMemo} from 'react';
@@ -64,6 +65,7 @@ const builtInSections: SettingsSectionDefinition[] = [
  * and filters them based on the active search or selected navigation tab.
  */
 export const SettingsSections = memo(({sectionTexts}: SettingsSectionsProps) => {
+  const {t} = useTranslation();
   const content = extensionsData.customizePages.settings.add.content;
   const searchValue = useSettingsState('searchValue');
   const selectedSection = useSettingsState('selectedSection');
@@ -132,7 +134,9 @@ export const SettingsSections = memo(({sectionTexts}: SettingsSectionsProps) => 
   return (
     <>
       {!hasVisibleSection && searchValue && (
-        <div className="py-10 text-center text-sm text-muted">No settings match “{searchValue}”.</div>
+        <div className="py-10 text-center text-sm text-muted">
+          {t('settings.noSettingsMatch', 'No settings match “{query}”.', {query: searchValue})}
+        </div>
       )}
       {sectionsWithVisibility.map(({Component, elementId, title, visible}, index) => {
         if (!visible) return null;

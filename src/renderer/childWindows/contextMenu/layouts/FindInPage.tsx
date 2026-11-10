@@ -141,7 +141,10 @@ const FindInPage = memo(function FindInPage() {
         </div>
         {hasResults && (
           <Chip size="sm" variant="soft">
-            {result.activeMatchOrdinal} of {result.matches}
+            {t('browser.matchOrdinalOfTotal', '{current} of {total}', {
+              current: result.activeMatchOrdinal,
+              total: result.matches,
+            })}
           </Chip>
         )}
       </div>
@@ -227,11 +230,11 @@ const FindInPage = memo(function FindInPage() {
       <div className="flex flex-col gap-1 rounded-2xl bg-surface-secondary p-3 text-xs text-muted">
         <div className="flex justify-between">
           <span>{t('browser.nextMatchLabel', 'Next match:')}</span>
-          <span className="font-medium text-semi-muted">Enter or ↓</span>
+          <span className="font-medium text-semi-muted">{t('browser.enterOrDown', 'Enter or ↓')}</span>
         </div>
         <div className="flex justify-between">
           <span>{t('browser.previousMatchLabel', 'Previous match:')}</span>
-          <span className="font-medium text-semi-muted">Shift+Enter or ↑</span>
+          <span className="font-medium text-semi-muted">{t('browser.shiftEnterOrUp', 'Shift+Enter or ↑')}</span>
         </div>
         <div className="flex justify-between">
           <span>{t('browser.closeLabel', 'Close:')}</span>

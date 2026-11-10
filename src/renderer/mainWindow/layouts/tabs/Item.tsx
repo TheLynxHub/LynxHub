@@ -228,11 +228,11 @@ const TabItem = memo(({tab, isOrdering, dragControls}: Props) => {
           onClick={handleTabClick}
           className={buttonClasses}
           aria-selected={isActiveTab}
-          aria-label={`Tab: ${tab.title}`}
           onPointerDown={handlePointerDown}
           onContextMenu={handleContextMenu}
           onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}>
+          onMouseLeave={() => setIsHovered(false)}
+          aria-label={t('tabs.tabLabel', 'Tab: {title}', {title: tab.title})}>
           <div className="flex gap-x-1.5 flex-row items-center min-w-0 flex-1 overflow-hidden">
             <TabIcon tab={tab} currentView={runningCard?.currentView} />
 

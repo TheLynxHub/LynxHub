@@ -41,7 +41,11 @@ function useDownloadSettings() {
           setLocationError('');
         } else if (locationResult.error) {
           setLocationError(locationResult.error);
-          topToast.warning(`Failed to load download location: ${locationResult.error}`);
+          topToast.warning(
+            t('settings.browser.downloads.loadLocationFailed', 'Failed to load download location: {error}', {
+              error: locationResult.error,
+            }),
+          );
         }
 
         if (behaviorResult.success && behaviorResult.behavior) {
@@ -49,7 +53,11 @@ function useDownloadSettings() {
           setBehaviorError('');
         } else if (behaviorResult.error) {
           setBehaviorError(behaviorResult.error);
-          topToast.warning(`Failed to load download behavior: ${behaviorResult.error}`);
+          topToast.warning(
+            t('settings.browser.downloads.loadBehaviorFailed', 'Failed to load download behavior: {error}', {
+              error: behaviorResult.error,
+            }),
+          );
         }
       } catch (error) {
         console.error('Failed to load download settings:', error);
@@ -76,7 +84,11 @@ function useDownloadSettings() {
         topToast.success(t('settings.browser.downloads.locationSuccess', 'Download location updated successfully!'));
       } else if (result.error && result.error !== 'Cancelled') {
         setLocationError(result.error);
-        topToast.danger(`Failed to update location: ${result.error}`);
+        topToast.danger(
+          t('settings.browser.downloads.updateLocationFailed', 'Failed to update location: {error}', {
+            error: result.error,
+          }),
+        );
       }
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
@@ -99,7 +111,11 @@ function useDownloadSettings() {
         topToast.success(t('settings.browser.downloads.behaviorSuccess', 'Download behavior updated successfully!'));
       } else {
         setBehaviorError(result.error || 'Unknown error');
-        topToast.danger(`Failed to update behavior: ${result.error}`);
+        topToast.danger(
+          t('settings.browser.downloads.updateBehaviorFailed', 'Failed to update behavior: {error}', {
+            error: result.error,
+          }),
+        );
       }
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
@@ -193,7 +209,7 @@ export default function Downloads() {
           <Card.Content>
             <TextField isInvalid={!!locationError}>
               <Input variant="secondary" value={downloadLocation} className="text-xs font-JetBrainsMono" />
-              <FieldError>Error: {locationError}</FieldError>
+              <FieldError>{t('common.errorWithMessage', 'Error: {error}', {error: locationError})}</FieldError>
             </TextField>
           </Card.Content>
 
@@ -247,7 +263,7 @@ export default function Downloads() {
                   </Radio.Content>
                 </Radio>
               </div>
-              <FieldError>Error: {behaviorError}</FieldError>
+              <FieldError>{t('common.errorWithMessage', 'Error: {error}', {error: behaviorError})}</FieldError>
             </RadioGroup>
           </Card.Content>
         </Card>

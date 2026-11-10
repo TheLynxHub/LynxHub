@@ -64,7 +64,7 @@ export default function ResetShallow({isShallow, dir, refreshData, title}: Reset
       const result = await gitIpc.stashDrop(dir);
       topToast[result.type](result.message);
     } catch (error: any) {
-      topToast.danger(error.message || 'Stash drop failed');
+      topToast.danger(error.message || t('card.modals.git.stashDropFail', 'Stash drop failed'));
     } finally {
       setIsStashingDrop(false);
     }

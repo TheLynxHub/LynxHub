@@ -79,7 +79,14 @@
     "paste": "جای‌گذاری",
     "noResults": "نتیجه‌ای یافت نشد",
     "showLess": "نمایش کمتر",
-    "showAll": "نمایش همه ({count})"
+    "showAll": "نمایش همه ({count})",
+    "unexpectedError": "یک خطای غیرمنتظره رخ داد.",
+    "unknownError": "یک خطای ناشناخته رخ داد.",
+    "errorWithMessage": "خطا: {error}",
+    "processing": "در حال پردازش...",
+    "openLinkNamed": "باز کردن پیوند: {label}",
+    "failedToCopy": "کپی در کلیپ‌بورد ناموفق بود!",
+    "restartToApplyChanges": "برای اعمال تغییرات، لطفاً برنامه را مجدداً راه‌اندازی کنید."
   },
   "nav": {
     "home": "خانه",
@@ -161,7 +168,8 @@
       "more": "بیشتر",
       "openMenu": "باز کردن منوی کارت",
       "title": "منوی کارت",
-      "removeDuplicate": "حذف کارت تکراری"
+      "removeDuplicate": "حذف کارت تکراری",
+      "actions": "عملیات‌ها"
     },
     "modals": {
       "launchConfigTitle": "تنظیمات راه‌اندازی {title}",
@@ -306,7 +314,8 @@
         "lastCommitTime": "زمان آخرین کامیت",
         "loadCommitsFail": "بارگذاری تاریخچه کامیت‌ها ناموفق بود: {error}",
         "copyFail": "کپی انجام نشد. لطفاً دوباره تلاش کنید.",
-        "getRepoInfoError": "دریافت اطلاعات مخزن با خطا مواجه شد."
+        "getRepoInfoError": "دریافت اطلاعات مخزن با خطا مواجه شد.",
+        "stashDropFail": "حذف ذخیره موقت (Stash Drop) ناموفق بود"
       },
       "extensions": {
         "installedTab": "نصب شده",
@@ -338,7 +347,16 @@
         "cloneError": "خطا: امکان کلون افزونه وجود ندارد.",
         "stage": "مرحله",
         "item": "مورد",
-        "total": "کل"
+        "total": "کل",
+        "by": "توسط",
+        "removedSuccess": "افزونه {name} با موفقیت حذف شد.",
+        "movedToTrashSuccess": "افزونه {name} با موفقیت به سطل زباله منتقل شد.",
+        "removeFolderError": "خطا: حذف پوشه امکان‌پذیر نیست.",
+        "moveToTrashFolderError": "خطا: انتقال پوشه به سطل زباله امکان‌پذیر نیست.",
+        "toggleEnableError": "هنگام فعال‌سازی افزونه مشکلی رخ داد.",
+        "toggleDisableError": "هنگام غیرفعال‌سازی افزونه مشکلی رخ داد.",
+        "updateFailed": "خطا: به‌روزرسانی {name} امکان‌پذیر نیست.",
+        "updateSuccess": "{name} با موفقیت به‌روزرسانی شد!"
       },
       "arguments": {
         "togglePathType": "تغییر حالت مسیر",
@@ -369,12 +387,12 @@
         "envVar": "متغیر محیطی",
         "commandLine": "خط فرمان",
         "comment": "توضیحات",
-        "useButtonToAdd": "برای افزودن مورد جدید از دکمه افزودن استفاده کنید.",
+        "useButtonToAdd": "برای افزودن آیتم جدید از دکمه + استفاده کنید.",
         "noCustomArgs": "آرگومان سفارشی برای نمایش وجود ندارد",
         "cardSpecified": "مخصوص {title}",
         "localArgsDesc": "آرگومان‌های محلی مربوط به این کارت",
         "global": "سراسری",
-        "globalArgsDesc": "آرگومان‌های سراسری قابل استفاده در همه کارت‌ها",
+        "globalArgsDesc": "آرگومان‌های سراسری برای دسترسی در تمام کارت‌ها",
         "defaultValue": "مقدار پیش‌فرض",
         "defaultValues": "مقادیر پیش‌فرض",
         "folder": "پوشه",
@@ -402,8 +420,44 @@
         "configDesc": "پیکربندی متغیرهای محیطی و خطوط فرمان",
         "noArgsSelected": "هیچ آرگومانی برای نمایش انتخاب نشده است!",
         "importFromText": "وارد کردن از متن",
-        "addArguments": "افزودن آرگومان‌ها"
-      }
+        "addArguments": "افزودن آرگومان‌ها",
+        "changeToPathMode": "تغییر به حالت {mode}",
+        "absolute": "مطلق",
+        "relative": "نسبی",
+        "customEnv": "محیطی سفارشی",
+        "customCli": "دستور خطی سفارشی",
+        "importPlaceholder": "متن را اینجا جای‌گذاری کنید، برای مثال:\n--listen --port 7860 --xformers\nset COMMANDLINE_ARGS=--medvram --opt-sdp-attention\nexport CUDA_VISIBLE_DEVICES=0\nPORT=8080",
+        "types": {
+          "input": {
+            "label": "ورودی متنی",
+            "desc": "فیلد ورودی متن برای مقادیر متنی دلخواه"
+          },
+          "number": {
+            "label": "عددی",
+            "desc": "فیلد ورودی فقط برای مقادیر عددی"
+          },
+          "directory": {
+            "label": "پوشه",
+            "desc": "انتخاب یک پوشه از سیستم"
+          },
+          "file": {
+            "label": "فایل",
+            "desc": "انتخاب یک فایل از سیستم"
+          },
+          "checkbox": {
+            "label": "بولین (بله/خیر)",
+            "desc": "مقداری که فعال (روشن) یا غیرفعال (خاموش) است"
+          },
+          "dropdown": {
+            "label": "انتخابی (لیست)",
+            "desc": "انتخاب از میان مجموعه‌ای از مقادیر از پیش تعریف‌شده"
+          }
+        }
+      },
+      "previewCopyTooltip": "کپی پیش‌نمایش در کلیپ‌بورد",
+      "noPreviewAvailable": "پیش‌نمایشی برای نمایش وجود ندارد",
+      "copyItemTooltip": "کپی {title} در کلیپ‌بورد",
+      "previewDesc": "پیش‌نمایش نتیجه نهایی برای ذخیره‌سازی"
     },
     "terminateProcess": "خاتمه فرآیند",
     "sendExitSignal": "ارسال سیگنال خروج به فرآیند",
@@ -458,7 +512,67 @@
       "confirmRestartDesc": "آیا از راه‌اندازی مجدد ترمینال و اجرای دوباره دستورات اطمینان دارید؟",
       "installCompleteQuestion": "نصب کامل شد؟",
       "installCompleteDesc": "لطفاً تأیید کنید که تمامی دستورات بدون هیچ خطایی با موفقیت پایان یافته‌اند.",
-      "allGood": "همه چیز عالی است"
+      "allGood": "همه چیز عالی است",
+      "branchLabel": "شاخه:",
+      "stage": "مرحله",
+      "item": "آیتم",
+      "total": "مجموع",
+      "cloningRepo": "در حال شبیه‌سازی مخزن (Clone)...",
+      "cloneUrl": "آدرس شبیه‌سازی (URL)",
+      "saveTo": "ذخیره در",
+      "fileName": "نام فایل",
+      "downloadedSoFar": "دانلود شده تا کنون",
+      "totalFileSize": "حجم کل فایل",
+      "downloadFailedTitle": "دانلود ناموفق بود",
+      "downloadFailedDesc": "لطفاً اتصال اینترنت خود را بررسی کرده و مجدداً تلاش کنید.",
+      "downloadingFile": "در حال دانلود فایل...",
+      "installingExtensionsWait": "در حال نصب افزونه‌ها، لطفاً منتظر بمانید...",
+      "starterAboutToInstall": "شما در حال نصب {title} هستید",
+      "starterChooseOption": "یکی از گزینه‌های زیر را برای ادامه فرایند نصب یا مشخص کردن محل نصب قبلی انتخاب کنید.",
+      "fillRequiredInfo": "لطفاً اطلاعات مورد نیاز را تکمیل کرده و روی مرحله بعد کلیک کنید",
+      "clickToSelectFolder": "برای انتخاب پوشه اینجا کلیک کنید",
+      "clickToSelectFile": "برای انتخاب فایل اینجا کلیک کنید",
+      "folderRequiredError": "انتخاب {label} الزامی است. لطفاً یک پوشه انتخاب کنید.",
+      "fileRequiredError": "انتخاب {label} الزامی است. لطفاً یک فایل انتخاب کنید."
+    },
+    "updateDetails": {
+      "noFilesInCategory": "هیچ فایلی در این دسته‌بندی یافت نشد.",
+      "defaultTitle": "جزئیات به‌روزرسانی.",
+      "insertions": "افزوده‌ها",
+      "deletions": "حذف‌شده‌ها",
+      "changes": "تغییرات",
+      "summary": "خلاصه",
+      "createdFiles": "فایل‌های ایجاد شده",
+      "deletedFiles": "فایل‌های حذف شده",
+      "changedFiles": "فایل‌های تغییر یافته",
+      "fileName": "نام فایل",
+      "noFilesModified": "هیچ فایلی تغییر نیافته است.",
+      "changesUnit": "تغییر",
+      "cardUpdateDetailsTitle": "جزئیات به‌روزرسانی {title} ({devName})."
+    },
+    "update": {
+      "failedToUpdate": "خطا در به‌روزرسانی {title}",
+      "updatedSuccessfully": "{title} با موفقیت به‌روزرسانی شد."
+    },
+    "actions": {
+      "notInstalled": "کارت نصب نشده است",
+      "notInstalledDesc": "لطفاً برای اجرای این عملیات، {title} را نصب کنید.",
+      "defaultScriptTitle": "اسکریپت",
+      "actionFailed": "عملیات ناموفق بود"
+    },
+    "info": {
+      "installationData": "اطلاعات نصب",
+      "installedOn": "تاریخ نصب",
+      "lastUpdated": "آخرین به‌روزرسانی",
+      "updateTag": "برچسب به‌روزرسانی",
+      "releaseNotes": "یادداشت‌های انتشار",
+      "installDate": "تاریخ نصب",
+      "updateDate": "تاریخ به‌روزرسانی",
+      "currentVersion": "نسخه فعلی",
+      "latestVersion": "آخرین نسخه",
+      "diskUsage": "فضای دیسک",
+      "totalSize": "حجم کل",
+      "extensionsSize": "حجم افزونه‌ها"
     }
   },
   "settings": {
@@ -476,7 +590,8 @@
       "quickWeb": "دسترسی سریع به وب",
       "hotkeys": "کلیدهای میانبر",
       "data": "داده‌ها و ذخیره‌سازی",
-      "clearData": "پاک‌سازی داده‌ها"
+      "clearData": "پاک‌سازی داده‌ها",
+      "noSectionsMatch": "هیچ بخشی با «{query}» همخوانی ندارد."
     },
     "general": {
       "title": "تنظیمات عمومی",
@@ -532,7 +647,8 @@
       "dockMinimizedDesc": "نمایش آیکون در داک هنگام فعال بودن پنجره، و انتقال به سینی سیستم هنگام کمینه‌شدن.",
       "taskbarMinimizedDesc": "نمایش آیکون در تسکبار هنگام فعال بودن پنجره، و انتقال به سینی سیستم هنگام کمینه‌شدن.",
       "themeSystemDesc": "تغییر خودکار تم ظاهری مطابق با تنظیمات سیستم عامل.",
-      "customFontPlaceholder": "مثال: Vazirmatn، Nunito، Rubik..."
+      "customFontPlaceholder": "مثال: Vazirmatn، Nunito، Rubik...",
+      "defaultFont": "فونت پیش‌فرض"
     },
     "startup": {
       "title": "راه‌اندازی و بازیابی",
@@ -746,7 +862,7 @@
       },
       "fontLoadTimeout": {
         "title": "مهلت زمانی بارگذاری قلم (میلی‌ثانیه)",
-        "desc": "مدت زمان انتظار برای بارگذاری قلم‌های سفارشی ترمینال."
+        "desc": "مهلت زمانی به میلی‌ثانیه برای بارگذاری قلم سفارشی ترمینال. اگر هشدارهایی مبنی بر عدم بارگذاری قلم ترمینال در زمان راه‌اندازی مشاهده کردید، این مقدار را افزایش دهید."
       },
       "openLinks": {
         "title": "باز کردن مستقیم پیوندها",
@@ -765,8 +881,8 @@
       "quickCommands": {
         "title": "دستورات سریع",
         "desc": "پیکربندی دستورات پرکاربرد ترمینال با دسترسی سریع.",
-        "labelPlaceholder": "عنوان دستور سریع {{index}}",
-        "commandPlaceholder": "دستور سریع {{index}}"
+        "labelPlaceholder": "عنوان دستور سریع {slot}",
+        "commandPlaceholder": "دستور سریع {slot}"
       },
       "reset": {
         "title": "بازنشانی تنظیمات ترمینال",
@@ -774,11 +890,11 @@
       },
       "resizeDelay": {
         "title": "تاخیر تغییر اندازه (میلی‌ثانیه)",
-        "desc": "میزان تاخیر پیش از محاسبه مجدد ابعاد ترمینال هنگام تغییر اندازه پنجره."
+        "desc": "تاخیر لرزش‌گیری (میلی‌ثانیه) پیش از تطبیق نمای ترمینال با تغییر اندازه پنجره. مقادیر کمتر سریع‌تر حس می‌شوند، در حالی که مقادیر بالاتر از افت عملکرد هنگام کشیدن جلوگیری می‌کنند."
       },
       "scrollBack": {
         "title": "تعداد خطوط تاریخچه اسکرول",
-        "desc": "حداکثر تعداد خطوط ذخیره‌شده در بافر ترمینال."
+        "desc": "حداکثر تعداد خطوط ذخیره‌شده در بافر ترمینال برای پیمایش به عقب. مقادیر بزرگتر تاریخچه بیشتری نگه‌می‌دارند اما حافظه بیشتری مصرف می‌کنند."
       },
       "sendYWithExit": {
         "title": "ارسال خودکار پاسخ \"Y\" هنگام خروج",
@@ -860,7 +976,11 @@
         "locationSuccess": "مسیر دانلود با موفقیت به‌روزرسانی شد!",
         "locationError": "خطا در باز کردن پنجره انتخاب مسیر!",
         "behaviorSuccess": "رفتار دانلود با موفقیت به‌روزرسانی شد!",
-        "behaviorError": "خطا در به‌روزرسانی رفتار دانلود!"
+        "behaviorError": "خطا در به‌روزرسانی رفتار دانلود!",
+        "loadLocationFailed": "بارگذاری مسیر دانلود ناموفق بود: {error}",
+        "loadBehaviorFailed": "بارگذاری رفتار دانلود ناموفق بود: {error}",
+        "updateLocationFailed": "به‌روزرسانی مسیر دانلود ناموفق بود: {error}",
+        "updateBehaviorFailed": "به‌روزرسانی رفتار دانلود ناموفق بود: {error}"
       },
       "externalLinks": {
         "title": "باز کردن پیوندهای خارجی",
@@ -906,8 +1026,8 @@
       "toggleWindow": "نمایش/مخفی‌سازی پنجره",
       "noWebsites": "هیچ وب‌سایت سریعی پیکربندی نشده است",
       "websitesDesc": "مدیریت آدرس‌های اینترنتی در دسترس در پنجره شناور وب سریع و تنظیم پیش‌بارگذاری در زمان راه‌اندازی",
-      "websitesCount": "وب‌سایت",
-      "preloadedCount": "پیش‌بارگذاری‌شده",
+      "websitesCount": "{count} وب‌سایت",
+      "preloadedCount": "{count} پیش‌بارگذاری‌شده",
       "dragToReorder": "برای تغییر ترتیب بکشید",
       "preloaded": "پیش‌بارگذاری‌شده",
       "preloadActiveTooltip": "پیش‌بارگذاری وب در پس‌زمینه هنگام راه‌اندازی برنامه فعال است",
@@ -954,7 +1074,9 @@
       "deselectAll": "لغو انتخاب همه",
       "noBookmarksFound": "نشانک منطبقی یافت نشد.",
       "noHistoryFound": "تاریخچه یا علاقه‌مندی مرورگری یافت نشد.",
-      "importSelected": "وارد کردن انتخاب‌شده‌ها ({count})"
+      "importSelected": "وارد کردن انتخاب‌شده‌ها ({count})",
+      "preloadAriaLabel": "پیش‌بارگذاری {title}",
+      "emptyDescription": "برای دسترسی آنی با کلید میانبر سراسری، وب‌سایت‌ها را اضافه کرده یا از بوک‌مارک‌ها وارد کنید."
     },
     "hotkeys": {
       "title": "کلیدهای میانبر کیبورد",
@@ -1114,7 +1236,8 @@
       }
     },
     "searching": "در حال جستجو...",
-    "noMatch": "هیچ بخشی منطبق با «{query}» یافت نشد."
+    "noMatch": "هیچ بخشی منطبق با «{query}» یافت نشد.",
+    "noSettingsMatch": "هیچ تنظیمی با «{query}» مطابقت ندارد."
   },
   "plugins": {
     "title": "پلاگین‌ها و افزونه‌ها",
@@ -1183,7 +1306,19 @@
     "openHomePage": "باز کردن صفحه اصلی افزونه",
     "selectTargetVersion": "انتخاب نسخه مقصد",
     "targetVersion": "مقصد v{version}",
-    "pluginsPage": "صفحه افزونه‌ها"
+    "pluginsPage": "صفحه افزونه‌ها",
+    "upgrading": "در حال ارتقا...",
+    "downgrading": "در حال دان‌گرید...",
+    "upgrade": "ارتقا",
+    "downgrade": "دان‌گرید",
+    "syncedItemSuccess": "{title} با موفقیت همگام‌سازی شد",
+    "uninstalledSuccess": "{title} با موفقیت حذف شد",
+    "restartToCompleteUninstall": "برای تکمیل فرآیند حذف افزونه، لطفاً برنامه را مجدداً راه‌اندازی کنید.",
+    "installedSuccess": "{title} با موفقیت نصب شد",
+    "restartToApplyInstall": "برای اعمال نصب افزونه، لطفاً برنامه را مجدداً راه‌اندازی کنید.",
+    "pluginTypeExtension": "افزونه",
+    "pluginTypeModule": "ماژول",
+    "securityAgreementNotice": "با کلیک روی «پذیرفتن»، پیامدهای امنیتی احتمالی نصب «{title}» اثر «{owner}» را می‌پذیرید."
   },
   "modals": {
     "restartTitle": "نیازمند راه‌اندازی مجدد",
@@ -1197,7 +1332,18 @@
     "closeTabTitle": "بستن برگه",
     "closeTabMessage": "آیا مایل به بستن این برگه هستید؟",
     "updateAppTitle": "به‌روزرسانی جدید لینکس‌هاب موجود است",
-    "updateAppMessage": "نسخه جدیدی از برنامه جهت دریافت آماده است."
+    "updateAppMessage": "نسخه جدیدی از برنامه جهت دریافت آماده است.",
+    "upgradePromo": {
+      "title": "باز کردن قفل به‌روزرسانی‌های ویژه",
+      "description": "اگر از کار با لینکس‌هاب لذت می‌برید، می‌خواهید از توسعه مداوم آن حمایت کنید و به مزایای انحصاری حامیان دسترسی داشته باشید، ارتقای سطح عضویت خود در Patreon را در نظر بگیرید:",
+      "earlyAccessTitle": "سطح دسترسی زودهنگام",
+      "earlyAccessDesc": "به‌روزرسانی‌های کلاینت، افزونه‌ها و ماژول‌ها را ۲ هفته تا ۲ ماه زودتر از انتشار عمومی دریافت کنید. شامل کانال دیسکورد دسترسی زودهنگام و حق رأی.",
+      "insiderTitle": "نسخه‌های شبانه اینسایدر",
+      "insiderDesc": "دسترسی به جدیدترین نسخه‌های شبانه اینسایدر (۲ برابر ساخت بیشتر) با به‌روزرسانی‌های روزانه کلاینت، افزونه‌ها و ماژول‌ها.",
+      "prioritySupportTitle": "پشتیبانی اولویت‌دار و اعتبارات",
+      "prioritySupportDesc": "سطوح بالاتر حمایت مالی (پلاتینیوم و الماس) نام خود را در اعتبارات برنامه ثبت کرده و از پشتیبانی اولویت‌دار با دسترسی مستقیم به توسعه‌دهنده بهره‌مند می‌شوند.",
+      "upgradeNow": "ارتقا دهید"
+    }
   },
   "modules": {
     "FlowiseAI_TG": {
@@ -1483,7 +1629,14 @@
     },
     "decreaseVolume": "کاهش صدا به میزان ۱۰٪",
     "setVolumeFifty": "تنظیم صدا روی ۵۰٪",
-    "increaseVolume": "افزایش صدا به میزان ۱۰٪"
+    "increaseVolume": "افزایش صدا به میزان ۱۰٪",
+    "setZoomTo": "تنظیم بزرگ‌نمایی روی {zoom}٪",
+    "matchOrdinalOfTotal": "{current} از {total}",
+    "enterOrDown": "Enter یا ↓",
+    "shiftEnterOrUp": "Shift+Enter یا ↑",
+    "volumePercent": "{volume} درصد",
+    "setVolumeTo": "تنظیم صدا روی {volume}٪",
+    "downloadsItemCount": "{count} مورد"
   },
   "bookmarks": {
     "barTitle": "نوار بوک‌مارک‌ها",
@@ -1581,7 +1734,8 @@
     "copyError": "ترمینال آماده نیست یا محتوا قابل کپی نمی‌باشد.",
     "copyFail": "خطا در کپی متن ترمینال در کلیپ‌بورد!",
     "exportSuccess": "داده‌های ترمینال با موفقیت ذخیره شد.",
-    "exportFail": "خطا در ذخیره متن ترمینال در فایل!"
+    "exportFail": "خطا در ذخیره متن ترمینال در فایل!",
+    "fontLoadFailed": "بارگذاری قلم ترمینال با خطا مواجه شد. از قلم جایگزین استفاده می‌شود."
   },
   "quickWeb": {
     "title": "وب‌سایت‌های سریع",
@@ -1596,7 +1750,8 @@
     "toggleDevTools": "ابزار توسعه‌دهنده (DevTools)",
     "pinWindow": "همیشه در بالا",
     "unpinWindow": "برداشتن پین پنجره",
-    "minimize": "کمینه‌سازی"
+    "minimize": "کمینه‌سازی",
+    "defaultSitesTitle": "سایت‌ها"
   },
   "shareScreen": {
     "title": "انتخاب پنجره یا صفحه برای اشتراک‌گذاری",
@@ -1608,7 +1763,9 @@
     "shareAudio": "اشتراک‌گذاری صدا",
     "share": "اشتراک‌گذاری",
     "sourceIcon": "آیکون منبع",
-    "noPreview": "بدون پیش‌نمایش"
+    "noPreview": "بدون پیش‌نمایش",
+    "windowsType": "پنجره‌ای",
+    "screensType": "صفحه‌ای"
   },
   "dashboard": {
     "manageAccount": "مدیریت حساب",
@@ -1668,10 +1825,28 @@
     "update": "به‌روزرسانی",
     "account": "حساب کاربری",
     "info": "اطلاعات",
-    "credits": "حامیان"
+    "credits": "حامیان",
+    "about": {
+      "failedToCopy": "کپی در کلیپ‌بورد ناموفق بود!"
+    },
+    "feedbackSubheader": "مشکلی دیده‌اید، قابلیت جدیدی می‌خواهید یا سؤالی دارید؟ فرم زیر را تکمیل کنید.",
+    "viewGitHubIssue": "مشاهده تیکت در گیت‌هاب",
+    "goToBrowser": "رفتن به مرورگر",
+    "updateVersion": "نسخه:",
+    "updateBuild": "بیلد:",
+    "updateDate": "تاریخ:",
+    "accountSync": {
+      "offlineSyncTitle": "امکان همگام‌سازی در حالت آفلاین وجود ندارد",
+      "offlineSyncDesc": "لطفاً اتصال اینترنت خود را بررسی کرده و دوباره تلاش کنید.",
+      "syncSuccess": "حساب کاربری با موفقیت همگام‌سازی شد",
+      "sessionExpiredTitle": "نشست کاربری منقضی شد",
+      "sessionExpiredDesc": "لطفاً دوباره وارد حساب کاربری خود شوید.",
+      "syncFailed": "همگام‌سازی حساب کاربری ناموفق بود"
+    }
   },
   "about": {
-    "build": "نسخه ساخت {number}"
+    "build": "نسخه ساخت {number}",
+    "detailedDescription": "ترمینال و مرورگر متن‌باز و چندسکویی، طراحی‌شده برای مدیریت هوش مصنوعی. با ساختاری کاملاً ماژولار و توسعه‌پذیر، محیطی همه‌کاره برای کاربران حرفه‌ای هوش مصنوعی."
   },
   "welcome": {
     "tagline": "فضای کاری نسل جدید هوش مصنوعی",
@@ -1730,7 +1905,49 @@
     "reqForExts": "الزامی برای افزونه‌ها و ماژول‌ها",
     "reqForPwsh": "الزامی برای اسکریپت‌های ترمینال ویندوز",
     "mainAiModule": "ماژول اصلی هوش مصنوعی",
-    "localAiRuntime": "محیط اجرای مدل‌های محلی"
+    "localAiRuntime": "محیط اجرای مدل‌های محلی",
+    "status": {
+      "ready": "آماده",
+      "missing": "ناموجود",
+      "checking": "در حال بررسی...",
+      "installing": "در حال نصب...",
+      "skipped": "رد شده",
+      "pending": "در انتظار"
+    },
+    "completed": {
+      "title": "همه چیز آماده است!",
+      "description": "{appName} کاملاً پیکربندی شد. یک راه‌اندازی مجدد سریع، فضای کاری شما را با تمام ابزارها و افزونه‌های تایید شده راه‌اندازی می‌کند.",
+      "configSummary": "خلاصه پیکربندی",
+      "readyToLaunch": "آماده اجرا",
+      "coreTools": "ابزارهای اصلی",
+      "git": "گیت:",
+      "verified": "تأیید شد",
+      "powershell": "پاورشل:",
+      "mainAiEngine": "موتور اصلی هوش مصنوعی:",
+      "installed": "نصب شد",
+      "installedExtensions": "افزونه‌های نصب‌شده",
+      "standardCore": "هسته استاندارد (بدون افزونه‌های اضافی)",
+      "finishRestart": "پایان و راه‌اندازی مجدد {appName}"
+    },
+    "wizard": {
+      "stepWelcome": "خوش‌آمدید",
+      "stepSystemExtensions": "سیستم و افزونه‌ها",
+      "stepReady": "آماده",
+      "appLogoAlt": "لوگوی برنامه",
+      "setupAssistant": "دستیار راه‌اندازی اولیه",
+      "progressAria": "پیشرفت راه‌اندازی"
+    },
+    "hero": {
+      "aiTerminal": "هوش مصنوعی و ترمینال",
+      "modularPlugins": "افزونه‌های ماژولار",
+      "nativeSpeed": "سرعت بومی",
+      "logoAlt": "هسته {appName}"
+    },
+    "plugins": {
+      "iconAlt": "آیکون {name}",
+      "installSuccess": "افزونه {name} با موفقیت نصب شد.",
+      "installFailed": "خطا در نصب افزونه {name}."
+    }
   },
   "topBar": {
     "cdTo": {
@@ -1808,7 +2025,10 @@
       "maybeLater": "شاید بعداً",
       "starOnGitHub": "ثبت ستاره در گیت‌هاب",
       "starManually": "ثبت دستی در مرورگر",
-      "thankYou": "از حمایت شما از لینکس‌هاب متشکریم!"
+      "thankYou": "از حمایت شما از لینکس‌هاب متشکریم!",
+      "starFailed": "خطا در ستاره دادن به مخزن.",
+      "starManuallyPrompt": "همچنین می‌توانید {link}.",
+      "starSuccessMessage": "مخزن با موفقیت ستاره داده شد! از حمایت صمیمانه شما بسیار سپاسگزاریم! ❤️"
     },
     "update": {
       "retrievingReleaseNotes": "در حال دریافت تغییرات نسخه...",
@@ -1825,7 +2045,15 @@
       "updateWhenClosed": "برنامه هنگام بسته شدن به‌روزرسانی خواهد شد.",
       "buildNumber": "شماره ساخت",
       "releaseDate": "تاریخ انتشار",
-      "releaseNotes": "تغییرات نسخه"
+      "releaseNotes": "تغییرات نسخه",
+      "releasesPage": "صفحه انتشارها",
+      "failedFetchNotes": "خطا در دریافت یادداشت‌های انتشار",
+      "versionNote": "نسخه {version}",
+      "newUpdateAvailable": "به‌روزرسانی جدیدی در دسترس است!",
+      "downloadUnsuccessful": "دانلود ناموفق بود",
+      "downloadComplete": "دانلود کامل شد",
+      "downloadInProgress": "دانلود در حال انجام است",
+      "updateInformation": "اطلاعات به‌روزرسانی"
     }
   },
   "toast": {
@@ -1843,7 +2071,8 @@
     "membersActive": "{count} عضو فعال",
     "joinThisTier": "عضویت در این سطح",
     "beTheFirst": "اولین {tier} باشید",
-    "claimSlot": "ثبت این جایگاه به نام خود"
+    "claimSlot": "ثبت این جایگاه به نام خود",
+    "memberSince": "عضو از {date}"
   },
   "pages": {
     "agents": {
@@ -1870,6 +2099,23 @@
   },
   "notification": {
     "title": "اعلان‌ها",
-    "empty": "هنوز اعلانی وجود ندارد!"
+    "empty": "هنوز اعلانی وجود ندارد!",
+    "upgradeToGetAccess": "ارتقا برای دریافت دسترسی",
+    "imageAlt": "تصویر اعلان",
+    "exclusiveVersionNotice": "این نسخه اختصاصی کاربران {tier} است. برای فعال‌سازی دانلود، سطح عضویت خود را ارتقا دهید."
+  },
+  "markdown": {
+    "contentNotAccessible": "محتوا در دسترس نیست.",
+    "readmeNotAccessible": "فایل README در دسترس نیست.",
+    "unableToConnect": "امکان برقراری ارتباط وجود ندارد. لطفاً اتصال اینترنت خود را بررسی کنید.",
+    "fetchFailed": "خطا در دریافت محتوا",
+    "jumpToFootnote": "بازگشت به پاورقی"
+  },
+  "tabs": {
+    "unmuteAudio": "وصل کردن صدای برگه",
+    "muteAudio": "قطع کردن صدای برگه",
+    "audioPlaying": "صدا در حال پخش است",
+    "audioIndicator": "نشانگر صدا",
+    "tabLabel": "برگه: {title}"
   }
 }

@@ -4,6 +4,7 @@ import {GitProgressCallback} from '@lynx_common/types/ipc';
 import {extractGitUrl, isWin} from '@lynx_common/utils';
 import filesIpc from '@lynx_shared/ipc/files';
 import gitIpc from '@lynx_shared/ipc/git';
+import {useTranslation} from '@lynx_shared/localization';
 import {Folder2Icon} from '@solar-icons/react/bold-duotone';
 import {capitalize} from 'lodash-es';
 import {memo, useEffect, useRef, useState} from 'react';
@@ -27,6 +28,7 @@ export interface CloneRepoViewProps {
  * and rendering a progress visualization.
  */
 function CloneRepoView({isOpen}: CloneRepoViewProps) {
+  const {t} = useTranslation();
   const url = useInstallStore(s => s.cloneUrl);
   const start = useInstallStore(s => s.startClone);
   const currentStep = useInstallStore(s => s.steps[s.currentStep]);
@@ -57,17 +59,17 @@ function CloneRepoView({isOpen}: CloneRepoViewProps) {
   const progressItems: DescriptionGridItem[] = [
     {
       key: 'stage',
-      label: 'Stage',
+      label: t('card.installModal.stage', 'Stage'),
       content: isProgressReady ? capitalize(downloadProgress.stage) : <Skeleton className="h-5 w-24 rounded-lg" />,
     },
     {
       key: 'item',
-      label: 'Item',
+      label: t('card.installModal.item', 'Item'),
       content: isProgressReady ? downloadProgress.processed : <Skeleton className="h-5 w-16 rounded-lg" />,
     },
     {
       key: 'total',
-      label: 'Total',
+      label: t('card.installModal.total', 'Total'),
       content:
         isProgressReady && downloadProgress.total > 0 ? (
           downloadProgress.total
@@ -134,7 +136,11 @@ function CloneRepoView({isOpen}: CloneRepoViewProps) {
             size="lg"
             isIndeterminate={!isProgressReady}
             value={isProgressReady ? downloadProgress.progress : undefined}>
-            <Label>{isProgressReady ? `${Math.round(downloadProgress.progress)}%` : 'Cloning repository...'}</Label>
+            <Label>
+              {isProgressReady
+                ? `${Math.round(downloadProgress.progress)}%`
+                : t('card.installModal.cloningRepo', 'Cloning repository...')}
+            </Label>
             <ProgressBar.Output />
             <ProgressBar.Track>
               <ProgressBar.Fill />
@@ -153,7 +159,7 @@ function CloneRepoView({isOpen}: CloneRepoViewProps) {
           <Card variant="secondary">
             <Card.Header className="flex flex-row items-center gap-x-2 text-surface-secondary-foreground">
               <GitHub_Icon />
-              <span>Clone Url</span>
+              <span>{t('card.installModal.cloneUrl', 'Clone URL')}</span>
             </Card.Header>
             <Card.Content>
               <Link onPress={() => window.open(url)}>
@@ -165,7 +171,7 @@ function CloneRepoView({isOpen}: CloneRepoViewProps) {
           <Card variant="secondary">
             <Card.Header className="flex flex-row items-center gap-x-2 text-surface-secondary-foreground">
               <Folder2Icon />
-              <span>Save to</span>
+              <span>{t('card.installModal.saveTo', 'Save to')}</span>
             </Card.Header>
             <Card.Content>
               <OpenDialog

@@ -56,11 +56,11 @@ export default function StarRepoModal() {
           handleClose(true);
         }, 1500);
       } else {
-        setError(res.error || 'Failed to star repository.');
+        setError(res.error || t('app.star.starFailed', 'Failed to star repository.'));
         setIsPending(false);
       }
     } catch (err) {
-      setError('An unexpected error occurred.');
+      setError(t('common.unexpectedError', 'An unexpected error occurred.'));
       setIsPending(false);
     }
   }, [handleClose]);
@@ -119,7 +119,10 @@ export default function StarRepoModal() {
               'text-xs text-success bg-success/10 px-3 py-2 rounded-xl ' +
               'border border-success/20 select-none font-medium text-center'
             }>
-            Repository starred successfully! Thank you so much for your support! ❤️
+            {t(
+              'app.star.starSuccessMessage',
+              'Repository starred successfully! Thank you so much for your support! ❤️',
+            )}
           </div>
         )}
       </Modal.Body>

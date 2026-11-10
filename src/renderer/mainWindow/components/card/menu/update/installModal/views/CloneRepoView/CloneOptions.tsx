@@ -178,7 +178,7 @@ function CloneOptions({url, setCloneOptionsResult}: CloneOptionsProps) {
                 onChange={setSelectedBranch}
                 placeholder={t('card.installModal.selectTargetBranch', 'Select target branch')}
                 fullWidth>
-                <Label>Branch:</Label>
+                <Label>{t('card.installModal.branchLabel', 'Branch:')}</Label>
                 <Select.Trigger>
                   <Select.Value />
                   <Select.Indicator />

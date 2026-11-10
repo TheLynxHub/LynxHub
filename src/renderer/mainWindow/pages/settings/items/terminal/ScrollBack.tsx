@@ -21,9 +21,11 @@ export default function ScrollBack() {
   };
 
   const labelText = t('settings.terminal.scrollBack.title', 'Scrollback (lines)');
-  const descriptionText =
+  const descriptionText = t(
+    'settings.terminal.scrollBack.desc',
     'The maximum number of lines kept in the terminal buffer to scroll back through. ' +
-    'Larger values keep more history but consume more memory.';
+      'Larger values keep more history but consume more memory.',
+  );
 
   return (
     <SettingsFilterItem

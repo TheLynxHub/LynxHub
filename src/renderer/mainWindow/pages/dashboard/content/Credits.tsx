@@ -105,7 +105,11 @@ const DashboardCredits = memo(() => {
   const hasConnectedPatreon = isLoggedIn && userData.connectedProviders?.includes('patreon');
 
   return (
-    <SettingsSection title="Credits" id={DashboardCreditsId} icon={<HeartPulse2Icon className="size-5" />} itemsCenter>
+    <SettingsSection
+      id={DashboardCreditsId}
+      title={t('dashboard.credits', 'Credits')}
+      icon={<HeartPulse2Icon className="size-5" />}
+      itemsCenter>
       {/* Premium Hero Banner */}
       <div
         className={
@@ -284,7 +288,9 @@ const DashboardCredits = memo(() => {
                               </Label>
                             </div>
                             <Description className="truncate text-[10px] text-zinc-400 dark:text-zinc-400 mt-1">
-                              Since {formatMemberSince(supporter.memberSince)}
+                              {t('credits.memberSince', 'Since {date}', {
+                                date: formatMemberSince(supporter.memberSince),
+                              })}
                             </Description>
                           </div>
 

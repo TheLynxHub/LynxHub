@@ -6,6 +6,7 @@ import {CardActionContext, CardActionItem} from '@lynx_common/types/plugins/modu
 import applicationIpc from '@lynx_shared/ipc/application';
 import browserIpc from '@lynx_shared/ipc/browser';
 import filesIpc from '@lynx_shared/ipc/files';
+import {t} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 
 export type ExecuteContext = {
@@ -36,8 +37,10 @@ export async function executeCardAction(action: CardActionItem, ctx: ExecuteCont
     Boolean(action.script || action.commands || action.path || action.type === 'script' || action.type === 'command');
 
   if (requiresInstall && !ctx.cardDir) {
-    bottomToast.warning('Card Not Installed', {
-      description: `Please install ${ctx.cardTitle} to run this action.`,
+    bottomToast.warning(t('card.actions.notInstalled', 'Card Not Installed'), {
+      description: t('card.actions.notInstalledDesc', 'Please install {title} to run this action.', {
+        title: ctx.cardTitle,
+      }),
     });
     return;
   }
@@ -48,7 +51,7 @@ export async function executeCardAction(action: CardActionItem, ctx: ExecuteCont
     ctx.dispatch(
       tabsActions.addTab({
         id: newTabId,
-        title: options?.title || action.title || 'Terminal',
+        title: options?.title || action.title || t('common.terminal', 'Terminal'),
         pageID: 'terminal',
         isTerminal: true,
         isLoading: false,
@@ -70,7 +73,7 @@ export async function executeCardAction(action: CardActionItem, ctx: ExecuteCont
     ctx.dispatch(
       tabsActions.addTab({
         id: newTabId,
-        title: options?.title || action.title || 'Script',
+        title: options?.title || action.title || t('card.actions.defaultScriptTitle', 'Script'),
         pageID: 'terminal',
         isTerminal: true,
         isLoading: false,
@@ -92,7 +95,7 @@ export async function executeCardAction(action: CardActionItem, ctx: ExecuteCont
       ctx.dispatch(
         tabsActions.addTab({
           id: newTabId,
-          title: action.title || 'Browser',
+          title: action.title || t('common.browser', 'Browser'),
           pageID: 'browser',
           isTerminal: false,
           isLoading: false,
@@ -150,7 +153,7 @@ export async function executeCardAction(action: CardActionItem, ctx: ExecuteCont
     }
   } catch (error: any) {
     console.error(`Error executing card action "${action.title}":`, error);
-    bottomToast.danger('Action Failed', {
+    bottomToast.danger(t('card.actions.actionFailed', 'Action Failed'), {
       description: error?.message || String(error),
     });
   } finally {

@@ -140,7 +140,7 @@ export default function ClearBrowserData() {
             onPress={performClearData}
             isDisabled={isEmpty(selectedOptions)}>
             {isClearing ? <Spinner size="sm" color="current" /> : <BroomIcon />}
-            Clear
+            {t('common.clear', 'Clear')}
           </Button>
         </Card.Content>
       </Card>

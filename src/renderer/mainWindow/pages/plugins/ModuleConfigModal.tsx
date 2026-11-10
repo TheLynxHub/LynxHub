@@ -194,7 +194,7 @@ export default function ModuleConfigModal({isOpen, onClose}: ModuleConfigModalPr
       await storageIpc.update('plugin', {disabledCards});
       topToast.success(t('plugins.configSaved', 'Module configuration saved'));
       onClose();
-      showRestartModal(dispatch, 'To apply the changes, please restart the app.');
+      showRestartModal(dispatch, t('common.restartToApplyChanges', 'To apply the changes, please restart the app.'));
     } catch (e) {
       topToast.danger(t('plugins.configSaveError', 'Failed to save configuration'));
     } finally {
@@ -222,7 +222,7 @@ export default function ModuleConfigModal({isOpen, onClose}: ModuleConfigModalPr
       </Modal.Header>
       <Modal.Body>
         {loading ? (
-          <div className="flex items-center justify-center py-8">Loading...</div>
+          <div className="flex items-center justify-center py-8">{t('common.loading', 'Loading...')}</div>
         ) : (
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between">

@@ -226,7 +226,10 @@ function SyncAllButton() {
               `${synced.length} of ${syncList.length} plugins synced successfully!`,
             ),
           );
-          showRestartModal(dispatch, 'To apply the changes, please restart the app.');
+          showRestartModal(
+            dispatch,
+            t('common.restartToApplyChanges', 'To apply the changes, please restart the app.'),
+          );
 
           const updatedList = syncList
             .filter(item => synced.includes(item.id))

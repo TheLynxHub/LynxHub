@@ -116,7 +116,11 @@ export default function PluginPreviewHeader({installedPlugin}: PluginPreviewHead
                       : 'bg-purple-500/10 text-purple-500 dark:bg-purple-500/20 dark:text-purple-400'
                   }`}>
                   <WidgetAddIcon className="size-3.5" />
-                  <span className="capitalize">{pluginType || 'Extension'}</span>
+                  <span className="capitalize">
+                    {pluginType === 'module'
+                      ? t('plugins.pluginTypeModule', 'Module')
+                      : t('plugins.pluginTypeExtension', 'Extension')}
+                  </span>
                 </div>
               </div>
             </Description>

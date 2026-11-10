@@ -50,10 +50,13 @@ export default function ShareScreen() {
 
   const renderEmptyState = () => (
     <EmptyStateCard
+      description={t('shareScreen.noSources', 'No {type} available to capture.', {
+        type:
+          activeTab === 'windows' ? t('shareScreen.windowsType', 'windows') : t('shareScreen.screensType', 'screens'),
+      })}
       className="size-full"
       icon={<MonitorIcon className="size-12" />}
       title={t('shareScreen.nothingToShare', 'Nothing to share')}
-      description={t('shareScreen.noSources', 'No {type} available to capture.', {type: activeTab})}
     />
   );
 

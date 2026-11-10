@@ -2,6 +2,7 @@ import {Avatar, Button, Card, Description, Label} from '@heroui/react';
 import {useIsPinnedCard} from '@lynx/utils/hooks';
 import {getFallbackString} from '@lynx_common/utils';
 import {storageUtilsIpc} from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {PinIcon} from '@solar-icons/react/bold';
 import {PinIcon as PinLine} from '@solar-icons/react/line-duotone';
@@ -35,6 +36,7 @@ export function ToolsCard({
   onPinPress,
   hidePin = false,
 }: Props) {
+  const {t} = useTranslation();
   const isPinnedFromHook = useIsPinnedCard(id || '');
   const isPinned = isPinnedProp !== undefined ? isPinnedProp : isPinnedFromHook;
 
@@ -94,6 +96,7 @@ export function ToolsCard({
               }}
               size="sm"
               variant="ghost"
+              aria-label={isPinned ? t('card.unpin', 'Unpin card') : t('card.pin', 'Pin card')}
               isIconOnly>
               {isPinned ? <PinIcon className="size-3" /> : <PinLine className="size-3" />}
             </Button>

@@ -1,5 +1,6 @@
 import {Button, Chip} from '@heroui/react';
 import {APP_NAME} from '@lynx_common/consts';
+import {useTranslation} from '@lynx_shared/localization';
 import {CheckCircleIcon, CpuIcon, Widget5Icon} from '@solar-icons/react/bold-duotone';
 import {CheckReadIcon} from '@solar-icons/react/line-duotone';
 import {motion, Variants} from 'framer-motion';
@@ -28,7 +29,7 @@ type Props = {
 
 const summaryCardClass =
   'w-full bg-surface/70 border border-surface-secondary p-4.5 rounded-3xl ' +
-  'text-left backdrop-blur-sm shadow-sm space-y-3.5 my-1.5';
+  'text-left rtl:text-right backdrop-blur-sm shadow-sm space-y-3.5 my-1.5';
 
 const badgeClass =
   'relative z-10 size-18 rounded-full bg-success/20 border border-success/40 ' +
@@ -38,6 +39,8 @@ const finishBtnClass =
   'font-bold px-8 h-11 text-xs shadow-lg shadow-accent/25 ' + 'hover:shadow-accent/40 active:scale-95 transition-all';
 
 export default function StepComplete({onComplete, installedPlugins, requirementStatus}: Props) {
+  const {t} = useTranslation();
+
   return (
     <motion.div
       exit="exit"
@@ -67,20 +70,28 @@ export default function StepComplete({onComplete, installedPlugins, requirementS
 
       {/* Typography */}
       <motion.div className="space-y-1.5" variants={itemVariants}>
-        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">You're All Set!</h2>
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+          {t('welcome.completed.title', "You're All Set!")}
+        </h2>
         <p className="text-xs md:text-sm text-muted max-w-md mx-auto leading-relaxed">
-          {APP_NAME} is fully configured. A quick restart will initialize your workspace with all verified tools and
-          extensions.
+          {t(
+            'welcome.completed.description',
+            '{appName} is fully configured. A quick restart will initialize ' +
+              'your workspace with all verified tools and extensions.',
+            {appName: APP_NAME},
+          )}
         </p>
       </motion.div>
 
       {/* Setup Summary Card */}
       <motion.div variants={itemVariants} className={summaryCardClass}>
         <div className="flex items-center justify-between pb-2.5 border-b border-surface-secondary">
-          <h3 className="font-bold text-xs uppercase tracking-wider text-muted">Configuration Summary</h3>
+          <h3 className="font-bold text-xs uppercase tracking-wider text-muted">
+            {t('welcome.completed.configSummary', 'Configuration Summary')}
+          </h3>
           <Chip variant="soft" color="success" className="text-xs font-semibold gap-1">
             <CheckCircleIcon className="size-3.5" />
-            <span>Ready to Launch</span>
+            <span>{t('welcome.completed.readyToLaunch', 'Ready to Launch')}</span>
           </Chip>
         </div>
 
@@ -89,21 +100,26 @@ export default function StepComplete({onComplete, installedPlugins, requirementS
           <div className="space-y-1.5">
             <div className="flex items-center gap-1.5 font-semibold text-foreground">
               <CpuIcon className="size-4 text-blue-500" />
-              <span>Core Tools</span>
+              <span>{t('welcome.completed.coreTools', 'Core Tools')}</span>
             </div>
-            <div className="space-y-1 pl-5.5 text-muted">
+            <div className="space-y-1 pl-5.5 rtl:pr-5.5 rtl:pl-0 text-muted">
               <div>
-                Git:{' '}
-                <span className="text-foreground font-mono font-medium">{requirementStatus?.git || 'Verified'}</span>
+                {t('welcome.completed.git', 'Git:')}{' '}
+                <span className="text-foreground font-mono font-medium">
+                  {requirementStatus?.git || t('welcome.completed.verified', 'Verified')}
+                </span>
               </div>
               {requirementStatus?.pwsh && requirementStatus.pwsh !== 'N/A' && (
                 <div>
-                  PowerShell: <span className="text-foreground font-mono font-medium">{requirementStatus.pwsh}</span>
+                  {t('welcome.completed.powershell', 'PowerShell:')}{' '}
+                  <span className="text-foreground font-mono font-medium">{requirementStatus.pwsh}</span>
                 </div>
               )}
               <div>
-                Main AI Engine:{' '}
-                <span className="text-foreground font-medium">{requirementStatus?.appModule || 'Installed'}</span>
+                {t('welcome.completed.mainAiEngine', 'Main AI Engine:')}{' '}
+                <span className="text-foreground font-medium">
+                  {requirementStatus?.appModule || t('welcome.completed.installed', 'Installed')}
+                </span>
               </div>
             </div>
           </div>
@@ -112,9 +128,9 @@ export default function StepComplete({onComplete, installedPlugins, requirementS
           <div className="space-y-1.5">
             <div className="flex items-center gap-1.5 font-semibold text-foreground">
               <Widget5Icon className="size-4 text-purple-500" />
-              <span>Installed Extensions</span>
+              <span>{t('welcome.completed.installedExtensions', 'Installed Extensions')}</span>
             </div>
-            <div className="pl-5.5">
+            <div className="pl-5.5 rtl:pr-5.5 rtl:pl-0">
               {installedPlugins.length > 0 ? (
                 <div className="flex flex-wrap gap-1.5 mt-0.5">
                   {installedPlugins.map(p => (
@@ -124,7 +140,9 @@ export default function StepComplete({onComplete, installedPlugins, requirementS
                   ))}
                 </div>
               ) : (
-                <span className="text-muted italic text-xs">Standard Core (No extra extensions)</span>
+                <span className="text-muted italic text-xs">
+                  {t('welcome.completed.standardCore', 'Standard Core (No extra extensions)')}
+                </span>
               )}
             </div>
           </div>
@@ -134,7 +152,7 @@ export default function StepComplete({onComplete, installedPlugins, requirementS
       {/* Completion CTA */}
       <motion.div className="pt-1.5" variants={itemVariants}>
         <Button size="lg" variant="primary" onPress={onComplete} className={finishBtnClass}>
-          <span>Finish & Restart {APP_NAME}</span>
+          <span>{t('welcome.completed.finishRestart', 'Finish & Restart {appName}', {appName: APP_NAME})}</span>
         </Button>
       </motion.div>
     </motion.div>

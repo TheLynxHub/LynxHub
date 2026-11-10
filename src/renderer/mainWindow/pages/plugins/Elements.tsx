@@ -4,6 +4,7 @@ import {AppDispatch} from '@lynx/redux/store';
 import {showRestartModal} from '@lynx/utils';
 import {PluginItem} from '@lynx_common/types/plugins';
 import pluginsIpc from '@lynx_shared/ipc/plugins';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {ArrowDownIcon} from '@solar-icons/react/line-duotone';
 import {useCallback, useMemo} from 'react';
@@ -26,6 +27,7 @@ interface UpdateButtonProps {
  * either by upgrading or downgrading. Provides UI feedback during the operation.
  */
 export function UpdateButton({item, isIconOnly = false}: UpdateButtonProps) {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const syncList = usePluginsState('syncList');
   const isUpdating = useIsUpdatingPlugin(item.metadata.id);
@@ -44,7 +46,13 @@ export function UpdateButton({item, isIconOnly = false}: UpdateButtonProps) {
 
   // Determine the button text based on update state
   const text = useMemo(() => {
-    return isUpdating ? (isUpgrade ? 'Upgrading...' : 'Downgrading...') : isUpgrade ? 'Upgrade' : 'Downgrade';
+    return isUpdating
+      ? isUpgrade
+        ? t('plugins.upgrading', 'Upgrading...')
+        : t('plugins.downgrading', 'Downgrading...')
+      : isUpgrade
+        ? t('plugins.upgrade', 'Upgrade')
+        : t('plugins.downgrade', 'Downgrade');
   }, [isUpdating, isUpgrade]);
 
   const handleSync = useCallback(() => {
@@ -57,8 +65,8 @@ export function UpdateButton({item, isIconOnly = false}: UpdateButtonProps) {
 
     pluginsIpc.sync(id, version).then(isUpdated => {
       if (isUpdated) {
-        topToast.success(`${title} synced Successfully`);
-        showRestartModal(dispatch, 'To apply the changes, please restart the app.');
+        topToast.success(t('plugins.syncedItemSuccess', '{title} synced successfully', {title}));
+        showRestartModal(dispatch, t('common.restartToApplyChanges', 'To apply the changes, please restart the app.'));
         dispatch(pluginsActions.updateInstalledVersion({id, version}));
       }
       dispatch(pluginsActions.removeUpdateItem({id, isUpdated}));

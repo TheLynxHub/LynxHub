@@ -1,4 +1,5 @@
 import {Chip, Spinner} from '@heroui/react';
+import {t} from '@lynx_shared/localization';
 import {CheckCircleIcon, CloseCircleIcon, InfoCircleIcon} from '@solar-icons/react/bold-duotone';
 import {motion} from 'framer-motion';
 import {useMemo} from 'react';
@@ -11,17 +12,17 @@ function getStatusProps(status: CheckResult): {
 } {
   switch (status) {
     case 'ok':
-      return {color: 'success', label: 'Ready'};
+      return {color: 'success', label: t('welcome.status.ready', 'Ready')};
     case 'failed':
-      return {color: 'danger', label: 'Missing'};
+      return {color: 'danger', label: t('welcome.status.missing', 'Missing')};
     case 'checking':
-      return {color: 'default', label: 'Checking...'};
+      return {color: 'default', label: t('welcome.status.checking', 'Checking...')};
     case 'installing':
-      return {color: 'warning', label: 'Installing...'};
+      return {color: 'warning', label: t('welcome.status.installing', 'Installing...')};
     case 'skipped':
-      return {color: 'default', label: 'Skipped'};
+      return {color: 'default', label: t('welcome.status.skipped', 'Skipped')};
     default:
-      return {color: 'default', label: 'Pending'};
+      return {color: 'default', label: t('welcome.status.pending', 'Pending')};
   }
 }
 

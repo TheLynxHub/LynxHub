@@ -3,6 +3,7 @@ import {useInstalledCard} from '@lynx/utils/hooks';
 import {CardActionContext, CardActionItem, CardModuleActions} from '@lynx_common/types/plugins/modules';
 import applicationIpc from '@lynx_shared/ipc/application';
 import filesIpc from '@lynx_shared/ipc/files';
+import {useTranslation} from '@lynx_shared/localization';
 import {useEffect, useMemo, useState} from 'react';
 
 import {useCardStore} from '../../store';
@@ -16,6 +17,7 @@ export type NormalizedModuleActions = {
 };
 
 export const useModuleActions = (): NormalizedModuleActions => {
+  const {t} = useTranslation();
   const id = useCardStore(st => st.id);
   const title = useCardStore(st => st.title);
   const storeActions = useCardStore(st => st.actions);
@@ -65,33 +67,34 @@ export const useModuleActions = (): NormalizedModuleActions => {
   const rawActions = dynamicActions || storeActions || loadedCardActions || methodActions;
 
   return useMemo(() => {
+    const defaultTitle = t('card.menu.actions', 'Actions');
     if (!rawActions) {
-      return {hasActions: false, menuTitle: 'Actions', items: []};
+      return {hasActions: false, menuTitle: defaultTitle, items: []};
     }
 
     if (Array.isArray(rawActions)) {
       if (rawActions.length === 0) {
-        return {hasActions: false, menuTitle: 'Actions', items: []};
+        return {hasActions: false, menuTitle: defaultTitle, items: []};
       }
       return {
         hasActions: true,
-        menuTitle: 'Actions',
+        menuTitle: defaultTitle,
         items: rawActions,
       };
     }
 
     const items = rawActions.items || [];
     if (items.length === 0) {
-      return {hasActions: false, menuTitle: rawActions.title || 'Actions', icon: rawActions.icon, items: []};
+      return {hasActions: false, menuTitle: rawActions.title || defaultTitle, icon: rawActions.icon, items: []};
     }
 
     return {
       hasActions: true,
-      menuTitle: rawActions.title || 'Actions',
+      menuTitle: rawActions.title || defaultTitle,
       menuIcon: rawActions.icon,
       items,
     };
-  }, [rawActions]);
+  }, [rawActions, t]);
 };
 
 export default useModuleActions;

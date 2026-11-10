@@ -1,5 +1,6 @@
 import {ChipProps} from '@heroui/react';
 import {SubscribeStages} from '@lynx_common/types';
+import {t} from '@lynx_shared/localization';
 
 /**
  * Returns a user-friendly name for a given subscription stage.
@@ -7,11 +8,11 @@ import {SubscribeStages} from '@lynx_common/types';
 export function getStageDisplayName(stage: SubscribeStages) {
   switch (stage) {
     case 'insider':
-      return 'Insider';
+      return t('dashboard.insider', 'Insider');
     case 'early_access':
-      return 'Early Access';
+      return t('dashboard.earlyAccess', 'Early Access');
     default:
-      return 'Public';
+      return t('dashboard.public', 'Public');
   }
 }
 

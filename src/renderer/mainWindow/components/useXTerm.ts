@@ -4,6 +4,7 @@ import {AppDispatch} from '@lynx/redux/store';
 import {TerminalUseConpty} from '@lynx_common/types/ipc';
 import applicationIpc from '@lynx_shared/ipc/application';
 import ptyIpc from '@lynx_shared/ipc/pty';
+import {t} from '@lynx_shared/localization';
 import {CanvasAddon} from '@xterm/addon-canvas';
 import {ClipboardAddon} from '@xterm/addon-clipboard';
 import {FitAddon} from '@xterm/addon-fit';
@@ -299,7 +300,7 @@ export const useXTerm = ({
       .then(() => loadTerminal(FONT_FAMILY))
       .catch(() => {
         void loadTerminal();
-        topToast.warning('Terminal font failed to load. Using fallback.');
+        topToast.warning(t('terminal.fontLoadFailed', 'Terminal font failed to load. Using fallback.'));
       });
 
     // Resize handler

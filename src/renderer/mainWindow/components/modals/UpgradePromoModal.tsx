@@ -2,6 +2,7 @@ import {Button, Modal} from '@heroui/react';
 import {appActions, useAppState} from '@lynx/redux/reducers/app';
 import {LYNXHUB_WEBSITE} from '@lynx_common/consts';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {CrownIcon, ShieldStarIcon, StarIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback} from 'react';
 import {useDispatch} from 'react-redux';
@@ -13,6 +14,7 @@ import TabModal from '../TabModal';
  * once they have used the app on 3 distinct days and for at least 7 hours.
  */
 export default function UpgradePromoModal() {
+  const {t} = useTranslation();
   const showUpgradePromo = useAppState('showUpgradePromo');
   const dispatch = useDispatch();
 
@@ -32,13 +34,16 @@ export default function UpgradePromoModal() {
       <Modal.Header>
         <Modal.Heading className="flex items-center gap-x-2 text-warning">
           <CrownIcon className="size-6 shrink-0 animate-pulse" />
-          <span>Unlock Premium Updates</span>
+          <span>{t('modals.upgradePromo.title', 'Unlock Premium Updates')}</span>
         </Modal.Heading>
       </Modal.Header>
       <Modal.Body className="space-y-4">
         <p className="text-sm leading-relaxed text-foreground select-none">
-          If you enjoy using LynxHub, want to support ongoing development, and get access to exclusive supporter
-          benefits, consider upgrading your tier on Patreon:
+          {t(
+            'modals.upgradePromo.description',
+            'If you enjoy using LynxHub, want to support ongoing development, ' +
+              'and get access to exclusive supporter benefits, consider upgrading your tier on Patreon:',
+          )}
         </p>
         <div className="space-y-3">
           {/* Early Access */}
@@ -47,11 +52,15 @@ export default function UpgradePromoModal() {
               <StarIcon className="size-5 text-LynxBlue shrink-0" />
             </div>
             <div className="space-y-0.5">
-              <h4 className="text-xs font-bold text-foreground">Early Access Tier</h4>
+              <h4 className="text-xs font-bold text-foreground">
+                {t('modals.upgradePromo.earlyAccessTitle', 'Early Access Tier')}
+              </h4>
               <p className="text-[11px] text-muted-foreground leading-relaxed select-none">
-                Get client, extension, and module updates{' '}
-                <span className="font-semibold text-semi-muted">2 weeks to 2 months sooner</span> than public releases.
-                Includes Early Access Discord channel and voting rights.
+                {t(
+                  'modals.upgradePromo.earlyAccessDesc',
+                  'Get client, extension, and module updates 2 weeks to 2 months sooner than public releases. ' +
+                    'Includes Early Access Discord channel and voting rights.',
+                )}
               </p>
             </div>
           </div>
@@ -62,11 +71,15 @@ export default function UpgradePromoModal() {
               <ShieldStarIcon className="size-5 text-yellow-500 shrink-0" />
             </div>
             <div className="space-y-0.5">
-              <h4 className="text-xs font-bold text-foreground">Insider Nightly builds</h4>
+              <h4 className="text-xs font-bold text-foreground">
+                {t('modals.upgradePromo.insiderTitle', 'Insider Nightly builds')}
+              </h4>
               <p className="text-[11px] text-muted-foreground leading-relaxed select-none">
-                Access bleeding-edge{' '}
-                <span className="font-semibold text-semi-muted">Insider Nightly Builds (2x more builds) </span>
-                with nightly client, extension, and module updates.
+                {t(
+                  'modals.upgradePromo.insiderDesc',
+                  'Access bleeding-edge Insider Nightly Builds (2x more builds) ' +
+                    'with nightly client, extension, and module updates.',
+                )}
               </p>
             </div>
           </div>
@@ -77,11 +90,15 @@ export default function UpgradePromoModal() {
               <CrownIcon className="size-5 text-LynxPurple shrink-0" />
             </div>
             <div className="space-y-0.5">
-              <h4 className="text-xs font-bold text-foreground">Priority Support & Credits</h4>
+              <h4 className="text-xs font-bold text-foreground">
+                {t('modals.upgradePromo.prioritySupportTitle', 'Priority Support & Credits')}
+              </h4>
               <p className="text-[11px] text-muted-foreground leading-relaxed select-none">
-                Higher sponsor tiers (Platinum & Diamond) get their{' '}
-                <span className="font-semibold text-semi-muted">name featured in the application credits</span> and
-                <span className="font-semibold text-semi-muted"> Priority Support</span> with direct developer access.
+                {t(
+                  'modals.upgradePromo.prioritySupportDesc',
+                  'Higher sponsor tiers (Platinum & Diamond) get their name featured in the application credits ' +
+                    'and Priority Support with direct developer access.',
+                )}
               </p>
             </div>
           </div>
@@ -89,11 +106,11 @@ export default function UpgradePromoModal() {
       </Modal.Body>
       <Modal.Footer>
         <Button variant="tertiary" onPress={() => handleClose(false)}>
-          Maybe Later
+          {t('common.maybeLater', 'Maybe Later')}
         </Button>
         <Button variant="primary" onPress={() => handleClose(true)} className="font-bold cursor-pointer">
           <CrownIcon className="size-4 shrink-0" />
-          Upgrade Now
+          {t('modals.upgradePromo.upgradeNow', 'Upgrade Now')}
         </Button>
       </Modal.Footer>
     </TabModal>

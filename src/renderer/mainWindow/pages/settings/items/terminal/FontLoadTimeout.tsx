@@ -21,10 +21,12 @@ export default function FontLoadTimeout() {
   };
 
   const labelText = t('settings.terminal.fontLoadTimeout.title', 'Font Load Timeout (ms)');
-  const descriptionText =
+  const descriptionText = t(
+    'settings.terminal.fontLoadTimeout.desc',
     'Timeout in milliseconds to wait for the custom terminal font to load. ' +
-    'If you see warnings that the terminal font failed to load on startup, ' +
-    'increase this value to allow slow-loading systems more time.';
+      'If you see warnings that the terminal font failed to load on startup, ' +
+      'increase this value to allow slow-loading systems more time.',
+  );
 
   return (
     <SettingsFilterItem

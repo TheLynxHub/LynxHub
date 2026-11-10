@@ -79,7 +79,14 @@
     "paste": "Paste",
     "noResults": "No results found",
     "showLess": "Show Less",
-    "showAll": "Show All {count}"
+    "showAll": "Show All {count}",
+    "unexpectedError": "An unexpected error occurred.",
+    "unknownError": "An unknown error occurred.",
+    "errorWithMessage": "Error: {error}",
+    "processing": "Processing...",
+    "openLinkNamed": "Open link: {label}",
+    "failedToCopy": "Failed to copy to clipboard!",
+    "restartToApplyChanges": "To apply the changes, please restart the app."
   },
   "nav": {
     "home": "Home",
@@ -161,7 +168,8 @@
       "more": "More",
       "openMenu": "Open Card Menu",
       "title": "Card Menu",
-      "removeDuplicate": "Remove Duplicate"
+      "removeDuplicate": "Remove Duplicate",
+      "actions": "Actions"
     },
     "modals": {
       "launchConfigTitle": "{title} Launch Configuration",
@@ -306,7 +314,8 @@
         "lastCommitTime": "Last Commit Time",
         "loadCommitsFail": "Failed to load commit list: {error}",
         "copyFail": "Failed to copy. Please try again.",
-        "getRepoInfoError": "Something went wrong while getting the repository info."
+        "getRepoInfoError": "Something went wrong while getting the repository info.",
+        "stashDropFail": "Stash drop failed"
       },
       "extensions": {
         "installedTab": "Installed",
@@ -338,7 +347,16 @@
         "cloneError": "Error: Unable to clone the extension.",
         "stage": "Stage",
         "item": "Item",
-        "total": "Total"
+        "total": "Total",
+        "by": "by",
+        "removedSuccess": "{name} extension removed successfully.",
+        "movedToTrashSuccess": "{name} extension moved to trash successfully.",
+        "removeFolderError": "Error: Unable to remove the folder.",
+        "moveToTrashFolderError": "Error: Unable to move the folder to trash.",
+        "toggleEnableError": "Something went wrong when enabling extension.",
+        "toggleDisableError": "Something went wrong when disabling extension.",
+        "updateFailed": "Error: Unable to update {name}.",
+        "updateSuccess": "{name} updated successfully!"
       },
       "arguments": {
         "togglePathType": "Toggle path type",
@@ -369,7 +387,7 @@
         "envVar": "Environment Variable",
         "commandLine": "Command Line",
         "comment": "Comment",
-        "useButtonToAdd": "Use button to add new item.",
+        "useButtonToAdd": "Use + Button to add new item.",
         "noCustomArgs": "No custom argument available to display",
         "cardSpecified": "{title} Specified",
         "localArgsDesc": "Local arguments belong to this card",
@@ -402,8 +420,44 @@
         "configDesc": "Configure environments and command lines",
         "noArgsSelected": "No argument selected to display!",
         "importFromText": "Import from Text",
-        "addArguments": "Add Arguments"
-      }
+        "addArguments": "Add Arguments",
+        "changeToPathMode": "Change to {mode}",
+        "absolute": "Absolute",
+        "relative": "Relative",
+        "customEnv": "Custom Env",
+        "customCli": "Custom CLI",
+        "importPlaceholder": "Paste text here, for example:\n--listen --port 7860 --xformers\nset COMMANDLINE_ARGS=--medvram --opt-sdp-attention\nexport CUDA_VISIBLE_DEVICES=0\nPORT=8080",
+        "types": {
+          "input": {
+            "label": "Text Input",
+            "desc": "Text input field for free-form text entries"
+          },
+          "number": {
+            "label": "Number",
+            "desc": "Input field for numeric values only"
+          },
+          "directory": {
+            "label": "Folder",
+            "desc": "Select a folder from the system"
+          },
+          "file": {
+            "label": "File",
+            "desc": "Select a file from the system"
+          },
+          "checkbox": {
+            "label": "Boolean",
+            "desc": "Value that is either present (enabled) or absent (disabled)"
+          },
+          "dropdown": {
+            "label": "Select",
+            "desc": "Select from a predefined list of values"
+          }
+        }
+      },
+      "previewCopyTooltip": "Copy Preview to Clipboard",
+      "noPreviewAvailable": "No preview available to display",
+      "copyItemTooltip": "Copy {title} to Clipboard",
+      "previewDesc": "Preview of the final result to be saved"
     },
     "terminateProcess": "Terminate Process",
     "sendExitSignal": "Send exit signal to the process",
@@ -458,7 +512,67 @@
       "confirmRestartDesc": "Are you sure you want to restart the terminal and run commands again?",
       "installCompleteQuestion": "Installation complete?",
       "installCompleteDesc": "Please confirm that all commands finished successfully without any errors.",
-      "allGood": "All good"
+      "allGood": "All good",
+      "branchLabel": "Branch:",
+      "stage": "Stage",
+      "item": "Item",
+      "total": "Total",
+      "cloningRepo": "Cloning repository...",
+      "cloneUrl": "Clone URL",
+      "saveTo": "Save to",
+      "fileName": "File Name",
+      "downloadedSoFar": "Downloaded So Far",
+      "totalFileSize": "Total File Size",
+      "downloadFailedTitle": "Download Failed",
+      "downloadFailedDesc": "Please check your internet connection and try again.",
+      "downloadingFile": "Downloading file...",
+      "installingExtensionsWait": "Installing extensions, please wait...",
+      "starterAboutToInstall": "You're about to install {title}",
+      "starterChooseOption": "Choose an option below to proceed with the installation or locate a pre-existing installation.",
+      "fillRequiredInfo": "Please fill in the required information and click Next",
+      "clickToSelectFolder": "Click here to select folder",
+      "clickToSelectFile": "Click here to select file",
+      "folderRequiredError": "{label} is required. Please select a folder.",
+      "fileRequiredError": "{label} is required. Please select a file."
+    },
+    "updateDetails": {
+      "noFilesInCategory": "No files found in this category.",
+      "defaultTitle": "Update Details.",
+      "insertions": "Insertions",
+      "deletions": "Deletions",
+      "changes": "Changes",
+      "summary": "Summary",
+      "createdFiles": "Created Files",
+      "deletedFiles": "Deleted Files",
+      "changedFiles": "Changed Files",
+      "fileName": "File Name",
+      "noFilesModified": "No files have been modified.",
+      "changesUnit": "changes",
+      "cardUpdateDetailsTitle": "{title} ({devName}) Update Details."
+    },
+    "update": {
+      "failedToUpdate": "Failed to Update {title}",
+      "updatedSuccessfully": "{title} Updated Successfully."
+    },
+    "actions": {
+      "notInstalled": "Card Not Installed",
+      "notInstalledDesc": "Please install {title} to run this action.",
+      "defaultScriptTitle": "Script",
+      "actionFailed": "Action Failed"
+    },
+    "info": {
+      "installationData": "Installation Data",
+      "installedOn": "Installed On",
+      "lastUpdated": "Last Updated",
+      "updateTag": "Update Tag",
+      "releaseNotes": "Release Notes",
+      "installDate": "Install Date",
+      "updateDate": "Update Date",
+      "currentVersion": "Current Version",
+      "latestVersion": "Latest Version",
+      "diskUsage": "Disk Usage",
+      "totalSize": "Total Size",
+      "extensionsSize": "Extensions Size"
     }
   },
   "settings": {
@@ -476,7 +590,8 @@
       "quickWeb": "Quick Web",
       "hotkeys": "Hotkeys",
       "data": "Data",
-      "clearData": "Clear Data"
+      "clearData": "Clear Data",
+      "noSectionsMatch": "No sections match \"{query}\"."
     },
     "general": {
       "title": "General Settings",
@@ -532,7 +647,8 @@
       "dockMinimizedDesc": "Show in the dock when focused, move to tray when minimized.",
       "taskbarMinimizedDesc": "Show in the taskbar when focused, move to tray when minimized.",
       "themeSystemDesc": "Automatically switch theme based on system settings.",
-      "customFontPlaceholder": "e.g. Vazirmatn, Nunito, Rubik..."
+      "customFontPlaceholder": "e.g. Vazirmatn, Nunito, Rubik...",
+      "defaultFont": "Default Font"
     },
     "startup": {
       "title": "Startup & Recovery",
@@ -746,7 +862,7 @@
       },
       "fontLoadTimeout": {
         "title": "Font Load Timeout (ms)",
-        "desc": "Timeout for loading custom terminal fonts."
+        "desc": "Timeout in milliseconds to wait for the custom terminal font to load. If you see warnings that the terminal font failed to load on startup, increase this value to allow slow-loading systems more time."
       },
       "openLinks": {
         "title": "Open Links Directly",
@@ -765,8 +881,8 @@
       "quickCommands": {
         "title": "Quick Commands",
         "desc": "Configure one-click terminal commands.",
-        "labelPlaceholder": "Quick Command {{index}} Label",
-        "commandPlaceholder": "Quick Command {{index}}"
+        "labelPlaceholder": "Quick Command {slot} Label",
+        "commandPlaceholder": "Quick Command {slot}"
       },
       "reset": {
         "title": "Reset Terminal Settings",
@@ -774,11 +890,11 @@
       },
       "resizeDelay": {
         "title": "Resize Delay (ms)",
-        "desc": "Delay before recalculating terminal dimensions on window resize."
+        "desc": "Debounce delay in milliseconds before the terminal viewport adapts to a window resize. Low values feel snappier, while high values prevent performance lag during dragging."
       },
       "scrollBack": {
         "title": "Scrollback (lines)",
-        "desc": "Maximum number of lines kept in terminal buffer."
+        "desc": "The maximum number of lines kept in the terminal buffer to scroll back through. Larger values keep more history but consume more memory."
       },
       "sendYWithExit": {
         "title": "Send \"Y\" on Exit",
@@ -860,7 +976,11 @@
         "locationSuccess": "Download location updated successfully!",
         "locationError": "Failed to open location dialog!",
         "behaviorSuccess": "Download behavior updated successfully!",
-        "behaviorError": "Failed to update download behavior!"
+        "behaviorError": "Failed to update download behavior!",
+        "loadLocationFailed": "Failed to load download location: {error}",
+        "loadBehaviorFailed": "Failed to load download behavior: {error}",
+        "updateLocationFailed": "Failed to update location: {error}",
+        "updateBehaviorFailed": "Failed to update behavior: {error}"
       },
       "externalLinks": {
         "title": "Open External Links",
@@ -906,8 +1026,8 @@
       "toggleWindow": "Toggle Window",
       "noWebsites": "No Quick Websites Configured",
       "websitesDesc": "Manage URLs accessible in the Quick Web floating window and configure startup preloading",
-      "websitesCount": "websites",
-      "preloadedCount": "preloaded",
+      "websitesCount": "{count} websites",
+      "preloadedCount": "{count} preloaded",
       "dragToReorder": "Drag to reorder",
       "preloaded": "Preloaded",
       "preloadActiveTooltip": "Webview preloaded in background on startup",
@@ -954,7 +1074,9 @@
       "deselectAll": "Deselect All",
       "noBookmarksFound": "No matching bookmarks found.",
       "noHistoryFound": "No browser history or favorites found.",
-      "importSelected": "Import Selected ({count})"
+      "importSelected": "Import Selected ({count})",
+      "preloadAriaLabel": "Preload {title}",
+      "emptyDescription": "Add websites or import existing bookmarks to access them instantaneously with your global shortcut."
     },
     "hotkeys": {
       "title": "Keyboard Shortcuts",
@@ -1114,7 +1236,8 @@
       }
     },
     "searching": "Searching...",
-    "noMatch": "No sections match \"{query}\"."
+    "noMatch": "No sections match \"{query}\".",
+    "noSettingsMatch": "No settings match “{query}”."
   },
   "plugins": {
     "title": "Plugins & Extensions",
@@ -1183,7 +1306,19 @@
     "openHomePage": "Open plugin home page",
     "selectTargetVersion": "Select target version",
     "targetVersion": "Target v{version}",
-    "pluginsPage": "Plugins Page"
+    "pluginsPage": "Plugins Page",
+    "upgrading": "Upgrading...",
+    "downgrading": "Downgrading...",
+    "upgrade": "Upgrade",
+    "downgrade": "Downgrade",
+    "syncedItemSuccess": "{title} synced successfully",
+    "uninstalledSuccess": "{title} uninstalled successfully",
+    "restartToCompleteUninstall": "To complete the uninstallation, please restart the app.",
+    "installedSuccess": "{title} installed successfully",
+    "restartToApplyInstall": "To apply the installation, please restart the app.",
+    "pluginTypeExtension": "Extension",
+    "pluginTypeModule": "Module",
+    "securityAgreementNotice": "By clicking Agree, you acknowledge and accept the potential security implications of installing \"{title}\" by \"{owner}\"."
   },
   "modals": {
     "restartTitle": "Restart Required",
@@ -1197,7 +1332,18 @@
     "closeTabTitle": "Close Tab",
     "closeTabMessage": "Are you sure you want to close this tab?",
     "updateAppTitle": "LynxHub Update Available",
-    "updateAppMessage": "A new version of LynxHub is available for download."
+    "updateAppMessage": "A new version of LynxHub is available for download.",
+    "upgradePromo": {
+      "title": "Unlock Premium Updates",
+      "description": "If you enjoy using LynxHub, want to support ongoing development, and get access to exclusive supporter benefits, consider upgrading your tier on Patreon:",
+      "earlyAccessTitle": "Early Access Tier",
+      "earlyAccessDesc": "Get client, extension, and module updates 2 weeks to 2 months sooner than public releases. Includes Early Access Discord channel and voting rights.",
+      "insiderTitle": "Insider Nightly builds",
+      "insiderDesc": "Access bleeding-edge Insider Nightly Builds (2x more builds) with nightly client, extension, and module updates.",
+      "prioritySupportTitle": "Priority Support & Credits",
+      "prioritySupportDesc": "Higher sponsor tiers (Platinum & Diamond) get their name featured in the application credits and Priority Support with direct developer access.",
+      "upgradeNow": "Upgrade Now"
+    }
   },
   "modules": {
     "FlowiseAI_TG": {
@@ -1483,7 +1629,14 @@
     },
     "decreaseVolume": "Decrease volume by 10%",
     "setVolumeFifty": "Set volume to 50%",
-    "increaseVolume": "Increase volume by 10%"
+    "increaseVolume": "Increase volume by 10%",
+    "setZoomTo": "Set zoom to {zoom}%",
+    "matchOrdinalOfTotal": "{current} of {total}",
+    "enterOrDown": "Enter or ↓",
+    "shiftEnterOrUp": "Shift+Enter or ↑",
+    "volumePercent": "{volume} percent",
+    "setVolumeTo": "Set volume to {volume}%",
+    "downloadsItemCount": "{count} items"
   },
   "bookmarks": {
     "barTitle": "Bookmarks Bar",
@@ -1581,7 +1734,8 @@
     "copyError": "Terminal is not ready or content cannot be copied.",
     "copyFail": "Failed to copy terminal text to clipboard!",
     "exportSuccess": "Successfully saved terminal data.",
-    "exportFail": "Failed to save terminal text to file!"
+    "exportFail": "Failed to save terminal text to file!",
+    "fontLoadFailed": "Terminal font failed to load. Using fallback."
   },
   "quickWeb": {
     "title": "Quick Websites",
@@ -1596,7 +1750,8 @@
     "toggleDevTools": "Toggle DevTools",
     "pinWindow": "Always on top",
     "unpinWindow": "Unpin window",
-    "minimize": "Minimize"
+    "minimize": "Minimize",
+    "defaultSitesTitle": "Sites"
   },
   "shareScreen": {
     "title": "Select window or screen to share",
@@ -1608,7 +1763,9 @@
     "shareAudio": "Share audio",
     "share": "Share",
     "sourceIcon": "Source Icon",
-    "noPreview": "No Preview"
+    "noPreview": "No Preview",
+    "windowsType": "windows",
+    "screensType": "screens"
   },
   "dashboard": {
     "manageAccount": "Manage Account",
@@ -1668,10 +1825,28 @@
     "update": "Update",
     "account": "Account",
     "info": "Info",
-    "credits": "Credits"
+    "credits": "Credits",
+    "about": {
+      "failedToCopy": "Failed to copy to clipboard!"
+    },
+    "feedbackSubheader": "Found a bug, have a feature request, or want to ask a question? Fill out the form below.",
+    "viewGitHubIssue": "View GitHub Issue",
+    "goToBrowser": "Go to browser",
+    "updateVersion": "Version:",
+    "updateBuild": "Build:",
+    "updateDate": "Date:",
+    "accountSync": {
+      "offlineSyncTitle": "Cannot sync while offline",
+      "offlineSyncDesc": "Please check your internet connection and try again.",
+      "syncSuccess": "Account synced successfully",
+      "sessionExpiredTitle": "Session expired",
+      "sessionExpiredDesc": "Please log in again.",
+      "syncFailed": "Failed to sync account"
+    }
   },
   "about": {
-    "build": "Build {number}"
+    "build": "Build {number}",
+    "detailedDescription": "Open-source, cross-platform terminal and browser, designed for managing AI. Highly modular and extensible, it's the all-in-one environment for AI power users."
   },
   "welcome": {
     "tagline": "Next-Gen AI Workspace",
@@ -1730,7 +1905,49 @@
     "reqForExts": "Required for extensions & modules",
     "reqForPwsh": "Required for Windows terminal scripts",
     "mainAiModule": "Main AI Module",
-    "localAiRuntime": "Local AI & execution runtime"
+    "localAiRuntime": "Local AI & execution runtime",
+    "status": {
+      "ready": "Ready",
+      "missing": "Missing",
+      "checking": "Checking...",
+      "installing": "Installing...",
+      "skipped": "Skipped",
+      "pending": "Pending"
+    },
+    "completed": {
+      "title": "You're All Set!",
+      "description": "{appName} is fully configured. A quick restart will initialize your workspace with all verified tools and extensions.",
+      "configSummary": "Configuration Summary",
+      "readyToLaunch": "Ready to Launch",
+      "coreTools": "Core Tools",
+      "git": "Git:",
+      "verified": "Verified",
+      "powershell": "PowerShell:",
+      "mainAiEngine": "Main AI Engine:",
+      "installed": "Installed",
+      "installedExtensions": "Installed Extensions",
+      "standardCore": "Standard Core (No extra extensions)",
+      "finishRestart": "Finish & Restart {appName}"
+    },
+    "wizard": {
+      "stepWelcome": "Welcome",
+      "stepSystemExtensions": "System & Extensions",
+      "stepReady": "Ready",
+      "appLogoAlt": "App Logo",
+      "setupAssistant": "First-Time Setup Assistant",
+      "progressAria": "Onboarding Progress"
+    },
+    "hero": {
+      "aiTerminal": "AI & Terminal",
+      "modularPlugins": "Modular Plugins",
+      "nativeSpeed": "Native Speed",
+      "logoAlt": "{appName} Core"
+    },
+    "plugins": {
+      "iconAlt": "{name} icon",
+      "installSuccess": "{name} extension installed successfully.",
+      "installFailed": "Failed to install {name} extension."
+    }
   },
   "topBar": {
     "cdTo": {
@@ -1808,7 +2025,10 @@
       "maybeLater": "Maybe Later",
       "starOnGitHub": "Star on GitHub",
       "starManually": "star it manually in the browser",
-      "thankYou": "Thank you for supporting LynxHub!"
+      "thankYou": "Thank you for supporting LynxHub!",
+      "starFailed": "Failed to star repository.",
+      "starManuallyPrompt": "You can also {link}.",
+      "starSuccessMessage": "Repository starred successfully! Thank you so much for your support! ❤️"
     },
     "update": {
       "retrievingReleaseNotes": "Retrieving release notes...",
@@ -1825,7 +2045,15 @@
       "updateWhenClosed": "App will be updated when closed.",
       "buildNumber": "Build Number",
       "releaseDate": "Release Date",
-      "releaseNotes": "Release Notes"
+      "releaseNotes": "Release Notes",
+      "releasesPage": "Releases Page",
+      "failedFetchNotes": "Failed to fetch release notes",
+      "versionNote": "Version {version}",
+      "newUpdateAvailable": "New Update Available!",
+      "downloadUnsuccessful": "Download Unsuccessful",
+      "downloadComplete": "Download Complete",
+      "downloadInProgress": "Download in Progress",
+      "updateInformation": "Update Information"
     }
   },
   "toast": {
@@ -1843,7 +2071,8 @@
     "membersActive": "{count} active",
     "joinThisTier": "Join this tier",
     "beTheFirst": "Be the first {tier}",
-    "claimSlot": "Claim this card slot"
+    "claimSlot": "Claim this card slot",
+    "memberSince": "Since {date}"
   },
   "pages": {
     "agents": {
@@ -1870,6 +2099,23 @@
   },
   "notification": {
     "title": "Notifications",
-    "empty": "No notifications yet!"
+    "empty": "No notifications yet!",
+    "upgradeToGetAccess": "Upgrade to Get Access",
+    "imageAlt": "Notification visual",
+    "exclusiveVersionNotice": "This version is exclusive to {tier} members. Upgrade your plan to unlock downloads."
+  },
+  "markdown": {
+    "contentNotAccessible": "Content is not accessible.",
+    "readmeNotAccessible": "README is not accessible.",
+    "unableToConnect": "Unable to connect. Please check your internet connection.",
+    "fetchFailed": "Failed to fetch content",
+    "jumpToFootnote": "Jump back to footnote"
+  },
+  "tabs": {
+    "unmuteAudio": "Unmute tab audio",
+    "muteAudio": "Mute tab audio",
+    "audioPlaying": "Audio is currently playing",
+    "audioIndicator": "Audio indicator",
+    "tabLabel": "Tab: {title}"
   }
 }

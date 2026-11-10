@@ -3,6 +3,7 @@ import 'katex/dist/katex.min.css';
 import {ScrollShadow, Spinner} from '@heroui/react';
 import EmptyStateCard from '@lynx/components/EmptyStateCard';
 import {extractGitUrl} from '@lynx_common/utils';
+import {useTranslation} from '@lynx_shared/localization';
 import {LinkIcon} from '@solar-icons/react/bold-duotone';
 import {isEmpty} from 'lodash-es';
 import {
@@ -164,6 +165,7 @@ type CustomCodeProps = HTMLAttributes<HTMLElement> & {
  * Custom hook to fetch markdown content.
  */
 const useMarkdownContent = (url: string, urlType: MarkdownViewerProps['urlType']) => {
+  const {t} = useTranslation();
   const [content, setContent] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>('');
@@ -185,7 +187,7 @@ const useMarkdownContent = (url: string, urlType: MarkdownViewerProps['urlType']
       try {
         let urlToFetch: string | undefined;
         const fetchOptions: RequestInit = {signal: controller.signal};
-        let notFoundMessage = 'Content is not accessible.';
+        let notFoundMessage = t('markdown.contentNotAccessible', 'Content is not accessible.');
 
         if (urlType === 'raw') {
           urlToFetch = url;
@@ -194,7 +196,7 @@ const useMarkdownContent = (url: string, urlType: MarkdownViewerProps['urlType']
           fetchOptions.headers = {
             Accept: 'application/vnd.github.raw+json',
           };
-          notFoundMessage = 'README is not accessible.';
+          notFoundMessage = t('markdown.readmeNotAccessible', 'README is not accessible.');
         }
 
         if (!urlToFetch) {
@@ -218,10 +220,10 @@ const useMarkdownContent = (url: string, urlType: MarkdownViewerProps['urlType']
         }
         // Handle network errors gracefully
         if (err instanceof TypeError && err.message.includes('Failed to fetch')) {
-          setError('Unable to connect. Please check your internet connection.');
+          setError(t('markdown.unableToConnect', 'Unable to connect. Please check your internet connection.'));
           return;
         }
-        setError(err instanceof Error ? err.message : 'Failed to fetch content');
+        setError(err instanceof Error ? err.message : t('markdown.fetchFailed', 'Failed to fetch content'));
       } finally {
         setLoading(false);
       }
@@ -239,6 +241,7 @@ const useMarkdownContent = (url: string, urlType: MarkdownViewerProps['urlType']
  * Renders a markdown viewer with syntax highlighting, raw HTML support, and GitHub integration.
  */
 const MarkdownViewer = ({url, rounded = true, showBackground, urlType}: MarkdownViewerProps) => {
+  const {t} = useTranslation();
   const {content, loading, error, repository} = useMarkdownContent(url, urlType);
   const normalizedContent = useMemo(() => normalizeListIndentation(content), [content]);
 
@@ -337,7 +340,7 @@ const MarkdownViewer = ({url, rounded = true, showBackground, urlType}: Markdown
                 }
                 href={href}
                 onClick={handleLinkClick}
-                title="Jump back to footnote"
+                title={t('markdown.jumpToFootnote', 'Jump back to footnote')}
                 {...props}>
                 ↩
               </a>
@@ -538,7 +541,7 @@ const MarkdownViewer = ({url, rounded = true, showBackground, urlType}: Markdown
   return loading ? (
     <div className="flex flex-col items-center gap-2 size-full justify-center py-4">
       <Spinner size="lg" color="accent" />
-      <span className="text-xs text-muted">Please wait...</span>
+      <span className="text-xs text-muted">{t('common.pleaseWait', 'Please wait...')}</span>
     </div>
   ) : error ? (
     <EmptyStateCard
@@ -546,7 +549,7 @@ const MarkdownViewer = ({url, rounded = true, showBackground, urlType}: Markdown
       bodyClassName="py-8"
       className="mt-8 mx-16"
       icon={<LinkIcon size={45} className="text-warning" />}
-      description="Please check your internet connection and try again."
+      description={t('common.checkInternetConnection', 'Please check your internet connection and try again.')}
     />
   ) : (
     <ScrollShadow className={`size-full ${rounded && 'rounded-xl'}`}>

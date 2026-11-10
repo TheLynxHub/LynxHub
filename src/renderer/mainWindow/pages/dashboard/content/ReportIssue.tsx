@@ -158,7 +158,10 @@ const DashboardReportIssue = memo(() => {
       icon={<BugIcon className="size-5" aria-hidden="true" />}>
       <div className="flex flex-col gap-2 max-w-2xl mx-auto py-2">
         <p className="text-sm text-muted text-center mb-4">
-          Found a bug, have a feature request, or want to ask a question? Fill out the form below.
+          {t(
+            'dashboard.feedbackSubheader',
+            'Found a bug, have a feature request, or want to ask a question? Fill out the form below.',
+          )}
         </p>
 
         {/* Feedback Type Selection */}
@@ -432,7 +435,9 @@ const DashboardReportIssue = memo(() => {
                   variant="primary"
                   className="mt-2 sm:hidden font-semibold"
                   onPress={() => window.open(submitResult.url)}>
-                  {isGitHubConnected ? 'View GitHub Issue' : 'Go to browser'}
+                  {isGitHubConnected
+                    ? t('dashboard.viewGitHubIssue', 'View GitHub Issue')
+                    : t('dashboard.goToBrowser', 'Go to browser')}
                 </Button>
               )}
             </Alert.Content>

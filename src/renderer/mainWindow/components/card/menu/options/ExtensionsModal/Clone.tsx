@@ -184,7 +184,7 @@ export default function Clone({updateTable, visible, installedExtensions, dir}: 
                     />
                     <div className="flex flex-row items-center justify-center text-lg font-bold">
                       <span>{startCase(downloadBox.name)}</span>
-                      <span className="mx-1 scale-85 opacity-75">by</span>
+                      <span className="mx-1 scale-85 opacity-75">{t('card.modals.extensions.by', 'by')}</span>
                       <span>{startCase(downloadBox.owner)}</span>
                     </div>
                     <div className="text-sm text-muted">{downloadBox.url}</div>

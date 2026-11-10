@@ -98,7 +98,13 @@ export default function PathArgItem({type, icon, placeholder, argument, changeVa
     <ArgumentItemBase
       extra={
         baseDir ? (
-          <LynxTooltip delay={800} content={`Change to ${isRelative ? 'Absolute' : 'Relative'}`}>
+          <LynxTooltip
+            content={t('card.modals.arguments.changeToPathMode', 'Change to {mode}', {
+              mode: isRelative
+                ? t('card.modals.arguments.absolute', 'Absolute')
+                : t('card.modals.arguments.relative', 'Relative'),
+            })}
+            delay={800}>
             <Button
               size="sm"
               variant="ghost"

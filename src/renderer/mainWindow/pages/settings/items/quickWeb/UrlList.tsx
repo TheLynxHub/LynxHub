@@ -122,8 +122,8 @@ function UrlListItem({
               <Switch
                 size="sm"
                 isSelected={item.preload}
-                aria-label={`Preload ${item.title}`}
-                onChange={val => onTogglePreload(item, val)}>
+                onChange={val => onTogglePreload(item, val)}
+                aria-label={t('settings.quickWeb.preloadAriaLabel', 'Preload {title}', {title: item.title})}>
                 <Switch.Content>
                   <Switch.Control>
                     <Switch.Thumb />
@@ -311,12 +311,12 @@ export default function UrlList({config, onUpdateConfig}: Props) {
                 <SettingsSearchHighlight text={title} />
               </Card.Title>
               <Chip size="sm" variant="soft" color="accent" className="h-5 text-[11px] px-2 font-medium">
-                {localItems.length} {localItems.length === 1 ? 'website' : 'websites'}
+                {t('settings.quickWeb.websitesCount', '{count} websites', {count: localItems.length})}
               </Chip>
               {preloadedCount > 0 && (
                 <Chip size="sm" variant="soft" color="warning" className="h-5 text-[11px] px-2 font-medium gap-x-1">
                   <BoltIcon className="size-3 text-warning" />
-                  {preloadedCount} preloaded
+                  {t('settings.quickWeb.preloadedCount', '{count} preloaded', {count: preloadedCount})}
                 </Chip>
               )}
             </div>
@@ -369,10 +369,10 @@ export default function UrlList({config, onUpdateConfig}: Props) {
         <Card.Content>
           {localItems.length === 0 ? (
             <EmptyStateCard
-              description={
-                'Add websites or import existing bookmarks to access them ' +
-                'instantaneously with your global shortcut.'
-              }
+              description={t(
+                'settings.quickWeb.emptyDescription',
+                'Add websites or import existing bookmarks to access them instantaneously with your global shortcut.',
+              )}
               action={
                 <div className="flex items-center gap-x-2 mt-2">
                   <Button size="sm" variant="secondary" onPress={() => setIsBookmarksOpen(true)}>

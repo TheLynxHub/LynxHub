@@ -1,6 +1,7 @@
 import {Button, Input} from '@heroui/react';
 import {terminalActions, useTerminalState} from '@lynx/redux/reducers/terminal';
 import {AppDispatch} from '@lynx/redux/store';
+import {useTranslation} from '@lynx_shared/localization';
 import {BroomIcon} from '@solar-icons/react/bold-duotone';
 import {useDispatch} from 'react-redux';
 
@@ -17,6 +18,7 @@ type QuickCommand = {label: string; command: string};
  */
 
 export default function QuickCommands() {
+  const {t} = useTranslation();
   const quickCommands = useTerminalState('quickCommands');
   const dispatch = useDispatch<AppDispatch>();
 
@@ -53,14 +55,16 @@ export default function QuickCommands() {
               key={`terminal_quick_command_${slot}`}
               className="grid grid-cols-1 gap-2 md:grid-cols-[minmax(0,1.5fr)_minmax(0,2fr)_auto] items-center">
               <Input
+                placeholder={t('settings.terminal.quickCommands.labelPlaceholder', 'Quick Command {slot} Label', {
+                  slot,
+                })}
                 value={item.label}
-                placeholder={`Quick Command ${slot} Label`}
                 onChange={event => updateQuickCommands(index, {label: event.target.value})}
               />
               <Input
                 value={item.command}
-                placeholder={`Quick Command ${slot}`}
                 onChange={event => updateQuickCommands(index, {command: event.target.value})}
+                placeholder={t('settings.terminal.quickCommands.commandPlaceholder', 'Quick Command {slot}', {slot})}
               />
               <Button
                 size="sm"

@@ -1,5 +1,6 @@
 import {ParsedPreview, ParsedPreviewItem} from '@lynx_common/types/plugins/modules';
 import {isWin} from '@lynx_common/utils';
+import {useTranslation} from '@lynx_shared/localization';
 import {InboxLineIcon} from '@solar-icons/react/bold-duotone';
 import {isEmpty} from 'lodash-es';
 import {PrismLight as SyntaxHighlighter} from 'react-syntax-highlighter';
@@ -37,6 +38,7 @@ function getLanguageForTitle(title: string): string {
  * Show arguments as text or separated file cards for preview and clipboard copying.
  */
 export default function ArgumentsPreview({preview, text}: Props) {
+  const {t} = useTranslation();
   const isDark = useAppState('darkMode');
   const data = preview ?? text ?? '';
 
@@ -51,16 +53,20 @@ export default function ArgumentsPreview({preview, text}: Props) {
   return (
     <LaunchConfigSection
       customButton={
-        <CopyClipboard contentToCopy={fullTextToCopy} tooltipTitle="Copy Preview to Clipboard" showTooltip />
+        <CopyClipboard
+          contentToCopy={fullTextToCopy}
+          tooltipTitle={t('card.modals.previewCopyTooltip', 'Copy Preview to Clipboard')}
+          showTooltip
+        />
       }
-      title="Preview"
-      description="Preview of the final result to be saved">
+      title={t('card.modals.preview', 'Preview')}
+      description={t('card.modals.previewDesc', 'Preview of the final result to be saved')}>
       {!hasContent ? (
         <EmptyStateCard
           className="m-0"
           bodyClassName="py-8"
           icon={<InboxLineIcon size={40} />}
-          description="No preview available to display"
+          description={t('card.modals.noPreviewAvailable', 'No preview available to display')}
         />
       ) : isArray ? (
         <div className="space-y-4">
@@ -68,7 +74,11 @@ export default function ArgumentsPreview({preview, text}: Props) {
             <div key={idx} className="space-y-1.5">
               <div className="flex items-center justify-between px-1">
                 <span className="text-xs font-semibold text-foreground/80">{item.title}</span>
-                <CopyClipboard contentToCopy={item.data} tooltipTitle={`Copy ${item.title} to Clipboard`} showTooltip />
+                <CopyClipboard
+                  contentToCopy={item.data}
+                  tooltipTitle={t('card.modals.copyItemTooltip', 'Copy {title} to Clipboard', {title: item.title})}
+                  showTooltip
+                />
               </div>
               <SyntaxHighlighter
                 customStyle={{

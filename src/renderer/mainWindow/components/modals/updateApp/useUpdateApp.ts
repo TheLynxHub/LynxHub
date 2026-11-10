@@ -2,6 +2,7 @@ import {APP_BUILD_NUMBER, EARLY_RELEASES_PAGE, INSIDER_RELEASES_PAGE, RELEASES_P
 import {AppUpdateInfo, Changelog, UpdateDownloadProgress} from '@lynx_common/types';
 import applicationIpc from '@lynx_shared/ipc/application';
 import staticsIpc from '@lynx_shared/ipc/statics';
+import {t} from '@lynx_shared/localization';
 import {isEmpty} from 'lodash-es';
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {useDispatch} from 'react-redux';
@@ -43,7 +44,7 @@ export const useUpdateApp = () => {
         case 'update-available': {
           setDownloadProgress(undefined);
           dispatch(settingsActions.setSettingsState({key: 'updateAvailable', value: true}));
-          topToast.info('New Update Available!');
+          topToast.info(t('app.update.newUpdateAvailable', 'New Update Available!'));
           const isRunningAI = runningCard.some(card => card.tabId === activeTab);
           if (!isRunningAI && !userDismissed) {
             dispatch(modalActions.openUpdateApp());
@@ -159,13 +160,13 @@ export const useUpdateApp = () => {
   const title = useMemo(() => {
     switch (downloadState) {
       case 'failed':
-        return 'Download Unsuccessful';
+        return t('app.update.downloadUnsuccessful', 'Download Unsuccessful');
       case 'completed':
-        return 'Download Complete';
+        return t('app.update.downloadComplete', 'Download Complete');
       case 'progress':
-        return 'Download in Progress';
+        return t('app.update.downloadInProgress', 'Download in Progress');
       default:
-        return 'Update Information';
+        return t('app.update.updateInformation', 'Update Information');
     }
   }, [downloadState]);
 

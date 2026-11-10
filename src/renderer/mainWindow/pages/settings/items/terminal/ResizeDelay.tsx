@@ -21,9 +21,11 @@ export default function ResizeDelay() {
   };
 
   const labelText = t('settings.terminal.resizeDelay.title', 'Resize Delay (ms)');
-  const descriptionText =
+  const descriptionText = t(
+    'settings.terminal.resizeDelay.desc',
     'Debounce delay in milliseconds before the terminal viewport adapts to a window resize. ' +
-    'Low values feel snappier, while high values prevent performance lag during dragging.';
+      'Low values feel snappier, while high values prevent performance lag during dragging.',
+  );
 
   return (
     <SettingsFilterItem

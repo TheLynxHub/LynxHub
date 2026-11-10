@@ -1,47 +1,55 @@
-import {APP_ICON_TRANSPARENT} from '@lynx_common/consts';
+import {APP_ICON_TRANSPARENT, APP_NAME} from '@lynx_common/consts';
+import {useTranslation} from '@lynx_shared/localization';
 import {BoltIcon, CodeSquareIcon, Widget5Icon} from '@solar-icons/react/bold-duotone';
 import {motion} from 'framer-motion';
-
-const satellites = [
-  {
-    icon: CodeSquareIcon,
-    label: 'AI & Terminal',
-    color: 'text-blue-500 dark:text-blue-400',
-    bg: 'bg-blue-500/10 dark:bg-blue-500/20 border-blue-500/20',
-    x: -95,
-    y: -35,
-    delay: 0.1,
-  },
-  {
-    icon: Widget5Icon,
-    label: 'Modular Plugins',
-    color: 'text-purple-500 dark:text-purple-400',
-    bg: 'bg-purple-500/10 dark:bg-purple-500/20 border-purple-500/20',
-    x: 95,
-    y: -35,
-    delay: 0.2,
-  },
-  {
-    icon: BoltIcon,
-    label: 'Native Speed',
-    color: 'text-amber-500 dark:text-amber-400',
-    bg: 'bg-amber-500/10 dark:bg-amber-500/20 border-amber-500/20',
-    x: 0,
-    y: 65,
-    delay: 0.3,
-  },
-];
+import {useMemo} from 'react';
 
 const haloGlowClass =
-  'absolute -inset-3 rounded-full ' + 'bg-gradient-to-tr from-blue-500/20 via-purple-500/20 to-orange-500/20 blur-lg';
+  'absolute -inset-4 rounded-full bg-gradient-to-tr from-LynxBlue/30 ' +
+  'via-LynxPurple/30 to-LynxOrange/30 blur-xl opacity-75';
 
 const logoContainerClass =
-  'relative size-16 rounded-2xl bg-surface/90 border border-surface-secondary ' +
-  'shadow-xl shadow-black/10 dark:shadow-black/40 flex items-center justify-center p-2.5 backdrop-blur-md';
+  'relative size-22 rounded-3xl bg-surface/90 border border-surface-secondary/80 ' +
+  'p-3.5 shadow-xl backdrop-blur-md flex items-center justify-center';
 
 export default function WelcomeHeroGraphic() {
+  const {t} = useTranslation();
+
+  const satellites = useMemo(
+    () => [
+      {
+        icon: CodeSquareIcon,
+        label: t('welcome.hero.aiTerminal', 'AI & Terminal'),
+        color: 'text-blue-500 dark:text-blue-400',
+        bg: 'bg-blue-500/10 dark:bg-blue-500/20 border-blue-500/20',
+        x: -95,
+        y: -35,
+        delay: 0.1,
+      },
+      {
+        icon: Widget5Icon,
+        label: t('welcome.hero.modularPlugins', 'Modular Plugins'),
+        color: 'text-purple-500 dark:text-purple-400',
+        bg: 'bg-purple-500/10 dark:bg-purple-500/20 border-purple-500/20',
+        x: 95,
+        y: -35,
+        delay: 0.2,
+      },
+      {
+        icon: BoltIcon,
+        label: t('welcome.hero.nativeSpeed', 'Native Speed'),
+        color: 'text-amber-500 dark:text-amber-400',
+        bg: 'bg-amber-500/10 dark:bg-amber-500/20 border-amber-500/20',
+        x: 0,
+        y: 65,
+        delay: 0.3,
+      },
+    ],
+    [t],
+  );
+
   return (
-    <div className="relative size-52 mx-auto flex items-center justify-center select-none">
+    <div className="relative size-52 flex items-center justify-center select-none">
       {/* Background Orbit Ring SVG */}
       <svg viewBox="0 0 208 208" className="absolute inset-0 size-full pointer-events-none">
         <defs>
@@ -66,32 +74,27 @@ export default function WelcomeHeroGraphic() {
           transition={{duration: 40, repeat: Infinity, ease: 'linear'}}
         />
 
-        {/* Inner concentric ring */}
-        <motion.circle
-          r="54"
+        {/* Inner subtle orbit track */}
+        <circle
+          r="62"
           cx="104"
           cy="104"
           fill="none"
           strokeWidth="1"
-          stroke="currentColor"
-          strokeDasharray="2 6"
-          animate={{rotate: -360}}
-          className="text-foreground/15"
-          style={{transformOrigin: '104px 104px'}}
-          transition={{duration: 30, repeat: Infinity, ease: 'linear'}}
+          strokeDasharray="2 4"
+          className="stroke-surface-secondary/60"
         />
       </svg>
 
-      {/* Center glowing pulse core */}
+      {/* Center glowing badge holding LynxHub's App Logo */}
       <motion.div
-        animate={{scale: 1, opacity: 1}}
-        initial={{scale: 0.8, opacity: 0}}
+        animate={{y: [0, -4, 0]}}
         className="relative z-10 flex items-center justify-center"
-        transition={{type: 'spring', damping: 15, stiffness: 200}}>
-        {/* Halo glow */}
+        transition={{duration: 5, repeat: Infinity, ease: 'easeInOut'}}>
+        {/* Pulsing ambient halo behind the logo */}
         <motion.div
           animate={{
-            scale: [1, 1.15, 1],
+            scale: [1, 1.12, 1],
             opacity: [0.6, 0.9, 0.6],
           }}
           className={haloGlowClass}
@@ -100,7 +103,11 @@ export default function WelcomeHeroGraphic() {
 
         {/* App Logo Container */}
         <motion.div whileHover={{scale: 1.05}} className={logoContainerClass}>
-          <img alt="LynxHub Core" src={APP_ICON_TRANSPARENT} className="size-full object-contain drop-shadow-md" />
+          <img
+            src={APP_ICON_TRANSPARENT}
+            className="size-full object-contain drop-shadow-md"
+            alt={t('welcome.hero.logoAlt', '{appName} Core', {appName: APP_NAME})}
+          />
         </motion.div>
       </motion.div>
 
@@ -113,23 +120,19 @@ export default function WelcomeHeroGraphic() {
 
         return (
           <motion.div
-            animate={{
-              opacity: 1,
-              scale: 1,
-              x: sat.x,
-              y: sat.y,
-            }}
-            transition={{
-              type: 'spring',
-              damping: 18,
-              stiffness: 220,
-              delay: sat.delay,
+            style={{
+              transform: `translate(${sat.x}px, ${sat.y}px)`,
+              zIndex: 20,
             }}
             key={index}
             className={pillClass}
-            initial={{opacity: 0, scale: 0.6, x: 0, y: 0}}>
+            animate={{opacity: 1, scale: 1}}
+            initial={{opacity: 0, scale: 0.6}}
+            transition={{delay: sat.delay, duration: 0.5, ease: [0.16, 1, 0.3, 1]}}>
             <Icon className={`size-3.5 shrink-0 ${sat.color}`} />
-            <span className="text-[10px] font-semibold text-foreground/90 whitespace-nowrap">{sat.label}</span>
+            <span className="text-[11px] font-semibold tracking-tight text-foreground whitespace-nowrap">
+              {sat.label}
+            </span>
           </motion.div>
         );
       })}

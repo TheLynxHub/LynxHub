@@ -1,5 +1,6 @@
 import {Button, InputGroup, Label, ListBox, Select, TextField} from '@heroui/react';
 import filesIpc from '@lynx_shared/ipc/files';
+import {useTranslation} from '@lynx_shared/localization';
 import {FileIcon, FolderOpenIcon} from '@solar-icons/react/bold-duotone';
 import {isNil} from 'lodash-es';
 import {createElement, memo, useCallback, useEffect, useState} from 'react';
@@ -11,6 +12,7 @@ import {useInstallStore} from '../store';
  * Displays dynamic input fields defined by the card module or custom extension components.
  */
 function UserInputsView() {
+  const {t} = useTranslation();
   const inputElements = useInstallStore(s => s.userInputElements);
   const extensionElements = useInstallStore(s => s.extensionUserInput);
   const updateResult = useInstallStore(s => s.updateUserElementResult);
@@ -67,13 +69,17 @@ function UserInputsView() {
   return (
     <div className="mb-6 mt-4 flex flex-col items-center justify-center gap-y-4 px-2">
       <span className="text-lg font-semibold">
-        {inputElements.title || 'Please fill in the required information and click Next'}
+        {inputElements.title ||
+          t('card.installModal.fillRequiredInfo', 'Please fill in the required information and click Next')}
       </span>
       {inputElements.elements.map(element => {
         const {defaultValue, id, isRequired, label, selectOptions, type} = element;
         const hasError = errors[id] || false;
         const currentPath =
-          selectedPaths[id] || (type === 'directory' ? 'Click here to select folder' : 'Click here to select file');
+          selectedPaths[id] ||
+          (type === 'directory'
+            ? t('card.installModal.clickToSelectFolder', 'Click here to select folder')
+            : t('card.installModal.clickToSelectFile', 'Click here to select file'));
 
         switch (type) {
           case 'checkbox':
@@ -143,7 +149,13 @@ function UserInputsView() {
                   <FolderOpenIcon />
                   <span className={hasError && !selectedPaths[id] ? 'text-danger' : ''}>{currentPath}</span>
                 </Button>
-                {hasError && <span className="text-xs text-danger">{label} is required. Please select a folder.</span>}
+                {hasError && (
+                  <span className="text-xs text-danger">
+                    {t('card.installModal.folderRequiredError', '{label} is required. Please select a folder.', {
+                      label,
+                    })}
+                  </span>
+                )}
               </div>
             );
           case 'file':
@@ -160,7 +172,11 @@ function UserInputsView() {
                   <FileIcon />
                   <span className={hasError && !selectedPaths[id] ? 'text-danger' : ''}>{currentPath}</span>
                 </Button>
-                {hasError && <span className="text-xs text-danger">{label} is required. Please select a file.</span>}
+                {hasError && (
+                  <span className="text-xs text-danger">
+                    {t('card.installModal.fileRequiredError', '{label} is required. Please select a file.', {label})}
+                  </span>
+                )}
               </div>
             );
         }

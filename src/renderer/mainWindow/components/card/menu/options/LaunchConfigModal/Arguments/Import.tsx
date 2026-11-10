@@ -237,13 +237,14 @@ function ImportArgumentsModal({importArgumentsModal, setChosenArguments, id}: Pr
               setRawText(e.target.value);
               setExcludedNames(new Set());
             }}
-            placeholder={
+            placeholder={t(
+              'card.modals.arguments.importPlaceholder',
               'Paste text here, for example:\n' +
-              '--listen --port 7860 --xformers\n' +
-              'set COMMANDLINE_ARGS=--medvram --opt-sdp-attention\n' +
-              'export CUDA_VISIBLE_DEVICES=0\n' +
-              'PORT=8080'
-            }
+                '--listen --port 7860 --xformers\n' +
+                'set COMMANDLINE_ARGS=--medvram --opt-sdp-attention\n' +
+                'export CUDA_VISIBLE_DEVICES=0\n' +
+                'PORT=8080',
+            )}
             rows={5}
             value={rawText}
             spellCheck="false"
@@ -328,7 +329,9 @@ function ImportArgumentsModal({importArgumentsModal, setChosenArguments, id}: Pr
                         </Chip>
                       ) : (
                         <Chip size="sm" variant="soft" color="warning" className="text-[10px]">
-                          {item.customKind === 'envVar' ? 'Custom Env' : 'Custom CLI'}
+                          {item.customKind === 'envVar'
+                            ? t('card.modals.arguments.customEnv', 'Custom Env')
+                            : t('card.modals.arguments.customCli', 'Custom CLI')}
                         </Chip>
                       )}
                     </div>

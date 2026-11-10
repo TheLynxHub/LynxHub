@@ -139,7 +139,7 @@ const CustomArgComp = memo(({title, description, list, setList, addItem, isAdded
               <EmptyStateCard
                 description={
                   <span className="flex items-center gap-x-1 text-sm text-muted">
-                    Use <Plus className="size-3" /> Button to add new item.
+                    {t('card.modals.arguments.useButtonToAdd', 'Use + Button to add new item.')}
                   </span>
                 }
                 icon={<InboxIcon size={40} />}
@@ -266,13 +266,13 @@ export default function CustomArguments({id, setCustomArgs, selectedArguments, c
         description={t('card.modals.arguments.localArgsDesc', 'Local arguments belong to this card')}
       />
       <CustomArgComp
-        title="Global"
         isAdded={isAdded}
         addItem={addItem}
         list={globalList}
         removeItem={removeItem}
         setList={setGlobalList}
-        description="Global arguments to access in all cards"
+        title={t('card.modals.arguments.global', 'Global')}
+        description={t('card.modals.arguments.globalArgsDesc', 'Global arguments to access in all cards')}
       />
     </div>
   );

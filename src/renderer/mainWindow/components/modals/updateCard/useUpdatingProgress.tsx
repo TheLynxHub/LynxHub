@@ -1,5 +1,6 @@
 import {UseOverlayStateReturn} from '@heroui/react';
 import gitIpc from '@lynx_shared/ipc/git';
+import {t} from '@lynx_shared/localization';
 import {DocumentsIcon} from '@solar-icons/react/bold-duotone';
 import {isEmpty} from 'lodash-es';
 import {LucideReplace, Minus, Plus} from 'lucide-react';
@@ -32,10 +33,15 @@ export function useUpdatingProgress(
       if (!card) return;
 
       if (state === 'Failed') {
-        bottomToast.danger(<span className="whitespace-pre-line">Failed to Update {card.title}</span>, {
-          description:
-            typeof progress === 'string' ? <span className="whitespace-pre-line">{progress}</span> : undefined,
-        });
+        bottomToast.danger(
+          <span className="whitespace-pre-line">
+            {t('card.update.failedToUpdate', 'Failed to Update {title}', {title: card.title})}
+          </span>,
+          {
+            description:
+              typeof progress === 'string' ? <span className="whitespace-pre-line">{progress}</span> : undefined,
+          },
+        );
 
         dispatch(cardsActions.removeUpdatingCard(card.id));
       } else if (state === 'Completed' && progress) {
@@ -44,7 +50,9 @@ export function useUpdatingProgress(
         } = progress as PullResult;
 
         const toastID = bottomToast.success(
-          <span className="whitespace-pre-line font-medium">{card.title} Updated Successfully.</span>,
+          <span className="whitespace-pre-line font-medium">
+            {t('card.update.updatedSuccessfully', '{title} Updated Successfully.', {title: card.title})}
+          </span>,
           {
             timeout: 0,
             description: (
@@ -52,19 +60,19 @@ export function useUpdatingProgress(
                 <div className="flex items-center gap-x-1">
                   <Plus className="size-3.5 text-success shrink-0" />
                   <span className="font-semibold text-success">{insertions.toLocaleString()}</span>
-                  <span className="text-muted-foreground/80">insertions</span>
+                  <span className="text-muted-foreground/80">{t('card.updateDetails.insertions', 'insertions')}</span>
                 </div>
                 <span className="text-muted-foreground/30 font-light select-none">|</span>
                 <div className="flex items-center gap-x-1">
                   <Minus className="size-3.5 text-danger shrink-0" />
                   <span className="font-semibold text-danger">{deletions.toLocaleString()}</span>
-                  <span className="text-muted-foreground/80">deletions</span>
+                  <span className="text-muted-foreground/80">{t('card.updateDetails.deletions', 'deletions')}</span>
                 </div>
                 <span className="text-muted-foreground/30 font-light select-none">|</span>
                 <div className="flex items-center gap-x-1">
                   <LucideReplace className="size-3.5 text-accent shrink-0" />
                   <span className="font-semibold text-accent">{changes.toLocaleString()}</span>
-                  <span className="text-muted-foreground/80">{changes === 1 ? 'change' : 'changes'}</span>
+                  <span className="text-muted-foreground/80">{t('card.updateDetails.changesUnit', 'changes')}</span>
                 </div>
               </div>
             ),
@@ -75,13 +83,18 @@ export function useUpdatingProgress(
               children: (
                 <div className="flex items-center gap-x-1">
                   <DocumentsIcon size={14} />
-                  <span>Details</span>
+                  <span>{t('common.details', 'Details')}</span>
                 </div>
               ),
               onPress: () => {
                 if ('summary' in progress) {
                   setDetails(progress);
-                  setTitle(`${card.title} (${card.devName}) Update Details.`);
+                  setTitle(
+                    t('card.updateDetails.cardUpdateDetailsTitle', '{title} ({devName}) Update Details.', {
+                      title: card.title,
+                      devName: card.devName,
+                    }),
+                  );
                   modalState.open();
                   if (toastID) bottomToast.close(toastID);
                 }
@@ -94,6 +107,8 @@ export function useUpdatingProgress(
       }
     });
 
-    return () => removeListener();
-  }, [updatingCards, dispatch]);
+    return () => {
+      removeListener();
+    };
+  }, [updatingCards, dispatch, modalState, setTitle, setDetails]);
 }

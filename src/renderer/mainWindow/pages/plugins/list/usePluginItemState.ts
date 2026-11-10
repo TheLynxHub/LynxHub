@@ -9,6 +9,7 @@ import {AppDispatch} from '@lynx/redux/store';
 import {showRestartModal} from '@lynx/utils';
 import {PluginInstalledItem, PluginItem} from '@lynx_common/types/plugins';
 import pluginsIpc from '@lynx_shared/ipc/plugins';
+import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {MouseEvent, useCallback, useMemo} from 'react';
 import {useDispatch} from 'react-redux';
@@ -16,6 +17,7 @@ import {useDispatch} from 'react-redux';
 import {topToast} from '../../../layouts/ToastProviders';
 
 export function usePluginItemState(item: PluginItem, installed: PluginInstalledItem[]) {
+  const {t} = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
 
   const selectedPlugin = usePluginsState('selectedPlugin');
@@ -84,8 +86,13 @@ export function usePluginItemState(item: PluginItem, installed: PluginInstalledI
       e?.stopPropagation();
       pluginsIpc.uninstall(item.metadata.id).then(result => {
         if (result) {
-          topToast.success(`${item.metadata.title} uninstalled successfully`);
-          showRestartModal(dispatch, 'To complete the uninstallation, please restart the app.');
+          topToast.success(
+            t('plugins.uninstalledSuccess', '{title} uninstalled successfully', {title: item.metadata.title}),
+          );
+          showRestartModal(
+            dispatch,
+            t('plugins.restartToCompleteUninstall', 'To complete the uninstallation, please restart the app.'),
+          );
           dispatch(pluginsActions.removeInstalled(item.metadata.id));
         }
       });

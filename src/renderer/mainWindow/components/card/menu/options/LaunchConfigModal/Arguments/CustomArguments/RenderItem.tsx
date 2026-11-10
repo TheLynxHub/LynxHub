@@ -27,7 +27,7 @@ import {
 } from '@solar-icons/react/bold-duotone';
 import {CheckReadIcon, UnreadIcon} from '@solar-icons/react/linear';
 import {AnimatePresence, motion, useReducedMotion} from 'framer-motion';
-import {Dispatch, SetStateAction} from 'react';
+import {Dispatch, SetStateAction, useMemo} from 'react';
 
 type ActionButtonProps = {
   isAdded: boolean;
@@ -80,42 +80,48 @@ type RenderProps = {
   removeItem: (item: CustomArg) => void;
 };
 
-const itemTypes: {id: string; label: string; description: string}[] = [
-  {
-    label: 'Text Input',
-    id: 'Input',
-    description: 'Text input field for free-form text entries',
-  },
-  {
-    label: 'Number',
-    id: 'Number',
-    description: 'Input field for numeric values only',
-  },
-  {
-    label: 'Folder',
-    id: 'Directory',
-    description: 'Select a folder from the system',
-  },
-  {
-    label: 'File',
-    id: 'File',
-    description: 'Select a file from the system',
-  },
-  {
-    label: 'Boolean',
-    id: 'CheckBox',
-    description: 'Value that is either present (enabled) or absent (disabled)',
-  },
-  {
-    label: 'Select',
-    id: 'DropDown',
-    description: 'Select from a predefined list of values',
-  },
-];
-
 export default function RenderCustomItem({item, isAdded, setCustomList, addItem, removeItem}: RenderProps) {
   const {t} = useTranslation();
   const shouldReduceMotion = useReducedMotion();
+
+  const itemTypes = useMemo<{id: string; label: string; description: string}[]>(
+    () => [
+      {
+        label: t('card.modals.arguments.types.input.label', 'Text Input'),
+        id: 'Input',
+        description: t('card.modals.arguments.types.input.desc', 'Text input field for free-form text entries'),
+      },
+      {
+        label: t('card.modals.arguments.types.number.label', 'Number'),
+        id: 'Number',
+        description: t('card.modals.arguments.types.number.desc', 'Input field for numeric values only'),
+      },
+      {
+        label: t('card.modals.arguments.types.directory.label', 'Folder'),
+        id: 'Directory',
+        description: t('card.modals.arguments.types.directory.desc', 'Select a folder from the system'),
+      },
+      {
+        label: t('card.modals.arguments.types.file.label', 'File'),
+        id: 'File',
+        description: t('card.modals.arguments.types.file.desc', 'Select a file from the system'),
+      },
+      {
+        label: t('card.modals.arguments.types.checkbox.label', 'Boolean'),
+        id: 'CheckBox',
+        description: t(
+          'card.modals.arguments.types.checkbox.desc',
+          'Value that is either present (enabled) or absent (disabled)',
+        ),
+      },
+      {
+        label: t('card.modals.arguments.types.dropdown.label', 'Select'),
+        id: 'DropDown',
+        description: t('card.modals.arguments.types.dropdown.desc', 'Select from a predefined list of values'),
+      },
+    ],
+    [t],
+  );
 
   const isTargetItem = (listItem: CustomArg) => (item.id ? listItem.id === item.id : listItem.name === item.name);
 

@@ -34,7 +34,7 @@ const DashboardAbout = memo(() => {
       topToast.info(t('common.copiedToClipboardWithName', {text}, `Copied to clipboard: ${text}`));
     } catch (e) {
       console.error('Failed to copy text:', e);
-      topToast.warning('Failed to copy to clipboard!');
+      topToast.warning(t('dashboard.about.failedToCopy', 'Failed to copy to clipboard!'));
     }
   }, []);
 
@@ -112,7 +112,9 @@ const DashboardAbout = memo(() => {
                 </Chip>
               </div>
 
-              <p className="text-sm text-muted max-w-2xl leading-relaxed">{APP_DETAILED_DESCRIPTION}</p>
+              <p className="text-sm text-muted max-w-2xl leading-relaxed">
+                {t('about.detailedDescription', APP_DETAILED_DESCRIPTION)}
+              </p>
             </div>
           </div>
         </Card>

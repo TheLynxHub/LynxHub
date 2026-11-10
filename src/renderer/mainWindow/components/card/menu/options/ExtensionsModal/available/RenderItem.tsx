@@ -45,10 +45,9 @@ const RenderItem = memo(({item, updateTable, dir, searchValue}: Props) => {
       .catch(e => {
         topToast.danger(
           e && e.message
-            ? `Error while installing extension: ${e.message.replace(
-                "Error invoking remote method 'git:clone-shallow-promise': ",
-                '',
-              )}`
+            ? t('card.extensions.installError', 'Error while installing extension: {error}', {
+                error: e.message.replace("Error invoking remote method 'git:clone-shallow-promise': ", ''),
+              })
             : t('card.extensions.installErrorGeneric', 'Error while installing extension!'),
         );
       })
@@ -109,7 +108,7 @@ const RenderItem = memo(({item, updateTable, dir, searchValue}: Props) => {
 
         <div className="ml-4 flex shrink-0 flex-row items-center gap-2">
           <Button size="sm" onPress={install} isPending={installing} isDisabled={installing}>
-            {installing ? <Spinner color="current" size="sm" /> : 'Install'}
+            {installing ? <Spinner color="current" size="sm" /> : t('common.install', 'Install')}
           </Button>
           <Button size="sm" variant="secondary" onPress={readmeModal.open} isIconOnly>
             <Home2Icon className="size-4" />

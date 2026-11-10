@@ -83,15 +83,15 @@ const DashboardUpdate = memo(() => {
             <Card.Content>
               <div className="flex flex-col gap-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-muted">Version:</span>
+                  <span className="text-muted">{t('dashboard.updateVersion', 'Version:')}</span>
                   <span>{statusInsider.version}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted">Build:</span>
+                  <span className="text-muted">{t('dashboard.updateBuild', 'Build:')}</span>
                   <span>{statusInsider.build}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted">Date:</span>
+                  <span className="text-muted">{t('dashboard.updateDate', 'Date:')}</span>
                   <span>{statusInsider.date}</span>
                 </div>
               </div>
@@ -112,15 +112,15 @@ const DashboardUpdate = memo(() => {
             <Card.Content>
               <div className="flex flex-col gap-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-muted">Version:</span>
+                  <span className="text-muted">{t('dashboard.updateVersion', 'Version:')}</span>
                   <span>{statusEarly.version}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted">Build:</span>
+                  <span className="text-muted">{t('dashboard.updateBuild', 'Build:')}</span>
                   <span>{statusEarly.build}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted">Date:</span>
+                  <span className="text-muted">{t('dashboard.updateDate', 'Date:')}</span>
                   <span>{statusEarly.date}</span>
                 </div>
               </div>
@@ -136,15 +136,15 @@ const DashboardUpdate = memo(() => {
             <Card.Content>
               <div className="flex flex-col gap-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-muted">Version:</span>
+                  <span className="text-muted">{t('dashboard.updateVersion', 'Version:')}</span>
                   <span>{statusPublic.version}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted">Build:</span>
+                  <span className="text-muted">{t('dashboard.updateBuild', 'Build:')}</span>
                   <span>{statusPublic.build}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted">Date:</span>
+                  <span className="text-muted">{t('dashboard.updateDate', 'Date:')}</span>
                   <span>{statusPublic.date}</span>
                 </div>
               </div>

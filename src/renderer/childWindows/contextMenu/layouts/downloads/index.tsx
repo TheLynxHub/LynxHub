@@ -32,7 +32,7 @@ const DownloadMenu = memo(() => {
         </h2>
         <div className="flex items-center gap-3">
           <Chip size="sm" variant="soft">
-            {downloads.length} {downloads.length > 1 ? 'items' : 'item'}
+            {t('browser.downloadsItemCount', '{count} items', {count: downloads.length})}
           </Chip>
           {downloads.length > 0 && (
             <Button size="sm" variant="danger-soft" onPress={handleClearAll}>

@@ -1,6 +1,7 @@
 import {Spinner} from '@heroui/react';
 import {extractGitUrl, validateGitRepoUrl} from '@lynx_common/utils';
 import gitIpc from '@lynx_shared/ipc/git';
+import {useTranslation} from '@lynx_shared/localization';
 import {startCase} from 'lodash-es';
 import {memo, useEffect, useMemo, useRef, useState} from 'react';
 
@@ -11,6 +12,7 @@ import {useInstallStore} from '../store';
  * Handles sequential background cloning and installation of required sub-extensions for a module.
  */
 function ExtensionsView() {
+  const {t} = useTranslation();
   const extensionsURLs = useInstallStore(s => s.extensionsToInstall);
   const resolveExtensions = useInstallStore(s => s.resolveExtensions);
 
@@ -57,7 +59,9 @@ function ExtensionsView() {
 
   return (
     <div className="flex flex-col items-center justify-center space-y-8">
-      <span className="mt-4 text-xl font-semibold">Installing extensions, please wait...</span>
+      <span className="mt-4 text-xl font-semibold">
+        {t('card.installModal.installingExtensionsWait', 'Installing extensions, please wait...')}
+      </span>
       {stepItems.length === 0 ? (
         <Spinner size="lg" color="accent" />
       ) : (

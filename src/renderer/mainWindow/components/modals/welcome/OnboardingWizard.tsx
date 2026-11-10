@@ -2,9 +2,10 @@ import {Chip} from '@heroui/react';
 import {APP_ICON_TRANSPARENT, APP_NAME} from '@lynx_common/consts';
 import applicationIpc from '@lynx_shared/ipc/application';
 import storageIpc from '@lynx_shared/ipc/storage';
+import {useTranslation} from '@lynx_shared/localization';
 import {UnreadIcon} from '@solar-icons/react/line-duotone';
 import {AnimatePresence} from 'framer-motion';
-import {useCallback, useState} from 'react';
+import {useCallback, useMemo, useState} from 'react';
 
 import StepComplete from './CompletedStep';
 import StepSystemCheck from './SystemCheckStep';
@@ -16,17 +17,20 @@ type Props = {
   isUpgradeFlow: boolean;
 };
 
-const steps = [
-  {id: 0, label: 'Welcome'},
-  {id: 1, label: 'System & Extensions'},
-  {id: 2, label: 'Ready'},
-];
-
 const logoBoxClass =
   'relative size-10 rounded-2xl bg-surface border ' +
   'border-surface-secondary flex items-center justify-center p-1.5 shadow-sm';
 
 export default function OnboardingWizard({isUpgradeFlow}: Props) {
+  const {t} = useTranslation();
+  const steps = useMemo(
+    () => [
+      {id: 0, label: t('welcome.wizard.stepWelcome', 'Welcome')},
+      {id: 1, label: t('welcome.wizard.stepSystemExtensions', 'System & Extensions')},
+      {id: 2, label: t('welcome.wizard.stepReady', 'Ready')},
+    ],
+    [t],
+  );
   const [step, setStep] = useState<number>(isUpgradeFlow ? 99 : 0); // 99 for upgrade flow
   const [installedPlugins, setInstalledPlugins] = useState<string[]>([]);
   const [requirementStatus, setRequirementStatus] = useState<RequirementStatus | null>(null);
@@ -73,17 +77,23 @@ export default function OnboardingWizard({isUpgradeFlow}: Props) {
         {/* Logo & App Title */}
         <div className="flex items-center gap-3">
           <div className={logoBoxClass}>
-            <img alt="App Logo" src={APP_ICON_TRANSPARENT} className="size-full object-contain" />
+            <img
+              src={APP_ICON_TRANSPARENT}
+              className="size-full object-contain"
+              alt={t('welcome.wizard.appLogoAlt', 'App Logo')}
+            />
           </div>
           <div>
             <h1 className="font-bold text-sm text-foreground tracking-tight">{APP_NAME}</h1>
-            <p className="text-[11px] font-medium text-muted">First-Time Setup Assistant</p>
+            <p className="text-[11px] font-medium text-muted">
+              {t('welcome.wizard.setupAssistant', 'First-Time Setup Assistant')}
+            </p>
           </div>
         </div>
 
         {/* Stepped Progress Indicator */}
         {!isUpgradeFlow && (
-          <nav aria-label="Onboarding Progress" className="flex items-center gap-2">
+          <nav className="flex items-center gap-2" aria-label={t('welcome.wizard.progressAria', 'Onboarding Progress')}>
             {steps.map((s, index) => {
               const isCompleted = step > s.id;
               const isActive = step === s.id;

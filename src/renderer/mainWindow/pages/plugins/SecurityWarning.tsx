@@ -106,9 +106,12 @@ export default function SecurityWarning({isOpen, onAgree, setIsOpen, type, title
           </p>
         </p>
         <p className="text-warning">
-          By clicking <span className="font-semibold text-accent">Agree</span>, you acknowledge and accept the potential
-          security implications of installing
-          <span className="font-semibold">{` "${title}" by "${owner}"`}</span>.
+          {t(
+            'plugins.securityAgreementNotice',
+            'By clicking Agree, you acknowledge and accept the potential ' +
+              'security implications of installing "{title}" by "{owner}".',
+            {title, owner},
+          )}
         </p>
 
         <Checkbox className="mt-4" variant="secondary" isSelected={dontShow} onChange={setDontShow}>

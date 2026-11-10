@@ -3,6 +3,7 @@ import {MAIN_MODULE_URL} from '@lynx_common/consts';
 import {extractGitUrl} from '@lynx_common/utils';
 import {getPluginIconUrl} from '@lynx_common/utils/plugins';
 import pluginsIpc from '@lynx_shared/ipc/plugins';
+import {t} from '@lynx_shared/localization';
 import {compact, isEmpty} from 'lodash-es';
 import {Dispatch, SetStateAction, useEffect, useState} from 'react';
 
@@ -55,12 +56,16 @@ export function usePluginInstaller(
         if (isInstalled) {
           setInstalledPlugins(prevState => [...prevState, pluginName]);
           setPlugins(prevState => prevState.filter(item => item.url !== extension));
-          topToast.success(`${pluginName} extension installed successfully.`);
+          topToast.success(
+            t('welcome.plugins.installSuccess', '{name} extension installed successfully.', {name: pluginName}),
+          );
         } else {
-          topToast.danger(`Failed to install ${pluginName} extension.`);
+          topToast.danger(
+            t('welcome.plugins.installFailed', 'Failed to install {name} extension.', {name: pluginName}),
+          );
         }
       } catch (e) {
-        topToast.danger(`Failed to install ${pluginName} extension.`);
+        topToast.danger(t('welcome.plugins.installFailed', 'Failed to install {name} extension.', {name: pluginName}));
         console.warn(e);
       }
     }

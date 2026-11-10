@@ -187,7 +187,7 @@ export default function BookmarkFolderMenu() {
     if (folderStack.length <= 1) return null;
     const parentId = folderStack[folderStack.length - 2];
     const parentNode = allNodes.find(n => n.id === parentId);
-    return parentNode?.title || 'Back';
+    return parentNode?.title || t('common.back', 'Back');
   }, [folderStack, allNodes]);
 
   const handleDrillDown = useCallback((folderId: string) => {

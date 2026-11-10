@@ -1,5 +1,6 @@
 import {Label, ProgressBar, Skeleton} from '@heroui/react';
 import {formatSize} from '@lynx_common/utils';
+import {useTranslation} from '@lynx_shared/localization';
 import {ShieldCrossIcon} from '@solar-icons/react/bold-duotone';
 import {capitalize} from 'lodash-es';
 import {memo} from 'react';
@@ -13,6 +14,7 @@ import {useInstallStore} from '../store';
  * Renders single file download progress with file metrics and error fallback.
  */
 function DownloadProgressView() {
+  const {t} = useTranslation();
   const progressInfo = useInstallStore(s => s.progressInfo);
   const currentStep = useInstallStore(s => s.steps[s.currentStep]);
 
@@ -21,7 +23,7 @@ function DownloadProgressView() {
   const downloadItems: DescriptionGridItem[] = [
     {
       key: 'fileName',
-      label: 'File Name',
+      label: t('card.installModal.fileName', 'File Name'),
       content: progressInfo?.fileName ? (
         capitalize(progressInfo.fileName)
       ) : (
@@ -30,7 +32,7 @@ function DownloadProgressView() {
     },
     {
       key: 'downloaded',
-      label: 'Downloaded So Far',
+      label: t('card.installModal.downloadedSoFar', 'Downloaded So Far'),
       content:
         progressInfo?.downloaded !== undefined ? (
           formatSize(progressInfo.downloaded)
@@ -40,7 +42,7 @@ function DownloadProgressView() {
     },
     {
       key: 'total',
-      label: 'Total File Size',
+      label: t('card.installModal.totalFileSize', 'Total File Size'),
       content:
         progressInfo?.total !== undefined && progressInfo.total > 0 ? (
           formatSize(progressInfo.total)
@@ -54,9 +56,9 @@ function DownloadProgressView() {
     return (
       <EmptyStateCard
         className="my-6"
-        title="Download Failed"
         icon={<ShieldCrossIcon className="size-12 text-danger" />}
-        description="Please check your internet connection and try again."
+        title={t('card.installModal.downloadFailedTitle', 'Download Failed')}
+        description={t('card.installModal.downloadFailedDesc', 'Please check your internet connection and try again.')}
       />
     );
   }
@@ -67,7 +69,11 @@ function DownloadProgressView() {
         size="lg"
         isIndeterminate={!hasPercentage}
         value={hasPercentage ? (progressInfo?.percentage || 0) * 100 : undefined}>
-        <Label>{hasPercentage ? `${Math.round((progressInfo?.percentage || 0) * 100)}%` : 'Downloading file...'}</Label>
+        <Label>
+          {hasPercentage
+            ? `${Math.round((progressInfo?.percentage || 0) * 100)}%`
+            : t('card.installModal.downloadingFile', 'Downloading file...')}
+        </Label>
         <ProgressBar.Output />
         <ProgressBar.Track>
           <ProgressBar.Fill />
