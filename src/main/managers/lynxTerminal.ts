@@ -68,6 +68,40 @@ export default class LynxTerminal {
   }
 
   /**
+   * Kills the active PTY process and its process tree, ignoring benign 'process not found' errors.
+   */
+  private killProcess(): void {
+    if (!this.process) return;
+
+    const pid = this.process.pid;
+
+    try {
+      this.process.kill();
+    } catch (e) {
+      console.warn('Failed to kill pty process:', e);
+    }
+
+    if (pid) {
+      try {
+        treeKill(pid, err => {
+          if (err) {
+            const isNotFound =
+              (err as {code?: number | string}).code === 128 ||
+              (err as {code?: number | string}).code === 'ESRCH' ||
+              err.message?.toLowerCase().includes('not found') ||
+              err.message?.toLowerCase().includes('no such process');
+            if (!isNotFound) {
+              console.warn('treeKill error:', err);
+            }
+          }
+        });
+      } catch (e) {
+        console.warn('Failed to execute treeKill:', e);
+      }
+    }
+  }
+
+  /**
    * Asynchronously stops the terminal process.
    * Ensures the process is killed and resources are freed.
    */
@@ -91,29 +125,10 @@ export default class LynxTerminal {
           resolve();
         });
 
-        const doKill = () => {
-          if (this.process) {
-            try {
-              this.process.kill();
-            } catch (e) {
-              console.warn('Failed to kill pty process:', e);
-            }
-            try {
-              if (this.process?.pid) {
-                treeKill(this.process.pid, err => {
-                  if (err) console.warn('treeKill error:', err);
-                });
-              }
-            } catch (e) {
-              console.warn('Failed to execute treeKill:', e);
-            }
-          }
-        };
-
         if (autoExitSignalBeforeKill) {
-          setTimeout(doKill, 200);
+          setTimeout(() => this.killProcess(), 200);
         } else {
-          doKill();
+          this.killProcess();
         }
 
         // Safety timeout in case onExit never fires (e.g. process already dead)
@@ -149,29 +164,10 @@ export default class LynxTerminal {
         this.process = undefined;
       });
 
-      const doKill = () => {
-        if (this.process) {
-          try {
-            this.process.kill();
-          } catch (e) {
-            console.warn('Failed to kill pty process:', e);
-          }
-          try {
-            if (this.process?.pid) {
-              treeKill(this.process.pid, err => {
-                if (err) console.warn('treeKill error:', err);
-              });
-            }
-          } catch (e) {
-            console.warn('Failed to execute treeKill:', e);
-          }
-        }
-      };
-
       if (autoExitSignalBeforeKill) {
-        setTimeout(doKill, 200);
+        setTimeout(() => this.killProcess(), 200);
       } else {
-        doKill();
+        this.killProcess();
       }
     }
   }
