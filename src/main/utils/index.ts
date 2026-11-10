@@ -356,12 +356,13 @@ export function getUserAgent(type?: AgentTypes): string {
 /**
  * Generic encryption/decryption handler for safeStorage operations
  */
-function handleSafeStorageOperation<T extends string | string[]>(
+async function handleSafeStorageOperation<T extends string | string[]>(
   data: T,
   operation: 'encrypt' | 'decrypt',
   operationName: string,
-): T {
-  if (!safeStorage.isEncryptionAvailable()) {
+): Promise<T> {
+  const isAvailable = await safeStorage.isAsyncEncryptionAvailable();
+  if (!isAvailable) {
     console.warn(`safeStorage ${operationName} not available. Data will not be ${operation}ed.`);
     return data;
   }
@@ -370,13 +371,17 @@ function handleSafeStorageOperation<T extends string | string[]>(
   const items = isArray ? data : [data];
 
   try {
-    const processed = items.map(item => {
-      if (operation === 'encrypt') {
-        return safeStorage.encryptString(item).toString('hex');
-      } else {
-        return safeStorage.decryptString(Buffer.from(item, 'hex'));
-      }
-    });
+    const processed = await Promise.all(
+      items.map(async item => {
+        if (operation === 'encrypt') {
+          const buffer = await safeStorage.encryptStringAsync(item);
+          return buffer.toString('hex');
+        } else {
+          const {result} = await safeStorage.decryptStringAsync(Buffer.from(item, 'hex'));
+          return result;
+        }
+      }),
+    );
 
     return (isArray ? processed : processed[0]) as T;
   } catch (e) {
@@ -386,28 +391,35 @@ function handleSafeStorageOperation<T extends string | string[]>(
 }
 
 /**
- * Helper function to encrypt a string using Electron's safeStorage.
+ * Checks whether asynchronous safeStorage encryption is available.
+ */
+export async function isEncryptionAvailable(): Promise<boolean> {
+  return safeStorage.isAsyncEncryptionAvailable();
+}
+
+/**
+ * Helper function to encrypt a string using Electron's safeStorage asynchronously.
  * Returns the encrypted data as a hexadecimal string.
  * Provides a warning if encryption is not available.
  */
-export function encryptString(data: string): string {
+export async function encryptString(data: string): Promise<string> {
   return handleSafeStorageOperation(data, 'encrypt', 'encryption');
 }
 
-export function encryptStrings(data: string[]): string[] {
+export async function encryptStrings(data: string[]): Promise<string[]> {
   return handleSafeStorageOperation(data, 'encrypt', 'encryption');
 }
 
 /**
- * Helper function to decrypt a string using Electron's safeStorage.
+ * Helper function to decrypt a string using Electron's safeStorage asynchronously.
  * Expects the input to be a hexadecimal string.
  * Provides a warning and returns the original string if decryption fails or isn't available.
  */
-export function decryptString(encryptedData: string): string {
+export async function decryptString(encryptedData: string): Promise<string> {
   return handleSafeStorageOperation(encryptedData, 'decrypt', 'decryption');
 }
 
-export function decryptStrings(encryptedData: string[]): string[] {
+export async function decryptStrings(encryptedData: string[]): Promise<string[]> {
   return handleSafeStorageOperation(encryptedData, 'decrypt', 'decryption');
 }
 

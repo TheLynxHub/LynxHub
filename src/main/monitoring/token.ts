@@ -60,7 +60,7 @@ function saveCredentials(data: CredentialsData): boolean {
  */
 export async function saveTokens(userId: string, accessToken: string): Promise<boolean> {
   try {
-    const encrypted = encryptString(accessToken);
+    const encrypted = await encryptString(accessToken);
     const creds = loadCredentials();
     creds.tokens[userId] = encrypted;
     return saveCredentials(creds);
@@ -79,8 +79,9 @@ export async function getTokens(userId: string): Promise<string | null> {
     const creds = loadCredentials();
     const encrypted = creds.tokens[userId];
     if (encrypted) {
-      const decrypted = decryptString(encrypted);
-      if (safeStorage.isEncryptionAvailable() && decrypted === encrypted) {
+      const decrypted = await decryptString(encrypted);
+      const isAvailable = await safeStorage.isAsyncEncryptionAvailable();
+      if (isAvailable && decrypted === encrypted) {
         console.warn(`Failed to decrypt tokens for user ${userId} (key mismatch or corrupted credential).`);
         return null;
       }

@@ -695,14 +695,14 @@ export class SqliteStorageManager {
     this.sqlite.exec('DELETE FROM custom_storage;');
   }
 
-  public completeDeferredMigrations(): void {
+  public async completeDeferredMigrations(): Promise<void> {
     // Re-decrypt browser data if needed
-    this.decryptBrowserData();
+    await this.decryptBrowserData();
   }
 
   // --- Browser Encryption & Helpers ---
 
-  public decryptBrowserData(): void {
+  public async decryptBrowserData(): Promise<void> {
     const rawData = this.getData('browser');
     const recentAddress = rawData.recentAddress || [];
 
@@ -727,15 +727,24 @@ export class SqliteStorageManager {
       title: string | null;
     }[];
 
+    const [decryptedRecent, decryptedFavorites, decryptedHistory, decryptedFavIcons] = await Promise.all([
+      decryptStrings(trimmedRecent),
+      Promise.all(favoriteRows.map(r => decryptString(r.url))),
+      Promise.all(historyRows.map(r => decryptString(r.url))),
+      Promise.all(
+        favIconRows.map(async item => ({
+          url: await decryptString(item.url),
+          favIcon: await decryptString(item.icon_data),
+          title: item.title ? await decryptString(item.title) : undefined,
+        })),
+      ),
+    ]);
+
     this.decryptedBrowserData = {
-      recentAddress: decryptStrings(trimmedRecent),
-      favoriteAddress: favoriteRows.map(r => decryptString(r.url)),
-      historyAddress: historyRows.map(r => decryptString(r.url)),
-      favIcons: favIconRows.map(item => ({
-        url: decryptString(item.url),
-        favIcon: decryptString(item.icon_data),
-        title: item.title ? decryptString(item.title) : undefined,
-      })),
+      recentAddress: decryptedRecent,
+      favoriteAddress: decryptedFavorites,
+      historyAddress: decryptedHistory,
+      favIcons: decryptedFavIcons,
     };
   }
 
@@ -754,12 +763,12 @@ export class SqliteStorageManager {
     return this.getBrowserDataSecurely().historyAddress;
   }
 
-  public updateBrowserDataSecurely(data: Partial<BrowserHistoryData>): void {
+  public async updateBrowserDataSecurely(data: Partial<BrowserHistoryData>): Promise<void> {
     const current = this.getBrowserDataSecurely();
 
     if (data.recentAddress !== undefined) {
       current.recentAddress = data.recentAddress;
-      const encryptedRecent = encryptStrings(data.recentAddress);
+      const encryptedRecent = await encryptStrings(data.recentAddress);
       this.updateData('browser', {recentAddress: encryptedRecent});
     }
 
@@ -769,12 +778,13 @@ export class SqliteStorageManager {
       if (data.favoriteAddress.length > 0) {
         const now = new Date().toISOString();
         const insertStmt = this.insertFavoriteStatement;
+        const encrypted = await encryptStrings(data.favoriteAddress);
         const tx = this.sqlite.transaction((urls: string[]) => {
           for (let i = urls.length - 1; i >= 0; i--) {
-            insertStmt.run(encryptString(urls[i]), null, null, now);
+            insertStmt.run(urls[i], null, null, now);
           }
         });
-        tx(data.favoriteAddress);
+        tx(encrypted);
       }
     }
 
@@ -784,12 +794,13 @@ export class SqliteStorageManager {
       if (data.historyAddress.length > 0) {
         const now = new Date().toISOString();
         const insertStmt = this.insertHistoryStatement;
+        const encrypted = await encryptStrings(data.historyAddress);
         const tx = this.sqlite.transaction((urls: string[]) => {
           for (let i = urls.length - 1; i >= 0; i--) {
-            insertStmt.run(encryptString(urls[i]), null, null, now);
+            insertStmt.run(urls[i], null, null, now);
           }
         });
-        tx(data.historyAddress);
+        tx(encrypted);
       }
     }
 
@@ -799,17 +810,19 @@ export class SqliteStorageManager {
       if (data.favIcons.length > 0) {
         const now = new Date().toISOString();
         const upsertStmt = this.upsertFavIconStatement;
-        const tx = this.sqlite.transaction((items: FavIcons[]) => {
+        const encryptedItems = await Promise.all(
+          data.favIcons.map(async item => ({
+            url: await encryptString(item.url),
+            favIcon: await encryptString(item.favIcon),
+            title: item.title ? await encryptString(item.title) : null,
+          })),
+        );
+        const tx = this.sqlite.transaction((items: typeof encryptedItems) => {
           for (const item of items) {
-            upsertStmt.run(
-              encryptString(item.url),
-              encryptString(item.favIcon),
-              item.title ? encryptString(item.title) : null,
-              now,
-            );
+            upsertStmt.run(item.url, item.favIcon, item.title, now);
           }
         });
-        tx(data.favIcons);
+        tx(encryptedItems);
       }
     }
   }
@@ -838,14 +851,16 @@ export class SqliteStorageManager {
     const trimmed = updatedArray.length > limit ? updatedArray.slice(0, limit) : updatedArray;
 
     this.decryptedBrowserData.recentAddress = trimmed;
-    this.updateData('browser', {recentAddress: encryptStrings(trimmed)});
+    const encryptedRecent = await encryptStrings(trimmed);
+    this.updateData('browser', {recentAddress: encryptedRecent});
   }
 
-  public removeBrowserRecent(url: string): void {
+  public async removeBrowserRecent(url: string): Promise<void> {
     const addressArray = this.getBrowserDataSecurely().recentAddress;
     const updated = addressArray.filter(address => address !== url);
     this.decryptedBrowserData.recentAddress = updated;
-    this.updateData('browser', {recentAddress: encryptStrings(updated)});
+    const encryptedRecent = await encryptStrings(updated);
+    this.updateData('browser', {recentAddress: encryptedRecent});
   }
 
   public async addBrowserFavorite(favoriteEntry: string): Promise<void> {
@@ -863,18 +878,18 @@ export class SqliteStorageManager {
       favoriteAddress.length = limit;
     }
 
-    const encUrl = encryptString(favoriteEntry);
+    const encUrl = await encryptString(favoriteEntry);
     const now = new Date().toISOString();
     this.insertFavoriteStatement.run(encUrl, null, null, now);
     this.trimFavoritesStatement.run(limit);
   }
 
-  public removeBrowserFavorite(url: string): void {
+  public async removeBrowserFavorite(url: string): Promise<void> {
     const favoriteAddress = this.getBrowserDataSecurely().favoriteAddress;
     const filtered = favoriteAddress.filter(u => u !== url);
     this.decryptedBrowserData.favoriteAddress = filtered;
 
-    const encUrl = encryptString(url);
+    const encUrl = await encryptString(url);
     this.deleteFavoriteUrlStatement.run(encUrl);
   }
 
@@ -893,18 +908,18 @@ export class SqliteStorageManager {
       historyAddress.length = limit;
     }
 
-    const encUrl = encryptString(historyEntry);
+    const encUrl = await encryptString(historyEntry);
     const now = new Date().toISOString();
     this.insertHistoryStatement.run(encUrl, null, null, now);
     this.trimHistoryStatement.run(limit);
   }
 
-  public removeBrowserHistory(url: string): void {
+  public async removeBrowserHistory(url: string): Promise<void> {
     const historyAddress = this.getBrowserDataSecurely().historyAddress;
     const filtered = historyAddress.filter(u => u !== url);
     this.decryptedBrowserData.historyAddress = filtered;
 
-    const encUrl = encryptString(url);
+    const encUrl = await encryptString(url);
     this.deleteHistoryUrlStatement.run(encUrl);
   }
 
@@ -920,15 +935,17 @@ export class SqliteStorageManager {
       }
     }
 
-    const encUrl = encryptString(url);
-    const encIcon = encryptString(icon);
-    const encTitle = title ? encryptString(title) : null;
+    const [encUrl, encIcon, encTitle] = await Promise.all([
+      encryptString(url),
+      encryptString(icon),
+      title ? encryptString(title) : Promise.resolve(null),
+    ]);
     const now = new Date().toISOString();
 
     if (foundIndex !== -1) {
       favIcons[foundIndex].favIcon = icon;
       if (title) favIcons[foundIndex].title = title;
-      const targetEncUrl = encryptString(favIcons[foundIndex].url);
+      const targetEncUrl = await encryptString(favIcons[foundIndex].url);
       this.upsertFavIconStatement.run(targetEncUrl, encIcon, encTitle, now);
     } else {
       favIcons.push({url, favIcon: icon, title});
@@ -949,8 +966,7 @@ export class SqliteStorageManager {
       if (!isValidURL([favIcon.url, url])) continue;
       if (await compareUrls(favIcon.url, url)) {
         favIcon.title = title;
-        const encUrl = encryptString(favIcon.url);
-        const encTitle = encryptString(title);
+        const [encUrl, encTitle] = await Promise.all([encryptString(favIcon.url), encryptString(title)]);
         const now = new Date().toISOString();
         this.updateFavIconTitleStatement.run(encTitle, now, encUrl);
         break;
@@ -958,11 +974,11 @@ export class SqliteStorageManager {
     }
   }
 
-  public removeBrowserFavIcon(url: string): void {
+  public async removeBrowserFavIcon(url: string): Promise<void> {
     const favIcons = this.getBrowserDataSecurely().favIcons;
     this.decryptedBrowserData.favIcons = favIcons.filter(item => item.url !== url);
 
-    const encUrl = encryptString(url);
+    const encUrl = await encryptString(url);
     this.deleteFavIconStatement.run(encUrl);
   }
 

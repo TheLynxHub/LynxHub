@@ -156,7 +156,7 @@ class StorageManager extends BaseStorage {
    * Decrypts browser data and caches it for secure access.
    * Must be called before accessing browser data securely.
    */
-  public decryptBrowserData(): void {
+  public async decryptBrowserData(): Promise<void> {
     const rawData = this.getData('browser');
 
     // Prune raw encrypted lists if they exceed their limits to immediately resolve OOM on startup
@@ -201,15 +201,23 @@ class StorageManager extends BaseStorage {
     }
 
     const currentData = this.getData('browser');
+    const [decRecent, decFavorite, decHistory, decFavIcons] = await Promise.all([
+      decryptStrings(currentData.recentAddress || []),
+      decryptStrings(currentData.favoriteAddress || []),
+      decryptStrings(currentData.historyAddress || []),
+      Promise.all(
+        (currentData.favIcons || []).map(async item => ({
+          url: await decryptString(item.url),
+          favIcon: await decryptString(item.favIcon),
+          title: item.title ? await decryptString(item.title) : undefined,
+        })),
+      ),
+    ]);
     this.decryptedBrowserData = {
-      recentAddress: decryptStrings(currentData.recentAddress || []),
-      favoriteAddress: decryptStrings(currentData.favoriteAddress || []),
-      historyAddress: decryptStrings(currentData.historyAddress || []),
-      favIcons: (currentData.favIcons || []).map(item => ({
-        url: decryptString(item.url),
-        favIcon: decryptString(item.favIcon),
-        title: item.title ? decryptString(item.title) : undefined,
-      })),
+      recentAddress: decRecent,
+      favoriteAddress: decFavorite,
+      historyAddress: decHistory,
+      favIcons: decFavIcons,
     };
   }
 
@@ -688,7 +696,7 @@ class StorageManager extends BaseStorage {
   /**
    * Updates browser data: updates decrypted cache and encrypts before storing.
    */
-  public updateBrowserDataSecurely(data: Partial<BrowserHistoryData>): void {
+  public async updateBrowserDataSecurely(data: Partial<BrowserHistoryData>): Promise<void> {
     const encryptedData: Partial<BrowserHistoryData> = structuredClone(data);
 
     // Update decrypted cache
@@ -699,20 +707,22 @@ class StorageManager extends BaseStorage {
 
     // Encrypt data before storing
     if (encryptedData.recentAddress) {
-      encryptedData.recentAddress = encryptStrings(encryptedData.recentAddress);
+      encryptedData.recentAddress = await encryptStrings(encryptedData.recentAddress);
     }
     if (encryptedData.favoriteAddress) {
-      encryptedData.favoriteAddress = encryptStrings(encryptedData.favoriteAddress);
+      encryptedData.favoriteAddress = await encryptStrings(encryptedData.favoriteAddress);
     }
     if (encryptedData.historyAddress) {
-      encryptedData.historyAddress = encryptStrings(encryptedData.historyAddress);
+      encryptedData.historyAddress = await encryptStrings(encryptedData.historyAddress);
     }
     if (encryptedData.favIcons) {
-      encryptedData.favIcons = encryptedData.favIcons.map(item => ({
-        url: encryptString(item.url),
-        favIcon: encryptString(item.favIcon),
-        title: item.title ? encryptString(item.title) : undefined,
-      }));
+      encryptedData.favIcons = await Promise.all(
+        encryptedData.favIcons.map(async item => ({
+          url: await encryptString(item.url),
+          favIcon: await encryptString(item.favIcon),
+          title: item.title ? await encryptString(item.title) : undefined,
+        })),
+      );
     }
 
     this.updateData('browser', encryptedData);

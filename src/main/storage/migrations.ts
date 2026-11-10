@@ -63,19 +63,28 @@ export class StorageMigrationManager {
    * Performs deferred migrations that require the app to be fully ready.
    * Example: Encryption which depends on safeStorage availability.
    */
-  public completeDeferredMigrations(): void {
+  public async completeDeferredMigrations(): Promise<void> {
     if (this.migratedTo === 0.84) {
       const {recentAddress, favoriteAddress, historyAddress, favIcons} = this.storage.data.browser;
 
+      const [encRecent, encFavorite, encHistory, encFavIcons] = await Promise.all([
+        encryptStrings(recentAddress),
+        encryptStrings(favoriteAddress),
+        encryptStrings(historyAddress),
+        Promise.all(
+          favIcons.map(async item => ({
+            url: await encryptString(item.url),
+            favIcon: await encryptString(item.favIcon),
+          })),
+        ),
+      ]);
+
       this.storage.data.browser = {
         ...this.storage.data.browser,
-        recentAddress: encryptStrings(recentAddress),
-        favoriteAddress: encryptStrings(favoriteAddress),
-        historyAddress: encryptStrings(historyAddress),
-        favIcons: favIcons.map(item => ({
-          url: encryptString(item.url),
-          favIcon: encryptString(item.favIcon),
-        })),
+        recentAddress: encRecent,
+        favoriteAddress: encFavorite,
+        historyAddress: encHistory,
+        favIcons: encFavIcons,
       };
 
       this.write();
