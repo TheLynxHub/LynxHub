@@ -3,13 +3,21 @@ import {cardsActions} from '@lynx/redux/reducers/cards';
 import {tabsActions} from '@lynx/redux/reducers/tabs';
 import {AppDispatch, getStore} from '@lynx/redux/store';
 import {formatLocalPathToUrl} from '@lynx_common/utils';
+import filesIpc from '@lynx_shared/ipc/files';
 import {storageUtilsIpc} from '@lynx_shared/ipc/storage';
 import {t} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {useDispatch} from 'react-redux';
 
-import {FileTarget, getFileDirectory, getFileName, getFileTarget, getTerminalCommand} from './supportedFiles';
+import {
+  FileTarget,
+  getFileDirectory,
+  getFileName,
+  getFileTarget,
+  getTerminalCommand,
+  isShortcutFile,
+} from './supportedFiles';
 
 function getPathFromFile(file: File): string {
   if (window.webUtils?.getPathForFile) {
@@ -28,11 +36,54 @@ interface DroppedItem {
   path: string;
   name: string;
   target: FileTarget;
+  args?: string;
+  dir?: string;
+}
+
+/**
+ * Resolves dropped file path, unwrapping Windows shortcuts (.lnk) to their real targets.
+ */
+async function resolveDroppedFilePath(file: File): Promise<{
+  path: string;
+  name: string;
+  args?: string;
+  workingDirectory?: string;
+}> {
+  const rawPath = getPathFromFile(file);
+
+  if (isShortcutFile(rawPath)) {
+    // Attempt fast synchronous preload unwrap first
+    let shortcut = window.webUtils?.readShortcutLink ? window.webUtils.readShortcutLink(rawPath) : null;
+
+    // Fall back to main IPC if needed
+    if (!shortcut?.target) {
+      try {
+        shortcut = await filesIpc.readShortcut(rawPath);
+      } catch (err) {
+        console.warn('Failed to read shortcut link via IPC:', err);
+      }
+    }
+
+    if (shortcut?.target) {
+      const targetName = getFileName(shortcut.target);
+      return {
+        path: shortcut.target,
+        name: targetName || file.name.replace(/\.lnk$/i, ''),
+        args: shortcut.args || '',
+        workingDirectory: shortcut.cwd || '',
+      };
+    }
+  }
+
+  return {
+    path: rawPath,
+    name: file.name || getFileName(rawPath) || 'file',
+  };
 }
 
 /**
  * Hook to manage window-wide file drag-and-drop interactions.
- * Detects dragged files, displays an overlay, and routes files to Browser or Terminal tabs.
+ * Detects dragged files, unwraps shortcuts, and routes files to Browser or Terminal tabs.
  */
 export function useFileDragDrop() {
   const [isDragging, setIsDragging] = useState(false);
@@ -40,7 +91,7 @@ export function useFileDragDrop() {
   const dispatch = useDispatch<AppDispatch>();
 
   const openDroppedFiles = useCallback(
-    (files: FileList) => {
+    async (files: FileList) => {
       if (!files || files.length === 0) return;
 
       AddBreadcrumb_Renderer(`DragDrop: Received ${files.length} items`);
@@ -49,17 +100,23 @@ export function useFileDragDrop() {
       const supported: DroppedItem[] = [];
       const unsupported: {file: File; name: string}[] = [];
 
-      fileList.forEach(file => {
-        const filePath = getPathFromFile(file);
-        const fileName = file.name || getFileName(filePath) || 'file';
-        const target = getFileTarget(filePath || fileName);
+      for (const file of fileList) {
+        const resolved = await resolveDroppedFilePath(file);
+        const target = getFileTarget(resolved.path);
 
         if (target) {
-          supported.push({file, path: filePath, name: fileName, target});
+          supported.push({
+            file,
+            path: resolved.path,
+            name: resolved.name,
+            target,
+            args: resolved.args,
+            dir: resolved.workingDirectory,
+          });
         } else {
-          unsupported.push({file, name: fileName});
+          unsupported.push({file, name: file.name || resolved.name});
         }
-      });
+      }
 
       // Notify about unsupported files
       if (unsupported.length === 1) {
@@ -96,8 +153,8 @@ export function useFileDragDrop() {
         const newTabId = `tab_${Date.now()}_${index}_${Math.random().toString(36).substring(2, 6)}`;
 
         if (item.target === 'terminal') {
-          const dir = getFileDirectory(item.path);
-          const command = getTerminalCommand(item.path);
+          const dir = item.dir || getFileDirectory(item.path);
+          const command = getTerminalCommand(item.path, item.args);
 
           dispatch(
             tabsActions.addTab({

@@ -6,7 +6,7 @@ import {MainHT} from '@lynx_common/types/ipc';
 import {getAppDirectory} from '@lynx_main/managers/dataFolder';
 import {getAbsolutePath, getRelativePath, openDialog} from '@lynx_main/utils';
 import calcFolderSize from '@lynx_main/utils/calcFolderSize';
-import {OpenDialogOptions, shell} from 'electron';
+import {OpenDialogOptions, shell, ShortcutDetails} from 'electron';
 
 import lynxIpc from './ipcWrapper';
 import {
@@ -59,6 +59,17 @@ export default function listenFiles() {
   filesIpc.handle.getAbsolutePath((basePath, targetPath) => getAbsolutePath(basePath, targetPath));
 
   filesIpc.handle.isAbsolute(dir => isAbsolute(dir));
+
+  filesIpc.handle.readShortcut(shortcutPath => {
+    if (process.platform === 'win32') {
+      try {
+        return shell.readShortcutLink(shortcutPath);
+      } catch (e) {
+        console.warn('Failed to read shortcut link:', e);
+      }
+    }
+    return null;
+  });
 }
 
 /**
@@ -101,5 +112,7 @@ export const filesIpc = {
     getAbsolutePath: (callback: (basePath: string, targetPath: string) => MainHT<string>) =>
       lynxIpc.handle(fileChannels.getAbsolutePath, callback),
     isAbsolute: (callback: (dir: string) => MainHT<boolean>) => lynxIpc.handle(fileChannels.isAbsolute, callback),
+    readShortcut: (callback: (shortcutPath: string) => MainHT<ShortcutDetails | null>) =>
+      lynxIpc.handle(fileChannels.readShortcut, callback),
   },
 };

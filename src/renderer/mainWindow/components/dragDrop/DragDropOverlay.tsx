@@ -79,7 +79,7 @@ const DragDropOverlay = memo(() => {
                     <span>{t('dragDrop.typeScripts', 'Scripts (.sh, .bat, .ps1, .py)')}</span>
                   </Chip>
                   <Chip size="sm" variant="soft" color="default">
-                    {t('dragDrop.typeExecutables', 'Executables (.exe)')}
+                    {t('dragDrop.typeExecutables', 'Executables & Shortcuts (.exe, .lnk)')}
                   </Chip>
                 </div>
               </div>

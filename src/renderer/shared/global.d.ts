@@ -11,6 +11,12 @@ declare global {
     electron: ElectronAPI;
     webUtils?: {
       getPathForFile: (file: File) => string;
+      readShortcutLink?: (shortcutPath: string) => {
+        target: string;
+        args?: string;
+        cwd?: string;
+        description?: string;
+      } | null;
     };
     osPlatform: NodeJS.Platform;
     isPortable: 'win' | 'linux' | null;

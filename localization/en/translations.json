@@ -2135,7 +2135,7 @@
     "typeAudioVideo": "Audio & Video",
     "typeCodeText": "Code & Text",
     "typeScripts": "Scripts (.sh, .bat, .ps1, .py)",
-    "typeExecutables": "Executables (.exe)",
+    "typeExecutables": "Executables & Shortcuts (.exe, .lnk)",
     "unsupportedFile": "Unsupported File",
     "unsupportedFileDesc": "The file \"{name}\" cannot be opened directly in LynxHub.",
     "unsupportedMultipleDesc": "{count} files could not be opened (unsupported format).",

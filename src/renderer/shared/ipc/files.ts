@@ -4,6 +4,13 @@ import type {OpenDialogOptions} from 'electron';
 
 import lynxIpc from './lynxIpc';
 
+export type ShortcutInfo = {
+  target: string;
+  args?: string;
+  cwd?: string;
+  description?: string;
+};
+
 const filesIpc = {
   // Opens file/folder selection dialog
   openDlg: (option: OpenDialogOptions) => lynxIpc.invoke<string | undefined>(fileChannels.dialog, option),
@@ -55,6 +62,9 @@ const filesIpc = {
   // Checks if directory is empty
   isEmptyDir: (dir: string) => lynxIpc.invoke<boolean>(fileChannels.isEmptyDir, dir),
   isAbsolute: (dir: string) => lynxIpc.invoke<boolean>(fileChannels.isAbsolute, dir),
+
+  // Resolves Windows shortcut (.lnk) details
+  readShortcut: (shortcutPath: string) => lynxIpc.invoke<ShortcutInfo | null>(fileChannels.readShortcut, shortcutPath),
 };
 
 export default filesIpc;

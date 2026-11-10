@@ -3,7 +3,7 @@ import '@sentry/electron/preload';
 import os from 'node:os';
 
 import {electronAPI} from '@electron-toolkit/preload';
-import {contextBridge, webUtils} from 'electron';
+import {contextBridge, shell, webUtils} from 'electron';
 
 import {APP_BUILD_NUMBER, APP_NAME, APP_VERSION} from '../common/consts';
 
@@ -21,6 +21,16 @@ const lynxHub = {
 
 const webUtilsAPI = {
   getPathForFile: file => webUtils.getPathForFile(file),
+  readShortcutLink: shortcutPath => {
+    try {
+      if (process.platform === 'win32' && shell?.readShortcutLink) {
+        return shell.readShortcutLink(shortcutPath);
+      }
+    } catch (e) {
+      console.warn('Failed to read shortcut link in preload:', e);
+    }
+    return null;
+  },
 };
 
 if (process.contextIsolated) {

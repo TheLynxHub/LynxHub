@@ -2135,7 +2135,7 @@
     "typeAudioVideo": "صدا و ویدیو",
     "typeCodeText": "کد و متن",
     "typeScripts": "اسکریپت‌ها (.sh, .bat, .ps1, .py)",
-    "typeExecutables": "برنامه‌های اجرایی (.exe)",
+    "typeExecutables": "برنامه‌های اجرایی و میانبرها (.exe, .lnk)",
     "unsupportedFile": "فایل پشتیبانی‌نشده",
     "unsupportedFileDesc": "فایل «{name}» به صورت مستقیم در لینکس‌هاب قابل باز شدن نیست.",
     "unsupportedMultipleDesc": "{count} فایل به دلیل فرمت پشتیبانی‌نشده باز نشدند.",

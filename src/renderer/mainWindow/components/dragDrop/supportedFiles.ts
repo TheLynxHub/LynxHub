@@ -39,7 +39,7 @@ export const BROWSER_FILE_EXTENSIONS = {
 
 export const TERMINAL_FILE_EXTENSIONS = {
   scripts: ['bat', 'cmd', 'ps1', 'sh', 'bash', 'zsh', 'py', 'pyw'],
-  executables: ['exe', 'com', 'msi', 'appimage', 'bin'],
+  executables: ['exe', 'com', 'msi', 'appimage', 'bin', 'lnk'],
 } as const;
 
 export type FileTarget = 'browser' | 'terminal';
@@ -71,8 +71,15 @@ export function getFileExtension(pathOrName: string): string {
 }
 
 /**
+ * Checks whether the given file is a Windows shortcut (.lnk).
+ */
+export function isShortcutFile(pathOrName: string): boolean {
+  return getFileExtension(pathOrName) === 'lnk';
+}
+
+/**
  * Resolves the execution/display target for a given file:
- * - 'terminal': executable binaries and runnable scripts
+ * - 'terminal': executable binaries, Windows shortcuts, and runnable scripts
  * - 'browser': documents, media, images, and previewable text files
  * - null: unsupported file types
  */
@@ -133,29 +140,53 @@ export function getFileDirectory(filePath: string): string {
 
 /**
  * Builds the appropriate terminal execution command for a given file.
+ * On Windows PowerShell, quoted paths use the call operator '&' so they execute instead of echoing.
  */
-export function getTerminalCommand(filePath: string): string {
+export function getTerminalCommand(filePath: string, args?: string): string {
   const ext = getFileExtension(filePath);
   const quoted = `"${filePath}"`;
+  const extraArgs = args && args.trim().length > 0 ? ` ${args.trim()}` : '';
 
+  const isWindows =
+    typeof window !== 'undefined'
+      ? window.osPlatform === 'win32'
+      : typeof process !== 'undefined' && process.platform === 'win32';
+
+  if (isWindows) {
+    switch (ext) {
+      case 'bat':
+      case 'cmd':
+      case 'exe':
+      case 'com':
+      case 'msi':
+      case 'lnk':
+        return `& ${quoted}${extraArgs}`;
+      case 'ps1':
+        return `powershell -ExecutionPolicy Bypass -File ${quoted}${extraArgs}`;
+      case 'py':
+      case 'pyw':
+        return `python ${quoted}${extraArgs}`;
+      case 'sh':
+      case 'bash':
+      case 'zsh':
+        return `bash ${quoted}${extraArgs}`;
+      default:
+        return `& ${quoted}${extraArgs}`;
+    }
+  }
+
+  // Non-Windows (Linux / macOS)
   switch (ext) {
-    case 'bat':
-    case 'cmd':
-    case 'exe':
-    case 'com':
-    case 'appimage':
-    case 'bin':
-      return quoted;
-    case 'ps1':
-      return `powershell -ExecutionPolicy Bypass -File ${quoted}`;
     case 'sh':
     case 'bash':
     case 'zsh':
-      return `bash ${quoted}`;
+      return `bash ${quoted}${extraArgs}`;
     case 'py':
     case 'pyw':
-      return `python ${quoted}`;
+      return `python3 ${quoted}${extraArgs}`;
+    case 'appimage':
+    case 'bin':
     default:
-      return quoted;
+      return `${quoted}${extraArgs}`;
   }
 }

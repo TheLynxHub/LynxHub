@@ -18,4 +18,5 @@ export const fileChannels = {
 
   isEmptyDir: 'app:isEmptyDir',
   isAbsolute: 'app:isAbsolute',
+  readShortcut: 'app:readShortcut',
 } as const;
