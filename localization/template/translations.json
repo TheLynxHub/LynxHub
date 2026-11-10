@@ -86,7 +86,9 @@
     "processing": "Processing...",
     "openLinkNamed": "Open link: {label}",
     "failedToCopy": "Failed to copy to clipboard!",
-    "restartToApplyChanges": "To apply the changes, please restart the app."
+    "restartToApplyChanges": "To apply the changes, please restart the app.",
+    "copiedToClipboard": "Copied to clipboard",
+    "copyFail": "Failed to copy. Please try again."
   },
   "nav": {
     "home": "Home",
@@ -573,7 +575,8 @@
       "diskUsage": "Disk Usage",
       "totalSize": "Total Size",
       "extensionsSize": "Extensions Size"
-    }
+    },
+    "byPrefix": "By"
   },
   "settings": {
     "title": "Settings",
@@ -648,7 +651,11 @@
       "taskbarMinimizedDesc": "Show in the taskbar when focused, move to tray when minimized.",
       "themeSystemDesc": "Automatically switch theme based on system settings.",
       "customFontPlaceholder": "e.g. Vazirmatn, Nunito, Rubik...",
-      "defaultFont": "Default Font"
+      "defaultFont": "Default Font",
+      "languageUpdated": "Language updated successfully",
+      "fontUpdated": "Font preference updated",
+      "languagePackImported": "Language pack imported successfully",
+      "languagePackImportFailed": "Failed to import language pack"
     },
     "startup": {
       "title": "Startup & Recovery",

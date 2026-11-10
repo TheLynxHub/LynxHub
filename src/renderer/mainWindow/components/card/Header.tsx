@@ -22,7 +22,7 @@ type CardHeaderContentProps = {
  * Component to display the header of the card, including user info and update status.
  */
 export const CardHeaderContent = memo(({modifiedTitle, onTitleChange, updateAvailable}: CardHeaderContentProps) => {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const updateChecking = useCardsState('updateChecking');
   const repoUrl = useCardStore(state => state.repoUrl);
   const isInstalled = useCardStore(state => state.installed);
@@ -46,7 +46,7 @@ export const CardHeaderContent = memo(({modifiedTitle, onTitleChange, updateAvai
 
   return (
     <CardHeader className="justify-between flex-row">
-      <div className="inline-flex items-center gap-2">
+      <div className="flex items-center gap-2.5 min-w-0 flex-1">
         <Avatar className={`size-12 shrink-0 ${isInstalled && 'ring-accent ring-2'}`}>
           {id === 'unified' ? (
             <ChatRoundIcon className="size-6 text-accent" />
@@ -61,12 +61,8 @@ export const CardHeaderContent = memo(({modifiedTitle, onTitleChange, updateAvai
             </>
           )}
         </Avatar>
-        <div className="flex flex-col">
+        <div className="flex flex-col min-w-0 text-start">
           <Label
-            className={
-              'cursor-text outline-none focus:border border-transparent focus:border-surface-secondary' +
-              ' focus:px-1.5 focus:py-0.5 rounded-lg transition duration-200 line-clamp-1 z-20'
-            }
             onBlur={e => {
               const selection = window.getSelection();
               if (selection) {
@@ -74,6 +70,10 @@ export const CardHeaderContent = memo(({modifiedTitle, onTitleChange, updateAvai
               }
               onTitleChange(e.currentTarget.textContent);
             }}
+            className={
+              'cursor-text outline-none focus:border border-transparent focus:border-surface-secondary' +
+              ' focus:px-1.5 focus:py-0.5 rounded-lg transition duration-200 line-clamp-1 z-20 text-start'
+            }
             onKeyDown={e => {
               e.stopPropagation();
               if (e.key === 'Enter') {
@@ -86,14 +86,23 @@ export const CardHeaderContent = memo(({modifiedTitle, onTitleChange, updateAvai
                 onTitleChange('');
               }
             }}
-            dir="auto"
             spellCheck="false"
             onClick={e => e.stopPropagation()}
             contentEditable
             suppressContentEditableWarning>
             {modifiedTitle}
           </Label>
-          <Description dir="auto">{t('card.by', `By ${developer}`, {developer})}</Description>
+          <Description className="text-start truncate">
+            {direction === 'rtl' ? (
+              <>
+                <span>{t('card.byPrefix', 'توسعه‌دهنده')}:</span> <bdi className="font-normal">{developer}</bdi>
+              </>
+            ) : (
+              <>
+                <span>{t('card.byPrefix', 'By')}</span> <bdi className="font-normal">{developer}</bdi>
+              </>
+            )}
+          </Description>
         </div>
       </div>
 
@@ -125,7 +134,7 @@ export const CardHeaderContent = memo(({modifiedTitle, onTitleChange, updateAvai
             exit={{opacity: 0, scale: 0.2}}
             animate={{opacity: 1, scale: 1}}
             initial={{opacity: 0, scale: 0.2}}
-            className="absolute top-4 right-4 flex">
+            className="absolute top-4 end-4 flex">
             <Spinner size="sm" color="success" />
           </motion.div>
         )}

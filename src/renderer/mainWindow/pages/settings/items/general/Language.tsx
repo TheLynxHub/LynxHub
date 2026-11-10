@@ -20,7 +20,7 @@ export default function LanguageSetting() {
       if (!key || typeof key === 'number') return;
       const targetId = String(key);
       await setLocale(targetId);
-      topToast.success(t('common.success', 'Language updated successfully'));
+      topToast.success(t('settings.general.languageUpdated', 'Language updated successfully'));
     },
     [setLocale, t],
   );
@@ -28,7 +28,7 @@ export default function LanguageSetting() {
   const onFontBlur = useCallback(async () => {
     if (fontInputValue !== customFont) {
       await setLocale(locale, fontInputValue.trim());
-      topToast.success(t('common.success', 'Font preference updated'));
+      topToast.success(t('settings.general.fontUpdated', 'Font preference updated'));
     }
   }, [fontInputValue, customFont, locale, setLocale, t]);
 
@@ -44,7 +44,7 @@ export default function LanguageSetting() {
     try {
       const imported = await localizationIpc.importLanguage();
       if (imported) {
-        topToast.success(t('common.success', 'Language pack imported successfully'));
+        topToast.success(t('settings.general.languagePackImported', 'Language pack imported successfully'));
         // Re-read available languages
         const list = await localizationIpc.getAvailable();
         if (list.length > 0) {
@@ -54,7 +54,7 @@ export default function LanguageSetting() {
       }
     } catch (e) {
       console.error('Failed to import language pack:', e);
-      topToast.danger(t('common.error', 'Failed to import language pack'));
+      topToast.danger(t('settings.general.languagePackImportFailed', 'Failed to import language pack'));
     }
   }, [setLocale, t]);
 

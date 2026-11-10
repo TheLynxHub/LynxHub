@@ -24,18 +24,24 @@ const CloseApp = memo(() => {
     <ConfirmElement
       buttons={
         <>
-          <Button size="sm" className="w-22" variant="secondary" onPress={hideContextWindow}>
+          <Button size="sm" variant="secondary" onPress={hideContextWindow} className="w-auto min-w-20 px-3">
             <Forward2Icon className="rotate-180 shrink-0 size-3.5" />
             {t('contextMenu.confirmExitStay', 'Stay')}
           </Button>
-          <div className="space-x-2">
+          <div className="flex items-center gap-2">
             {!isLinuxPortable && (
-              <Button size="sm" className="w-25" onPress={onRestart} variant="danger-soft">
+              <Button size="sm" onPress={onRestart} variant="danger-soft" className="w-auto min-w-24 px-3">
                 <RestartIcon className="shrink-0 size-3.5" />
                 {t('contextMenu.confirmExitRestart', 'Restart')}
               </Button>
             )}
-            <Button size="sm" ref={focusRef} className="w-27" variant="danger" autoFocus={true} onPress={onClose}>
+            <Button
+              size="sm"
+              ref={focusRef}
+              variant="danger"
+              autoFocus={true}
+              onPress={onClose}
+              className="w-auto min-w-22 px-3">
               <Power_Icon className="shrink-0 size-3.5" />
               {t('contextMenu.confirmExitButton', 'Exit')}
             </Button>

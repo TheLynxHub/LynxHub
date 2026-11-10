@@ -47,7 +47,7 @@ const ConfirmElement = memo(({title, enabledTitle, confirmName, buttons}: Confir
   }, [confirmName]);
 
   return (
-    <div className="py-4 px-5 w-90">
+    <div className="py-4 px-5 w-96">
       <div className="flex flex-row items-center justify-start gap-x-2">
         <ShieldWarningIcon className="text-danger size-7" />
         <span className="text-base font-semibold">{title}</span>

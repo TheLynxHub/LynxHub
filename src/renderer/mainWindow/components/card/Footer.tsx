@@ -1,4 +1,4 @@
-import {Button, CardFooter, UseOverlayStateReturn} from '@heroui/react';
+import {Button, CardFooter, cn, UseOverlayStateReturn} from '@heroui/react';
 import ShinyText from '@lynx/components/ShinyText';
 import {extensionsData} from '@lynx/plugins/extensions/loader';
 import {useAppState} from '@lynx/redux/reducers/app';
@@ -37,7 +37,7 @@ type Props = {
  * Displays actions like Pin, Play, Download, and status text.
  */
 const Footer = memo(({isRunning, updatingExtensions, updating, updateCount, id, setType, state}: Props) => {
-  const {t} = useTranslation();
+  const {t, direction} = useTranslation();
   const darkMode = useAppState('darkMode');
 
   const isInstalled = useCardStore(state => state.installed);
@@ -81,10 +81,10 @@ const Footer = memo(({isRunning, updatingExtensions, updating, updateCount, id, 
           ))}
         {(isInstalled || isOnline) && (
           <Button
-            className={
-              `shrink-0 -translate-x-2 opacity-0 transition duration-200 ` +
-              `group-hover:translate-x-0 group-hover:opacity-100`
-            }
+            className={cn(
+              'shrink-0 opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100',
+              direction === 'rtl' ? 'translate-x-2' : '-translate-x-2',
+            )}
             size="sm"
             variant="ghost"
             onPress={onPress}

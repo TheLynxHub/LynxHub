@@ -86,7 +86,9 @@
     "processing": "در حال پردازش...",
     "openLinkNamed": "باز کردن پیوند: {label}",
     "failedToCopy": "کپی در کلیپ‌بورد ناموفق بود!",
-    "restartToApplyChanges": "برای اعمال تغییرات، لطفاً برنامه را مجدداً راه‌اندازی کنید."
+    "restartToApplyChanges": "برای اعمال تغییرات، لطفاً برنامه را مجدداً راه‌اندازی کنید.",
+    "copiedToClipboard": "در کلیپ‌بورد کپی شد",
+    "copyFail": "کپی انجام نشد. لطفاً دوباره تلاش کنید."
   },
   "nav": {
     "home": "خانه",
@@ -573,7 +575,8 @@
       "diskUsage": "فضای دیسک",
       "totalSize": "حجم کل",
       "extensionsSize": "حجم افزونه‌ها"
-    }
+    },
+    "byPrefix": "توسعه‌دهنده"
   },
   "settings": {
     "title": "تنظیمات",
@@ -648,7 +651,11 @@
       "taskbarMinimizedDesc": "نمایش آیکون در تسکبار هنگام فعال بودن پنجره، و انتقال به سینی سیستم هنگام کمینه‌شدن.",
       "themeSystemDesc": "تغییر خودکار تم ظاهری مطابق با تنظیمات سیستم عامل.",
       "customFontPlaceholder": "مثال: Vazirmatn، Nunito، Rubik...",
-      "defaultFont": "فونت پیش‌فرض"
+      "defaultFont": "فونت پیش‌فرض",
+      "languageUpdated": "زبان با موفقیت به‌روزرسانی شد",
+      "fontUpdated": "تنظیمات قلم با موفقیت به‌روزرسانی شد",
+      "languagePackImported": "بسته زبان با موفقیت وارد شد",
+      "languagePackImportFailed": "خطا در وارد کردن بسته زبان"
     },
     "startup": {
       "title": "راه‌اندازی و بازیابی",
