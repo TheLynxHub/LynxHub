@@ -60,6 +60,7 @@ export class StorageMigrationManager {
     [2.0, () => this.migrate_2_00()],
     [2.1, () => this.migrate_2_10()],
     [2.2, () => this.migrate_2_20()],
+    [2.3, () => this.migrate_2_30()],
   ]);
 
   constructor(
@@ -481,6 +482,12 @@ export class StorageMigrationManager {
   private migrate_2_20() {
     if (this.storage.data.terminal && this.storage.data.terminal.termStickers === undefined) {
       this.storage.data.terminal.termStickers = true;
+    }
+  }
+
+  private migrate_2_30() {
+    if (this.storage.data.terminal && this.storage.data.terminal.linkTooltip === undefined) {
+      this.storage.data.terminal.linkTooltip = true;
     }
   }
 }

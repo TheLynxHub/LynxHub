@@ -888,6 +888,10 @@
         "title": "Terminal Stickers",
         "desc": "Anchor floating badges, timers, and pinned notes to terminal buffer coordinates that scroll with output."
       },
+      "linkTooltip": {
+        "title": "Link Hover Tooltip",
+        "desc": "Show an interactive preview popover with quick actions when hovering over links in the terminal."
+      },
       "blinkCursor": {
         "title": "Cursor Blink",
         "desc": "Whether the cursor blinks."
@@ -1823,6 +1827,13 @@
       "jumpToLine": "Jump to line {line}",
       "remove": "Remove sticker",
       "toggleTimer": "Toggle timer"
+    },
+    "linkTooltip": {
+      "hint": "Click link to open",
+      "copyUrl": "Copy URL",
+      "urlCopied": "URL copied to clipboard",
+      "openExternal": "External Browser",
+      "openInApp": "LynxHub Tab"
     },
     "timer": {
       "running": "Running: {duration}s",

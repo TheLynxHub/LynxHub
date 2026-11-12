@@ -145,6 +145,7 @@ export type TerminalStorage = {
   richPathLinkifier: boolean;
   overviewRulerSearchHighlights: boolean;
   termStickers: boolean;
+  linkTooltip: boolean;
 };
 
 /**

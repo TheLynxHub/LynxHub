@@ -15,6 +15,7 @@ import FontSize from './FontSize';
 import IpcThrottling from './IpcThrottling';
 import Ligatures from './Ligatures';
 import LineNumbers from './LineNumbers';
+import LinkTooltip from './LinkTooltip';
 import OpenLinks from './OpenLinks';
 import OutputColor from './OutputColor';
 import OverviewRulerSearchHighlights from './OverviewRulerSearchHighlights';
@@ -67,6 +68,7 @@ export default function SettingsTerminal() {
       <AutoExitSignalBeforeKill />
       <OpenLinks />
       <RichPathLinkifier />
+      <LinkTooltip />
 
       <div className="mt-1" />
       <QuickCommands />

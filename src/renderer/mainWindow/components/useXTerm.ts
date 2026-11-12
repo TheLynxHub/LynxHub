@@ -95,7 +95,10 @@ export interface UseXTermProps {
   lineNumbers?: boolean;
   flowControl?: boolean;
   overviewRulerSearchHighlights?: boolean;
+  linkTooltip?: boolean;
   onCommandClick?: (event: CommandDecorationClickEvent) => void;
+  onLinkHover?: (event: MouseEvent, uri: string) => void;
+  onLinkLeave?: (immediate?: boolean) => void;
   type?: RunningCard['type'];
 }
 
@@ -129,7 +132,10 @@ export const useXTerm = ({
   lineNumbers = true,
   flowControl = true,
   overviewRulerSearchHighlights = true,
+  linkTooltip = true,
   onCommandClick,
+  onLinkHover,
+  onLinkLeave,
   type,
 }: UseXTermProps) => {
   const activeTab = useTabsState('activeTab');
@@ -148,7 +154,13 @@ export const useXTerm = ({
   const flowControlRef = useRef<FlowControl | null>(null);
   const richPathLinkifierRef = useRef<boolean>(richPathLinkifier);
   const activeTabCwdRef = useRef<string>(activeTabCwd);
+  const linkTooltipRef = useRef<boolean>(linkTooltip);
   const onCommandClickRef = useRef(onCommandClick);
+  const onLinkHoverRef = useRef(onLinkHover);
+  const onLinkLeaveRef = useRef(onLinkLeave);
+  const openLinkNewTabRef = useRef(openLinkNewTab);
+  const activeTabRef = useRef(activeTab);
+  const typeRef = useRef(type);
   const apiRef = useRef<XTermAPI | null>(null);
 
   useEffect(() => {
@@ -158,6 +170,26 @@ export const useXTerm = ({
   useEffect(() => {
     onCommandClickRef.current = onCommandClick;
   }, [onCommandClick]);
+
+  useEffect(() => {
+    onLinkHoverRef.current = onLinkHover;
+  }, [onLinkHover]);
+
+  useEffect(() => {
+    onLinkLeaveRef.current = onLinkLeave;
+  }, [onLinkLeave]);
+
+  useEffect(() => {
+    openLinkNewTabRef.current = openLinkNewTab;
+  }, [openLinkNewTab]);
+
+  useEffect(() => {
+    activeTabRef.current = activeTab;
+  }, [activeTab]);
+
+  useEffect(() => {
+    typeRef.current = type;
+  }, [type]);
 
   const canResize = useCallback(() => {
     if (!fitAddon.current) return false;
@@ -180,8 +212,20 @@ export const useXTerm = ({
     let onResizeDisposable: {dispose: () => void} | null = null;
     let onDataDisposable: {dispose: () => void} | null = null;
     let onCommandClickDisposable: {dispose: () => void} | null = null;
+    let onScrollDisposable: {dispose: () => void} | null = null;
     let rafId: number | null = null;
     let destroyed = false;
+
+    const activateLink = (event: MouseEvent, uri: string) => {
+      onLinkLeaveRef.current?.(true);
+      if (!openLinkNewTabRef.current && event.button !== 1 && typeRef.current === 'both') {
+        dispatch(cardsActions.setRunningCardCustomAddress({tabId: activeTabRef.current, address: uri}));
+        dispatch(cardsActions.setRunningCardView({tabId: activeTabRef.current, view: 'browser'}));
+        dispatch(triggerActions.trigger('clearBrowserFail'));
+      } else {
+        window.open(uri);
+      }
+    };
 
     const loadTerminal = async (fontFamily: string = 'monospace') => {
       const sysInfo = await applicationIpc.invoke.getSystemInfo();
@@ -203,6 +247,15 @@ export const useXTerm = ({
         windowsPty,
         theme: getTheme(darkMode),
         overviewRuler: overviewRulerSearchHighlights ? {width: 14} : {width: 0},
+        linkHandler: {
+          activate: (event, text) => activateLink(event, text),
+          hover: (event, text) => {
+            if (linkTooltipRef.current) onLinkHoverRef.current?.(event, text);
+          },
+          leave: () => {
+            onLinkLeaveRef.current?.();
+          },
+        },
       });
 
       terminal.current = xTerm;
@@ -222,26 +275,26 @@ export const useXTerm = ({
       xTerm.loadAddon(decorationAddon);
       onCommandClickDisposable = decorationAddon.onCommandClick(event => onCommandClickRef.current?.(event));
 
-      const openLink = (event: MouseEvent, uri: string) => {
-        if (!openLinkNewTab && event.button !== 1 && type === 'both') {
-          dispatch(cardsActions.setRunningCardCustomAddress({tabId: activeTab, address: uri}));
-          dispatch(cardsActions.setRunningCardView({tabId: activeTab, view: 'browser'}));
-          dispatch(triggerActions.trigger('clearBrowserFail'));
-        } else {
-          window.open(uri);
-        }
-      };
-
       const termStickersStore = new TermStickersStore();
       termStickersStore.setTerminal(xTerm);
       termStickersRef.current = termStickersStore;
 
-      xTerm.loadAddon(new WebLinksAddon(openLink));
+      xTerm.loadAddon(
+        new WebLinksAddon(activateLink, {
+          hover: (event, uri) => {
+            if (linkTooltipRef.current) onLinkHoverRef.current?.(event, uri);
+          },
+          leave: () => {
+            onLinkLeaveRef.current?.();
+          },
+        }),
+      );
+      onScrollDisposable = xTerm.onScroll(() => onLinkLeaveRef.current?.(true));
 
       const richLinkifierAddon = new RichLinkifierAddon({
         enabled: richPathLinkifierRef.current,
         getCwd: () => shellIntegrationAddonRef.current?.cwd || activeTabCwdRef.current || '',
-        onOpenUrl: openLink,
+        onOpenUrl: activateLink,
         onOpenPath: filePath => filesIpc.openPath(filePath),
       });
       richLinkifierAddonRef.current = richLinkifierAddon;
@@ -439,6 +492,7 @@ export const useXTerm = ({
       onDataDisposable?.dispose();
       onCommandClickDisposable?.dispose();
       termStickersRef.current?.dispose();
+      onScrollDisposable?.dispose();
       try {
         terminal.current?.dispose();
       } catch (e) {
@@ -533,6 +587,11 @@ export const useXTerm = ({
       terminal.current.options.overviewRuler = overviewRulerSearchHighlights ? {width: 14} : {width: 0};
     }
   }, [overviewRulerSearchHighlights]);
+
+  // Toggle interactive link hover tooltip
+  useEffect(() => {
+    linkTooltipRef.current = linkTooltip;
+  }, [linkTooltip]);
 
   return apiRef;
 };

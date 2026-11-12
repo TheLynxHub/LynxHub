@@ -38,6 +38,7 @@ const createDefaultTerminalState = (): TerminalState => ({
   richPathLinkifier: true,
   overviewRulerSearchHighlights: true,
   termStickers: true,
+  linkTooltip: true,
 });
 
 // Default initial state - actual values come from preloadedState in Store.ts

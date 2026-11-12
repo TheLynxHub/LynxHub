@@ -1,6 +1,7 @@
 import {CommandDecorationClickEvent} from '@lynx/features/session/terminal/addons/DecorationAddon';
 import TerminalCommand from '@lynx/features/session/terminal/commandDetection/TerminalCommand';
 import CommandDetailsPopover from '@lynx/features/session/terminal/components/CommandDetailsPopover';
+import TermLinkTooltip from '@lynx/features/session/terminal/components/TermLinkTooltip';
 import TermStickers from '@lynx/features/session/terminal/components/TermStickers';
 import {useAppState} from '@lynx/redux/reducers/app';
 import {useTerminalStat} from '@lynx/redux/reducers/terminal';
@@ -45,6 +46,7 @@ export interface XTermCoreProps {
   richPathLinkifier?: boolean;
   overviewRulerSearchHighlights?: boolean;
   termStickers?: boolean;
+  linkTooltip?: boolean;
 
   // Enable PTY write (for interactive terminals)
   enablePtyWrite?: boolean;
@@ -83,6 +85,7 @@ const XTermCore = memo(
         richPathLinkifier: richPathLinkifierOverride,
         overviewRulerSearchHighlights: overviewRulerSearchHighlightsOverride,
         termStickers: termStickersOverride,
+        linkTooltip: linkTooltipOverride,
         enablePtyWrite = true,
         enableResizeNotify = true,
         minResizeCols = MIN_RESIZE_COLS,
@@ -101,6 +104,10 @@ const XTermCore = memo(
       const [popoverRect, setPopoverRect] = useState<DOMRect | null>(null);
       const [isPopoverOpen, setIsPopoverOpen] = useState(false);
       const lastClosedRef = useRef<{id: string; time: number} | null>(null);
+
+      const [hoveredLink, setHoveredLink] = useState<{uri: string; pos: {x: number; y: number}} | null>(null);
+      const linkShowTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+      const linkHideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
       // Use overrides or fall back to settings
       const fontSize = fontSizeOverride ?? terminalSettings.fontSize;
@@ -121,6 +128,7 @@ const XTermCore = memo(
       const overviewRulerSearchHighlights =
         overviewRulerSearchHighlightsOverride ?? terminalSettings.overviewRulerSearchHighlights ?? true;
       const termStickers = termStickersOverride ?? terminalSettings.termStickers ?? true;
+      const linkTooltip = linkTooltipOverride ?? terminalSettings.linkTooltip ?? true;
 
       const handleCommandClick = useCallback((event: CommandDecorationClickEvent) => {
         const closed = lastClosedRef.current;
@@ -150,6 +158,74 @@ const XTermCore = memo(
         }
       }, [commandStatusDots]);
 
+      const clearLinkTimers = useCallback(() => {
+        if (linkShowTimerRef.current) {
+          clearTimeout(linkShowTimerRef.current);
+          linkShowTimerRef.current = null;
+        }
+        if (linkHideTimerRef.current) {
+          clearTimeout(linkHideTimerRef.current);
+          linkHideTimerRef.current = null;
+        }
+      }, []);
+
+      const handleLinkHover = useCallback(
+        (event: MouseEvent, uri: string) => {
+          if (!linkTooltip) return;
+          clearLinkTimers();
+          const pos = {x: event.clientX, y: event.clientY};
+          linkShowTimerRef.current = setTimeout(() => {
+            linkShowTimerRef.current = null;
+            setHoveredLink({uri, pos});
+          }, 220);
+        },
+        [linkTooltip, clearLinkTimers],
+      );
+
+      const handleLinkLeave = useCallback((immediate = false) => {
+        if (linkShowTimerRef.current) {
+          clearTimeout(linkShowTimerRef.current);
+          linkShowTimerRef.current = null;
+        }
+        if (linkHideTimerRef.current) {
+          clearTimeout(linkHideTimerRef.current);
+          linkHideTimerRef.current = null;
+        }
+        if (immediate) {
+          setHoveredLink(null);
+          return;
+        }
+        linkHideTimerRef.current = setTimeout(() => {
+          linkHideTimerRef.current = null;
+          setHoveredLink(null);
+        }, 180);
+      }, []);
+
+      const handleTooltipMouseEnter = useCallback(() => {
+        if (linkHideTimerRef.current) {
+          clearTimeout(linkHideTimerRef.current);
+          linkHideTimerRef.current = null;
+        }
+      }, []);
+
+      const handleTooltipMouseLeave = useCallback(() => {
+        handleLinkLeave(false);
+      }, [handleLinkLeave]);
+
+      const handleTooltipClose = useCallback(() => {
+        clearLinkTimers();
+        setHoveredLink(null);
+      }, [clearLinkTimers]);
+
+      useEffect(() => {
+        if (!linkTooltip) {
+          clearLinkTimers();
+          setHoveredLink(null);
+        }
+      }, [linkTooltip, clearLinkTimers]);
+
+      useEffect(() => () => clearLinkTimers(), [clearLinkTimers]);
+
       const apiRef = useXTerm({
         id,
         terminalContainerRef,
@@ -162,7 +238,10 @@ const XTermCore = memo(
         lineNumbers,
         flowControl,
         overviewRulerSearchHighlights,
+        linkTooltip,
         onCommandClick: handleCommandClick,
+        onLinkHover: handleLinkHover,
+        onLinkLeave: handleLinkLeave,
         serializeAddon,
         searchAddon,
         fontSize,
@@ -230,6 +309,16 @@ const XTermCore = memo(
               canRerun={enablePtyWrite}
               onOpenChange={handlePopoverOpenChange}
               terminal={apiRef.current?.terminal ?? null}
+            />
+          )}
+          {linkTooltip && (
+            <TermLinkTooltip
+              cardType={type}
+              onClose={handleTooltipClose}
+              uri={hoveredLink?.uri ?? null}
+              anchorPos={hoveredLink?.pos ?? null}
+              onMouseEnter={handleTooltipMouseEnter}
+              onMouseLeave={handleTooltipMouseLeave}
             />
           )}
         </div>

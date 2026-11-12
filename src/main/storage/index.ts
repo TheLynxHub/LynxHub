@@ -27,7 +27,7 @@ class BaseStorage {
   private readonly migrationManager: StorageMigrationManager;
 
   private readonly DEFAULT_DATA: AppStorageData = {
-    storage: {version: 2.2},
+    storage: {version: 2.3},
     cards: {
       installedCards: [],
       autoUpdateCards: [],
@@ -125,6 +125,7 @@ class BaseStorage {
       richPathLinkifier: true,
       overviewRulerSearchHighlights: true,
       termStickers: true,
+      linkTooltip: true,
     },
     browser: {
       recentAddress: [],
