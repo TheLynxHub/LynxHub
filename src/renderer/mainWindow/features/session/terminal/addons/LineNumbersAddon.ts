@@ -1,4 +1,4 @@
-import {IDisposable, ITerminalAddon, Terminal} from '@xterm/xterm';
+import {IDisposable, IMarker, ITerminalAddon, Terminal} from '@xterm/xterm';
 
 /**
  * xterm.js addon that renders buffer line numbers in a left gutter container.
@@ -17,6 +17,15 @@ export class LineNumbersAddon implements ITerminalAddon {
   private lastTopOffset = -1;
   private lastFontSize = 0;
   private lastViewportRowHeight = 0;
+  private evictedLines = 0;
+  private anchorLine = 0;
+  private anchorMarker: IMarker | null = null;
+  private anchorDisposeListener: IDisposable | null = null;
+  private anchorDisposed = false;
+  private lineFeedsAfterDispose = 0;
+  private prevBaseY = 0;
+  private prevRows = 0;
+  private trackingDisposables: IDisposable[] = [];
 
   constructor(container: HTMLElement | null, enabled = true) {
     this.container = container;
@@ -25,6 +34,7 @@ export class LineNumbersAddon implements ITerminalAddon {
 
   public activate(terminal: Terminal): void {
     this.terminal = terminal;
+    this.initLineOffsetTracking();
     if (this.enabled) {
       this.attachListeners();
       this.scheduleRender();
@@ -55,10 +65,113 @@ export class LineNumbersAddon implements ITerminalAddon {
 
   public dispose(): void {
     this.detachListeners();
+    this.disposeLineOffsetTracking();
     this.cancelPendingFrame();
     this.clearDom();
     this.terminal = undefined;
     this.container = null;
+  }
+
+  private initLineOffsetTracking(): void {
+    this.disposeLineOffsetTracking();
+    if (!this.terminal) return;
+
+    this.evictedLines = 0;
+    this.anchorDisposed = false;
+    this.lineFeedsAfterDispose = 0;
+    this.prevBaseY = this.terminal.buffer.active.baseY;
+    this.prevRows = this.terminal.rows;
+    this.reanchor();
+
+    this.trackingDisposables.push(
+      this.terminal.onLineFeed(() => {
+        if (this.anchorDisposed && this.terminal?.buffer.active.type === 'normal') {
+          this.lineFeedsAfterDispose++;
+        }
+      }),
+      this.terminal.onWriteParsed(() => {
+        this.syncEvictedLines();
+      }),
+      this.terminal.buffer.onBufferChange(() => {
+        if (this.terminal?.buffer.active.type === 'normal' && (!this.anchorMarker || this.anchorMarker.isDisposed)) {
+          this.syncEvictedLines();
+        }
+      }),
+    );
+  }
+
+  private disposeLineOffsetTracking(): void {
+    for (const d of this.trackingDisposables) {
+      d.dispose();
+    }
+    this.trackingDisposables = [];
+    this.anchorDisposeListener?.dispose();
+    this.anchorDisposeListener = null;
+    this.anchorMarker?.dispose();
+    this.anchorMarker = null;
+    this.anchorDisposed = false;
+    this.lineFeedsAfterDispose = 0;
+  }
+
+  private reanchor(): void {
+    if (!this.terminal || this.terminal.buffer.active.type !== 'normal') return;
+
+    this.anchorDisposeListener?.dispose();
+    this.anchorDisposeListener = null;
+    this.anchorMarker?.dispose();
+    this.anchorMarker = null;
+
+    try {
+      const marker = this.terminal.registerMarker(0);
+      if (marker.isDisposed) return;
+
+      this.anchorMarker = marker;
+      this.anchorDisposed = false;
+      this.lineFeedsAfterDispose = 0;
+      this.anchorLine = this.evictedLines + marker.line;
+      // Never register a new marker inside onDispose: xterm iterates its marker list during clear/trim.
+      this.anchorDisposeListener = marker.onDispose(() => {
+        this.anchorDisposed = true;
+        this.lineFeedsAfterDispose = 0;
+        this.anchorMarker = null;
+        this.anchorDisposeListener = null;
+      });
+    } catch {
+      // Ignore if terminal is mid-disposal
+    }
+  }
+
+  private syncEvictedLines(): number {
+    if (!this.terminal) return 0;
+    const buffer = this.terminal.buffer.active;
+    if (buffer.type !== 'normal') return 0;
+
+    const scrollback = this.terminal.options.scrollback ?? 0;
+    const wasCleared =
+      this.prevBaseY > 0 &&
+      buffer.baseY === 0 &&
+      buffer.length === this.terminal.rows &&
+      this.terminal.rows === this.prevRows &&
+      scrollback > 0;
+
+    if (wasCleared) {
+      this.evictedLines = 0;
+      this.reanchor();
+    } else if (this.anchorDisposed) {
+      this.evictedLines = this.anchorLine + 1 + this.lineFeedsAfterDispose;
+      this.reanchor();
+    } else if (this.anchorMarker && !this.anchorMarker.isDisposed) {
+      this.evictedLines = Math.max(0, this.anchorLine - this.anchorMarker.line);
+      if (this.anchorMarker.line < buffer.baseY) {
+        this.reanchor();
+      }
+    } else {
+      this.reanchor();
+    }
+
+    this.prevBaseY = buffer.baseY;
+    this.prevRows = this.terminal.rows;
+    return this.evictedLines;
   }
 
   private attachListeners(): void {
@@ -158,9 +271,10 @@ export class LineNumbersAddon implements ITerminalAddon {
     }
 
     const buffer = this.terminal.buffer.active;
+    const lineOffset = this.syncEvictedLines();
     const viewportY = buffer.viewportY;
-    const totalLines = buffer.length;
-    const activeLine = buffer.baseY + buffer.cursorY;
+    const totalLines = lineOffset + buffer.length;
+    const activeLine = lineOffset + buffer.baseY + buffer.cursorY;
     const digits = Math.max(2, String(Math.max(1, totalLines)).length);
 
     if (digits !== this.lastDigits) {
@@ -182,7 +296,7 @@ export class LineNumbersAddon implements ITerminalAddon {
 
     for (let r = 0; r < rows; r++) {
       const rowEl = this.rowElements[r];
-      const lineIndex = viewportY + r;
+      const lineIndex = lineOffset + viewportY + r;
       const label = lineIndex < totalLines ? String(lineIndex + 1) : '';
       const isActive = lineIndex === activeLine && lineIndex < totalLines;
 
