@@ -21,6 +21,7 @@ import PauseAfterExit from './PauseAfterExit';
 import QuickCommands from './QuickCommands';
 import Reset from './Reset';
 import ResizeDelay from './ResizeDelay';
+import RichPathLinkifier from './RichPathLinkifier';
 import ScrollBack from './ScrollBack';
 import SendYWithExit from './SendYWithExit';
 import StickyScroll from './StickyScroll';
@@ -61,6 +62,7 @@ export default function SettingsTerminal() {
       <SendYWithExit />
       <AutoExitSignalBeforeKill />
       <OpenLinks />
+      <RichPathLinkifier />
 
       <div className="mt-1" />
       <QuickCommands />

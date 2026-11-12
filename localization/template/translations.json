@@ -876,6 +876,10 @@
         "title": "Keep Terminal Open on Failure",
         "desc": "Pause and display the exit code when a process exits with a non-zero status, waiting for a keypress before closing."
       },
+      "richPathLinkifier": {
+        "title": "Rich Path & URL Linkifier",
+        "desc": "Detect file paths (including CWD-relative paths with line/column numbers), file URLs, and IPv4 addresses in terminal output so clicking opens them."
+      },
       "blinkCursor": {
         "title": "Cursor Blink",
         "desc": "Whether the cursor blinks."

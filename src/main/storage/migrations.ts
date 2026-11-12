@@ -57,6 +57,7 @@ export class StorageMigrationManager {
     [1.7, () => this.migrate_1_70()],
     [1.8, () => this.migrate_1_80()],
     [1.9, () => this.migrate_1_90()],
+    [2.0, () => this.migrate_2_00()],
   ]);
 
   constructor(
@@ -460,6 +461,12 @@ export class StorageMigrationManager {
   private migrate_1_90() {
     if (this.storage.data.terminal && this.storage.data.terminal.pauseAfterExit === undefined) {
       this.storage.data.terminal.pauseAfterExit = true;
+    }
+  }
+
+  private migrate_2_00() {
+    if (this.storage.data.terminal && this.storage.data.terminal.richPathLinkifier === undefined) {
+      this.storage.data.terminal.richPathLinkifier = true;
     }
   }
 }

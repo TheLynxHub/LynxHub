@@ -142,6 +142,7 @@ export type TerminalStorage = {
   ipcThrottling: boolean;
   flowControl: boolean;
   pauseAfterExit: boolean;
+  richPathLinkifier: boolean;
 };
 
 /**

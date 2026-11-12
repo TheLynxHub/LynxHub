@@ -1,5 +1,6 @@
 import DecorationAddon, {CommandDecorationClickEvent} from '@lynx/features/session/terminal/addons/DecorationAddon';
 import LineNumbersAddon from '@lynx/features/session/terminal/addons/LineNumbersAddon';
+import RichLinkifierAddon from '@lynx/features/session/terminal/addons/RichLinkifierAddon';
 import ShellIntegrationAddon from '@lynx/features/session/terminal/addons/ShellIntegrationAddon';
 import parseTerminalColors from '@lynx/features/session/terminal/colorHandler';
 import CommandDetectionStore from '@lynx/features/session/terminal/commandDetection/CommandDetectionStore';
@@ -8,6 +9,7 @@ import {getRendererMode, getTheme, getWindowPty} from '@lynx/features/session/te
 import {AppDispatch} from '@lynx/redux/store';
 import {TerminalUseConpty} from '@lynx_common/types/ipc';
 import applicationIpc from '@lynx_shared/ipc/application';
+import filesIpc from '@lynx_shared/ipc/files';
 import ptyIpc from '@lynx_shared/ipc/pty';
 import {t} from '@lynx_shared/localization';
 import {CanvasAddon} from '@xterm/addon-canvas';
@@ -27,7 +29,7 @@ import {RefObject, useCallback, useEffect, useRef} from 'react';
 
 import {topToast} from '../layouts/ToastProviders';
 import {cardsActions} from '../redux/reducers/cards';
-import {useTabsState} from '../redux/reducers/tabs';
+import {useTabCwd, useTabsState} from '../redux/reducers/tabs';
 import {triggerActions} from '../redux/reducers/triggers';
 import {RunningCard} from '../types';
 
@@ -86,6 +88,7 @@ export interface UseXTermProps {
   useConpty: TerminalUseConpty;
   enableLigatures: boolean;
   openLinkNewTab: boolean;
+  richPathLinkifier?: boolean;
   commandStatusDots?: boolean;
   lineNumbers?: boolean;
   flowControl?: boolean;
@@ -118,6 +121,7 @@ export const useXTerm = ({
   useConpty,
   enableLigatures,
   openLinkNewTab,
+  richPathLinkifier = true,
   commandStatusDots = true,
   lineNumbers = true,
   flowControl = true,
@@ -125,18 +129,26 @@ export const useXTerm = ({
   type,
 }: UseXTermProps) => {
   const activeTab = useTabsState('activeTab');
+  const activeTabCwd = useTabCwd(activeTab);
 
   const terminal = useRef<XTerminal | null>(null);
   const fitAddon = useRef<FitAddon | null>(null);
   const shellIntegrationAddonRef = useRef<ShellIntegrationAddon | null>(null);
   const decorationAddonRef = useRef<DecorationAddon | null>(null);
   const lineNumbersAddonRef = useRef<LineNumbersAddon | null>(null);
+  const richLinkifierAddonRef = useRef<RichLinkifierAddon | null>(null);
   const commandStatusDotsRef = useRef<boolean>(commandStatusDots);
   const lineNumbersRef = useRef<boolean>(lineNumbers);
   const flowControlEnabledRef = useRef<boolean>(flowControl);
   const flowControlRef = useRef<FlowControl | null>(null);
+  const richPathLinkifierRef = useRef<boolean>(richPathLinkifier);
+  const activeTabCwdRef = useRef<string>(activeTabCwd);
   const onCommandClickRef = useRef(onCommandClick);
   const apiRef = useRef<XTermAPI | null>(null);
+
+  useEffect(() => {
+    activeTabCwdRef.current = activeTabCwd;
+  }, [activeTabCwd]);
 
   useEffect(() => {
     onCommandClickRef.current = onCommandClick;
@@ -204,17 +216,26 @@ export const useXTerm = ({
       xTerm.loadAddon(decorationAddon);
       onCommandClickDisposable = decorationAddon.onCommandClick(event => onCommandClickRef.current?.(event));
 
-      xTerm.loadAddon(
-        new WebLinksAddon((event, uri) => {
-          if (!openLinkNewTab && event.button !== 1 && type === 'both') {
-            dispatch(cardsActions.setRunningCardCustomAddress({tabId: activeTab, address: uri}));
-            dispatch(cardsActions.setRunningCardView({tabId: activeTab, view: 'browser'}));
-            dispatch(triggerActions.trigger('clearBrowserFail'));
-          } else {
-            window.open(uri);
-          }
-        }),
-      );
+      const openLink = (event: MouseEvent, uri: string) => {
+        if (!openLinkNewTab && event.button !== 1 && type === 'both') {
+          dispatch(cardsActions.setRunningCardCustomAddress({tabId: activeTab, address: uri}));
+          dispatch(cardsActions.setRunningCardView({tabId: activeTab, view: 'browser'}));
+          dispatch(triggerActions.trigger('clearBrowserFail'));
+        } else {
+          window.open(uri);
+        }
+      };
+
+      xTerm.loadAddon(new WebLinksAddon(openLink));
+
+      const richLinkifierAddon = new RichLinkifierAddon({
+        enabled: richPathLinkifierRef.current,
+        getCwd: () => shellIntegrationAddonRef.current?.cwd || activeTabCwdRef.current || '',
+        onOpenUrl: openLink,
+        onOpenPath: filePath => filesIpc.openPath(filePath),
+      });
+      richLinkifierAddonRef.current = richLinkifierAddon;
+      xTerm.loadAddon(richLinkifierAddon);
 
       // Load optional external addons
       if (serializeAddon) xTerm.loadAddon(serializeAddon);
@@ -415,6 +436,7 @@ export const useXTerm = ({
       lineNumbersAddonRef.current = null;
       flowControlRef.current?.dispose();
       flowControlRef.current = null;
+      richLinkifierAddonRef.current = null;
       apiRef.current = null;
     };
   }, [id]);
@@ -483,6 +505,12 @@ export const useXTerm = ({
     flowControlEnabledRef.current = flowControl;
     flowControlRef.current?.setEnabled(flowControl);
   }, [flowControl]);
+
+  // Toggle rich path & URL linkifier
+  useEffect(() => {
+    richPathLinkifierRef.current = richPathLinkifier;
+    richLinkifierAddonRef.current?.setEnabled(richPathLinkifier);
+  }, [richPathLinkifier]);
 
   return apiRef;
 };

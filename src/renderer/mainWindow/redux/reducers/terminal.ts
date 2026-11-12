@@ -35,6 +35,7 @@ const createDefaultTerminalState = (): TerminalState => ({
   ipcThrottling: true,
   flowControl: true,
   pauseAfterExit: true,
+  richPathLinkifier: true,
 });
 
 // Default initial state - actual values come from preloadedState in Store.ts

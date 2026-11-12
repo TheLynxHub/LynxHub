@@ -41,6 +41,7 @@ export interface XTermCoreProps {
   commandStatusDots?: boolean;
   lineNumbers?: boolean;
   flowControl?: boolean;
+  richPathLinkifier?: boolean;
 
   // Enable PTY write (for interactive terminals)
   enablePtyWrite?: boolean;
@@ -76,6 +77,7 @@ const XTermCore = memo(
         commandStatusDots: commandStatusDotsOverride,
         lineNumbers: lineNumbersOverride,
         flowControl: flowControlOverride,
+        richPathLinkifier: richPathLinkifierOverride,
         enablePtyWrite = true,
         enableResizeNotify = true,
         minResizeCols = MIN_RESIZE_COLS,
@@ -110,6 +112,7 @@ const XTermCore = memo(
       const commandStatusDots = commandStatusDotsOverride ?? terminalSettings.commandStatusDots ?? true;
       const lineNumbers = lineNumbersOverride ?? terminalSettings.lineNumbers ?? true;
       const flowControl = flowControlOverride ?? terminalSettings.flowControl ?? true;
+      const richPathLinkifier = richPathLinkifierOverride ?? terminalSettings.richPathLinkifier ?? true;
 
       const handleCommandClick = useCallback((event: CommandDecorationClickEvent) => {
         const closed = lastClosedRef.current;
@@ -146,6 +149,7 @@ const XTermCore = memo(
         onReady,
         outputColor,
         openLinkNewTab,
+        richPathLinkifier,
         commandStatusDots,
         lineNumbers,
         flowControl,

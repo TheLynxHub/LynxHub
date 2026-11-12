@@ -1,4 +1,5 @@
-import {isAbsolute, resolve} from 'node:path';
+import {homedir} from 'node:os';
+import {isAbsolute, join, resolve} from 'node:path';
 
 import {fileChannels} from '@lynx_common/consts/ipcChannels/files';
 import {FolderListData, FolderNames} from '@lynx_common/types';
@@ -28,8 +29,11 @@ export default function listenFiles() {
   // Opens file/folder selection dialog
   filesIpc.handle.dialog(option => openDialog(option));
 
-  // Opens directory in system file manager
-  filesIpc.on.openPath(dir => shell.openPath(resolve(dir)));
+  // Opens directory or file in system file manager / default handler
+  filesIpc.on.openPath(dir => {
+    const expanded = dir.startsWith('~/') || dir.startsWith('~\\') ? join(homedir(), dir.slice(2)) : dir;
+    shell.openPath(resolve(expanded));
+  });
 
   // Shows save dialog and saves content to file
   filesIpc.handle.saveToFile((content, defaultFilename) => saveToFile(content, defaultFilename));
