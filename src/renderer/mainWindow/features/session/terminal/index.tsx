@@ -56,7 +56,7 @@ const Terminal = memo(
     });
 
     // 2. Clipboard
-    const {copySelection, pasteFromClipboard} = useTerminalClipboard(xtermRef);
+    const {copySelection, pasteFromClipboard} = useTerminalClipboard(xtermRef, serializeAddon);
 
     // 3. Browser Integration
     useTerminalBrowserIntegration(id, tabId, webUIAddress);
