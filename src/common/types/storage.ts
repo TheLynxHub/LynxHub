@@ -139,6 +139,7 @@ export type TerminalStorage = {
   commandStatusDots: boolean;
   lineNumbers: boolean;
   stickyScroll: boolean;
+  ipcThrottling: boolean;
 };
 
 /**

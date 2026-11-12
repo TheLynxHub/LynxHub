@@ -32,6 +32,7 @@ const createDefaultTerminalState = (): TerminalState => ({
   commandStatusDots: true,
   lineNumbers: true,
   stickyScroll: true,
+  ipcThrottling: true,
 });
 
 // Default initial state - actual values come from preloadedState in Store.ts

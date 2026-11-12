@@ -32,6 +32,57 @@ function getShellIntegrationScriptPath(scriptName: string): string | undefined {
   return undefined;
 }
 
+const BATCH_DURATION_MS = 16; // Aligned with 60 FPS frame budget
+const BATCH_MAX_SIZE = 200 * 1024; // 200 KB max buffer size
+
+/**
+ * Buffers high-frequency PTY output chunks and flushes them in 16ms / 200KB batches
+ * to reduce Electron IPC serialization and renderer overhead.
+ */
+export class DataBatcher {
+  private data = '';
+  private timeout: NodeJS.Timeout | null = null;
+
+  constructor(private readonly onFlush: (data: string) => void) {}
+
+  public write(chunk: string): void {
+    if (this.data.length > 0 && this.data.length + chunk.length >= BATCH_MAX_SIZE) {
+      this.flush();
+    }
+
+    this.data += chunk;
+
+    if (this.data.length >= BATCH_MAX_SIZE) {
+      this.flush();
+      return;
+    }
+
+    if (!this.timeout) {
+      this.timeout = setTimeout(() => this.flush(), BATCH_DURATION_MS);
+    }
+  }
+
+  public flush(): void {
+    if (this.timeout) {
+      clearTimeout(this.timeout);
+      this.timeout = null;
+    }
+    if (!this.data) return;
+
+    const data = this.data;
+    this.data = '';
+    this.onFlush(data);
+  }
+
+  public dispose(): void {
+    if (this.timeout) {
+      clearTimeout(this.timeout);
+      this.timeout = null;
+    }
+    this.data = '';
+  }
+}
+
 /**
  * Manages pseudo-terminal (PTY) processes for different shells.
  * Handles spawning, resizing, data transmission, and cleanup of terminal sessions.
@@ -39,6 +90,7 @@ function getShellIntegrationScriptPath(scriptName: string): string | undefined {
 export default class LynxTerminal {
   private isRunning: boolean;
   private process: pty.IPty | undefined;
+  private batcher: DataBatcher | undefined;
 
   public onData?: (data: string) => void;
   public id: string;
@@ -47,7 +99,7 @@ export default class LynxTerminal {
     const {storageManager} = classHolder;
     this.id = id;
 
-    const {useConpty} = storageManager.getData('terminal');
+    const {useConpty, ipcThrottling = true} = storageManager.getData('terminal');
 
     // Validate directory - fall back to home if invalid or inaccessible
     let validatedDir: string = app.getPath('home');
@@ -101,18 +153,31 @@ export default class LynxTerminal {
 
     this.isRunning = true;
 
+    if (sendDataToRenderer && ipcThrottling) {
+      this.batcher = new DataBatcher(batchedData => {
+        if (!this.isRunning) return;
+        ptyIpc.send.onData(this.id, batchedData);
+        if (this.process) ptyIpc.send.onTitle(this.id, this.process.process);
+      });
+    }
+
     this.process.onData(data => {
       if (!this.isRunning) return;
       if (this.onData) {
         this.onData(data);
       } else if (sendDataToRenderer) {
-        ptyIpc.send.onData(this.id, data);
-        if (this.process) ptyIpc.send.onTitle(this.id, this.process.process);
+        if (this.batcher) {
+          this.batcher.write(data);
+        } else {
+          ptyIpc.send.onData(this.id, data);
+          if (this.process) ptyIpc.send.onTitle(this.id, this.process.process);
+        }
       }
     });
 
     this.process.onExit(() => {
       if (!this.isRunning) return;
+      this.batcher?.flush();
       this.isRunning = false;
       this.process = undefined;
       ptyIpc.send.onExit(this.id);
@@ -161,6 +226,7 @@ export default class LynxTerminal {
     return new Promise<void>(resolve => {
       if (this.isRunning && this.process) {
         this.isRunning = false;
+        this.batcher?.dispose();
         const {storageManager} = classHolder;
         const {autoExitSignalBeforeKill, sendYWithExit} = storageManager.getData('terminal');
 
@@ -201,6 +267,7 @@ export default class LynxTerminal {
   public stop(): void {
     if (this.isRunning && this.process) {
       this.isRunning = false;
+      this.batcher?.dispose();
       const {storageManager} = classHolder;
       const {autoExitSignalBeforeKill, sendYWithExit} = storageManager.getData('terminal');
 

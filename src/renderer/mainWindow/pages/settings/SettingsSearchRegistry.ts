@@ -72,6 +72,7 @@ export const BUILTIN_SECTION_SEARCH_TEXTS: Record<string, string> = {
     'Cursor Inactive Style unfocused cursor outline none ' +
     'Blink Cursor blinking cursor ' +
     'Colorize Output Text terminal colors errors warnings success info debug ANSI colors syntax highlighting ' +
+    'IPC Output Batching 16ms throttling databatcher performance 60fps ' +
     'Close Tab on Terminal Exit process exit auto close ' +
     'Send Y with exit auto confirm exit ' +
     'Auto Send Exit Signal Before Killing Ctrl+C kill process terminate sigint sigterm ' +

@@ -11,6 +11,7 @@ import CursorInactiveStyle from './CursorInactiveStyle';
 import CursorStyle from './CursorStyle';
 import FontLoadTimeout from './FontLoadTimeout';
 import FontSize from './FontSize';
+import IpcThrottling from './IpcThrottling';
 import Ligatures from './Ligatures';
 import LineNumbers from './LineNumbers';
 import OpenLinks from './OpenLinks';
@@ -51,6 +52,7 @@ export default function SettingsTerminal() {
       <CommandStatusDots />
       <LineNumbers />
       <StickyScroll />
+      <IpcThrottling />
       <CloseOnExit />
       <SendYWithExit />
       <AutoExitSignalBeforeKill />

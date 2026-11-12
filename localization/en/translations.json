@@ -864,6 +864,10 @@
         "title": "Sticky Scroll",
         "desc": "Pin the active command header at the top of the terminal while scrolling through long outputs."
       },
+      "ipcThrottling": {
+        "title": "IPC Output Batching (16ms)",
+        "desc": "Batch rapid terminal output into 16ms frames to reduce CPU usage and prevent UI freezes during heavy logs."
+      },
       "blinkCursor": {
         "title": "Cursor Blink",
         "desc": "Whether the cursor blinks."

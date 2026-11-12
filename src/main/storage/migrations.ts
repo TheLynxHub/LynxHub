@@ -54,6 +54,7 @@ export class StorageMigrationManager {
     [1.4, () => this.migrate_1_40()],
     [1.5, () => this.migrate_1_50()],
     [1.6, () => this.migrate_1_60()],
+    [1.7, () => this.migrate_1_70()],
   ]);
 
   constructor(
@@ -439,6 +440,12 @@ export class StorageMigrationManager {
   private migrate_1_60() {
     if (this.storage.data.terminal && this.storage.data.terminal.stickyScroll === undefined) {
       this.storage.data.terminal.stickyScroll = true;
+    }
+  }
+
+  private migrate_1_70() {
+    if (this.storage.data.terminal && this.storage.data.terminal.ipcThrottling === undefined) {
+      this.storage.data.terminal.ipcThrottling = true;
     }
   }
 }

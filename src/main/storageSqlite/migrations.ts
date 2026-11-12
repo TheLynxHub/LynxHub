@@ -11,6 +11,7 @@ export class SqliteStorageMigrationManager {
     [1.4, manager => this.migrate_1_40(manager)],
     [1.5, manager => this.migrate_1_50(manager)],
     [1.6, manager => this.migrate_1_60(manager)],
+    [1.7, manager => this.migrate_1_70(manager)],
   ]);
 
   constructor(private readonly manager: SqliteStorageManager) {}
@@ -75,6 +76,13 @@ export class SqliteStorageMigrationManager {
     const terminalData = manager.getData('terminal');
     if (terminalData && terminalData.stickyScroll === undefined) {
       manager.updateData('terminal', {stickyScroll: true});
+    }
+  }
+
+  private migrate_1_70(manager: SqliteStorageManager): void {
+    const terminalData = manager.getData('terminal');
+    if (terminalData && terminalData.ipcThrottling === undefined) {
+      manager.updateData('terminal', {ipcThrottling: true});
     }
   }
 }
