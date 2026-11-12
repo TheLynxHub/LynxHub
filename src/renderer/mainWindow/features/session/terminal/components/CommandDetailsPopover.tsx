@@ -155,7 +155,7 @@ export function CommandDetailsPopover({
         style={triggerStyle}
         className="pointer-events-none fixed opacity-0"
       />
-      <Popover.Content offset={10} placement="right" className="w-80 max-w-[calc(100vw-2rem)]">
+      <Popover.Content offset={10} placement="right" className="w-87 max-w-[calc(100vw-2rem)]">
         <Popover.Dialog className="flex flex-col gap-3">
           <Popover.Arrow />
 
