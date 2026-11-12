@@ -85,14 +85,10 @@ function formatTimerElapsed(createdAt: number, stoppedAt?: number): string {
 const StickerBadgeItem = memo(
   ({
     sticker,
-    left,
-    top,
     onRemove,
     onToggleTimer,
   }: {
     sticker: TerminalSticker;
-    left: number;
-    top: number;
     onRemove: (id: string) => void;
     onToggleTimer: (id: string) => void;
   }) => {
@@ -108,20 +104,21 @@ const StickerBadgeItem = memo(
     const removeLabel = t('terminal.stickers.remove', 'Remove sticker');
     const toggleTimerLabel = t('terminal.stickers.toggleTimer', 'Toggle timer');
     const toneClass = getToneClasses(sticker.tone);
+    const badgeTitle = sticker.anchorText ? `${sticker.label} — "${sticker.anchorText}"` : sticker.label;
 
     const renderIcon = () => {
-      if (sticker.type === 'timer') return <StopwatchIcon className="size-3.5 shrink-0" />;
-      if (sticker.type === 'badge') return <BookmarkIcon className="size-3.5 shrink-0" />;
-      return <PinIcon className="size-3.5 shrink-0" />;
+      if (sticker.type === 'timer') return <StopwatchIcon className="size-3 shrink-0" />;
+      if (sticker.type === 'badge') return <BookmarkIcon className="size-3 shrink-0" />;
+      return <PinIcon className="size-3 shrink-0" />;
     };
 
     return (
       <div
         className={
-          'pointer-events-auto absolute top-0 left-0 flex max-w-64 items-center gap-1.5 rounded-md border ' +
-          `px-2 py-0.5 font-JetBrainsMono text-xs shadow-sm backdrop-blur-md transition-opacity ${toneClass}`
+          'pointer-events-auto flex max-w-60 items-center gap-1 rounded-md border px-1.5 py-0 ' +
+          `font-JetBrainsMono text-[11px] leading-tight shadow-sm backdrop-blur-md transition-opacity ${toneClass}`
         }
-        style={{transform: `translate3d(${left}px, ${top}px, 0)`}}>
+        title={badgeTitle}>
         {renderIcon()}
         {sticker.type === 'timer' ? (
           <button
@@ -142,7 +139,7 @@ const StickerBadgeItem = memo(
           aria-label={removeLabel}
           onClick={() => onRemove(sticker.id)}
           className="ml-0.5 shrink-0 cursor-pointer opacity-60 transition-opacity hover:opacity-100">
-          <CloseCircleIcon className="size-3.5" />
+          <CloseCircleIcon className="size-3" />
         </button>
       </div>
     );
@@ -213,21 +210,37 @@ const TermStickers = memo(({terminal, containerRef, store, enabled}: TermSticker
 
   if (visibleStickers.length === 0) return null;
 
+  const rowGroups = new Map<number, TerminalSticker[]>();
+  for (const sticker of visibleStickers) {
+    const line = sticker.marker.line;
+    const group = rowGroups.get(line);
+    if (group) {
+      group.push(sticker);
+    } else {
+      rowGroups.set(line, [sticker]);
+    }
+  }
+
+  const rowHeight = Math.max(16, Math.round(dims.charHeight));
+
   return (
     <div dir="ltr" className="pointer-events-none absolute inset-0 z-10 overflow-hidden select-none">
-      {visibleStickers.map(sticker => {
-        const clampedCol = Math.min(sticker.col, Math.max(0, dims.cols - 1));
-        const left = Math.round(clampedCol * dims.charWidth);
-        const top = Math.round((sticker.marker.line - dims.viewportY) * dims.charHeight);
+      {Array.from(rowGroups.entries()).map(([line, rowStickers]) => {
+        const top = Math.round((line - dims.viewportY) * dims.charHeight);
         return (
-          <StickerBadgeItem
-            top={top}
-            left={left}
-            key={sticker.id}
-            sticker={sticker}
-            onRemove={id => store.removeSticker(id)}
-            onToggleTimer={id => store.toggleTimer(id)}
-          />
+          <div
+            key={line}
+            style={{top: `${top}px`, height: `${rowHeight}px`}}
+            className="pointer-events-none absolute right-[18px] flex items-center justify-end gap-1">
+            {rowStickers.map(sticker => (
+              <StickerBadgeItem
+                key={sticker.id}
+                sticker={sticker}
+                onRemove={id => store.removeSticker(id)}
+                onToggleTimer={id => store.toggleTimer(id)}
+              />
+            ))}
+          </div>
         );
       })}
     </div>

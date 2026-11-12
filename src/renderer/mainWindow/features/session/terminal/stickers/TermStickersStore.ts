@@ -12,6 +12,7 @@ export interface TerminalSticker {
   tone: TerminalStickerTone;
   marker: IMarker;
   col: number;
+  anchorText?: string;
   createdAt: number;
   stoppedAt?: number;
 }
@@ -22,8 +23,12 @@ export interface AddTerminalStickerOptions {
   tone?: TerminalStickerTone;
   /** Row offset relative to the current cursor line (defaults to 0). */
   rowOffset?: number;
+  /** Absolute 0-based buffer line to anchor to (takes precedence over rowOffset). */
+  targetLine?: number;
   /** Column offset in terminal cells (defaults to current cursorX). */
   col?: number;
+  /** Selected/highlighted text snippet associated with this sticker. */
+  anchorText?: string;
 }
 
 let stickerCounter = 0;
@@ -51,10 +56,13 @@ export class TermStickersStore implements IDisposable {
   public addSticker(options: AddTerminalStickerOptions): TerminalSticker | null {
     if (!this.terminal || this.isDisposed) return null;
 
-    const label = options.label.trim();
+    const anchorText = options.anchorText?.trim() || undefined;
+    const label = options.label.trim() || (anchorText ? anchorText.slice(0, 40) : '');
     if (!label && options.type !== 'timer') return null;
 
-    const marker = this.terminal.registerMarker(options.rowOffset ?? 0);
+    const cursorAbsLine = this.terminal.buffer.active.baseY + this.terminal.buffer.active.cursorY;
+    const rowOffset = options.targetLine !== undefined ? options.targetLine - cursorAbsLine : (options.rowOffset ?? 0);
+    const marker = this.terminal.registerMarker(rowOffset);
     if (!marker || marker.isDisposed) return null;
 
     const col = Math.max(0, Math.min(options.col ?? this.terminal.buffer.active.cursorX, this.terminal.cols - 1));
@@ -67,6 +75,7 @@ export class TermStickersStore implements IDisposable {
       tone: options.tone ?? 'accent',
       marker,
       col,
+      anchorText,
       createdAt: Date.now(),
     };
 

@@ -16,6 +16,7 @@ import {RefObject, useCallback, useEffect, useState} from 'react';
 import {TerminalSticker, TerminalStickerTone, TerminalStickerType} from '../../terminal/stickers/TermStickersStore';
 
 type Props = {xtermRef: RefObject<XTermAPI | null>};
+type SelectionTarget = {line: number; col: number; text: string};
 
 const TONES: {value: TerminalStickerTone; dotClass: string}[] = [
   {value: 'accent', dotClass: 'bg-accent'},
@@ -38,6 +39,7 @@ export default function TerminalStickers({xtermRef}: Props) {
   const [stickerType, setStickerType] = useState<TerminalStickerType>('note');
   const [tone, setTone] = useState<TerminalStickerTone>('accent');
   const [label, setLabel] = useState('');
+  const [selectionTarget, setSelectionTarget] = useState<SelectionTarget | null>(null);
 
   useEffect(() => {
     if (!enabled) {
@@ -76,21 +78,67 @@ export default function TerminalStickers({xtermRef}: Props) {
     };
   }, [enabled, xtermRef]);
 
+  useEffect(() => {
+    if (!isOpen) {
+      setSelectionTarget(null);
+      return;
+    }
+
+    const store = xtermRef.current?.termStickers;
+    if (store) {
+      setStickers(store.getStickers());
+    }
+
+    const term = xtermRef.current?.terminal;
+    if (!term) return;
+
+    const syncSelection = () => {
+      if (!term.hasSelection()) {
+        setSelectionTarget(null);
+        return;
+      }
+      const pos = term.getSelectionPosition();
+      const text = term.getSelection().trim();
+      if (!pos || !text) {
+        setSelectionTarget(null);
+        return;
+      }
+      const isForward = pos.start.y <= pos.end.y;
+      setSelectionTarget({
+        line: isForward ? pos.start.y : pos.end.y,
+        col: isForward ? pos.start.x : pos.end.x,
+        text,
+      });
+    };
+
+    syncSelection();
+    const disposable = term.onSelectionChange(syncSelection);
+    return () => disposable.dispose();
+  }, [isOpen, xtermRef]);
+
   const handlePin = useCallback(() => {
     const store = xtermRef.current?.termStickers;
     if (!store) return;
 
+    const fallbackLabel = selectionTarget ? selectionTarget.text.slice(0, 40) : stickerType === 'timer' ? 'Timer' : '';
     const added = store.addSticker({
       type: stickerType,
-      label: label.trim() || (stickerType === 'timer' ? 'Timer' : ''),
+      label: label.trim() || fallbackLabel,
       tone,
+      targetLine: selectionTarget?.line,
+      col: selectionTarget?.col,
+      anchorText: selectionTarget?.text,
     });
 
     if (added) {
       setLabel('');
+      if (selectionTarget) {
+        xtermRef.current?.clearSelection();
+        setSelectionTarget(null);
+      }
       xtermRef.current?.terminal?.focus();
     }
-  }, [xtermRef, stickerType, label, tone]);
+  }, [xtermRef, stickerType, label, tone, selectionTarget]);
 
   if (!enabled) return null;
 
@@ -158,6 +206,25 @@ export default function TerminalStickers({xtermRef}: Props) {
               </Button>
             </div>
 
+            {selectionTarget && (
+              <div className="flex items-center justify-between gap-1.5 rounded-lg bg-accent-soft px-2 py-1 text-xs">
+                <div className="flex min-w-0 items-center gap-1.5">
+                  <span className="shrink-0 font-JetBrainsMono font-semibold text-accent">
+                    {t('terminal.stickers.selectionTarget', 'L{line}', {line: String(selectionTarget.line + 1)})}
+                  </span>
+                  <span className="truncate font-JetBrainsMono text-foreground/80">{selectionTarget.text}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectionTarget(null)}
+                  className="shrink-0 cursor-pointer text-muted hover:text-foreground"
+                  title={t('terminal.stickers.clearSelectionTarget', 'Pin at cursor instead')}
+                  aria-label={t('terminal.stickers.clearSelectionTarget', 'Pin at cursor instead')}>
+                  <CloseCircleIcon className="size-3.5" />
+                </button>
+              </div>
+            )}
+
             <div className="flex items-center gap-1.5">
               <Input
                 onKeyDown={e => {
@@ -174,10 +241,12 @@ export default function TerminalStickers({xtermRef}: Props) {
                 size="sm"
                 variant="primary"
                 onPress={handlePin}
-                isDisabled={stickerType !== 'timer' && !label.trim()}>
+                isDisabled={stickerType !== 'timer' && !label.trim() && !selectionTarget}>
                 {stickerType === 'timer'
                   ? t('terminal.stickers.startTimer', 'Pin Timer')
-                  : t('terminal.stickers.pinAtCursor', 'Pin at Cursor')}
+                  : selectionTarget
+                    ? t('terminal.stickers.pinToSelection', 'Pin to Selection')
+                    : t('terminal.stickers.pinAtCursor', 'Pin at Cursor')}
               </Button>
             </div>
 
@@ -210,6 +279,8 @@ export default function TerminalStickers({xtermRef}: Props) {
             <div className="flex max-h-40 flex-col gap-1 overflow-y-auto">
               {stickers.map(sticker => {
                 const lineNum = sticker.marker.line + 1;
+                const jumpLabel = t('terminal.stickers.jumpToLine', 'Jump to line {line}', {line: String(lineNum)});
+                const itemTitle = sticker.anchorText ? `${jumpLabel} — "${sticker.anchorText}"` : jumpLabel;
                 return (
                   <div
                     className={
@@ -218,8 +289,8 @@ export default function TerminalStickers({xtermRef}: Props) {
                     key={sticker.id}>
                     <button
                       type="button"
+                      title={itemTitle}
                       onClick={() => xtermRef.current?.termStickers?.scrollToSticker(sticker.id)}
-                      title={t('terminal.stickers.jumpToLine', 'Jump to line {line}', {line: String(lineNum)})}
                       className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 text-left hover:text-accent">
                       <span className="truncate font-medium">{sticker.label}</span>
                       <span className="shrink-0 font-JetBrainsMono text-[11px] text-muted">L{lineNum}</span>

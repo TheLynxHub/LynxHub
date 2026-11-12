@@ -226,11 +226,20 @@ const XTermCore = memo(
 
       useEffect(() => () => clearLinkTimers(), [clearLinkTimers]);
 
+      const [xtermApi, setXtermApi] = useState<XTermAPI | null>(null);
+      const handleReady = useCallback(
+        (api: XTermAPI) => {
+          setXtermApi(api);
+          onReady?.(api);
+        },
+        [onReady],
+      );
+
       const apiRef = useXTerm({
         id,
         terminalContainerRef,
         lineNumbersContainerRef,
-        onReady,
+        onReady: handleReady,
         outputColor,
         openLinkNewTab,
         richPathLinkifier,
@@ -263,10 +272,11 @@ const XTermCore = memo(
         type,
       });
 
-      // Expose API via ref - only updates when apiRef is set
+      // Expose API via ref - updates when xtermApi becomes ready
       useImperativeHandle(
         ref,
         () =>
+          xtermApi ||
           apiRef.current || {
             terminal: null as unknown as XTerminal,
             fitAddon: null as unknown as FitAddon,
@@ -277,7 +287,7 @@ const XTermCore = memo(
             write: () => {},
             fit: () => {},
           },
-        [],
+        [xtermApi],
       );
 
       const terminalPaddingLeftClass = commandStatusDots ? 'pl-5' : lineNumbers ? 'pl-2' : 'pl-3';
@@ -294,9 +304,9 @@ const XTermCore = memo(
               <div className="size-full" ref={terminalContainerRef} />
               <TermStickers
                 enabled={termStickers}
+                store={xtermApi?.termStickers}
                 containerRef={terminalContainerRef}
-                store={apiRef.current?.termStickers}
-                terminal={apiRef.current?.terminal ?? null}
+                terminal={xtermApi?.terminal ?? null}
               />
             </div>
           </div>
@@ -307,8 +317,8 @@ const XTermCore = memo(
               command={popoverCommand}
               anchorRect={popoverRect}
               canRerun={enablePtyWrite}
+              terminal={xtermApi?.terminal ?? null}
               onOpenChange={handlePopoverOpenChange}
-              terminal={apiRef.current?.terminal ?? null}
             />
           )}
           {linkTooltip && (
