@@ -42,6 +42,7 @@ export interface XTermCoreProps {
   lineNumbers?: boolean;
   flowControl?: boolean;
   richPathLinkifier?: boolean;
+  overviewRulerSearchHighlights?: boolean;
 
   // Enable PTY write (for interactive terminals)
   enablePtyWrite?: boolean;
@@ -78,6 +79,7 @@ const XTermCore = memo(
         lineNumbers: lineNumbersOverride,
         flowControl: flowControlOverride,
         richPathLinkifier: richPathLinkifierOverride,
+        overviewRulerSearchHighlights: overviewRulerSearchHighlightsOverride,
         enablePtyWrite = true,
         enableResizeNotify = true,
         minResizeCols = MIN_RESIZE_COLS,
@@ -113,6 +115,8 @@ const XTermCore = memo(
       const lineNumbers = lineNumbersOverride ?? terminalSettings.lineNumbers ?? true;
       const flowControl = flowControlOverride ?? terminalSettings.flowControl ?? true;
       const richPathLinkifier = richPathLinkifierOverride ?? terminalSettings.richPathLinkifier ?? true;
+      const overviewRulerSearchHighlights =
+        overviewRulerSearchHighlightsOverride ?? terminalSettings.overviewRulerSearchHighlights ?? true;
 
       const handleCommandClick = useCallback((event: CommandDecorationClickEvent) => {
         const closed = lastClosedRef.current;
@@ -153,6 +157,7 @@ const XTermCore = memo(
         commandStatusDots,
         lineNumbers,
         flowControl,
+        overviewRulerSearchHighlights,
         onCommandClick: handleCommandClick,
         serializeAddon,
         searchAddon,

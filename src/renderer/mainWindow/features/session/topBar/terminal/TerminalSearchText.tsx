@@ -1,7 +1,9 @@
 import {Button, Popover, SearchField, Switch} from '@heroui/react';
 import useHotkeyPress from '@lynx/hooks/hotkeys';
 import {useIsActiveTab} from '@lynx/layouts/tabs/utils';
+import {useAppState} from '@lynx/redux/reducers/app';
 import {useHotkeysState} from '@lynx/redux/reducers/hotkeys';
+import {useTerminalState} from '@lynx/redux/reducers/terminal';
 import {formatHotkey} from '@lynx/utils';
 import {Hotkey_Names} from '@lynx_common/consts/hotkeys';
 import {useTranslation} from '@lynx_shared/localization';
@@ -46,11 +48,33 @@ const TerminalSearchText = memo(({searchAddon, tabId}: Props) => {
   const [enabledRegex, setEnabledRegex] = useState<boolean>(false);
   const [matchCase, setMatchCase] = useState<boolean>(false);
   const [matchWord, setMatchWord] = useState<boolean>(false);
+  const darkMode = useAppState('darkMode');
+  const overviewRulerSearchHighlights = useTerminalState('overviewRulerSearchHighlights') ?? true;
 
   const searchOptions: ISearchOptions = useMemo(
-    () => ({caseSensitive: matchCase, regex: enabledRegex, wholeWord: matchWord}),
-    [enabledRegex, matchCase, matchWord],
+    () => ({
+      caseSensitive: matchCase,
+      regex: enabledRegex,
+      wholeWord: matchWord,
+      decorations: overviewRulerSearchHighlights
+        ? {
+            matchOverviewRuler: darkMode ? 'rgba(255, 255, 255, 0.5)' : 'rgba(0, 0, 0, 0.45)',
+            activeMatchColorOverviewRuler: darkMode ? '#f59e0b' : '#d97706',
+          }
+        : undefined,
+    }),
+    [enabledRegex, matchCase, matchWord, overviewRulerSearchHighlights, darkMode],
   );
+
+  useEffect(() => {
+    if (!overviewRulerSearchHighlights) {
+      try {
+        searchAddon.clearDecorations();
+      } catch {
+        // Ignore if addon is not loaded or already detached
+      }
+    }
+  }, [overviewRulerSearchHighlights, searchAddon]);
 
   useEffect(() => {
     return () => {

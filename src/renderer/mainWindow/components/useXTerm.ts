@@ -92,6 +92,7 @@ export interface UseXTermProps {
   commandStatusDots?: boolean;
   lineNumbers?: boolean;
   flowControl?: boolean;
+  overviewRulerSearchHighlights?: boolean;
   onCommandClick?: (event: CommandDecorationClickEvent) => void;
   type?: RunningCard['type'];
 }
@@ -125,6 +126,7 @@ export const useXTerm = ({
   commandStatusDots = true,
   lineNumbers = true,
   flowControl = true,
+  overviewRulerSearchHighlights = true,
   onCommandClick,
   type,
 }: UseXTermProps) => {
@@ -197,6 +199,7 @@ export const useXTerm = ({
         cursorInactiveStyle,
         windowsPty,
         theme: getTheme(darkMode),
+        overviewRuler: overviewRulerSearchHighlights ? {width: 14} : {width: 0},
       });
 
       terminal.current = xTerm;
@@ -511,6 +514,13 @@ export const useXTerm = ({
     richPathLinkifierRef.current = richPathLinkifier;
     richLinkifierAddonRef.current?.setEnabled(richPathLinkifier);
   }, [richPathLinkifier]);
+
+  // Toggle scrollbar overview ruler width
+  useEffect(() => {
+    if (terminal.current) {
+      terminal.current.options.overviewRuler = overviewRulerSearchHighlights ? {width: 14} : {width: 0};
+    }
+  }, [overviewRulerSearchHighlights]);
 
   return apiRef;
 };

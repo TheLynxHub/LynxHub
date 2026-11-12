@@ -880,6 +880,10 @@
         "title": "Rich Path & URL Linkifier",
         "desc": "Detect file paths (including CWD-relative paths with line/column numbers), file URLs, and IPv4 addresses in terminal output so clicking opens them."
       },
+      "overviewRulerSearchHighlights": {
+        "title": "Scrollbar Search Highlights",
+        "desc": "Highlight terminal search matches directly on the scrollbar overview ruler for quick navigation."
+      },
       "blinkCursor": {
         "title": "Cursor Blink",
         "desc": "Whether the cursor blinks."

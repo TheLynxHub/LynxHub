@@ -17,6 +17,7 @@ import Ligatures from './Ligatures';
 import LineNumbers from './LineNumbers';
 import OpenLinks from './OpenLinks';
 import OutputColor from './OutputColor';
+import OverviewRulerSearchHighlights from './OverviewRulerSearchHighlights';
 import PauseAfterExit from './PauseAfterExit';
 import QuickCommands from './QuickCommands';
 import Reset from './Reset';
@@ -57,6 +58,7 @@ export default function SettingsTerminal() {
       <StickyScroll />
       <IpcThrottling />
       <FlowControl />
+      <OverviewRulerSearchHighlights />
       <CloseOnExit />
       <PauseAfterExit />
       <SendYWithExit />

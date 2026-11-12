@@ -143,6 +143,7 @@ export type TerminalStorage = {
   flowControl: boolean;
   pauseAfterExit: boolean;
   richPathLinkifier: boolean;
+  overviewRulerSearchHighlights: boolean;
 };
 
 /**
