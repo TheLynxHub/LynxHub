@@ -67,6 +67,9 @@ const utilsIpc = {
 
   // Triggers manual cache cleanup (removes expired entries)
   triggerImageCacheCleanup: () => lynxIpc.invoke<SuccessResult>(utilsChannels.triggerImageCacheCleanup),
+
+  // Decodes native Explorer/Finder file paths from the OS clipboard
+  getClipboardFilePaths: () => lynxIpc.invoke<string | null>(utilsChannels.getClipboardFilePaths),
 };
 
 export default utilsIpc;

@@ -24,4 +24,6 @@ export const utilsChannels = {
   getImageCacheStats: 'utils:getImageCacheStats',
   clearImageCache: 'utils:clearImageCache',
   triggerImageCacheCleanup: 'utils:triggerImageCacheCleanup',
+
+  getClipboardFilePaths: 'utils:get-clipboard-file-paths',
 } as const;

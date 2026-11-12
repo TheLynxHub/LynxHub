@@ -18,7 +18,7 @@ import {
   updateAllExtensions,
 } from './methods/cardExtensions';
 import {cancelDownload, downloadFile} from './methods/downloader';
-import {decompressFile, getImageAsDataURL, isResponseValid} from './methods/windowUtils';
+import {decompressFile, getClipboardFilePaths, getImageAsDataURL, isResponseValid} from './methods/windowUtils';
 import {sendToMain} from './sender';
 
 /**
@@ -80,6 +80,9 @@ export default function listenUtils() {
     await cacheManager.triggerCleanup();
     return {success: true};
   });
+
+  // Decodes native Explorer/Finder file paths from the OS clipboard
+  utilsIpc.handle.getClipboardFilePaths(() => getClipboardFilePaths());
 }
 
 /**
@@ -139,5 +142,8 @@ export const utilsIpc = {
     /** Handles trigger image cache cleanup request */
     triggerImageCacheCleanup: (callback: () => MainHT<{success: boolean}>) =>
       lynxIpc.handle(utilsChannels.triggerImageCacheCleanup, callback),
+    /** Handles get clipboard file paths request */
+    getClipboardFilePaths: (callback: () => MainHT<string | null>) =>
+      lynxIpc.handle(utilsChannels.getClipboardFilePaths, callback),
   },
 };

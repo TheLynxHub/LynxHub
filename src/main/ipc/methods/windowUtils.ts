@@ -367,3 +367,94 @@ export async function downloadImageToClipboard(url: string): Promise<void> {
     applicationIpc.send.showToast('Failed to copy image', 'danger', 'top');
   }
 }
+
+function decodeXmlEntities(value: string): string {
+  return value
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'");
+}
+
+function parseDarwinFilenamesPlist(plistXml: string): string[] {
+  const paths: string[] = [];
+  const stringTagRegex = /<string>([\s\S]*?)<\/string>/g;
+  let match: RegExpExecArray | null;
+  while ((match = stringTagRegex.exec(plistXml)) !== null) {
+    const decoded = decodeXmlEntities(match[1]).trim();
+    if (decoded) paths.push(decoded);
+  }
+  return paths;
+}
+
+function parseWin32DropFiles(buffer: Buffer): string[] {
+  // DROPFILES struct header is 20 bytes: pFiles (0..4) and fWide (16..20).
+  if (buffer.length <= 20) return [];
+  const pFiles = buffer.readUInt32LE(0);
+  const fWide = buffer.readUInt32LE(16);
+  if (pFiles < 20 || pFiles >= buffer.length) return [];
+
+  const encoding = fWide ? 'utf16le' : 'latin1';
+  return buffer
+    .toString(encoding, pFiles)
+    .split('\0')
+    .map(p => p.trim())
+    .filter(Boolean);
+}
+
+function quoteWin32Path(filePath: string): string {
+  return /\s/.test(filePath) ? `"${filePath}"` : filePath;
+}
+
+async function readRawClipboardBuffer(format: string): Promise<Buffer | null> {
+  const mimeType = `electron application/osclipboard;format="${format}"`;
+  if (!(await clipboard.has(mimeType))) return null;
+  const items = await clipboard.read();
+  for (const item of items) {
+    if (item.types.includes(mimeType)) {
+      const blob = await item.getType(mimeType);
+      if (blob instanceof Blob) {
+        return Buffer.from(await blob.arrayBuffer());
+      }
+    }
+  }
+  return null;
+}
+
+/**
+ * Decodes native OS file clipboard formats (Explorer FileNameW/CF_HDROP on Windows,
+ * Finder NSFilenamesPboardType on macOS) into a shell-ready path string.
+ */
+export async function getClipboardFilePaths(): Promise<string | null> {
+  try {
+    if (process.platform === 'darwin') {
+      const buf = await readRawClipboardBuffer('NSFilenamesPboardType');
+      if (!buf) return null;
+      const paths = parseDarwinFilenamesPlist(buf.toString('utf8'));
+      if (paths.length === 0) return null;
+      return paths.map(p => `'${p.replace(/'/g, "'\\''")}'`).join(' ');
+    }
+
+    if (process.platform === 'win32') {
+      const dropBuf = await readRawClipboardBuffer('CF_HDROP');
+      if (dropBuf) {
+        const dropPaths = parseWin32DropFiles(dropBuf);
+        if (dropPaths.length > 0) {
+          return dropPaths.map(quoteWin32Path).join(' ');
+        }
+      }
+      const fileNameBuf = await readRawClipboardBuffer('FileNameW');
+      if (fileNameBuf) {
+        const filePath = fileNameBuf.toString('utf16le').replace(/\0/g, '').trim();
+        if (filePath) return quoteWin32Path(filePath);
+      }
+      return null;
+    }
+
+    return null;
+  } catch (error) {
+    console.error('Failed to decode clipboard file paths:', error);
+    return null;
+  }
+}

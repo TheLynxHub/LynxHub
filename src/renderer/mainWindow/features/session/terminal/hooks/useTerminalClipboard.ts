@@ -1,5 +1,6 @@
 import {XTermAPI} from '@lynx/components/XTermCore';
 import {useHotkeysState} from '@lynx/redux/reducers/hotkeys';
+import utilsIpc from '@lynx_shared/ipc/utils';
 import {useTranslation} from '@lynx_shared/localization';
 import {RefObject, useCallback, useEffect} from 'react';
 
@@ -23,9 +24,26 @@ export function useTerminalClipboard(xtermRef: RefObject<XTermAPI | null>) {
     }
   }, [xtermRef, t]);
 
+  const pasteFromClipboard = useCallback(async () => {
+    const term = xtermRef.current?.terminal;
+    if (!term) return;
+    try {
+      const filePaths = await utilsIpc.getClipboardFilePaths();
+      if (filePaths) {
+        term.paste(filePaths);
+        return;
+      }
+      // Clipboard readText requires document focus - ignore NotAllowedError if unfocused
+      const text = await navigator.clipboard.readText();
+      if (text) term.paste(text);
+    } catch {
+      // Silently ignore - document may not be focused or clipboard permission denied
+    }
+  }, [xtermRef]);
+
   useEffect(() => {
     if (copyPressed) copySelection();
   }, [copyPressed, copySelection]);
 
-  return {copySelection};
+  return {copySelection, pasteFromClipboard};
 }

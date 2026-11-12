@@ -56,7 +56,7 @@ const Terminal = memo(
     });
 
     // 2. Clipboard
-    const {copySelection} = useTerminalClipboard(xtermRef);
+    const {copySelection, pasteFromClipboard} = useTerminalClipboard(xtermRef);
 
     // 3. Browser Integration
     useTerminalBrowserIntegration(id, tabId, webUIAddress);
@@ -76,6 +76,7 @@ const Terminal = memo(
       quickHotkeySet,
       handleTerminalKeyEvent,
       copySelection,
+      pasteFromClipboard,
     });
     const {attachCwdListener} = useTerminalCwdSync(tabId);
 

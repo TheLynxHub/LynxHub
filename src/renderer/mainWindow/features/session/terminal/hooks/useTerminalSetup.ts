@@ -1,5 +1,6 @@
 import {XTermAPI} from '@lynx/components/XTermCore';
 import ptyIpc from '@lynx_shared/ipc/pty';
+import utilsIpc from '@lynx_shared/ipc/utils';
 import {isEmpty} from 'lodash-es';
 import {Dispatch, RefObject, SetStateAction, useCallback, useEffect, useRef} from 'react';
 
@@ -11,6 +12,7 @@ type UseTerminalSetupProps = {
   quickHotkeySet: Set<string>;
   handleTerminalKeyEvent?: (e: KeyboardEvent) => boolean;
   copySelection: () => void;
+  pasteFromClipboard: () => Promise<void>;
 };
 
 export function useTerminalSetup({
@@ -21,6 +23,7 @@ export function useTerminalSetup({
   quickHotkeySet,
   handleTerminalKeyEvent,
   copySelection,
+  pasteFromClipboard,
 }: UseTerminalSetupProps) {
   const contextMenuCleanupRef = useRef<(() => void) | null>(null);
   const handleTerminalKeyEventRef = useRef(handleTerminalKeyEvent);
@@ -87,32 +90,47 @@ export function useTerminalSetup({
         return true;
       });
 
-      // Setup context menu handler
+      // Setup context menu & native file paste handlers
       const terminalContainer = api.terminal.element?.parentElement;
       const handleContextMenu = () => {
         if (!isEmpty(api.getSelection())) {
           copySelection();
         } else {
-          // Clipboard readText requires document focus - wrap in try-catch to handle NotAllowedError
-          navigator.clipboard
-            .readText()
-            .then(text => {
-              if (text) ptyIpc.write(id, text);
-            })
-            .catch(() => {
-              // Silently ignore - document may not be focused or clipboard permission denied
-            });
+          void pasteFromClipboard();
         }
       };
 
+      const handlePaste = (e: ClipboardEvent) => {
+        const plainText = e.clipboardData?.getData('text/plain');
+        const hasFiles =
+          (e.clipboardData?.files?.length ?? 0) > 0 || Boolean(e.clipboardData?.types?.includes('Files'));
+        // Let normal text-only pastes flow through xterm.js without an IPC round-trip.
+        if (plainText && !hasFiles) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        utilsIpc
+          .getClipboardFilePaths()
+          .then(filePaths => {
+            const textToPaste = filePaths || plainText;
+            if (textToPaste) api.terminal.paste(textToPaste);
+          })
+          .catch(() => {
+            if (plainText) api.terminal.paste(plainText);
+          });
+      };
+
       terminalContainer?.addEventListener('contextmenu', handleContextMenu);
+      terminalContainer?.addEventListener('paste', handlePaste, {capture: true});
 
       // Store cleanup function in ref
       contextMenuCleanupRef.current = () => {
         terminalContainer?.removeEventListener('contextmenu', handleContextMenu);
+        terminalContainer?.removeEventListener('paste', handlePaste, {capture: true});
       };
     },
-    [clearTerminal, setSelectedTerminalText, id, copySelection, quickHotkeySet, xtermRef],
+    [clearTerminal, setSelectedTerminalText, id, copySelection, pasteFromClipboard, quickHotkeySet, xtermRef],
   );
 
   return {handleTerminalReady};
