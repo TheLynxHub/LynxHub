@@ -19,12 +19,15 @@ if (Test-Path function:global:prompt) {
 $Global:__LynxState = @{
     HasRunCommand = $false
     Executing     = $false
+    LastHistoryId = -1
 }
 
 function global:prompt {
-    # 1. Capture success/failure of last command immediately
+    # 1. Capture success/failure of last command IMMEDIATELY before any cmdlet overwrites $?
     $LastSuccess = $global:?
     $LastExit = $global:LASTEXITCODE
+    Set-StrictMode -Off
+    $LastHistoryEntry = Get-History -Count 1
     $Escape = [char]0x1b
     $Bel = [char]0x07
 
@@ -32,9 +35,16 @@ function global:prompt {
 
     # Report exit code of previous command if one ran
     if ($Global:__LynxState.HasRunCommand) {
-        $Code = if ($LastSuccess) { 0 } else { if ($null -ne $LastExit -and $LastExit -ne 0) { $LastExit } else { 1 } }
-        $Result += "$Escape]633;D;$Code$Bel"
         $Global:__LynxState.HasRunCommand = $false
+
+        # If history ID did not advance, the running command was cancelled/interrupted (e.g. Ctrl+C)
+        if ($LastHistoryEntry -and $Global:__LynxState.LastHistoryId -ne -1 -and $LastHistoryEntry.Id -eq $Global:__LynxState.LastHistoryId) {
+            # Cancelled: emit OSC 633;D without exit code
+            $Result += "$Escape]633;D$Bel"
+        } else {
+            $Code = if ($LastSuccess) { 0 } else { if ($null -ne $LastExit -and $LastExit -ne 0) { $LastExit } else { 1 } }
+            $Result += "$Escape]633;D;$Code$Bel"
+        }
     }
 
     # Report CWD
@@ -57,6 +67,7 @@ function global:prompt {
     $Result += "$Escape]633;B$Bel"
 
     $Global:__LynxState.Executing = $false
+    $Global:__LynxState.LastHistoryId = if ($LastHistoryEntry) { $LastHistoryEntry.Id } else { -1 }
 
     return $Result
 }

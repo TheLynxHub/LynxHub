@@ -19,6 +19,7 @@ export class CommandDetectionStore implements IDisposable {
   private commands: TerminalCommand[] = [];
   private currentCommand: TerminalCommand | null = null;
   private lastExecutedCommand: TerminalCommand | null = null;
+  private lastInterruptTime = 0;
   private isDisposed = false;
 
   private readonly _onCommandExecuted = new ShellIntegrationEvent<TerminalCommand>();
@@ -37,6 +38,12 @@ export class CommandDetectionStore implements IDisposable {
 
   public setTerminal(terminal: Terminal): void {
     this.terminal = terminal;
+  }
+
+  public notifyInterrupt(): void {
+    if (this.currentCommand && this.currentCommand.status === 'running') {
+      this.lastInterruptTime = Date.now();
+    }
   }
 
   public getCommands(): TerminalCommand[] {
@@ -115,6 +122,8 @@ export class CommandDetectionStore implements IDisposable {
   private handleCommandExecuted(event: CommandExecutedEvent): void {
     if (!this.terminal || this.isDisposed) return;
 
+    this.lastInterruptTime = 0;
+
     if (!this.currentCommand || this.currentCommand.commandStartMarker.isDisposed) {
       const marker = this.terminal.registerMarker(0);
       const commandId = `cmd_${Date.now()}_${++commandCounter}`;
@@ -143,8 +152,24 @@ export class CommandDetectionStore implements IDisposable {
       const isClearCommand = cmdName === 'clear' || cmdName === 'cls' || cmdName === 'clear-host';
 
       const endMarker = this.terminal.registerMarker(0);
-      this.currentCommand.setFinished(event.exitCode, endMarker, event.duration);
+      const isInterruptedRecently = this.lastInterruptTime > 0 && Date.now() - this.lastInterruptTime < 2000;
+      this.lastInterruptTime = 0;
+
+      const isCancelExitCode =
+        event.exitCode === undefined ||
+        event.exitCode === 130 ||
+        event.exitCode === -1073741510 ||
+        event.exitCode === 3221225786;
+
+      const effectiveExitCode = isInterruptedRecently || isCancelExitCode ? undefined : event.exitCode;
+      this.currentCommand.setFinished(effectiveExitCode, endMarker, event.duration);
       this.lastExecutedCommand = this.currentCommand;
+
+      // Ensure the command is in this.commands list (e.g. when cancelled without being executed)
+      if (!this.commands.includes(this.currentCommand)) {
+        this.commands.push(this.currentCommand);
+      }
+
       this._onCommandFinished.fire(this.currentCommand);
 
       if (isClearCommand) {

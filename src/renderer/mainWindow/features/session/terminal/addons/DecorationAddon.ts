@@ -171,8 +171,10 @@ export class DecorationAddon implements ITerminalAddon {
         break;
       }
       case 'cancelled': {
-        markerEl.title = `Cancelled: ${command.command || 'command'}`;
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-muted/60 transition-transform group-hover:scale-125';
+        markerEl.title = `Cancelled: ${command.command || 'aborted'}`;
+        dot.className =
+          'w-2 h-2 rounded-full border-2 border-foreground/50 bg-foreground/20 shadow-xs ' +
+          'transition-transform group-hover:scale-125';
         break;
       }
       default:

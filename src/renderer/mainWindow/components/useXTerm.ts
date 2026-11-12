@@ -280,7 +280,13 @@ export const useXTerm = ({
 
         // PTY write
         if (enablePtyWrite) {
-          onDataDisposable = termRef.onData(data => !isEmpty(data) && ptyIpc.write(id, data));
+          onDataDisposable = termRef.onData(data => {
+            if (isEmpty(data)) return;
+            if (data === '\x03') {
+              decorationAddonRef.current?.commandStore.notifyInterrupt();
+            }
+            ptyIpc.write(id, data);
+          });
         }
 
         // Create API
