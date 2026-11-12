@@ -856,6 +856,10 @@
         "title": "Command Status Dots",
         "desc": "Show live running, success, failed, and cancelled status indicators in the terminal gutter."
       },
+      "lineNumbers": {
+        "title": "Line Numbers",
+        "desc": "Display line numbers along the left edge of the terminal."
+      },
       "blinkCursor": {
         "title": "Cursor Blink",
         "desc": "Whether the cursor blinks."

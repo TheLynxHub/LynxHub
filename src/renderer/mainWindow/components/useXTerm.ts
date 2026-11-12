@@ -1,4 +1,5 @@
 import DecorationAddon from '@lynx/features/session/terminal/addons/DecorationAddon';
+import LineNumbersAddon from '@lynx/features/session/terminal/addons/LineNumbersAddon';
 import ShellIntegrationAddon from '@lynx/features/session/terminal/addons/ShellIntegrationAddon';
 import parseTerminalColors from '@lynx/features/session/terminal/colorHandler';
 import CommandDetectionStore from '@lynx/features/session/terminal/commandDetection/CommandDetectionStore';
@@ -62,6 +63,7 @@ export interface XTermAPI {
 export interface UseXTermProps {
   id: string;
   terminalContainerRef: RefObject<HTMLDivElement | null>;
+  lineNumbersContainerRef?: RefObject<HTMLDivElement | null>;
   onReady?: (api: XTermAPI) => void;
   outputColor: boolean;
   serializeAddon?: SerializeAddon;
@@ -84,12 +86,14 @@ export interface UseXTermProps {
   enableLigatures: boolean;
   openLinkNewTab: boolean;
   commandStatusDots?: boolean;
+  lineNumbers?: boolean;
   type?: RunningCard['type'];
 }
 
 export const useXTerm = ({
   id,
   terminalContainerRef,
+  lineNumbersContainerRef,
   onReady,
   outputColor,
   serializeAddon,
@@ -112,6 +116,7 @@ export const useXTerm = ({
   enableLigatures,
   openLinkNewTab,
   commandStatusDots = true,
+  lineNumbers = true,
   type,
 }: UseXTermProps) => {
   const activeTab = useTabsState('activeTab');
@@ -120,7 +125,9 @@ export const useXTerm = ({
   const fitAddon = useRef<FitAddon | null>(null);
   const shellIntegrationAddonRef = useRef<ShellIntegrationAddon | null>(null);
   const decorationAddonRef = useRef<DecorationAddon | null>(null);
+  const lineNumbersAddonRef = useRef<LineNumbersAddon | null>(null);
   const commandStatusDotsRef = useRef<boolean>(commandStatusDots);
+  const lineNumbersRef = useRef<boolean>(lineNumbers);
   const apiRef = useRef<XTermAPI | null>(null);
 
   const canResize = useCallback(() => {
@@ -201,6 +208,12 @@ export const useXTerm = ({
 
       xTerm.open(terminalContainer);
 
+      if (lineNumbersContainerRef) {
+        const lineNumbersAddon = new LineNumbersAddon(lineNumbersContainerRef.current, lineNumbersRef.current);
+        lineNumbersAddonRef.current = lineNumbersAddon;
+        xTerm.loadAddon(lineNumbersAddon);
+      }
+
       // Store reference for use in requestAnimationFrame callback
       const termRef = xTerm;
       const fitRef = fitAddon.current;
@@ -277,6 +290,7 @@ export const useXTerm = ({
           if (enableResizeNotify && termRef) {
             ptyIpc.resize(id, termRef.cols, termRef.rows);
           }
+          lineNumbersAddonRef.current?.refresh();
         } catch (e) {
           console.warn('Failed to fit terminal:', e);
         }
@@ -375,6 +389,7 @@ export const useXTerm = ({
       terminal.current = null;
       shellIntegrationAddonRef.current = null;
       decorationAddonRef.current = null;
+      lineNumbersAddonRef.current = null;
       apiRef.current = null;
     };
   }, [id]);
@@ -401,6 +416,7 @@ export const useXTerm = ({
       terminal.current.options.fontSize = fontSize;
       try {
         if (canResize()) fitAddon.current?.fit();
+        lineNumbersAddonRef.current?.refresh();
       } catch (e) {
         console.warn('Failed to fit terminal on fontSize change:', e);
       }
@@ -430,6 +446,12 @@ export const useXTerm = ({
     commandStatusDotsRef.current = commandStatusDots;
     decorationAddonRef.current?.setEnabled(commandStatusDots);
   }, [commandStatusDots]);
+
+  // Toggle terminal line numbers gutter
+  useEffect(() => {
+    lineNumbersRef.current = lineNumbers;
+    lineNumbersAddonRef.current?.setEnabled(lineNumbers);
+  }, [lineNumbers]);
 
   return apiRef;
 };

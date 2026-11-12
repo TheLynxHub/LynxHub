@@ -36,6 +36,7 @@ export interface XTermCoreProps {
   resizeDelay?: number;
   fontLoadTimeout?: number;
   commandStatusDots?: boolean;
+  lineNumbers?: boolean;
 
   // Enable PTY write (for interactive terminals)
   enablePtyWrite?: boolean;
@@ -69,6 +70,7 @@ const XTermCore = memo(
         resizeDelay: resizeDelayOverride,
         fontLoadTimeout: fontLoadTimeoutOverride,
         commandStatusDots: commandStatusDotsOverride,
+        lineNumbers: lineNumbersOverride,
         enablePtyWrite = true,
         enableResizeNotify = true,
         minResizeCols = MIN_RESIZE_COLS,
@@ -78,6 +80,7 @@ const XTermCore = memo(
       ref,
     ) => {
       const terminalContainerRef = useRef<HTMLDivElement | null>(null);
+      const lineNumbersContainerRef = useRef<HTMLDivElement | null>(null);
       const dispatch = useDispatch<AppDispatch>();
       const darkMode = useAppState('darkMode');
       const terminalSettings = useTerminalStat();
@@ -95,14 +98,17 @@ const XTermCore = memo(
       const outputColor = terminalSettings.outputColor;
       const openLinkNewTab = terminalSettings.openLinkNewTab;
       const commandStatusDots = commandStatusDotsOverride ?? terminalSettings.commandStatusDots ?? true;
+      const lineNumbers = lineNumbersOverride ?? terminalSettings.lineNumbers ?? true;
 
       const apiRef = useXTerm({
         id,
         terminalContainerRef,
+        lineNumbersContainerRef,
         onReady,
         outputColor,
         openLinkNewTab,
         commandStatusDots,
+        lineNumbers,
         serializeAddon,
         searchAddon,
         fontSize,
@@ -141,7 +147,20 @@ const XTermCore = memo(
         [],
       );
 
-      return <div ref={terminalContainerRef} className={`size-full ${className}`} />;
+      const terminalPaddingLeftClass = commandStatusDots ? 'pl-5' : lineNumbers ? 'pl-2' : 'pl-3';
+
+      return (
+        <div dir="ltr" className={`flex size-full min-h-0 overflow-hidden ${className}`}>
+          <div
+            aria-hidden="true"
+            ref={lineNumbersContainerRef}
+            className={lineNumbers ? 'lynx-terminal-line-numbers shrink-0 select-none overflow-hidden' : 'hidden'}
+          />
+          <div className={`min-w-0 flex-1 h-full ${terminalPaddingLeftClass}`}>
+            <div className="size-full" ref={terminalContainerRef} />
+          </div>
+        </div>
+      );
     },
   ),
 );

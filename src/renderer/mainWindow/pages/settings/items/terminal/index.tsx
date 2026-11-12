@@ -12,6 +12,7 @@ import CursorStyle from './CursorStyle';
 import FontLoadTimeout from './FontLoadTimeout';
 import FontSize from './FontSize';
 import Ligatures from './Ligatures';
+import LineNumbers from './LineNumbers';
 import OpenLinks from './OpenLinks';
 import OutputColor from './OutputColor';
 import QuickCommands from './QuickCommands';
@@ -47,6 +48,7 @@ export default function SettingsTerminal() {
       <BlinkCursor />
       <OutputColor />
       <CommandStatusDots />
+      <LineNumbers />
       <CloseOnExit />
       <SendYWithExit />
       <AutoExitSignalBeforeKill />

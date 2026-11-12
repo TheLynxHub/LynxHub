@@ -274,3 +274,41 @@ body {
     animation: none;
   }
 }
+
+/* Terminal line numbers left gutter */
+.lynx-terminal-line-numbers {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono-stack);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--lynx-ln-font-size, 11px);
+  line-height: var(--lynx-ln-row-height, 17px);
+  color: rgba(0, 0, 0, 0.35);
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.dark .lynx-terminal-line-numbers {
+  color: rgba(255, 255, 255, 0.32);
+  border-right-color: rgba(255, 255, 255, 0.08);
+}
+
+.lynx-terminal-line-number {
+  height: var(--lynx-ln-row-height, 17px);
+  line-height: var(--lynx-ln-row-height, 17px);
+  padding: 0 8px;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.lynx-terminal-line-number.is-active {
+  color: rgba(0, 0, 0, 0.78);
+  font-weight: 600;
+}
+
+.dark .lynx-terminal-line-number.is-active {
+  color: rgba(255, 255, 255, 0.8);
+}
