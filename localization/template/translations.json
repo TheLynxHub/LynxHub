@@ -868,6 +868,10 @@
         "title": "IPC Output Batching (16ms)",
         "desc": "Batch rapid terminal output into 16ms frames to reduce CPU usage and prevent UI freezes during heavy logs."
       },
+      "flowControl": {
+        "title": "Output Flow Control",
+        "desc": "Throttle large terminal output bursts using high/low watermarks to keep the UI responsive."
+      },
       "blinkCursor": {
         "title": "Cursor Blink",
         "desc": "Whether the cursor blinks."

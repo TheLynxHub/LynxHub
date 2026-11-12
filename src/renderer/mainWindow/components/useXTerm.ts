@@ -3,6 +3,7 @@ import LineNumbersAddon from '@lynx/features/session/terminal/addons/LineNumbers
 import ShellIntegrationAddon from '@lynx/features/session/terminal/addons/ShellIntegrationAddon';
 import parseTerminalColors from '@lynx/features/session/terminal/colorHandler';
 import CommandDetectionStore from '@lynx/features/session/terminal/commandDetection/CommandDetectionStore';
+import {FlowControl} from '@lynx/features/session/terminal/flowControl';
 import {getRendererMode, getTheme, getWindowPty} from '@lynx/features/session/terminal/utils';
 import {AppDispatch} from '@lynx/redux/store';
 import {TerminalUseConpty} from '@lynx_common/types/ipc';
@@ -87,6 +88,7 @@ export interface UseXTermProps {
   openLinkNewTab: boolean;
   commandStatusDots?: boolean;
   lineNumbers?: boolean;
+  flowControl?: boolean;
   onCommandClick?: (event: CommandDecorationClickEvent) => void;
   type?: RunningCard['type'];
 }
@@ -118,6 +120,7 @@ export const useXTerm = ({
   openLinkNewTab,
   commandStatusDots = true,
   lineNumbers = true,
+  flowControl = true,
   onCommandClick,
   type,
 }: UseXTermProps) => {
@@ -130,6 +133,8 @@ export const useXTerm = ({
   const lineNumbersAddonRef = useRef<LineNumbersAddon | null>(null);
   const commandStatusDotsRef = useRef<boolean>(commandStatusDots);
   const lineNumbersRef = useRef<boolean>(lineNumbers);
+  const flowControlEnabledRef = useRef<boolean>(flowControl);
+  const flowControlRef = useRef<FlowControl | null>(null);
   const onCommandClickRef = useRef(onCommandClick);
   const apiRef = useRef<XTermAPI | null>(null);
 
@@ -315,6 +320,12 @@ export const useXTerm = ({
           });
         }
 
+        const fc = new FlowControl(
+          (chunk, cb) => termRef?.write(outputColor ? parseTerminalColors(chunk) : chunk, cb),
+          {enabled: flowControlEnabledRef.current},
+        );
+        flowControlRef.current = fc;
+
         // Create API
         apiRef.current = {
           terminal: termRef,
@@ -323,17 +334,19 @@ export const useXTerm = ({
           decorationAddon: decorationAddonRef.current || undefined,
           commandDetectionStore: decorationAddonRef.current?.commandStore || undefined,
           clear: () => {
+            fc.reset();
             termRef?.clear();
             decorationAddonRef.current?.commandStore.clear();
             ptyIpc.clear(id);
           },
           reset: () => {
+            fc.reset();
             termRef?.reset();
             decorationAddonRef.current?.commandStore.clear();
           },
           getSelection: () => termRef?.getSelection() || '',
           clearSelection: () => termRef?.clearSelection(),
-          write: (data: string) => termRef?.write(outputColor ? parseTerminalColors(data) : data),
+          write: (data: string) => fc.write(data),
           fit: () => {
             try {
               if (canResize()) fitRef?.fit();
@@ -400,6 +413,8 @@ export const useXTerm = ({
       shellIntegrationAddonRef.current = null;
       decorationAddonRef.current = null;
       lineNumbersAddonRef.current = null;
+      flowControlRef.current?.dispose();
+      flowControlRef.current = null;
       apiRef.current = null;
     };
   }, [id]);
@@ -462,6 +477,12 @@ export const useXTerm = ({
     lineNumbersRef.current = lineNumbers;
     lineNumbersAddonRef.current?.setEnabled(lineNumbers);
   }, [lineNumbers]);
+
+  // Toggle flow control watermark throttling
+  useEffect(() => {
+    flowControlEnabledRef.current = flowControl;
+    flowControlRef.current?.setEnabled(flowControl);
+  }, [flowControl]);
 
   return apiRef;
 };

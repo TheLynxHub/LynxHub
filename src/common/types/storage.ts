@@ -140,6 +140,7 @@ export type TerminalStorage = {
   lineNumbers: boolean;
   stickyScroll: boolean;
   ipcThrottling: boolean;
+  flowControl: boolean;
 };
 
 /**

@@ -40,6 +40,7 @@ export interface XTermCoreProps {
   fontLoadTimeout?: number;
   commandStatusDots?: boolean;
   lineNumbers?: boolean;
+  flowControl?: boolean;
 
   // Enable PTY write (for interactive terminals)
   enablePtyWrite?: boolean;
@@ -74,6 +75,7 @@ const XTermCore = memo(
         fontLoadTimeout: fontLoadTimeoutOverride,
         commandStatusDots: commandStatusDotsOverride,
         lineNumbers: lineNumbersOverride,
+        flowControl: flowControlOverride,
         enablePtyWrite = true,
         enableResizeNotify = true,
         minResizeCols = MIN_RESIZE_COLS,
@@ -107,6 +109,7 @@ const XTermCore = memo(
       const openLinkNewTab = terminalSettings.openLinkNewTab;
       const commandStatusDots = commandStatusDotsOverride ?? terminalSettings.commandStatusDots ?? true;
       const lineNumbers = lineNumbersOverride ?? terminalSettings.lineNumbers ?? true;
+      const flowControl = flowControlOverride ?? terminalSettings.flowControl ?? true;
 
       const handleCommandClick = useCallback((event: CommandDecorationClickEvent) => {
         const closed = lastClosedRef.current;
@@ -145,6 +148,7 @@ const XTermCore = memo(
         openLinkNewTab,
         commandStatusDots,
         lineNumbers,
+        flowControl,
         onCommandClick: handleCommandClick,
         serializeAddon,
         searchAddon,

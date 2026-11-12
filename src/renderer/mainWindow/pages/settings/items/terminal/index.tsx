@@ -9,6 +9,7 @@ import CommandStatusDots from './CommandStatusDots';
 import Conpty from './Conpty';
 import CursorInactiveStyle from './CursorInactiveStyle';
 import CursorStyle from './CursorStyle';
+import FlowControl from './FlowControl';
 import FontLoadTimeout from './FontLoadTimeout';
 import FontSize from './FontSize';
 import IpcThrottling from './IpcThrottling';
@@ -53,6 +54,7 @@ export default function SettingsTerminal() {
       <LineNumbers />
       <StickyScroll />
       <IpcThrottling />
+      <FlowControl />
       <CloseOnExit />
       <SendYWithExit />
       <AutoExitSignalBeforeKill />
