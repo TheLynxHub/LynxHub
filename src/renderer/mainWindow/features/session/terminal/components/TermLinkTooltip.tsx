@@ -1,4 +1,4 @@
-import {Button, Separator} from '@heroui/react';
+import {Button} from '@heroui/react';
 import {topToast} from '@lynx/layouts/ToastProviders';
 import {cardsActions} from '@lynx/redux/reducers/cards';
 import {useTabsState} from '@lynx/redux/reducers/tabs';
@@ -38,7 +38,11 @@ const TermLinkTooltip = memo(
     const dispatch = useDispatch<AppDispatch>();
     const activeTab = useTabsState('activeTab');
     const tooltipRef = useRef<HTMLDivElement | null>(null);
-    const [position, setPosition] = useState<{left: number; top: number}>({left: -9999, top: -9999});
+    const [position, setPosition] = useState<{left: number; top: number; placement: 'above' | 'below'}>({
+      left: -9999,
+      top: -9999,
+      placement: 'above',
+    });
 
     useLayoutEffect(() => {
       if (!uri || !anchorPos || !tooltipRef.current) return;
@@ -49,10 +53,11 @@ const TermLinkTooltip = memo(
 
       const aboveTop = anchorPos.y - rect.height - VERTICAL_OFFSET;
       const belowTop = anchorPos.y + VERTICAL_OFFSET + 14;
+      const placement = aboveTop >= EDGE_PADDING ? 'above' : 'below';
       const top =
-        aboveTop >= EDGE_PADDING ? aboveTop : Math.min(belowTop, window.innerHeight - rect.height - EDGE_PADDING);
+        placement === 'above' ? aboveTop : Math.min(belowTop, window.innerHeight - rect.height - EDGE_PADDING);
 
-      setPosition({left, top});
+      setPosition({left, top, placement});
     }, [uri, anchorPos]);
 
     const handleCopy = useCallback(async () => {
@@ -92,30 +97,31 @@ const TermLinkTooltip = memo(
     return createPortal(
       <div
         className={
-          'xterm-hover fixed z-50 flex w-84 max-w-[calc(100vw-1rem)] flex-col gap-2 ' +
-          'rounded-xl border border-border bg-surface/95 p-2.5 shadow-lg backdrop-blur-md'
+          'xterm-hover fixed z-50 flex w-max max-w-[min(26rem,calc(100vw-1rem))] flex-col gap-1.5 ' +
+          'rounded-xl border border-border bg-surface/95 p-2 shadow-xl backdrop-blur-md'
         }
         role="tooltip"
         ref={tooltipRef}
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
         style={{left: `${position.left}px`, top: `${position.top}px`}}>
-        <div dir="ltr" className="flex items-start gap-2">
-          <LinkIcon className="mt-0.5 size-3.5 shrink-0 text-accent" />
+        {/* Transparent hover bridge so moving from the link into the tooltip never hits a dead zone */}
+        <div
+          aria-hidden="true"
+          className={`absolute inset-x-0 ${position.placement === 'above' ? 'top-full h-2.5' : 'bottom-full h-5'}`}
+        />
+        <div dir="ltr" className="flex items-center gap-2 rounded-lg bg-surface-secondary/75 px-2.5 py-1.5">
+          <LinkIcon className="size-3.5 shrink-0 text-accent" />
           <span className="line-clamp-2 font-JetBrainsMono text-xs break-all text-foreground">{uri}</span>
         </div>
 
-        <span className="text-[11px] text-muted">{t('terminal.linkTooltip.hint', 'Click link to open')}</span>
-
-        <Separator />
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Button size="sm" variant="secondary" onPress={handleCopy}>
+        <div className="flex items-center gap-1.5">
+          <Button size="sm" variant="tertiary" onPress={handleCopy}>
             <CopyIcon className="size-3.5 shrink-0" />
             {t('terminal.linkTooltip.copyUrl', 'Copy URL')}
           </Button>
 
-          <Button size="sm" variant="secondary" onPress={handleOpenExternal}>
+          <Button size="sm" variant="tertiary" onPress={handleOpenExternal}>
             <SquareTopDownIcon className="size-3.5 shrink-0" />
             {t('terminal.linkTooltip.openExternal', 'External Browser')}
           </Button>
@@ -127,6 +133,8 @@ const TermLinkTooltip = memo(
             </Button>
           )}
         </div>
+
+        <span className="px-0.5 text-[11px] text-muted/80">{t('terminal.linkTooltip.hint', 'Click link to open')}</span>
       </div>,
       document.body,
     );

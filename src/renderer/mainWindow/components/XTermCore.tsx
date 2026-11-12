@@ -106,6 +106,9 @@ const XTermCore = memo(
       const lastClosedRef = useRef<{id: string; time: number} | null>(null);
 
       const [hoveredLink, setHoveredLink] = useState<{uri: string; pos: {x: number; y: number}} | null>(null);
+      const hoveredLinkRef = useRef<{uri: string; pos: {x: number; y: number}} | null>(null);
+      hoveredLinkRef.current = hoveredLink;
+      const isTooltipHoveredRef = useRef(false);
       const linkShowTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
       const linkHideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -173,6 +176,8 @@ const XTermCore = memo(
         (event: MouseEvent, uri: string) => {
           if (!linkTooltip) return;
           clearLinkTimers();
+          // Keep the open tooltip anchored in place when re-hovering the same link
+          if (hoveredLinkRef.current?.uri === uri) return;
           const pos = {x: event.clientX, y: event.clientY};
           linkShowTimerRef.current = setTimeout(() => {
             linkShowTimerRef.current = null;
@@ -192,33 +197,38 @@ const XTermCore = memo(
           linkHideTimerRef.current = null;
         }
         if (immediate) {
+          isTooltipHoveredRef.current = false;
           setHoveredLink(null);
           return;
         }
+        if (isTooltipHoveredRef.current) return;
         linkHideTimerRef.current = setTimeout(() => {
           linkHideTimerRef.current = null;
-          setHoveredLink(null);
-        }, 180);
+          if (!isTooltipHoveredRef.current) {
+            setHoveredLink(null);
+          }
+        }, 300);
       }, []);
 
       const handleTooltipMouseEnter = useCallback(() => {
-        if (linkHideTimerRef.current) {
-          clearTimeout(linkHideTimerRef.current);
-          linkHideTimerRef.current = null;
-        }
-      }, []);
+        isTooltipHoveredRef.current = true;
+        clearLinkTimers();
+      }, [clearLinkTimers]);
 
       const handleTooltipMouseLeave = useCallback(() => {
+        isTooltipHoveredRef.current = false;
         handleLinkLeave(false);
       }, [handleLinkLeave]);
 
       const handleTooltipClose = useCallback(() => {
+        isTooltipHoveredRef.current = false;
         clearLinkTimers();
         setHoveredLink(null);
       }, [clearLinkTimers]);
 
       useEffect(() => {
         if (!linkTooltip) {
+          isTooltipHoveredRef.current = false;
           clearLinkTimers();
           setHoveredLink(null);
         }
