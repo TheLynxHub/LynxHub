@@ -106,15 +106,16 @@ export class DecorationAddon implements ITerminalAddon {
       this.renderDecorationElement(element, command);
     });
 
-    const onDisposeDisposable = decoration.onDispose(() => {
-      onRenderDisposable.dispose();
-      this.decorations.delete(command.id);
-    });
-
     const onStatusDisposable = command.onStatusChange(() => {
       if (decoration.element) {
         this.renderDecorationElement(decoration.element, command);
       }
+    });
+
+    const onDisposeDisposable = decoration.onDispose(() => {
+      onRenderDisposable.dispose();
+      onStatusDisposable.dispose();
+      this.decorations.delete(command.id);
     });
 
     this.disposables.push(onDisposeDisposable);
@@ -128,60 +129,97 @@ export class DecorationAddon implements ITerminalAddon {
     let markerEl = element.querySelector<HTMLDivElement>('.lynx-terminal-gutter-marker');
     if (!markerEl) {
       markerEl = document.createElement('div');
-      markerEl.className = 'lynx-terminal-gutter-marker group flex items-center justify-center';
+      markerEl.className = 'lynx-terminal-gutter-marker';
       element.appendChild(markerEl);
     }
 
-    markerEl.style.position = 'absolute';
-    markerEl.style.left = '-15px';
-    markerEl.style.top = '50%';
-    markerEl.style.transform = 'translateY(-50%)';
-    markerEl.style.width = '14px';
-    markerEl.style.height = '14px';
-    markerEl.style.cursor = 'pointer';
     markerEl.dataset.commandId = command.id;
+    markerEl.title = this.getStatusTitle(command);
+
+    // Avoid recreating DOM nodes on repeated xterm renders so CSS animations stay smooth
+    if (markerEl.dataset.status === command.status) return;
+    markerEl.dataset.status = command.status;
 
     this.applyStatusVisual(markerEl, command);
   }
 
-  private applyStatusVisual(markerEl: HTMLDivElement, command: TerminalCommand): void {
-    markerEl.innerHTML = '';
-
-    const dot = document.createElement('div');
+  private getStatusTitle(command: TerminalCommand): string {
+    const label = command.command || 'command';
+    const durationText = command.duration !== undefined ? ` (${this.formatDuration(command.duration)})` : '';
 
     switch (command.status) {
-      case 'running': {
-        markerEl.title = `Running: ${command.command || 'command'}`;
-        dot.className = 'w-2.5 h-2.5 rounded-full border-2 border-accent bg-accent/20 animate-pulse';
-        break;
-      }
-      case 'success': {
-        const durationText = command.duration !== undefined ? ` (${command.duration}ms)` : '';
-        markerEl.title = `Success${durationText}: ${command.command || 'command'}`;
-        dot.className =
-          'w-2 h-2 rounded-full bg-success shadow-xs shadow-success/40 transition-transform group-hover:scale-125';
-        break;
-      }
+      case 'running':
+        return `Running: ${label}`;
+      case 'success':
+        return `Success${durationText}: ${label}`;
       case 'failed': {
-        const codeText = command.exitCode !== undefined ? ` (exit ${command.exitCode})` : '';
-        const durationText = command.duration !== undefined ? ` [${command.duration}ms]` : '';
-        markerEl.title = `Failed${codeText}${durationText}: ${command.command || 'command'}`;
-        dot.className =
-          'w-2 h-2 rounded-full bg-danger shadow-xs shadow-danger/40 transition-transform group-hover:scale-125';
-        break;
+        const codeText = command.exitCode !== undefined ? ` [exit ${command.exitCode}]` : '';
+        return `Failed${codeText}${durationText}: ${label}`;
       }
-      case 'cancelled': {
-        markerEl.title = `Cancelled: ${command.command || 'aborted'}`;
-        dot.className =
-          'w-2 h-2 rounded-full border-2 border-foreground/50 bg-foreground/20 shadow-xs ' +
-          'transition-transform group-hover:scale-125';
-        break;
-      }
+      case 'cancelled':
+        return `Cancelled: ${command.command || 'aborted'}`;
       default:
-        break;
+        return label;
+    }
+  }
+
+  private formatDuration(ms: number): string {
+    if (ms < 1000) return `${ms}ms`;
+    return `${(ms / 1000).toFixed(2)}s`;
+  }
+
+  private applyStatusVisual(markerEl: HTMLDivElement, command: TerminalCommand): void {
+    markerEl.replaceChildren();
+
+    const dot = document.createElement('div');
+    dot.className = `lynx-term-dot lynx-term-dot--${command.status}`;
+
+    if (command.status === 'running') {
+      dot.appendChild(this.createRunningSpinner());
+    } else if (command.status === 'success' || command.status === 'failed' || command.status === 'cancelled') {
+      const core = document.createElement('span');
+      core.className = 'lynx-term-dot-core';
+      dot.appendChild(core);
     }
 
     markerEl.appendChild(dot);
+  }
+
+  private createRunningSpinner(): SVGSVGElement {
+    const svgNs = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNs, 'svg');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', 'lynx-term-dot-spinner');
+
+    const track = document.createElementNS(svgNs, 'circle');
+    track.setAttribute('cx', '8');
+    track.setAttribute('cy', '8');
+    track.setAttribute('r', '5.5');
+    track.setAttribute('stroke', 'currentColor');
+    track.setAttribute('stroke-opacity', '0.22');
+    track.setAttribute('stroke-width', '1.8');
+
+    const arc = document.createElementNS(svgNs, 'circle');
+    arc.setAttribute('cx', '8');
+    arc.setAttribute('cy', '8');
+    arc.setAttribute('r', '5.5');
+    arc.setAttribute('stroke', 'currentColor');
+    arc.setAttribute('stroke-width', '1.9');
+    arc.setAttribute('stroke-linecap', 'round');
+    arc.setAttribute('stroke-dasharray', '14 22');
+    arc.setAttribute('class', 'lynx-term-dot-arc');
+
+    const core = document.createElementNS(svgNs, 'circle');
+    core.setAttribute('cx', '8');
+    core.setAttribute('cy', '8');
+    core.setAttribute('r', '1.6');
+    core.setAttribute('fill', 'currentColor');
+    core.setAttribute('class', 'lynx-term-dot-pulse');
+
+    svg.append(track, arc, core);
+    return svg;
   }
 }
 

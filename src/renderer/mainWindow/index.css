@@ -116,3 +116,161 @@ body {
 .notDraggable {
   -webkit-app-region: no-drag;
 }
+
+/* Terminal command gutter status indicators */
+.lynx-terminal-gutter-marker {
+  position: absolute;
+  left: -17px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lynx-term-dot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    opacity 200ms ease;
+  animation: lynx-dot-enter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lynx-terminal-gutter-marker:hover .lynx-term-dot {
+  transform: scale(1.18);
+}
+
+.lynx-term-dot-core {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.lynx-term-dot--running {
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
+}
+
+.lynx-term-dot-spinner {
+  width: 12px;
+  height: 12px;
+  color: var(--accent);
+  filter: drop-shadow(0 0 4px color-mix(in oklab, var(--accent) 45%, transparent));
+}
+
+.lynx-term-dot-arc {
+  transform-origin: center;
+  animation: lynx-dot-spin 0.85s linear infinite;
+}
+
+.lynx-term-dot-pulse {
+  transform-origin: center;
+  animation: lynx-dot-breathe 1.6s ease-in-out infinite;
+}
+
+.lynx-term-dot--success {
+  background: color-mix(in oklab, var(--success) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--success) 28%, transparent);
+}
+
+.lynx-term-dot--success .lynx-term-dot-core {
+  background: var(--success);
+  box-shadow: 0 0 6px color-mix(in oklab, var(--success) 55%, transparent);
+}
+
+.lynx-terminal-gutter-marker:hover .lynx-term-dot--success {
+  background: color-mix(in oklab, var(--success) 24%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--success) 42%, transparent),
+    0 0 8px color-mix(in oklab, var(--success) 25%, transparent);
+}
+
+.lynx-term-dot--failed {
+  background: color-mix(in oklab, var(--danger) 18%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--danger) 32%, transparent);
+}
+
+.lynx-term-dot--failed .lynx-term-dot-core {
+  background: var(--danger);
+  box-shadow: 0 0 6px color-mix(in oklab, var(--danger) 60%, transparent);
+}
+
+.lynx-terminal-gutter-marker:hover .lynx-term-dot--failed {
+  background: color-mix(in oklab, var(--danger) 26%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--danger) 46%, transparent),
+    0 0 8px color-mix(in oklab, var(--danger) 28%, transparent);
+}
+
+.lynx-term-dot--cancelled {
+  width: 10px;
+  height: 10px;
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 16%, transparent);
+}
+
+.lynx-term-dot--cancelled .lynx-term-dot-core {
+  width: 4px;
+  height: 4px;
+  background: color-mix(in oklab, var(--foreground) 38%, transparent);
+}
+
+.lynx-terminal-gutter-marker:hover .lynx-term-dot--cancelled {
+  background: color-mix(in oklab, var(--foreground) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 28%, transparent);
+}
+
+.lynx-terminal-gutter-marker:hover .lynx-term-dot--cancelled .lynx-term-dot-core {
+  background: color-mix(in oklab, var(--foreground) 60%, transparent);
+}
+
+@keyframes lynx-dot-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes lynx-dot-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lynx-dot-breathe {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynx-term-dot,
+  .lynx-term-dot-arc,
+  .lynx-term-dot-pulse {
+    animation: none;
+  }
+}
