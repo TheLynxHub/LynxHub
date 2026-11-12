@@ -1,6 +1,7 @@
 // Utility IPC methods - Window state, file operations, and general utilities
 import {writeFile} from 'node:fs/promises';
 import {basename, extname, join, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 
 import {FolderListData} from '@lynx_common/types';
 import {ChangeWindowState, DarkModeTypes, TaskbarStatus} from '@lynx_common/types/ipc';
@@ -407,8 +408,28 @@ function quoteWin32Path(filePath: string): string {
   return /\s/.test(filePath) ? `"${filePath}"` : filePath;
 }
 
-async function readRawClipboardBuffer(format: string): Promise<Buffer | null> {
-  const mimeType = `electron application/osclipboard;format="${format}"`;
+function formatClipboardPaths(paths: string[]): string {
+  if (process.platform === 'win32') {
+    return paths.map(quoteWin32Path).join(' ');
+  }
+  return paths.map(p => `'${p.replace(/'/g, "'\\''")}'`).join(' ');
+}
+
+function parseUriList(uriList: string): string[] {
+  const paths: string[] = [];
+  for (const rawLine of uriList.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#') || !/^file:\/\//i.test(line)) continue;
+    try {
+      paths.push(fileURLToPath(line));
+    } catch {
+      // Ignore malformed file:// URIs
+    }
+  }
+  return paths;
+}
+
+async function readClipboardMimeBuffer(mimeType: string): Promise<Buffer | null> {
   if (!(await clipboard.has(mimeType))) return null;
   const items = await clipboard.read();
   for (const item of items) {
@@ -422,27 +443,36 @@ async function readRawClipboardBuffer(format: string): Promise<Buffer | null> {
   return null;
 }
 
+async function readRawClipboardBuffer(format: string): Promise<Buffer | null> {
+  return readClipboardMimeBuffer(`electron application/osclipboard;format="${format}"`);
+}
+
 /**
- * Decodes native OS file clipboard formats (Explorer FileNameW/CF_HDROP on Windows,
+ * Decodes native OS file clipboard formats (Chromium text/uri-list, Explorer FileNameW/CF_HDROP on Windows,
  * Finder NSFilenamesPboardType on macOS) into a shell-ready path string.
  */
 export async function getClipboardFilePaths(): Promise<string | null> {
   try {
+    // Electron 45+ exposes OS file drops as standard text/uri-list instead of raw CF_HDROP.
+    const uriListBuf = await readClipboardMimeBuffer('text/uri-list');
+    if (uriListBuf) {
+      const uriPaths = parseUriList(uriListBuf.toString('utf8'));
+      if (uriPaths.length > 0) return formatClipboardPaths(uriPaths);
+    }
+
     if (process.platform === 'darwin') {
       const buf = await readRawClipboardBuffer('NSFilenamesPboardType');
       if (!buf) return null;
       const paths = parseDarwinFilenamesPlist(buf.toString('utf8'));
       if (paths.length === 0) return null;
-      return paths.map(p => `'${p.replace(/'/g, "'\\''")}'`).join(' ');
+      return formatClipboardPaths(paths);
     }
 
     if (process.platform === 'win32') {
       const dropBuf = await readRawClipboardBuffer('CF_HDROP');
       if (dropBuf) {
         const dropPaths = parseWin32DropFiles(dropBuf);
-        if (dropPaths.length > 0) {
-          return dropPaths.map(quoteWin32Path).join(' ');
-        }
+        if (dropPaths.length > 0) return formatClipboardPaths(dropPaths);
       }
       const fileNameBuf = await readRawClipboardBuffer('FileNameW');
       if (fileNameBuf) {

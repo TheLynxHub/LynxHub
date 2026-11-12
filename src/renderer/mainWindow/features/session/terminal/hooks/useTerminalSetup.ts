@@ -71,6 +71,15 @@ export function useTerminalSetup({
           return false;
         }
 
+        // Chromium does not fire a DOM paste event on <textarea> when the clipboard only holds OS files.
+        if (key === 'v' && isCmdOrCtrl && !e.shiftKey && !e.altKey) {
+          if (e.type === 'keydown') {
+            e.preventDefault();
+            void pasteFromClipboard();
+          }
+          return false;
+        }
+
         const selection = api.getSelection();
         if (!selection) return true;
 
