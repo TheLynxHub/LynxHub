@@ -69,7 +69,7 @@ const Terminal = memo(
       <div className={`${currentView === 'terminal' ? 'block' : 'hidden'}`}>
         <div
           className={
-            `absolute inset-0 ${terminalTopClass} overflow-hidden bg-white pl-3 pr-1 ` +
+            `absolute inset-0 ${terminalTopClass} overflow-hidden bg-white pl-5 pr-1 ` +
             'shadow-md dark:bg-LynxNearBlack'
           }>
           <XTermCore

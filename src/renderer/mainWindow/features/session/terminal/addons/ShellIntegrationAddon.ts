@@ -5,7 +5,7 @@ export type EventListener<T> = (data: T) => void;
 /**
  * Lightweight event emitter for shell integration events adhering to xterm IDisposable.
  */
-class ShellIntegrationEvent<T> {
+export class ShellIntegrationEvent<T> {
   private listeners: EventListener<T>[] = [];
 
   public event = (listener: EventListener<T>): IDisposable => {

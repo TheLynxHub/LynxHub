@@ -1,5 +1,7 @@
+import DecorationAddon from '@lynx/features/session/terminal/addons/DecorationAddon';
 import ShellIntegrationAddon from '@lynx/features/session/terminal/addons/ShellIntegrationAddon';
 import parseTerminalColors from '@lynx/features/session/terminal/colorHandler';
+import CommandDetectionStore from '@lynx/features/session/terminal/commandDetection/CommandDetectionStore';
 import {getRendererMode, getTheme, getWindowPty} from '@lynx/features/session/terminal/utils';
 import {AppDispatch} from '@lynx/redux/store';
 import {TerminalUseConpty} from '@lynx_common/types/ipc';
@@ -47,6 +49,8 @@ export interface XTermAPI {
   terminal: XTerminal;
   fitAddon: FitAddon;
   shellIntegrationAddon?: ShellIntegrationAddon;
+  decorationAddon?: DecorationAddon;
+  commandDetectionStore?: CommandDetectionStore;
   clear: () => void;
   reset: () => void;
   getSelection: () => string;
@@ -113,6 +117,7 @@ export const useXTerm = ({
   const terminal = useRef<XTerminal | null>(null);
   const fitAddon = useRef<FitAddon | null>(null);
   const shellIntegrationAddonRef = useRef<ShellIntegrationAddon | null>(null);
+  const decorationAddonRef = useRef<DecorationAddon | null>(null);
   const apiRef = useRef<XTermAPI | null>(null);
 
   const canResize = useCallback(() => {
@@ -170,6 +175,10 @@ export const useXTerm = ({
       const shellIntegrationAddon = new ShellIntegrationAddon();
       shellIntegrationAddonRef.current = shellIntegrationAddon;
       xTerm.loadAddon(shellIntegrationAddon);
+
+      const decorationAddon = new DecorationAddon(shellIntegrationAddon);
+      decorationAddonRef.current = decorationAddon;
+      xTerm.loadAddon(decorationAddon);
 
       xTerm.loadAddon(
         new WebLinksAddon((event, uri) => {
@@ -279,12 +288,16 @@ export const useXTerm = ({
           terminal: termRef,
           fitAddon: fitRef,
           shellIntegrationAddon: shellIntegrationAddonRef.current || undefined,
+          decorationAddon: decorationAddonRef.current || undefined,
+          commandDetectionStore: decorationAddonRef.current?.commandStore || undefined,
           clear: () => {
             termRef?.clear();
+            decorationAddonRef.current?.commandStore.clear();
             ptyIpc.clear(id);
           },
           reset: () => {
             termRef?.reset();
+            decorationAddonRef.current?.commandStore.clear();
           },
           getSelection: () => termRef?.getSelection() || '',
           clearSelection: () => termRef?.clearSelection(),
@@ -352,6 +365,7 @@ export const useXTerm = ({
       }
       terminal.current = null;
       shellIntegrationAddonRef.current = null;
+      decorationAddonRef.current = null;
       apiRef.current = null;
     };
   }, [id]);

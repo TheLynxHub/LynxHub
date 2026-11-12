@@ -1,0 +1,108 @@
+import {IDisposable, IMarker, Terminal} from '@xterm/xterm';
+
+import {ShellIntegrationEvent} from '../addons/ShellIntegrationAddon';
+
+export type CommandStatus = 'idle' | 'running' | 'success' | 'failed' | 'cancelled';
+
+export interface TerminalCommandOptions {
+  id: string;
+  commandStartMarker: IMarker;
+}
+
+/**
+ * Represents an isolated command execution within the terminal buffer.
+ * Tracks buffer markers for prompt/command start, execution, finish, exit code, and duration.
+ */
+export class TerminalCommand implements IDisposable {
+  public readonly id: string;
+  public command = '';
+  public readonly commandStartMarker: IMarker;
+  public executedMarker?: IMarker;
+  public endMarker?: IMarker;
+  public startTime?: number;
+  public endTime?: number;
+  public duration?: number;
+  public exitCode?: number;
+  public status: CommandStatus = 'idle';
+
+  private readonly _onStatusChange = new ShellIntegrationEvent<CommandStatus>();
+  public readonly onStatusChange = this._onStatusChange.event;
+
+  private isDisposed = false;
+
+  constructor(options: TerminalCommandOptions) {
+    this.id = options.id;
+    this.commandStartMarker = options.commandStartMarker;
+  }
+
+  public setExecuting(command: string, executedMarker?: IMarker): void {
+    if (this.isDisposed) return;
+    this.command = command;
+    this.executedMarker = executedMarker;
+    this.startTime = Date.now();
+    this.status = 'running';
+    this._onStatusChange.fire(this.status);
+  }
+
+  public setFinished(exitCode?: number, endMarker?: IMarker, duration?: number): void {
+    if (this.isDisposed) return;
+    this.endTime = Date.now();
+    this.endMarker = endMarker;
+    this.duration = duration ?? (this.startTime ? this.endTime - this.startTime : 0);
+    this.exitCode = exitCode;
+
+    if (exitCode === undefined) {
+      this.status = 'cancelled';
+    } else if (exitCode === 0) {
+      this.status = 'success';
+    } else {
+      this.status = 'failed';
+    }
+
+    this._onStatusChange.fire(this.status);
+  }
+
+  /**
+   * Slices active buffer lines between executedMarker and endMarker,
+   * reassembling wrapped terminal lines and trimming trailing blank cells.
+   */
+  public getOutput(terminal: Terminal): string | undefined {
+    if (!this.executedMarker || !this.endMarker) return undefined;
+    const startLine = this.executedMarker.line;
+    let endLine = this.endMarker.line;
+    if (startLine < 0 || endLine < startLine) return undefined;
+
+    // Exclude the prompt line at endLine if command produced output on earlier lines
+    if (endLine > startLine) {
+      endLine -= 1;
+    }
+
+    const buffer = terminal.buffer.active;
+    const lines: string[] = [];
+
+    for (let i = startLine; i <= endLine; i++) {
+      const line = buffer.getLine(i);
+      if (!line) continue;
+
+      const lineText = line.translateToString(true);
+      if (line.isWrapped && lines.length > 0) {
+        lines[lines.length - 1] += lineText;
+      } else {
+        lines.push(lineText);
+      }
+    }
+
+    return lines.join('\n').trim();
+  }
+
+  public dispose(): void {
+    if (this.isDisposed) return;
+    this.isDisposed = true;
+    this.commandStartMarker?.dispose();
+    this.executedMarker?.dispose();
+    this.endMarker?.dispose();
+    this._onStatusChange.dispose();
+  }
+}
+
+export default TerminalCommand;
