@@ -451,7 +451,7 @@ export class StorageMigrationManager {
 
   private migrate_1_70() {
     if (this.storage.data.terminal && this.storage.data.terminal.ipcThrottling === undefined) {
-      this.storage.data.terminal.ipcThrottling = true;
+      this.storage.data.terminal.ipcThrottling = false;
     }
   }
 

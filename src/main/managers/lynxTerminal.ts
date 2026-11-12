@@ -100,7 +100,7 @@ export default class LynxTerminal {
     const {storageManager} = classHolder;
     this.id = id;
 
-    const {useConpty, ipcThrottling = true} = storageManager.getData('terminal');
+    const {useConpty, ipcThrottling = false} = storageManager.getData('terminal');
 
     // Validate directory - fall back to home if invalid or inaccessible
     let validatedDir: string = app.getPath('home');

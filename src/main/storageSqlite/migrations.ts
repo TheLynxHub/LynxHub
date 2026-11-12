@@ -88,7 +88,7 @@ export class SqliteStorageMigrationManager {
   private migrate_1_70(manager: SqliteStorageManager): void {
     const terminalData = manager.getData('terminal');
     if (terminalData && terminalData.ipcThrottling === undefined) {
-      manager.updateData('terminal', {ipcThrottling: true});
+      manager.updateData('terminal', {ipcThrottling: false});
     }
   }
 

@@ -13,7 +13,7 @@ import SettingsFilterItem from '../../SettingsFilterItem';
  */
 export default function IpcThrottling() {
   const {t} = useTranslation();
-  const ipcThrottling = useTerminalState('ipcThrottling') ?? true;
+  const ipcThrottling = useTerminalState('ipcThrottling') ?? false;
   const dispatch = useDispatch<AppDispatch>();
 
   const onEnabledChange = useCallback(

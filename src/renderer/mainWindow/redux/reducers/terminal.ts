@@ -32,7 +32,7 @@ const createDefaultTerminalState = (): TerminalState => ({
   commandStatusDots: true,
   lineNumbers: true,
   stickyScroll: true,
-  ipcThrottling: true,
+  ipcThrottling: false,
   flowControl: true,
   pauseAfterExit: true,
   richPathLinkifier: true,
