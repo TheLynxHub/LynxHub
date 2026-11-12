@@ -5,6 +5,7 @@ import {SerializeAddon} from '@xterm/addon-serialize';
 import {Dispatch, memo, RefObject, SetStateAction, useEffect, useMemo} from 'react';
 
 import {useTabsState} from '../../../redux/reducers/tabs';
+import {useTerminalState} from '../../../redux/reducers/terminal';
 import {isBookmarksBarVisible} from '../../bookmarks/BookmarksBar';
 import {useBookmarks} from '../../bookmarks/useBookmarks';
 import {useTerminalBrowserIntegration} from './hooks/useTerminalBrowserIntegration';
@@ -27,6 +28,7 @@ const Terminal = memo(
   ({runningCard, serializeAddon, searchAddon, clearTerminal, setSelectedTerminalText, xtermRef}: Props) => {
     const {webUIAddress, id, currentView, tabId, type} = useMemo(() => runningCard, [runningCard]);
     const activeTab = useTabsState('activeTab');
+    const commandStatusDots = useTerminalState('commandStatusDots') ?? true;
     const {visibility} = useBookmarks();
 
     const isBarVisible = isBookmarksBarVisible(visibility, runningCard);
@@ -64,12 +66,13 @@ const Terminal = memo(
     });
 
     const terminalTopClass = isBarVisible ? 'top-[72px]!' : 'top-10!';
+    const terminalPaddingLeftClass = commandStatusDots ? 'pl-5' : 'pl-3';
 
     return (
       <div className={`${currentView === 'terminal' ? 'block' : 'hidden'}`}>
         <div
           className={
-            `absolute inset-0 ${terminalTopClass} overflow-hidden bg-white pl-5 pr-1 ` +
+            `absolute inset-0 ${terminalTopClass} overflow-hidden bg-white ${terminalPaddingLeftClass} pr-1 ` +
             'shadow-md dark:bg-LynxNearBlack'
           }>
           <XTermCore

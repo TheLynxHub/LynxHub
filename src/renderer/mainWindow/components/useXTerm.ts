@@ -83,6 +83,7 @@ export interface UseXTermProps {
   useConpty: TerminalUseConpty;
   enableLigatures: boolean;
   openLinkNewTab: boolean;
+  commandStatusDots?: boolean;
   type?: RunningCard['type'];
 }
 
@@ -110,6 +111,7 @@ export const useXTerm = ({
   useConpty,
   enableLigatures,
   openLinkNewTab,
+  commandStatusDots = true,
   type,
 }: UseXTermProps) => {
   const activeTab = useTabsState('activeTab');
@@ -118,6 +120,7 @@ export const useXTerm = ({
   const fitAddon = useRef<FitAddon | null>(null);
   const shellIntegrationAddonRef = useRef<ShellIntegrationAddon | null>(null);
   const decorationAddonRef = useRef<DecorationAddon | null>(null);
+  const commandStatusDotsRef = useRef<boolean>(commandStatusDots);
   const apiRef = useRef<XTermAPI | null>(null);
 
   const canResize = useCallback(() => {
@@ -176,7 +179,7 @@ export const useXTerm = ({
       shellIntegrationAddonRef.current = shellIntegrationAddon;
       xTerm.loadAddon(shellIntegrationAddon);
 
-      const decorationAddon = new DecorationAddon(shellIntegrationAddon);
+      const decorationAddon = new DecorationAddon(shellIntegrationAddon, commandStatusDotsRef.current);
       decorationAddonRef.current = decorationAddon;
       xTerm.loadAddon(decorationAddon);
 
@@ -421,6 +424,12 @@ export const useXTerm = ({
       terminal.current.options.cursorInactiveStyle = cursorInactiveStyle;
     }
   }, [cursorStyle, cursorInactiveStyle]);
+
+  // Toggle command status gutter decorations
+  useEffect(() => {
+    commandStatusDotsRef.current = commandStatusDots;
+    decorationAddonRef.current?.setEnabled(commandStatusDots);
+  }, [commandStatusDots]);
 
   return apiRef;
 };

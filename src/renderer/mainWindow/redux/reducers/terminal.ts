@@ -26,6 +26,7 @@ const createDefaultTerminalState = (): TerminalState => ({
   sendYWithExit: false,
   openLinkNewTab: false,
   autoExitSignalBeforeKill: false,
+  commandStatusDots: true,
 });
 
 // Default initial state - actual values come from preloadedState in Store.ts

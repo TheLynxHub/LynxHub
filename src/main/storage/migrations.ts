@@ -51,6 +51,7 @@ export class StorageMigrationManager {
     [1.1, () => this.migrate_1_10()],
     [1.2, () => this.migrate_1_20()],
     [1.3, () => this.migrate_1_30()],
+    [1.4, () => this.migrate_1_40()],
   ]);
 
   constructor(
@@ -418,6 +419,12 @@ export class StorageMigrationManager {
         ...this.storage.data.browser,
         userAgent: 'lynxhub',
       };
+    }
+  }
+
+  private migrate_1_40() {
+    if (this.storage.data.terminal && this.storage.data.terminal.commandStatusDots === undefined) {
+      this.storage.data.terminal.commandStatusDots = true;
     }
   }
 }

@@ -852,6 +852,10 @@
         "title": "Send Exit Signal Before Kill",
         "desc": "Attempts graceful termination of processes before force killing."
       },
+      "commandStatusDots": {
+        "title": "Command Status Dots",
+        "desc": "Show live running, success, failed, and cancelled status indicators in the terminal gutter."
+      },
       "blinkCursor": {
         "title": "Cursor Blink",
         "desc": "Whether the cursor blinks."

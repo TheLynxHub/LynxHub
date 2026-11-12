@@ -8,6 +8,7 @@ export class SqliteStorageMigrationManager {
   private readonly migrations = new Map<number, (manager: SqliteStorageManager) => void>([
     [1.2, manager => this.migrate_1_20(manager)],
     [1.3, manager => this.migrate_1_30(manager)],
+    [1.4, manager => this.migrate_1_40(manager)],
   ]);
 
   constructor(private readonly manager: SqliteStorageManager) {}
@@ -51,6 +52,13 @@ export class SqliteStorageMigrationManager {
     const browserData = manager.getData('browser');
     if (browserData && (browserData.userAgent === 'chrome' || !browserData.userAgent)) {
       manager.updateData('browser', {userAgent: 'lynxhub'});
+    }
+  }
+
+  private migrate_1_40(manager: SqliteStorageManager): void {
+    const terminalData = manager.getData('terminal');
+    if (terminalData && terminalData.commandStatusDots === undefined) {
+      manager.updateData('terminal', {commandStatusDots: true});
     }
   }
 }

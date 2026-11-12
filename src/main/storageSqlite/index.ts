@@ -43,7 +43,7 @@ export class BaseSqliteStorage {
   }
 
   public readonly DEFAULT_DATA: AppStorageData = {
-    storage: {version: 1.3},
+    storage: {version: 1.4},
     cards: {
       installedCards: [],
       autoUpdateCards: [],
@@ -134,6 +134,7 @@ export class BaseSqliteStorage {
       sendYWithExit: false,
       openLinkNewTab: false,
       autoExitSignalBeforeKill: false,
+      commandStatusDots: true,
     },
     browser: {
       recentAddress: [],

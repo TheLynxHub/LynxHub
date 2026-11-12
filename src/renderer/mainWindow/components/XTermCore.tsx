@@ -35,6 +35,7 @@ export interface XTermCoreProps {
   blinkCursor?: boolean;
   resizeDelay?: number;
   fontLoadTimeout?: number;
+  commandStatusDots?: boolean;
 
   // Enable PTY write (for interactive terminals)
   enablePtyWrite?: boolean;
@@ -67,6 +68,7 @@ const XTermCore = memo(
         blinkCursor: blinkCursorOverride,
         resizeDelay: resizeDelayOverride,
         fontLoadTimeout: fontLoadTimeoutOverride,
+        commandStatusDots: commandStatusDotsOverride,
         enablePtyWrite = true,
         enableResizeNotify = true,
         minResizeCols = MIN_RESIZE_COLS,
@@ -92,6 +94,7 @@ const XTermCore = memo(
       const enableLigatures = terminalSettings.enableLigatures;
       const outputColor = terminalSettings.outputColor;
       const openLinkNewTab = terminalSettings.openLinkNewTab;
+      const commandStatusDots = commandStatusDotsOverride ?? terminalSettings.commandStatusDots ?? true;
 
       const apiRef = useXTerm({
         id,
@@ -99,6 +102,7 @@ const XTermCore = memo(
         onReady,
         outputColor,
         openLinkNewTab,
+        commandStatusDots,
         serializeAddon,
         searchAddon,
         fontSize,

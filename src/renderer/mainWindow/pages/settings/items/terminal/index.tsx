@@ -5,6 +5,7 @@ import {useTranslation} from '@lynx_shared/localization';
 import AutoExitSignalBeforeKill from './AutoExitSignalBeforeKill';
 import BlinkCursor from './BlinkCursor';
 import CloseOnExit from './CloseOnExit';
+import CommandStatusDots from './CommandStatusDots';
 import Conpty from './Conpty';
 import CursorInactiveStyle from './CursorInactiveStyle';
 import CursorStyle from './CursorStyle';
@@ -45,6 +46,7 @@ export default function SettingsTerminal() {
       <CursorInactiveStyle />
       <BlinkCursor />
       <OutputColor />
+      <CommandStatusDots />
       <CloseOnExit />
       <SendYWithExit />
       <AutoExitSignalBeforeKill />

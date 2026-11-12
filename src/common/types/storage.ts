@@ -136,6 +136,7 @@ export type TerminalStorage = {
   sendYWithExit: boolean;
   openLinkNewTab: boolean;
   autoExitSignalBeforeKill: boolean;
+  commandStatusDots: boolean;
 };
 
 /**

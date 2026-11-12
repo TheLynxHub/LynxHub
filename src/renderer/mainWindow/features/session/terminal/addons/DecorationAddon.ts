@@ -12,10 +12,28 @@ export class DecorationAddon implements ITerminalAddon {
   private terminal?: Terminal;
   private disposables: IDisposable[] = [];
   private decorations = new Map<string, IDecoration>();
+  private enabled: boolean;
   public readonly commandStore: CommandDetectionStore;
 
-  constructor(shellIntegration: ShellIntegrationAddon) {
+  constructor(shellIntegration: ShellIntegrationAddon, enabled = true) {
+    this.enabled = enabled;
     this.commandStore = new CommandDetectionStore(shellIntegration);
+  }
+
+  public setEnabled(enabled: boolean): void {
+    if (this.enabled === enabled) return;
+    this.enabled = enabled;
+
+    if (!enabled) {
+      this.clearDecorations();
+      return;
+    }
+
+    for (const command of this.commandStore.getCommands()) {
+      if (command.status !== 'idle') {
+        this.registerCommandDecoration(command);
+      }
+    }
   }
 
   public activate(terminal: Terminal): void {
@@ -73,6 +91,12 @@ export class DecorationAddon implements ITerminalAddon {
     }
     this.disposables = [];
 
+    this.clearDecorations();
+    this.commandStore.dispose();
+    this.terminal = undefined;
+  }
+
+  private clearDecorations(): void {
     for (const decoration of this.decorations.values()) {
       try {
         decoration.dispose();
@@ -81,12 +105,10 @@ export class DecorationAddon implements ITerminalAddon {
       }
     }
     this.decorations.clear();
-    this.commandStore.dispose();
-    this.terminal = undefined;
   }
 
   private registerCommandDecoration(command: TerminalCommand): void {
-    if (!this.terminal || this.decorations.has(command.id)) return;
+    if (!this.enabled || !this.terminal || this.decorations.has(command.id)) return;
     const marker = command.commandStartMarker;
     if (marker.isDisposed) return;
 
