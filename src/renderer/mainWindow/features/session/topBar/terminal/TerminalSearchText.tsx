@@ -1,4 +1,5 @@
 import {Button, Popover, SearchField, Switch} from '@heroui/react';
+import {XTermAPI} from '@lynx/components/useXTerm';
 import useHotkeyPress from '@lynx/hooks/hotkeys';
 import {useIsActiveTab} from '@lynx/layouts/tabs/utils';
 import {useAppState} from '@lynx/redux/reducers/app';
@@ -14,7 +15,7 @@ import {ISearchOptions, SearchAddon} from '@xterm/addon-search';
 import {AnimatePresence, motion} from 'framer-motion';
 import {isEmpty} from 'lodash-es';
 import {X} from 'lucide-react';
-import {KeyboardEvent, memo, useCallback, useEffect, useMemo, useState} from 'react';
+import {KeyboardEvent, memo, RefObject, useCallback, useEffect, useMemo, useRef, useState} from 'react';
 
 import LynxTooltip from '../../../../components/LynxTooltip';
 
@@ -27,12 +28,16 @@ type Props = {
    * The ID of the tab.
    */
   tabId: string;
+  /**
+   * Reference to the xterm.js API.
+   */
+  xtermRef: RefObject<XTermAPI | null>;
 };
 
 /**
  * A search input for the terminal.
  */
-const TerminalSearchText = memo(({searchAddon, tabId}: Props) => {
+const TerminalSearchText = memo(({searchAddon, tabId, xtermRef}: Props) => {
   const {t} = useTranslation();
   const [searchText, setSearchText] = useState<string>('');
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -50,6 +55,12 @@ const TerminalSearchText = memo(({searchAddon, tabId}: Props) => {
   const [matchWord, setMatchWord] = useState<boolean>(false);
   const darkMode = useAppState('darkMode');
   const overviewRulerSearchHighlights = useTerminalState('overviewRulerSearchHighlights') ?? true;
+  const activeOverviewDecorationRef = useRef<{dispose: () => void} | null>(null);
+
+  const clearActiveOverviewDecoration = useCallback(() => {
+    activeOverviewDecorationRef.current?.dispose();
+    activeOverviewDecorationRef.current = null;
+  }, []);
 
   const searchOptions: ISearchOptions = useMemo(
     () => ({
@@ -66,26 +77,74 @@ const TerminalSearchText = memo(({searchAddon, tabId}: Props) => {
     [enabledRegex, matchCase, matchWord, overviewRulerSearchHighlights, darkMode],
   );
 
+  // @xterm/addon-search skips overviewRulerOptions on the active match when the line is already highlighted;
+  // register a 'full' overview ruler decoration on top so the active match stands out.
   useEffect(() => {
     if (!overviewRulerSearchHighlights) {
+      clearActiveOverviewDecoration();
+      return;
+    }
+
+    const disposable = searchAddon.onDidChangeResults(({resultIndex}) => {
+      clearActiveOverviewDecoration();
+      if (resultIndex < 0) return;
+
+      const term = xtermRef.current?.terminal;
+      const selection = term?.getSelectionPosition();
+      if (!term || !selection) return;
+
+      const offset = selection.start.y - term.buffer.active.baseY - term.buffer.active.cursorY;
+      const marker = term.registerMarker(offset);
+      if (!marker) return;
+
+      const decoration = term.registerDecoration({
+        marker,
+        overviewRulerOptions: {
+          color: darkMode ? '#f59e0b' : '#d97706',
+          position: 'full',
+        },
+      });
+      if (!decoration) {
+        marker.dispose();
+        return;
+      }
+
+      activeOverviewDecorationRef.current = {
+        dispose: () => {
+          decoration.dispose();
+          marker.dispose();
+        },
+      };
+    });
+
+    return () => {
+      disposable.dispose();
+      clearActiveOverviewDecoration();
+    };
+  }, [searchAddon, xtermRef, overviewRulerSearchHighlights, darkMode, clearActiveOverviewDecoration]);
+
+  useEffect(() => {
+    if (!overviewRulerSearchHighlights) {
+      clearActiveOverviewDecoration();
       try {
         searchAddon.clearDecorations();
       } catch {
         // Ignore if addon is not loaded or already detached
       }
     }
-  }, [overviewRulerSearchHighlights, searchAddon]);
+  }, [overviewRulerSearchHighlights, searchAddon, clearActiveOverviewDecoration]);
 
   useEffect(() => {
     return () => {
       setSearchText('');
+      clearActiveOverviewDecoration();
       try {
         searchAddon.clearDecorations();
       } catch {
         // Ignore if addon is not loaded or already detached
       }
     };
-  }, [isOpen, searchAddon]);
+  }, [isOpen, searchAddon, clearActiveOverviewDecoration]);
 
   const findNext = useCallback(() => {
     try {
@@ -158,6 +217,7 @@ const TerminalSearchText = memo(({searchAddon, tabId}: Props) => {
   const clear = () => {
     AddBreadcrumb_Renderer('Terminal: Clear search text');
     setSearchText('');
+    clearActiveOverviewDecoration();
     try {
       searchAddon.findNext('');
       searchAddon.clearDecorations();

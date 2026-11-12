@@ -45,6 +45,7 @@ export function getTheme(darkMode: boolean): ITheme {
       cursorAccent: getColor('white'),
       selectionForeground: getColor('black'),
       selectionBackground: getColor('white', 0.7),
+      overviewRulerBorder: '#00000000',
     };
   }
 
@@ -56,6 +57,7 @@ export function getTheme(darkMode: boolean): ITheme {
     cursorAccent: getColor('black'),
     selectionForeground: getColor('white'),
     selectionBackground: getColor('black', 0.7),
+    overviewRulerBorder: '#00000000',
     // ANSI colors adjusted for light backgrounds
     black: '#1a1a1a',
     red: '#c41a16',
