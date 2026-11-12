@@ -12,6 +12,7 @@ import {OpenDialogOptions, shell, ShortcutDetails} from 'electron';
 import lynxIpc from './ipcWrapper';
 import {
   checkFilesExist,
+  checkPathsExist,
   getRelativeList,
   isEmptyDir,
   removeDirRecursive,
@@ -52,6 +53,9 @@ export default function listenFiles() {
 
   // Checks if specified files exist in directory
   filesIpc.handle.checkFilesExist((dir, fileNames) => checkFilesExist(dir, fileNames));
+
+  // Checks which filesystem paths exist and are accessible
+  filesIpc.handle.checkPathsExist(paths => checkPathsExist(paths));
 
   // Calculates total size of folder and all contents
   filesIpc.handle.calcFolderSize(dir => calcFolderSize(dir));
@@ -106,6 +110,9 @@ export const filesIpc = {
     /** Handles check files exist request */
     checkFilesExist: (callback: (dir: string, fileNames: string[]) => MainHT<boolean>) =>
       lynxIpc.handle(fileChannels.checkFilesExist, callback),
+    /** Handles check paths exist request */
+    checkPathsExist: (callback: (paths: string[]) => MainHT<boolean[]>) =>
+      lynxIpc.handle(fileChannels.checkPathsExist, callback),
     /** Handles calculate folder size request */
     calcFolderSize: (callback: (dir: string) => MainHT<number>) =>
       lynxIpc.handle(fileChannels.calcFolderSize, callback),

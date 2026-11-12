@@ -296,6 +296,7 @@ export const useXTerm = ({
         getCwd: () => shellIntegrationAddonRef.current?.cwd || activeTabCwdRef.current || '',
         onOpenUrl: activateLink,
         onOpenPath: filePath => filesIpc.openPath(filePath),
+        checkPathsExist: paths => filesIpc.checkPathsExist(paths),
       });
       richLinkifierAddonRef.current = richLinkifierAddon;
       xTerm.loadAddon(richLinkifierAddon);

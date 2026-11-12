@@ -12,6 +12,7 @@ export const fileChannels = {
   trashDir: 'app:trashDir',
   listDir: 'app:listDir',
   checkFilesExist: 'app:checkFilesExist',
+  checkPathsExist: 'app:checkPathsExist',
   calcFolderSize: 'app:calcFolderSize',
   getRelativePath: 'app:getRelativePath',
   getAbsolutePath: 'app:getAbsolutePath',

@@ -5,6 +5,7 @@ export interface RichLinkifierOptions {
   getCwd: () => string;
   onOpenUrl: (event: MouseEvent, url: string) => void;
   onOpenPath: (filePath: string) => void;
+  checkPathsExist?: (paths: string[]) => Promise<boolean[]>;
 }
 
 export interface DetectedLink {
@@ -255,6 +256,9 @@ function mapStringIndexToCell(
   return [currentLine, col];
 }
 
+const PATH_CACHE_TTL_MS = 2000;
+const PATH_CACHE_MAX_SIZE = 256;
+
 /**
  * xterm.js addon that detects Windows/Unix file paths, CWD-relative paths (with :line:col),
  * `file://` URIs, and bare IPv4 addresses, resolving relative paths dynamically against the terminal CWD.
@@ -263,6 +267,7 @@ export class RichLinkifierAddon implements ITerminalAddon, ILinkProvider {
   private terminal?: Terminal;
   private linkProviderDisposable?: IDisposable;
   private enabled: boolean;
+  private readonly pathCache = new Map<string, {exists: boolean; expiresAt: number}>();
 
   constructor(private readonly options: RichLinkifierOptions) {
     this.enabled = options.enabled ?? true;
@@ -281,6 +286,52 @@ export class RichLinkifierAddon implements ITerminalAddon, ILinkProvider {
     this.linkProviderDisposable?.dispose();
     this.linkProviderDisposable = undefined;
     this.terminal = undefined;
+    this.pathCache.clear();
+  }
+
+  private getCachedPathExists(target: string, now: number): boolean | undefined {
+    const entry = this.pathCache.get(target);
+    if (!entry) return undefined;
+    if (now >= entry.expiresAt) {
+      this.pathCache.delete(target);
+      return undefined;
+    }
+    return entry.exists;
+  }
+
+  private setCachedPathExists(target: string, exists: boolean, now: number): void {
+    if (this.pathCache.size >= PATH_CACHE_MAX_SIZE) {
+      this.pathCache.clear();
+    }
+    this.pathCache.set(target, {exists, expiresAt: now + PATH_CACHE_TTL_MS});
+  }
+
+  private buildLinks(terminal: Terminal, startLineIndex: number, detected: DetectedLink[]): ILink[] {
+    const links: ILink[] = [];
+    for (const item of detected) {
+      const [startY, startX] = mapStringIndexToCell(terminal, startLineIndex, 0, item.startIndex);
+      const [endY, endX] = mapStringIndexToCell(terminal, startY, startX, item.text.length);
+      if (startY === -1 || startX === -1 || endY === -1 || endX === -1) continue;
+
+      const range: IBufferRange = {
+        start: {x: startX + 1, y: startY + 1},
+        end: {x: endX, y: endY + 1},
+      };
+
+      links.push({
+        range,
+        text: item.text,
+        decorations: {pointerCursor: true, underline: true},
+        activate: event => {
+          if (item.kind === 'url') {
+            this.options.onOpenUrl(event, item.target);
+          } else {
+            this.options.onOpenPath(item.target);
+          }
+        },
+      });
+    }
+    return links;
   }
 
   public provideLinks(bufferLineNumber: number, callback: (links: ILink[] | undefined) => void): void {
@@ -303,32 +354,56 @@ export class RichLinkifierAddon implements ITerminalAddon, ILinkProvider {
       return;
     }
 
-    const links: ILink[] = [];
-    for (const item of detected) {
-      const [startY, startX] = mapStringIndexToCell(this.terminal, startLineIndex, 0, item.startIndex);
-      const [endY, endX] = mapStringIndexToCell(this.terminal, startY, startX, item.text.length);
-      if (startY === -1 || startX === -1 || endY === -1 || endX === -1) continue;
+    const checkPathsExist = this.options.checkPathsExist;
+    const pathTargets = Array.from(new Set(detected.filter(d => d.kind === 'path').map(d => d.target)));
 
-      const range: IBufferRange = {
-        start: {x: startX + 1, y: startY + 1},
-        end: {x: endX, y: endY + 1},
-      };
-
-      links.push({
-        range,
-        text: item.text,
-        decorations: {pointerCursor: true, underline: true},
-        activate: event => {
-          if (item.kind === 'url') {
-            this.options.onOpenUrl(event, item.target);
-          } else {
-            this.options.onOpenPath(item.target);
-          }
-        },
-      });
+    if (!checkPathsExist || pathTargets.length === 0) {
+      const links = this.buildLinks(this.terminal, startLineIndex, detected);
+      callback(links.length > 0 ? links : undefined);
+      return;
     }
 
-    callback(links.length > 0 ? links : undefined);
+    const now = Date.now();
+    const existsMap = new Map<string, boolean>();
+    const uncached: string[] = [];
+
+    for (const target of pathTargets) {
+      const cached = this.getCachedPathExists(target, now);
+      if (cached !== undefined) {
+        existsMap.set(target, cached);
+      } else {
+        uncached.push(target);
+      }
+    }
+
+    const emitFiltered = (terminal: Terminal) => {
+      const filtered = detected.filter(item => item.kind !== 'path' || existsMap.get(item.target) === true);
+      const links = this.buildLinks(terminal, startLineIndex, filtered);
+      callback(links.length > 0 ? links : undefined);
+    };
+
+    if (uncached.length === 0) {
+      emitFiltered(this.terminal);
+      return;
+    }
+
+    void checkPathsExist(uncached)
+      .then(results => {
+        if (!this.enabled || !this.terminal) {
+          callback(undefined);
+          return;
+        }
+        const resolvedAt = Date.now();
+        uncached.forEach((target, idx) => {
+          const exists = Boolean(results[idx]);
+          existsMap.set(target, exists);
+          this.setCachedPathExists(target, exists, resolvedAt);
+        });
+        emitFiltered(this.terminal);
+      })
+      .catch(() => {
+        callback(undefined);
+      });
   }
 }
 

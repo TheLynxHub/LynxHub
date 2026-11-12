@@ -1,5 +1,6 @@
 // Utility IPC methods - Window state, file operations, and general utilities
 import {writeFile} from 'node:fs/promises';
+import {homedir} from 'node:os';
 import {basename, extname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -297,6 +298,29 @@ export async function checkFilesExist(dir: string, files: string[]): Promise<boo
     console.error('Error checking files:', error);
     return false;
   }
+}
+
+/**
+ * Checks existence and accessibility for a list of filesystem paths.
+ * @param paths - The list of resolved or tilde-prefixed paths to check.
+ * @returns Parallel array of booleans indicating whether each path exists and is accessible.
+ */
+export async function checkPathsExist(paths: string[]): Promise<boolean[]> {
+  return Promise.all(
+    paths.map(async rawPath => {
+      if (!rawPath) return false;
+      // Skip UNC paths to avoid blocking libuv threads on unreachable network shares
+      if (rawPath.startsWith('\\\\')) return true;
+      try {
+        const expanded =
+          rawPath.startsWith('~/') || rawPath.startsWith('~\\') ? join(homedir(), rawPath.slice(2)) : rawPath;
+        await promises.access(resolve(expanded));
+        return true;
+      } catch {
+        return false;
+      }
+    }),
+  );
 }
 
 /**

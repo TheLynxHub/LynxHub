@@ -48,6 +48,9 @@ const filesIpc = {
   checkFilesExist: (dir: string, fileNames: string[]) =>
     lynxIpc.invoke<boolean>(fileChannels.checkFilesExist, dir, fileNames),
 
+  // Checks which filesystem paths exist and are accessible
+  checkPathsExist: (paths: string[]) => lynxIpc.invoke<boolean[]>(fileChannels.checkPathsExist, paths),
+
   // Calculates total size of folder and all contents
   calcFolderSize: (dir: string) => lynxIpc.invoke<number>(fileChannels.calcFolderSize, dir),
 
