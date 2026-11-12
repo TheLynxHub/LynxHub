@@ -17,6 +17,7 @@ import Ligatures from './Ligatures';
 import LineNumbers from './LineNumbers';
 import OpenLinks from './OpenLinks';
 import OutputColor from './OutputColor';
+import PauseAfterExit from './PauseAfterExit';
 import QuickCommands from './QuickCommands';
 import Reset from './Reset';
 import ResizeDelay from './ResizeDelay';
@@ -56,6 +57,7 @@ export default function SettingsTerminal() {
       <IpcThrottling />
       <FlowControl />
       <CloseOnExit />
+      <PauseAfterExit />
       <SendYWithExit />
       <AutoExitSignalBeforeKill />
       <OpenLinks />

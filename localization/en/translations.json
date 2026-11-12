@@ -872,6 +872,10 @@
         "title": "Output Flow Control",
         "desc": "Throttle large terminal output bursts using high/low watermarks to keep the UI responsive."
       },
+      "pauseAfterExit": {
+        "title": "Keep Terminal Open on Failure",
+        "desc": "Pause and display the exit code when a process exits with a non-zero status, waiting for a keypress before closing."
+      },
       "blinkCursor": {
         "title": "Cursor Blink",
         "desc": "Whether the cursor blinks."

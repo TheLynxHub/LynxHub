@@ -34,6 +34,7 @@ const createDefaultTerminalState = (): TerminalState => ({
   stickyScroll: true,
   ipcThrottling: true,
   flowControl: true,
+  pauseAfterExit: true,
 });
 
 // Default initial state - actual values come from preloadedState in Store.ts

@@ -141,6 +141,7 @@ export type TerminalStorage = {
   stickyScroll: boolean;
   ipcThrottling: boolean;
   flowControl: boolean;
+  pauseAfterExit: boolean;
 };
 
 /**

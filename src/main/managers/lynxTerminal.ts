@@ -89,6 +89,7 @@ export class DataBatcher {
  */
 export default class LynxTerminal {
   private isRunning: boolean;
+  private isPausedAfterExit = false;
   private process: pty.IPty | undefined;
   private batcher: DataBatcher | undefined;
 
@@ -175,11 +176,25 @@ export default class LynxTerminal {
       }
     });
 
-    this.process.onExit(() => {
+    this.process.onExit(({exitCode}) => {
       if (!this.isRunning) return;
       this.batcher?.flush();
       this.isRunning = false;
       this.process = undefined;
+
+      const {pauseAfterExit = true} = classHolder.storageManager.getData('terminal');
+      if (pauseAfterExit && exitCode !== 0 && (this.onData || sendDataToRenderer)) {
+        this.isPausedAfterExit = true;
+        const exitMessage =
+          `\r\n\x1b[33mProcess completed with exit code ${exitCode}. ` + 'Press any key to close...\x1b[0m\r\n';
+        if (this.onData) {
+          this.onData(exitMessage);
+        } else {
+          ptyIpc.send.onData(this.id, exitMessage);
+        }
+        return;
+      }
+
       ptyIpc.send.onExit(this.id);
     });
   }
@@ -223,6 +238,7 @@ export default class LynxTerminal {
    * Ensures the process is killed and resources are freed.
    */
   public async stopAsync(): Promise<void> {
+    this.isPausedAfterExit = false;
     return new Promise<void>(resolve => {
       if (this.isRunning && this.process) {
         this.isRunning = false;
@@ -265,6 +281,7 @@ export default class LynxTerminal {
    * Note: Does not wait for the process to actually exit.
    */
   public stop(): void {
+    this.isPausedAfterExit = false;
     if (this.isRunning && this.process) {
       this.isRunning = false;
       this.batcher?.dispose();
@@ -333,6 +350,14 @@ export default class LynxTerminal {
    * @param data - The data to write, either a string or an array of strings.
    */
   public write(data: string | string[]): void {
+    if (this.isPausedAfterExit) {
+      // Ignore terminal focus reporting sequences so focusing the pane does not close it
+      if (data === '\x1b[I' || data === '\x1b[O') return;
+      this.isPausedAfterExit = false;
+      ptyIpc.send.onExit(this.id);
+      return;
+    }
+
     if (!this.isRunning || !this.process) return;
 
     try {
