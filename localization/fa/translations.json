@@ -1164,6 +1164,18 @@
           "title": "ابزارهای توسعه‌دهنده (DevTools)",
           "desc": "باز کردن کنسول و بازرسی المان‌های صفحه."
         },
+        "terminalPrevCommand": {
+          "title": "دستور قبلی",
+          "desc": "اسکرول به خط دستور قبلی در ترمینال فعال."
+        },
+        "terminalNextCommand": {
+          "title": "دستور بعدی",
+          "desc": "اسکرول به خط دستور بعدی در ترمینال فعال."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "انتخاب خروجی دستور",
+          "desc": "انتخاب تمام خروجی دستور جاری در ترمینال فعال."
+        },
         "terminalQuick1": {
           "title": "دستور سریع ترمینال ۱",
           "desc": "ارسال دستور شماره ۱ به ترمینال فعال."
@@ -2004,7 +2016,10 @@
     },
     "scroll": {
       "toTop": "اسکرول به بالا",
-      "toBottom": "اسکرول به پایین"
+      "toBottom": "اسکرول به پایین",
+      "prevCommand": "دستور قبلی",
+      "nextCommand": "دستور بعدی",
+      "selectCommandOutput": "انتخاب خروجی دستور"
     },
     "viewSwitch": {
       "switchToTerminal": "رفتن به نمای ترمینال",

@@ -1164,6 +1164,18 @@
           "title": "Toggle DevTools",
           "desc": "Inspect web elements and console."
         },
+        "terminalPrevCommand": {
+          "title": "Previous Command",
+          "desc": "Scroll to the previous command prompt in the active terminal."
+        },
+        "terminalNextCommand": {
+          "title": "Next Command",
+          "desc": "Scroll to the next command prompt in the active terminal."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Select Command Output",
+          "desc": "Select all output of the current command in the active terminal."
+        },
         "terminalQuick1": {
           "title": "Terminal Quick Command 1",
           "desc": "Send command 1 to active terminal."
@@ -2004,7 +2016,10 @@
     },
     "scroll": {
       "toTop": "Scroll to top",
-      "toBottom": "Scroll to bottom"
+      "toBottom": "Scroll to bottom",
+      "prevCommand": "Previous command",
+      "nextCommand": "Next command",
+      "selectCommandOutput": "Select command output"
     },
     "viewSwitch": {
       "switchToTerminal": "Switch to Terminal",

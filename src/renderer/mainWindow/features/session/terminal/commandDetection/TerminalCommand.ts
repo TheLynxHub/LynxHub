@@ -69,6 +69,44 @@ export class TerminalCommand implements IDisposable {
   }
 
   /**
+   * Returns the inclusive 0-based active buffer line range for this command's output,
+   * or undefined when the command has no selectable output.
+   */
+  public getOutputRange(terminal?: Terminal): {startLine: number; endLine: number} | undefined {
+    if (!this.executedMarker || this.executedMarker.isDisposed) {
+      return undefined;
+    }
+    const startLine = this.executedMarker.line;
+    if (startLine < 0) return undefined;
+
+    if (this.endMarker) {
+      if (this.endMarker.isDisposed) return undefined;
+      let endLine = this.endMarker.line;
+      if (endLine < startLine) return undefined;
+
+      // When command finished on the same line at column 0, nothing was printed before the next prompt
+      if (endLine === startLine && this.endedAtLineStart) {
+        return undefined;
+      }
+
+      // Exclude the prompt line at endLine if command produced output on earlier lines
+      if (endLine > startLine) {
+        endLine -= 1;
+      }
+
+      return {startLine, endLine};
+    }
+
+    if (this.status === 'running' && terminal) {
+      const endLine = terminal.buffer.active.baseY + terminal.buffer.active.cursorY;
+      if (endLine < startLine) return undefined;
+      return {startLine, endLine};
+    }
+
+    return undefined;
+  }
+
+  /**
    * Slices active buffer lines between executedMarker and endMarker,
    * reassembling wrapped terminal lines and trimming trailing blank cells.
    */
@@ -77,7 +115,7 @@ export class TerminalCommand implements IDisposable {
       return undefined;
     }
     const startLine = this.executedMarker.line;
-    let endLine = this.endMarker.line;
+    const endLine = this.endMarker.line;
     if (startLine < 0 || endLine < startLine) return undefined;
 
     // When command finished on the same line at column 0, nothing was printed before the next prompt
@@ -85,15 +123,13 @@ export class TerminalCommand implements IDisposable {
       return '';
     }
 
-    // Exclude the prompt line at endLine if command produced output on earlier lines
-    if (endLine > startLine) {
-      endLine -= 1;
-    }
+    const range = this.getOutputRange();
+    if (!range) return undefined;
 
     const buffer = terminal.buffer.active;
     const lines: string[] = [];
 
-    for (let i = startLine; i <= endLine; i++) {
+    for (let i = range.startLine; i <= range.endLine; i++) {
       const line = buffer.getLine(i);
       if (!line) continue;
 

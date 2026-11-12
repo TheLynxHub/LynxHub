@@ -9,6 +9,7 @@ type UseTerminalSetupProps = {
   clearTerminal: RefObject<(() => void) | undefined>;
   setSelectedTerminalText: Dispatch<SetStateAction<string>>;
   quickHotkeySet: Set<string>;
+  handleTerminalKeyEvent?: (e: KeyboardEvent) => boolean;
   copySelection: () => void;
 };
 
@@ -18,9 +19,15 @@ export function useTerminalSetup({
   clearTerminal,
   setSelectedTerminalText,
   quickHotkeySet,
+  handleTerminalKeyEvent,
   copySelection,
 }: UseTerminalSetupProps) {
   const contextMenuCleanupRef = useRef<(() => void) | null>(null);
+  const handleTerminalKeyEventRef = useRef(handleTerminalKeyEvent);
+
+  useEffect(() => {
+    handleTerminalKeyEventRef.current = handleTerminalKeyEvent;
+  }, [handleTerminalKeyEvent]);
 
   // Cleanup context menu listener on unmount
   useEffect(() => {
@@ -44,6 +51,11 @@ export function useTerminalSetup({
 
       // Setup custom key handler
       api.terminal.attachCustomKeyEventHandler(e => {
+        if (handleTerminalKeyEventRef.current?.(e)) {
+          e.preventDefault();
+          return false;
+        }
+
         const key = e.key.toLowerCase();
         const lookupKey = `${key}|${e.ctrlKey ? 1 : 0}${e.shiftKey ? 1 : 0}${e.altKey ? 1 : 0}${e.metaKey ? 1 : 0}`;
         if (quickHotkeySet.has(lookupKey)) {

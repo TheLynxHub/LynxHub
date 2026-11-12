@@ -9,6 +9,7 @@ import {isBookmarksBarVisible} from '../../bookmarks/BookmarksBar';
 import {useBookmarks} from '../../bookmarks/useBookmarks';
 import {useTerminalBrowserIntegration} from './hooks/useTerminalBrowserIntegration';
 import {useTerminalClipboard} from './hooks/useTerminalClipboard';
+import {useTerminalCommandNavigation} from './hooks/useTerminalCommandNavigation';
 import {useTerminalCwdSync} from './hooks/useTerminalCwdSync';
 import {useTerminalHotkeys} from './hooks/useTerminalHotkeys';
 import {useTerminalProgress} from './hooks/useTerminalProgress';
@@ -39,8 +40,16 @@ const Terminal = memo(
       }
     }, [currentView, activeTab, tabId]);
 
-    // 1. Hotkeys
-    const {quickHotkeySet} = useTerminalHotkeys();
+    // 1. Command Navigation & Hotkeys
+    const {scrollToPreviousCommand, scrollToNextCommand, selectCurrentCommandOutput} =
+      useTerminalCommandNavigation(xtermRef);
+    const {quickHotkeySet, handleTerminalKeyEvent} = useTerminalHotkeys({
+      tabId,
+      isTerminalView: currentView === 'terminal',
+      onPreviousCommand: scrollToPreviousCommand,
+      onNextCommand: scrollToNextCommand,
+      onSelectCommandOutput: selectCurrentCommandOutput,
+    });
 
     // 2. Clipboard
     const {copySelection} = useTerminalClipboard(xtermRef);
@@ -61,6 +70,7 @@ const Terminal = memo(
       clearTerminal,
       setSelectedTerminalText,
       quickHotkeySet,
+      handleTerminalKeyEvent,
       copySelection,
     });
     const {attachCwdListener} = useTerminalCwdSync(tabId);
