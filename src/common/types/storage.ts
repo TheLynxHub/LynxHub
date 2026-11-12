@@ -138,6 +138,7 @@ export type TerminalStorage = {
   autoExitSignalBeforeKill: boolean;
   commandStatusDots: boolean;
   lineNumbers: boolean;
+  stickyScroll: boolean;
 };
 
 /**

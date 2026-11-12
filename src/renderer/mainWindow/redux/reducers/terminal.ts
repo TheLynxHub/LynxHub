@@ -31,6 +31,7 @@ const createDefaultTerminalState = (): TerminalState => ({
   autoExitSignalBeforeKill: false,
   commandStatusDots: true,
   lineNumbers: true,
+  stickyScroll: true,
 });
 
 // Default initial state - actual values come from preloadedState in Store.ts

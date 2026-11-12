@@ -860,6 +860,10 @@
         "title": "Line Numbers",
         "desc": "Display line numbers along the left edge of the terminal."
       },
+      "stickyScroll": {
+        "title": "Sticky Scroll",
+        "desc": "Pin the active command header at the top of the terminal while scrolling through long outputs."
+      },
       "blinkCursor": {
         "title": "Cursor Blink",
         "desc": "Whether the cursor blinks."
@@ -1777,6 +1781,9 @@
       "rerun": "Re-run",
       "commandCopied": "Command copied to clipboard",
       "outputCopied": "Command output copied to clipboard"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Jump to command prompt"
     }
   },
   "quickWeb": {

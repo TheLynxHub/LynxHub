@@ -20,6 +20,7 @@ import Reset from './Reset';
 import ResizeDelay from './ResizeDelay';
 import ScrollBack from './ScrollBack';
 import SendYWithExit from './SendYWithExit';
+import StickyScroll from './StickyScroll';
 
 /**
  * The DOM ID assigned to the terminal settings wrapper.
@@ -49,6 +50,7 @@ export default function SettingsTerminal() {
       <OutputColor />
       <CommandStatusDots />
       <LineNumbers />
+      <StickyScroll />
       <CloseOnExit />
       <SendYWithExit />
       <AutoExitSignalBeforeKill />
