@@ -185,6 +185,7 @@ export type TabInfo = {
   progress?: {state: 0 | 1 | 2 | 3 | 4; value: number};
   isPinned?: boolean;
   showIconOnly?: boolean;
+  cwd?: string;
 };
 
 export type TabContextMenuPayload = {

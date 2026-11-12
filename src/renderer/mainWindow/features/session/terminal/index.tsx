@@ -2,13 +2,14 @@ import XTermCore, {XTermAPI} from '@lynx/components/XTermCore';
 import {RunningCard} from '@lynx/types';
 import {SearchAddon} from '@xterm/addon-search';
 import {SerializeAddon} from '@xterm/addon-serialize';
-import {Dispatch, memo, RefObject, SetStateAction, useEffect, useMemo} from 'react';
+import {Dispatch, memo, RefObject, SetStateAction, useCallback, useEffect, useMemo} from 'react';
 
 import {useTabsState} from '../../../redux/reducers/tabs';
 import {isBookmarksBarVisible} from '../../bookmarks/BookmarksBar';
 import {useBookmarks} from '../../bookmarks/useBookmarks';
 import {useTerminalBrowserIntegration} from './hooks/useTerminalBrowserIntegration';
 import {useTerminalClipboard} from './hooks/useTerminalClipboard';
+import {useTerminalCwdSync} from './hooks/useTerminalCwdSync';
 import {useTerminalHotkeys} from './hooks/useTerminalHotkeys';
 import {useTerminalProgress} from './hooks/useTerminalProgress';
 import {useTerminalResize} from './hooks/useTerminalResize';
@@ -53,7 +54,7 @@ const Terminal = memo(
     // 5. Resize
     useTerminalResize(xtermRef, currentView);
 
-    // 6. Setup (Ready handler)
+    // 6. Setup (Ready handler) & Live CWD sync
     const {handleTerminalReady} = useTerminalSetup({
       id,
       xtermRef,
@@ -62,6 +63,15 @@ const Terminal = memo(
       quickHotkeySet,
       copySelection,
     });
+    const {attachCwdListener} = useTerminalCwdSync(tabId);
+
+    const onTerminalReady = useCallback(
+      (api: XTermAPI) => {
+        handleTerminalReady(api);
+        attachCwdListener(api);
+      },
+      [handleTerminalReady, attachCwdListener],
+    );
 
     const terminalTopClass = isBarVisible ? 'top-[72px]!' : 'top-10!';
 
@@ -76,8 +86,8 @@ const Terminal = memo(
             type={type}
             ref={xtermRef}
             searchAddon={searchAddon}
+            onReady={onTerminalReady}
             onProgress={handleProgress}
-            onReady={handleTerminalReady}
             serializeAddon={serializeAddon}
           />
         </div>

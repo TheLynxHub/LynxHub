@@ -1987,7 +1987,8 @@
       "chooseFolder": "Choose folder…",
       "noRecent": "No recent directories",
       "noDirSelected": "No directory selected",
-      "errorOpening": "Error opening directory"
+      "errorOpening": "Error opening directory",
+      "current": "Current"
     },
     "searchText": {
       "tooltip": "Search for text",

@@ -194,7 +194,8 @@ const TabItem = memo(({tab, isOrdering, dragControls}: Props) => {
     e.stopPropagation();
   }, []);
 
-  const isTooltipDisabled = isOrdering || (!isTruncated && !isCompact);
+  const showCwdTooltip = Boolean(tab.isTerminal && tab.cwd);
+  const isTooltipDisabled = isOrdering || (!isTruncated && !isCompact && !showCwdTooltip);
   const isCloseVisible = isActiveTab || isHovered;
 
   const buttonClasses =
@@ -291,6 +292,11 @@ const TabItem = memo(({tab, isOrdering, dragControls}: Props) => {
       <Tooltip.Content placement="bottom" className="max-w-xs text-xs font-normal" showArrow>
         <Tooltip.Arrow />
         <p className="truncate font-medium">{displayTitle}</p>
+        {showCwdTooltip && (
+          <p dir="ltr" className="truncate font-JetBrainsMono text-xs text-muted">
+            {tab.cwd}
+          </p>
+        )}
       </Tooltip.Content>
     </Tooltip>
   );

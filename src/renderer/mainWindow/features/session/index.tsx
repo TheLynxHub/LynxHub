@@ -27,6 +27,14 @@ type Props = {
   runningCard: RunningCard;
 };
 
+function getFolderDisplayName(dirPath: string): string {
+  const trimmed = dirPath.trim();
+  if (!trimmed) return '';
+  if (trimmed === '/' || /^[a-zA-Z]:[\\/]?$/.test(trimmed)) return trimmed;
+  const parts = trimmed.replace(/[\\/]+$/, '').split(/[\\/]/);
+  return parts[parts.length - 1] || trimmed;
+}
+
 /**
  * The main session view component.
  * Manages the layout between browser and terminal views, handles title updates, and custom run behaviors.
@@ -64,17 +72,33 @@ const SessionView = ({runningCard}: Props) => {
     return () => offTitle();
   }, [id]);
 
+  const currentTab = tabs.find(tab => tab.id === tabId);
+  const currentTabTitle = currentTab?.title;
+  const cwdFolderName = currentTab?.cwd ? getFolderDisplayName(currentTab.cwd) : '';
+
   // Update tab title
   useEffect(() => {
     const isBrowserView = currentView === 'browser';
-    const terminalTitle = isEmptyRunning ? terminalName : allCardsData.find(card => card.id === id)?.title;
+    const terminalTitle = isEmptyRunning
+      ? cwdFolderName || terminalName
+      : allCardsData.find(card => card.id === id)?.title;
     const title = isBrowserView ? browserTitle : terminalTitle;
-    const currentTitle = tabs.find(tab => tab.id === activeTab)?.title;
 
-    if (title && title !== currentTitle) {
+    if (title && title !== currentTabTitle) {
       dispatch(tabsActions.setTabTitle({title, tabID: tabId}));
     }
-  }, [isEmptyRunning, id, tabId, currentView, activeTab, terminalName, browserTitle]);
+  }, [
+    isEmptyRunning,
+    id,
+    tabId,
+    currentView,
+    terminalName,
+    browserTitle,
+    cwdFolderName,
+    currentTabTitle,
+    allCardsData,
+    dispatch,
+  ]);
 
   // Handle custom run behavior (URL catch)
   useEffect(() => {

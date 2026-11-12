@@ -1,9 +1,12 @@
 import {TerminalState} from '@lynx/types/reducers';
+import {isWin} from '@lynx_common/utils';
 import storageIpc from '@lynx_shared/ipc/storage';
 import {createSlice, PayloadAction} from '@reduxjs/toolkit';
 import {useSelector} from 'react-redux';
 
 import {RootState} from '../store';
+
+const MAX_CD_HISTORY = 30;
 
 type TerminalStateTypes = {
   [K in keyof TerminalState]: TerminalState[K];
@@ -50,6 +53,23 @@ const terminalSlice = createSlice({
       const {key, value} = action.payload;
       state[key] = value;
       storageIpc.update('terminal', {[key]: value});
+    },
+
+    addCdHistory: (state: TerminalState, action: PayloadAction<string>) => {
+      const dir = action.payload.trim();
+      if (!dir) return;
+      const normalizedTarget = isWin ? dir.toLowerCase() : dir;
+      const nextHistory = [
+        dir,
+        ...state.cdHistory.filter(item => (isWin ? item.toLowerCase() : item) !== normalizedTarget),
+      ].slice(0, MAX_CD_HISTORY);
+
+      if (nextHistory.length === state.cdHistory.length && nextHistory[0] === state.cdHistory[0]) {
+        return;
+      }
+
+      state.cdHistory = nextHistory;
+      storageIpc.update('terminal', {cdHistory: nextHistory});
     },
 
     resetToDefaults: (_state: TerminalState) => {

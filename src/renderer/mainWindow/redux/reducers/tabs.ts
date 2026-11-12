@@ -135,6 +135,10 @@ const tabsSlice = createSlice({
       const {tabID, progress} = action.payload;
       state.tabs = updateTabById(state.tabs, tabID, tab => ({...tab, progress}));
     },
+    setTabCwd: (state: TabState, action: PayloadAction<{tabID: string; cwd: string | undefined}>) => {
+      const {tabID, cwd} = action.payload;
+      state.tabs = updateTabById(state.tabs, tabID, tab => ({...tab, cwd}));
+    },
     setActivePage: (
       state: TabState,
       action: PayloadAction<{
@@ -152,6 +156,7 @@ const tabsSlice = createSlice({
           title,
           isTerminal: isTerminal ?? false,
           favIcon: {show: false, url: ''},
+          cwd: isTerminal ? state.tabs[index].cwd : undefined,
         };
       }
       state.activePage = action.payload.pageID;
@@ -190,6 +195,9 @@ const tabsSlice = createSlice({
  */
 export const useTabsState = <K extends keyof TabState>(key: K): TabStateTypes[K] =>
   useSelector((state: RootState) => state.tabs[key]);
+
+export const useTabCwd = (tabId: string): string =>
+  useSelector((state: RootState) => state.tabs.tabs.find(tab => tab.id === tabId)?.cwd || '');
 
 export const tabsActions = tabsSlice.actions;
 

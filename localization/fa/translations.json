@@ -1987,7 +1987,8 @@
       "chooseFolder": "انتخاب پوشه…",
       "noRecent": "هیچ مسیر اخیری یافت نشد",
       "noDirSelected": "هیچ پوشه‌ای انتخاب نشد",
-      "errorOpening": "خطا در باز کردن پوشه"
+      "errorOpening": "خطا در باز کردن پوشه",
+      "current": "فعلی"
     },
     "searchText": {
       "tooltip": "جستجوی متن",

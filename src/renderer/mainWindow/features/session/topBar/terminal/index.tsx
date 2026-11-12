@@ -58,7 +58,7 @@ const TerminalTopBar = memo(
 
           <TerminalClearAll clearTerminal={clearTerminal} />
 
-          <TerminalCDTo id={id} />
+          <TerminalCDTo id={id} tabId={tabId} />
 
           <TerminalSearchText tabId={tabId} searchAddon={searchAddon} />
 

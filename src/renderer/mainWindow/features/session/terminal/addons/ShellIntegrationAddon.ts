@@ -45,6 +45,40 @@ export interface CommandFinishedEvent {
 }
 
 /**
+ * Sanitizes CWD strings reported via OSC 633;P;Cwd=... sequences.
+ */
+function sanitizeCwd(rawPath: string): string {
+  let cwd = rawPath.replace(/[\r\n\0]/g, '').trim();
+  if (!cwd) return '';
+
+  // Strip PowerShell FileSystem provider prefix if present
+  const psPrefix = 'Microsoft.PowerShell.Core\\FileSystem::';
+  if (cwd.startsWith(psPrefix)) {
+    cwd = cwd.slice(psPrefix.length);
+  }
+
+  // Handle file:// URIs (e.g., file:///C:/Users/... or file://host/path)
+  if (cwd.startsWith('file://')) {
+    try {
+      const url = new URL(cwd);
+      cwd = decodeURIComponent(url.pathname);
+      if (/^\/[a-zA-Z]:/.test(cwd)) {
+        cwd = cwd.slice(1);
+      }
+    } catch {
+      cwd = cwd.replace(/^file:\/\//, '');
+    }
+  }
+
+  // Strip trailing slashes except for root paths ('/' or 'C:\' / 'C:/')
+  if (cwd.length > 1 && !/^[a-zA-Z]:[\\/]$/.test(cwd)) {
+    cwd = cwd.replace(/[\\/]+$/, '');
+  }
+
+  return cwd;
+}
+
+/**
  * xterm.js addon that parses OSC 633 (VS Code) and OSC 133 (FinalTerm) sequences.
  * Provides typed lifecycle events for shell prompt, command start/execution/finish, and CWD.
  */
@@ -173,7 +207,7 @@ export class ShellIntegrationAddon implements ITerminalAddon {
       case 'P': {
         // Property: Cwd=<path>, HasRichCommandDetection=True, etc.
         if (rest.startsWith('Cwd=')) {
-          const newCwd = rest.slice(4);
+          const newCwd = sanitizeCwd(rest.slice(4));
           if (newCwd && newCwd !== this.currentCwd) {
             this.currentCwd = newCwd;
             console.log('[ShellIntegration] CWD Updated:', newCwd);
