@@ -11,6 +11,28 @@ import treeKill from 'tree-kill';
 import classHolder from './classHolder';
 
 /**
+ * Resolves the path to a bundled shell integration script.
+ * Checks development and production candidate paths.
+ */
+function getShellIntegrationScriptPath(scriptName: string): string | undefined {
+  const candidates = [
+    path.join(app.getAppPath(), 'src', 'main', 'terminal', 'scripts', scriptName),
+    path.join(__dirname, '..', 'terminal', 'scripts', scriptName),
+    path.join(process.resourcesPath, 'resources', 'shellIntegration', scriptName),
+    path.join(process.resourcesPath, 'shellIntegration', scriptName),
+    path.join(app.getAppPath().replace('app.asar', 'app.asar.unpacked'), 'resources', 'shellIntegration', scriptName),
+  ];
+
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      return candidate;
+    }
+  }
+
+  return undefined;
+}
+
+/**
  * Manages pseudo-terminal (PTY) processes for different shells.
  * Handles spawning, resizing, data transmission, and cleanup of terminal sessions.
  */
@@ -38,11 +60,41 @@ export default class LynxTerminal {
       }
     }
 
-    this.process = pty.spawn(determineShell(), [], {
+    const shell = determineShell();
+    const args: string[] = [];
+    const env: Record<string, string | undefined> = {
+      ...process.env,
+      LYNX_SHELL_INTEGRATION: '1',
+    };
+
+    const isPowerShell = shell.includes('pwsh') || shell.includes('powershell');
+    const isBash = shell.includes('bash');
+    const isZsh = shell.includes('zsh');
+
+    if (isPowerShell) {
+      const psScript = getShellIntegrationScriptPath('shellIntegration.ps1');
+      if (psScript) {
+        const escapedPath = psScript.replace(/'/g, "''");
+        args.push('-noexit', '-command', `try { . '${escapedPath}' } catch {}`);
+      }
+    } else if (isBash) {
+      const bashScript = getShellIntegrationScriptPath('shellIntegration-bash.sh');
+      if (bashScript) {
+        args.push('--init-file', bashScript);
+      }
+    } else if (isZsh) {
+      const zshScript = getShellIntegrationScriptPath('shellIntegration.zsh');
+      if (zshScript) {
+        env.USER_ZDOTDIR = process.env.ZDOTDIR || process.env.HOME;
+        env.ZDOTDIR = path.dirname(zshScript);
+      }
+    }
+
+    this.process = pty.spawn(shell, args, {
       cwd: validatedDir,
       cols,
       rows,
-      env: process.env,
+      env,
       // 'auto' uses default behavior, 'yes' forces ConPTY on Windows
       useConpty: useConpty === 'auto' ? undefined : useConpty === 'yes',
     });

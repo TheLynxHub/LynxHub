@@ -1,3 +1,4 @@
+import ShellIntegrationAddon from '@lynx/features/session/terminal/addons/ShellIntegrationAddon';
 import parseTerminalColors from '@lynx/features/session/terminal/colorHandler';
 import {getRendererMode, getTheme, getWindowPty} from '@lynx/features/session/terminal/utils';
 import {AppDispatch} from '@lynx/redux/store';
@@ -45,6 +46,7 @@ if (typeof CanvasRenderingContext2D !== 'undefined') {
 export interface XTermAPI {
   terminal: XTerminal;
   fitAddon: FitAddon;
+  shellIntegrationAddon?: ShellIntegrationAddon;
   clear: () => void;
   reset: () => void;
   getSelection: () => string;
@@ -110,6 +112,7 @@ export const useXTerm = ({
 
   const terminal = useRef<XTerminal | null>(null);
   const fitAddon = useRef<FitAddon | null>(null);
+  const shellIntegrationAddonRef = useRef<ShellIntegrationAddon | null>(null);
   const apiRef = useRef<XTermAPI | null>(null);
 
   const canResize = useCallback(() => {
@@ -163,6 +166,10 @@ export const useXTerm = ({
       xTerm.loadAddon(new Unicode11Addon());
       xTerm.unicode.activeVersion = '11';
       xTerm.loadAddon(new ClipboardAddon());
+
+      const shellIntegrationAddon = new ShellIntegrationAddon();
+      shellIntegrationAddonRef.current = shellIntegrationAddon;
+      xTerm.loadAddon(shellIntegrationAddon);
 
       xTerm.loadAddon(
         new WebLinksAddon((event, uri) => {
@@ -271,6 +278,7 @@ export const useXTerm = ({
         apiRef.current = {
           terminal: termRef,
           fitAddon: fitRef,
+          shellIntegrationAddon: shellIntegrationAddonRef.current || undefined,
           clear: () => {
             termRef?.clear();
             ptyIpc.clear(id);
@@ -343,6 +351,7 @@ export const useXTerm = ({
         console.warn('Error disposing terminal:', e);
       }
       terminal.current = null;
+      shellIntegrationAddonRef.current = null;
       apiRef.current = null;
     };
   }, [id]);
