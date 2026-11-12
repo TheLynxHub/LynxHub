@@ -89,7 +89,6 @@
     "@heroui/react": "^3.2.7",
     "@heroui/styles": "^3.2.7",
     "@icons-pack/react-simple-icons": "^13.15.1",
-    "@number-flow/react": "^0.6.2",
     "@originjs/vite-plugin-federation": "^1.4.1",
     "@react-aria/i18n": "^3.13.1",
     "@react-aria/ssr": "^3.10.1",

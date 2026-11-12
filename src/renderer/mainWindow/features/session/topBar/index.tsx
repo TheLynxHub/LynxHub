@@ -56,7 +56,6 @@ const SessionTopBar = memo(
             searchAddon={searchAddon}
             clearTerminal={clearTerminal}
             serializeAddon={serializeAddon}
-            startTime={runningCard.startTime}
             selectedTerminalText={selectedTerminalText}
           />
         ) : (

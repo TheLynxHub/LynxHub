@@ -1784,6 +1784,11 @@
     },
     "stickyScroll": {
       "scrollToCommand": "Jump to command prompt"
+    },
+    "timer": {
+      "running": "Running: {duration}s",
+      "took": "Took {duration}s",
+      "cancelled": "Cancelled"
     }
   },
   "quickWeb": {

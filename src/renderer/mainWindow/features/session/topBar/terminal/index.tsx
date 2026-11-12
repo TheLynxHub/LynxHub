@@ -14,10 +14,6 @@ import TerminalTimer from './TerminalTimer';
 
 type Props = {
   /**
-   * The start time string.
-   */
-  startTime: string;
-  /**
    * The serialize addon for xterm.js.
    */
   serializeAddon: SerializeAddon;
@@ -48,11 +44,11 @@ type Props = {
  * Top bar for the terminal view, containing timer, copy/save, cd, search, and quick commands.
  */
 const TerminalTopBar = memo(
-  ({startTime, serializeAddon, searchAddon, clearTerminal, id, selectedTerminalText, tabId, xtermRef}: Props) => {
+  ({serializeAddon, searchAddon, clearTerminal, id, selectedTerminalText, tabId, xtermRef}: Props) => {
     return (
       <>
         <div className="flex flex-row h-full items-center gap-x-1">
-          <TerminalTimer startTime={startTime} />
+          <TerminalTimer xtermRef={xtermRef} />
 
           <TerminalCopyAll serializeAddon={serializeAddon} />
 

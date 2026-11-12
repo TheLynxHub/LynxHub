@@ -1784,6 +1784,11 @@
     },
     "stickyScroll": {
       "scrollToCommand": "پرش به خط دستور"
+    },
+    "timer": {
+      "running": "در حال اجرا: {duration} ثانیه",
+      "took": "زمان اجرا: {duration} ثانیه",
+      "cancelled": "لغو شده"
     }
   },
   "quickWeb": {
