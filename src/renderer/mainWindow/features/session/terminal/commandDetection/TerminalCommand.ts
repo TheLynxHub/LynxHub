@@ -28,7 +28,12 @@ export class TerminalCommand implements IDisposable {
   private readonly _onStatusChange = new ShellIntegrationEvent<CommandStatus>();
   public readonly onStatusChange = this._onStatusChange.event;
 
+  private endedAtLineStart = false;
   private isDisposed = false;
+
+  public get disposed(): boolean {
+    return this.isDisposed;
+  }
 
   constructor(options: TerminalCommandOptions) {
     this.id = options.id;
@@ -44,10 +49,11 @@ export class TerminalCommand implements IDisposable {
     this._onStatusChange.fire(this.status);
   }
 
-  public setFinished(exitCode?: number, endMarker?: IMarker, duration?: number): void {
+  public setFinished(exitCode?: number, endMarker?: IMarker, duration?: number, endedAtLineStart = false): void {
     if (this.isDisposed) return;
     this.endTime = Date.now();
     this.endMarker = endMarker;
+    this.endedAtLineStart = endedAtLineStart;
     this.duration = duration ?? (this.startTime ? this.endTime - this.startTime : 0);
     this.exitCode = exitCode;
 
@@ -67,10 +73,17 @@ export class TerminalCommand implements IDisposable {
    * reassembling wrapped terminal lines and trimming trailing blank cells.
    */
   public getOutput(terminal: Terminal): string | undefined {
-    if (!this.executedMarker || !this.endMarker) return undefined;
+    if (!this.executedMarker || !this.endMarker || this.executedMarker.isDisposed || this.endMarker.isDisposed) {
+      return undefined;
+    }
     const startLine = this.executedMarker.line;
     let endLine = this.endMarker.line;
     if (startLine < 0 || endLine < startLine) return undefined;
+
+    // When command finished on the same line at column 0, nothing was printed before the next prompt
+    if (endLine === startLine && this.endedAtLineStart) {
+      return '';
+    }
 
     // Exclude the prompt line at endLine if command produced output on earlier lines
     if (endLine > startLine) {
@@ -92,7 +105,7 @@ export class TerminalCommand implements IDisposable {
       }
     }
 
-    return lines.join('\n').trim();
+    return lines.join('\n').replace(/^\n+|\s+$/g, '');
   }
 
   public dispose(): void {

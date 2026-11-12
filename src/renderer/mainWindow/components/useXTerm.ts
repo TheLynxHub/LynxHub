@@ -1,4 +1,4 @@
-import DecorationAddon from '@lynx/features/session/terminal/addons/DecorationAddon';
+import DecorationAddon, {CommandDecorationClickEvent} from '@lynx/features/session/terminal/addons/DecorationAddon';
 import LineNumbersAddon from '@lynx/features/session/terminal/addons/LineNumbersAddon';
 import ShellIntegrationAddon from '@lynx/features/session/terminal/addons/ShellIntegrationAddon';
 import parseTerminalColors from '@lynx/features/session/terminal/colorHandler';
@@ -87,6 +87,7 @@ export interface UseXTermProps {
   openLinkNewTab: boolean;
   commandStatusDots?: boolean;
   lineNumbers?: boolean;
+  onCommandClick?: (event: CommandDecorationClickEvent) => void;
   type?: RunningCard['type'];
 }
 
@@ -117,6 +118,7 @@ export const useXTerm = ({
   openLinkNewTab,
   commandStatusDots = true,
   lineNumbers = true,
+  onCommandClick,
   type,
 }: UseXTermProps) => {
   const activeTab = useTabsState('activeTab');
@@ -128,7 +130,12 @@ export const useXTerm = ({
   const lineNumbersAddonRef = useRef<LineNumbersAddon | null>(null);
   const commandStatusDotsRef = useRef<boolean>(commandStatusDots);
   const lineNumbersRef = useRef<boolean>(lineNumbers);
+  const onCommandClickRef = useRef(onCommandClick);
   const apiRef = useRef<XTermAPI | null>(null);
+
+  useEffect(() => {
+    onCommandClickRef.current = onCommandClick;
+  }, [onCommandClick]);
 
   const canResize = useCallback(() => {
     if (!fitAddon.current) return false;
@@ -150,6 +157,7 @@ export const useXTerm = ({
     let xTerm: XTerminal | null = null;
     let onResizeDisposable: {dispose: () => void} | null = null;
     let onDataDisposable: {dispose: () => void} | null = null;
+    let onCommandClickDisposable: {dispose: () => void} | null = null;
     let rafId: number | null = null;
     let destroyed = false;
 
@@ -189,6 +197,7 @@ export const useXTerm = ({
       const decorationAddon = new DecorationAddon(shellIntegrationAddon, commandStatusDotsRef.current);
       decorationAddonRef.current = decorationAddon;
       xTerm.loadAddon(decorationAddon);
+      onCommandClickDisposable = decorationAddon.onCommandClick(event => onCommandClickRef.current?.(event));
 
       xTerm.loadAddon(
         new WebLinksAddon((event, uri) => {
@@ -381,6 +390,7 @@ export const useXTerm = ({
       }
       onResizeDisposable?.dispose();
       onDataDisposable?.dispose();
+      onCommandClickDisposable?.dispose();
       try {
         terminal.current?.dispose();
       } catch (e) {

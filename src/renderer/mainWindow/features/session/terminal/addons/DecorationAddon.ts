@@ -2,7 +2,13 @@ import {IDecoration, IDisposable, ITerminalAddon, Terminal} from '@xterm/xterm';
 
 import CommandDetectionStore from '../commandDetection/CommandDetectionStore';
 import TerminalCommand from '../commandDetection/TerminalCommand';
-import ShellIntegrationAddon from './ShellIntegrationAddon';
+import ShellIntegrationAddon, {ShellIntegrationEvent} from './ShellIntegrationAddon';
+
+export interface CommandDecorationClickEvent {
+  command: TerminalCommand;
+  element: HTMLElement;
+  rect: DOMRect;
+}
 
 /**
  * xterm.js addon that renders gutter decorations and status indicators for executed commands.
@@ -14,6 +20,9 @@ export class DecorationAddon implements ITerminalAddon {
   private decorations = new Map<string, IDecoration>();
   private enabled: boolean;
   public readonly commandStore: CommandDetectionStore;
+
+  private readonly _onCommandClick = new ShellIntegrationEvent<CommandDecorationClickEvent>();
+  public readonly onCommandClick = this._onCommandClick.event;
 
   constructor(shellIntegration: ShellIntegrationAddon, enabled = true) {
     this.enabled = enabled;
@@ -93,6 +102,7 @@ export class DecorationAddon implements ITerminalAddon {
 
     this.clearDecorations();
     this.commandStore.dispose();
+    this._onCommandClick.dispose();
     this.terminal = undefined;
   }
 
@@ -152,11 +162,33 @@ export class DecorationAddon implements ITerminalAddon {
     if (!markerEl) {
       markerEl = document.createElement('div');
       markerEl.className = 'lynx-terminal-gutter-marker';
+      markerEl.setAttribute('role', 'button');
+      markerEl.tabIndex = 0;
+
+      const emitClick = (event: Event) => {
+        event.stopPropagation();
+        this._onCommandClick.fire({
+          command,
+          element: markerEl!,
+          rect: markerEl!.getBoundingClientRect(),
+        });
+      };
+
+      markerEl.addEventListener('click', emitClick);
+      markerEl.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          emitClick(event);
+        }
+      });
+
       element.appendChild(markerEl);
     }
 
+    const statusTitle = this.getStatusTitle(command);
     markerEl.dataset.commandId = command.id;
-    markerEl.title = this.getStatusTitle(command);
+    markerEl.title = statusTitle;
+    markerEl.setAttribute('aria-label', statusTitle);
 
     // Avoid recreating DOM nodes on repeated xterm renders so CSS animations stay smooth
     if (markerEl.dataset.status === command.status) return;

@@ -152,6 +152,7 @@ export class CommandDetectionStore implements IDisposable {
       const isClearCommand = cmdName === 'clear' || cmdName === 'cls' || cmdName === 'clear-host';
 
       const endMarker = this.terminal.registerMarker(0);
+      const endedAtLineStart = this.terminal.buffer.active.cursorX === 0;
       const isInterruptedRecently = this.lastInterruptTime > 0 && Date.now() - this.lastInterruptTime < 2000;
       this.lastInterruptTime = 0;
 
@@ -162,7 +163,7 @@ export class CommandDetectionStore implements IDisposable {
         event.exitCode === 3221225786;
 
       const effectiveExitCode = isInterruptedRecently || isCancelExitCode ? undefined : event.exitCode;
-      this.currentCommand.setFinished(effectiveExitCode, endMarker, event.duration);
+      this.currentCommand.setFinished(effectiveExitCode, endMarker, event.duration, endedAtLineStart);
       this.lastExecutedCommand = this.currentCommand;
 
       // Ensure the command is in this.commands list (e.g. when cancelled without being executed)

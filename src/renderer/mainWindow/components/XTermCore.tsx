@@ -1,3 +1,6 @@
+import {CommandDecorationClickEvent} from '@lynx/features/session/terminal/addons/DecorationAddon';
+import TerminalCommand from '@lynx/features/session/terminal/commandDetection/TerminalCommand';
+import CommandDetailsPopover from '@lynx/features/session/terminal/components/CommandDetailsPopover';
 import {useAppState} from '@lynx/redux/reducers/app';
 import {useTerminalStat} from '@lynx/redux/reducers/terminal';
 import {AppDispatch} from '@lynx/redux/store';
@@ -6,7 +9,7 @@ import {IProgressState} from '@xterm/addon-progress';
 import {SearchAddon} from '@xterm/addon-search';
 import {SerializeAddon} from '@xterm/addon-serialize';
 import {Terminal as XTerminal} from '@xterm/xterm';
-import {forwardRef, memo, useImperativeHandle, useRef} from 'react';
+import {forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState} from 'react';
 import {useDispatch} from 'react-redux';
 
 import {RunningCard} from '../types';
@@ -85,6 +88,11 @@ const XTermCore = memo(
       const darkMode = useAppState('darkMode');
       const terminalSettings = useTerminalStat();
 
+      const [popoverCommand, setPopoverCommand] = useState<TerminalCommand | null>(null);
+      const [popoverRect, setPopoverRect] = useState<DOMRect | null>(null);
+      const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+      const lastClosedRef = useRef<{id: string; time: number} | null>(null);
+
       // Use overrides or fall back to settings
       const fontSize = fontSizeOverride ?? terminalSettings.fontSize;
       const scrollBack = scrollBackOverride ?? terminalSettings.scrollBack;
@@ -100,6 +108,34 @@ const XTermCore = memo(
       const commandStatusDots = commandStatusDotsOverride ?? terminalSettings.commandStatusDots ?? true;
       const lineNumbers = lineNumbersOverride ?? terminalSettings.lineNumbers ?? true;
 
+      const handleCommandClick = useCallback((event: CommandDecorationClickEvent) => {
+        const closed = lastClosedRef.current;
+        if (closed && closed.id === event.command.id && Date.now() - closed.time < 300) {
+          lastClosedRef.current = null;
+          return;
+        }
+        lastClosedRef.current = null;
+        setPopoverCommand(event.command);
+        setPopoverRect(event.rect);
+        setIsPopoverOpen(true);
+      }, []);
+
+      const handlePopoverOpenChange = useCallback(
+        (open: boolean) => {
+          if (!open && popoverCommand) {
+            lastClosedRef.current = {id: popoverCommand.id, time: Date.now()};
+          }
+          setIsPopoverOpen(open);
+        },
+        [popoverCommand],
+      );
+
+      useEffect(() => {
+        if (!commandStatusDots) {
+          setIsPopoverOpen(false);
+        }
+      }, [commandStatusDots]);
+
       const apiRef = useXTerm({
         id,
         terminalContainerRef,
@@ -109,6 +145,7 @@ const XTermCore = memo(
         openLinkNewTab,
         commandStatusDots,
         lineNumbers,
+        onCommandClick: handleCommandClick,
         serializeAddon,
         searchAddon,
         fontSize,
@@ -159,6 +196,17 @@ const XTermCore = memo(
           <div className={`min-w-0 flex-1 h-full ${terminalPaddingLeftClass}`}>
             <div className="size-full" ref={terminalContainerRef} />
           </div>
+          {commandStatusDots && (
+            <CommandDetailsPopover
+              ptyId={id}
+              isOpen={isPopoverOpen}
+              command={popoverCommand}
+              anchorRect={popoverRect}
+              canRerun={enablePtyWrite}
+              onOpenChange={handlePopoverOpenChange}
+              terminal={apiRef.current?.terminal ?? null}
+            />
+          )}
         </div>
       );
     },

@@ -1750,7 +1750,22 @@
     "copyFail": "Failed to copy terminal text to clipboard!",
     "exportSuccess": "Successfully saved terminal data.",
     "exportFail": "Failed to save terminal text to file!",
-    "fontLoadFailed": "Terminal font failed to load. Using fallback."
+    "fontLoadFailed": "Terminal font failed to load. Using fallback.",
+    "commandPopover": {
+      "title": "Command Details",
+      "command": "Command",
+      "emptyCommand": "(empty)",
+      "duration": "Duration",
+      "statusRunning": "Running",
+      "statusSuccess": "{code} (Success)",
+      "statusFailed": "{code} (Failed)",
+      "statusCancelled": "Cancelled",
+      "copyCommand": "Copy Command",
+      "copyOutput": "Copy Output Only",
+      "rerun": "Re-run",
+      "commandCopied": "Command copied to clipboard",
+      "outputCopied": "Command output copied to clipboard"
+    }
   },
   "quickWeb": {
     "title": "Quick Websites",

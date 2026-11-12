@@ -1750,7 +1750,22 @@
     "copyFail": "خطا در کپی متن ترمینال در کلیپ‌بورد!",
     "exportSuccess": "داده‌های ترمینال با موفقیت ذخیره شد.",
     "exportFail": "خطا در ذخیره متن ترمینال در فایل!",
-    "fontLoadFailed": "بارگذاری قلم ترمینال با خطا مواجه شد. از قلم جایگزین استفاده می‌شود."
+    "fontLoadFailed": "بارگذاری قلم ترمینال با خطا مواجه شد. از قلم جایگزین استفاده می‌شود.",
+    "commandPopover": {
+      "title": "جزئیات دستور",
+      "command": "دستور",
+      "emptyCommand": "(خالی)",
+      "duration": "مدت زمان",
+      "statusRunning": "در حال اجرا",
+      "statusSuccess": "{code} (موفق)",
+      "statusFailed": "{code} (ناموفق)",
+      "statusCancelled": "لغو شده",
+      "copyCommand": "کپی دستور",
+      "copyOutput": "کپی فقط خروجی",
+      "rerun": "اجرای مجدد",
+      "commandCopied": "دستور در کلیپ‌بورد کپی شد",
+      "outputCopied": "خروجی دستور در کلیپ‌بورد کپی شد"
+    }
   },
   "quickWeb": {
     "title": "وب‌سایت‌های سریع",
