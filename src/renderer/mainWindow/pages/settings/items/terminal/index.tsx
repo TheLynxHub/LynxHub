@@ -26,6 +26,7 @@ import RichPathLinkifier from './RichPathLinkifier';
 import ScrollBack from './ScrollBack';
 import SendYWithExit from './SendYWithExit';
 import StickyScroll from './StickyScroll';
+import TermStickers from './TermStickers';
 
 /**
  * The DOM ID assigned to the terminal settings wrapper.
@@ -59,6 +60,7 @@ export default function SettingsTerminal() {
       <IpcThrottling />
       <FlowControl />
       <OverviewRulerSearchHighlights />
+      <TermStickers />
       <CloseOnExit />
       <PauseAfterExit />
       <SendYWithExit />

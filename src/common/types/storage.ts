@@ -144,6 +144,7 @@ export type TerminalStorage = {
   pauseAfterExit: boolean;
   richPathLinkifier: boolean;
   overviewRulerSearchHighlights: boolean;
+  termStickers: boolean;
 };
 
 /**

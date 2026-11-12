@@ -10,6 +10,7 @@ import TerminalQuickCommands from './TerminalQuickCommands';
 import TerminalScroll from './TerminalScroll';
 import TerminalSearchBy from './TerminalSearchBy';
 import TerminalSearchText from './TerminalSearchText';
+import TerminalStickers from './TerminalStickers';
 import TerminalTimer from './TerminalTimer';
 
 type Props = {
@@ -61,6 +62,8 @@ const TerminalTopBar = memo(
           <TerminalSearchBy selectedTerminalText={selectedTerminalText} />
 
           <TerminalQuickCommands id={id} />
+
+          <TerminalStickers xtermRef={xtermRef} />
         </div>
 
         <div className="flex h-full items-center gap-x-1 w-full justify-end">

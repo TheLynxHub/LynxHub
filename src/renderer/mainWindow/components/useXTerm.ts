@@ -5,6 +5,7 @@ import ShellIntegrationAddon from '@lynx/features/session/terminal/addons/ShellI
 import parseTerminalColors from '@lynx/features/session/terminal/colorHandler';
 import CommandDetectionStore from '@lynx/features/session/terminal/commandDetection/CommandDetectionStore';
 import {FlowControl} from '@lynx/features/session/terminal/flowControl';
+import TermStickersStore from '@lynx/features/session/terminal/stickers/TermStickersStore';
 import {getRendererMode, getTheme, getWindowPty} from '@lynx/features/session/terminal/utils';
 import {AppDispatch} from '@lynx/redux/store';
 import {TerminalUseConpty} from '@lynx_common/types/ipc';
@@ -55,6 +56,7 @@ export interface XTermAPI {
   shellIntegrationAddon?: ShellIntegrationAddon;
   decorationAddon?: DecorationAddon;
   commandDetectionStore?: CommandDetectionStore;
+  termStickers?: TermStickersStore;
   clear: () => void;
   reset: () => void;
   getSelection: () => string;
@@ -139,6 +141,7 @@ export const useXTerm = ({
   const decorationAddonRef = useRef<DecorationAddon | null>(null);
   const lineNumbersAddonRef = useRef<LineNumbersAddon | null>(null);
   const richLinkifierAddonRef = useRef<RichLinkifierAddon | null>(null);
+  const termStickersRef = useRef<TermStickersStore | null>(null);
   const commandStatusDotsRef = useRef<boolean>(commandStatusDots);
   const lineNumbersRef = useRef<boolean>(lineNumbers);
   const flowControlEnabledRef = useRef<boolean>(flowControl);
@@ -228,6 +231,10 @@ export const useXTerm = ({
           window.open(uri);
         }
       };
+
+      const termStickersStore = new TermStickersStore();
+      termStickersStore.setTerminal(xTerm);
+      termStickersRef.current = termStickersStore;
 
       xTerm.loadAddon(new WebLinksAddon(openLink));
 
@@ -357,16 +364,19 @@ export const useXTerm = ({
           shellIntegrationAddon: shellIntegrationAddonRef.current || undefined,
           decorationAddon: decorationAddonRef.current || undefined,
           commandDetectionStore: decorationAddonRef.current?.commandStore || undefined,
+          termStickers: termStickersRef.current || undefined,
           clear: () => {
             fc.reset();
             termRef?.clear();
             decorationAddonRef.current?.commandStore.clear();
+            termStickersRef.current?.clear();
             ptyIpc.clear(id);
           },
           reset: () => {
             fc.reset();
             termRef?.reset();
             decorationAddonRef.current?.commandStore.clear();
+            termStickersRef.current?.clear();
           },
           getSelection: () => termRef?.getSelection() || '',
           clearSelection: () => termRef?.clearSelection(),
@@ -428,6 +438,7 @@ export const useXTerm = ({
       onResizeDisposable?.dispose();
       onDataDisposable?.dispose();
       onCommandClickDisposable?.dispose();
+      termStickersRef.current?.dispose();
       try {
         terminal.current?.dispose();
       } catch (e) {
@@ -440,6 +451,7 @@ export const useXTerm = ({
       flowControlRef.current?.dispose();
       flowControlRef.current = null;
       richLinkifierAddonRef.current = null;
+      termStickersRef.current = null;
       apiRef.current = null;
     };
   }, [id]);

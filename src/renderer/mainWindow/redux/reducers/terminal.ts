@@ -37,6 +37,7 @@ const createDefaultTerminalState = (): TerminalState => ({
   pauseAfterExit: true,
   richPathLinkifier: true,
   overviewRulerSearchHighlights: true,
+  termStickers: true,
 });
 
 // Default initial state - actual values come from preloadedState in Store.ts

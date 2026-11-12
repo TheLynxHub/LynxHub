@@ -1,6 +1,7 @@
 import {CommandDecorationClickEvent} from '@lynx/features/session/terminal/addons/DecorationAddon';
 import TerminalCommand from '@lynx/features/session/terminal/commandDetection/TerminalCommand';
 import CommandDetailsPopover from '@lynx/features/session/terminal/components/CommandDetailsPopover';
+import TermStickers from '@lynx/features/session/terminal/components/TermStickers';
 import {useAppState} from '@lynx/redux/reducers/app';
 import {useTerminalStat} from '@lynx/redux/reducers/terminal';
 import {AppDispatch} from '@lynx/redux/store';
@@ -43,6 +44,7 @@ export interface XTermCoreProps {
   flowControl?: boolean;
   richPathLinkifier?: boolean;
   overviewRulerSearchHighlights?: boolean;
+  termStickers?: boolean;
 
   // Enable PTY write (for interactive terminals)
   enablePtyWrite?: boolean;
@@ -80,6 +82,7 @@ const XTermCore = memo(
         flowControl: flowControlOverride,
         richPathLinkifier: richPathLinkifierOverride,
         overviewRulerSearchHighlights: overviewRulerSearchHighlightsOverride,
+        termStickers: termStickersOverride,
         enablePtyWrite = true,
         enableResizeNotify = true,
         minResizeCols = MIN_RESIZE_COLS,
@@ -117,6 +120,7 @@ const XTermCore = memo(
       const richPathLinkifier = richPathLinkifierOverride ?? terminalSettings.richPathLinkifier ?? true;
       const overviewRulerSearchHighlights =
         overviewRulerSearchHighlightsOverride ?? terminalSettings.overviewRulerSearchHighlights ?? true;
+      const termStickers = termStickersOverride ?? terminalSettings.termStickers ?? true;
 
       const handleCommandClick = useCallback((event: CommandDecorationClickEvent) => {
         const closed = lastClosedRef.current;
@@ -207,7 +211,15 @@ const XTermCore = memo(
             className={lineNumbers ? 'lynx-terminal-line-numbers shrink-0 select-none overflow-hidden' : 'hidden'}
           />
           <div className={`min-w-0 flex-1 h-full ${terminalPaddingLeftClass}`}>
-            <div className="size-full" ref={terminalContainerRef} />
+            <div className="relative size-full">
+              <div className="size-full" ref={terminalContainerRef} />
+              <TermStickers
+                enabled={termStickers}
+                containerRef={terminalContainerRef}
+                store={apiRef.current?.termStickers}
+                terminal={apiRef.current?.terminal ?? null}
+              />
+            </div>
           </div>
           {commandStatusDots && (
             <CommandDetailsPopover

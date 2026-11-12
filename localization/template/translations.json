@@ -884,6 +884,10 @@
         "title": "Scrollbar Search Highlights",
         "desc": "Highlight terminal search matches directly on the scrollbar overview ruler for quick navigation."
       },
+      "termStickers": {
+        "title": "Terminal Stickers",
+        "desc": "Anchor floating badges, timers, and pinned notes to terminal buffer coordinates that scroll with output."
+      },
       "blinkCursor": {
         "title": "Cursor Blink",
         "desc": "Whether the cursor blinks."
@@ -1804,6 +1808,21 @@
     },
     "stickyScroll": {
       "scrollToCommand": "Jump to command prompt"
+    },
+    "stickers": {
+      "title": "Terminal Stickers",
+      "tooltip": "Pin sticker to terminal",
+      "placeholder": "Sticker label...",
+      "typeNote": "Note",
+      "typeBadge": "Badge",
+      "typeTimer": "Timer",
+      "pinAtCursor": "Pin at Cursor",
+      "startTimer": "Pin Timer",
+      "empty": "No stickers pinned yet.",
+      "clearAll": "Clear All",
+      "jumpToLine": "Jump to line {line}",
+      "remove": "Remove sticker",
+      "toggleTimer": "Toggle timer"
     },
     "timer": {
       "running": "Running: {duration}s",
