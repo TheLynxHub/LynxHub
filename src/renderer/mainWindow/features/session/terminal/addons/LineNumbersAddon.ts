@@ -85,7 +85,9 @@ export class LineNumbersAddon implements ITerminalAddon {
 
     this.trackingDisposables.push(
       this.terminal.onLineFeed(() => {
-        if (this.anchorDisposed && this.terminal?.buffer.active.type === 'normal') {
+        const scrollback = this.terminal?.options.scrollback ?? 0;
+        const baseY = this.terminal?.buffer.active.baseY ?? 0;
+        if (this.anchorDisposed && this.terminal?.buffer.active.type === 'normal' && baseY >= scrollback) {
           this.lineFeedsAfterDispose++;
         }
       }),
@@ -147,6 +149,20 @@ export class LineNumbersAddon implements ITerminalAddon {
     if (buffer.type !== 'normal') return 0;
 
     const scrollback = this.terminal.options.scrollback ?? 0;
+
+    // Lines cannot be evicted from scrollback until the buffer fills its scrollback capacity
+    if (buffer.baseY < scrollback || scrollback === 0) {
+      if (this.evictedLines !== 0) {
+        this.evictedLines = 0;
+      }
+      if (this.anchorDisposed || !this.anchorMarker || this.anchorMarker.isDisposed) {
+        this.reanchor();
+      }
+      this.prevBaseY = buffer.baseY;
+      this.prevRows = this.terminal.rows;
+      return 0;
+    }
+
     const wasCleared =
       this.prevBaseY > 0 &&
       buffer.baseY === 0 &&
