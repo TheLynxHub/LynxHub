@@ -5,7 +5,7 @@ import {Forward2Icon, RestartIcon} from '@solar-icons/react/bold-duotone';
 import {memo} from 'react';
 
 import {useContextState} from '../../redux/reducer';
-import {hideContextWindow} from '../Shared';
+import {hideContextWindow, useFocus} from '../Shared';
 import ConfirmElement from './ConfirmElement';
 
 /**
@@ -15,6 +15,7 @@ import ConfirmElement from './ConfirmElement';
 const ForceReload = memo(() => {
   const {t} = useTranslation();
   const id = useContextState('targetID');
+  const focusRef = useFocus();
 
   const onForceReload = () => {
     contextMenuIpc.send.forceReload(id);
@@ -29,7 +30,7 @@ const ForceReload = memo(() => {
             <Forward2Icon className="rotate-180 shrink-0 size-3.5" />
             {t('contextMenu.confirmExitStay', 'Stay')}
           </Button>
-          <Button size="sm" variant="danger" className="w-32" onPress={onForceReload} autoFocus>
+          <Button size="sm" ref={focusRef} variant="danger" className="w-32" onPress={onForceReload} autoFocus>
             <RestartIcon className="shrink-0 size-3.5" />
             {t('contextMenu.confirmForceReloadButton', 'Force Reload')}
           </Button>

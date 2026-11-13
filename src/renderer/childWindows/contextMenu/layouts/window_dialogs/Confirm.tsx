@@ -45,7 +45,8 @@ const ConfirmWindow = memo(function ConfirmWindow() {
           ref={focusRef}
           className="notDraggable"
           aria-label={t('common.ok', 'OK')}
-          onPress={() => handleResult(true)}>
+          onPress={() => handleResult(true)}
+          autoFocus>
           <Check className="size-4" />
           {t('common.ok', 'OK')}
         </Button>

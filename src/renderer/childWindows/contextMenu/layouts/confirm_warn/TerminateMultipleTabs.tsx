@@ -6,7 +6,7 @@ import {Forward2Icon} from '@solar-icons/react/bold-duotone';
 import {memo} from 'react';
 
 import {useContextState} from '../../redux/reducer';
-import {hideContextWindow} from '../Shared';
+import {hideContextWindow, useFocus} from '../Shared';
 import ConfirmElement from './ConfirmElement';
 
 /**
@@ -18,6 +18,7 @@ const TerminateMultipleTabs = memo(() => {
   const payload = useContextState('terminateMultipleTabs');
   const count = payload?.count ?? 0;
   const tabIds = payload?.tabIds ?? [];
+  const focusRef = useFocus();
 
   const onRemoveAll = () => {
     if (tabIds.length > 0) {
@@ -34,7 +35,7 @@ const TerminateMultipleTabs = memo(() => {
             <Forward2Icon className="rotate-180 shrink-0 size-3.5" />
             {t('common.cancel', 'Cancel')}
           </Button>
-          <Button size="sm" variant="danger" className="w-32" onPress={onRemoveAll}>
+          <Button size="sm" ref={focusRef} variant="danger" className="w-32" onPress={onRemoveAll} autoFocus>
             <Power_Icon className="shrink-0 size-3.5" />
             {t('contextMenu.confirmCloseTabsButton', 'Terminate All')}
           </Button>

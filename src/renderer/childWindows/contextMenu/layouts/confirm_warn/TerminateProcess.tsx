@@ -6,7 +6,7 @@ import {Forward2Icon, RestartIcon} from '@solar-icons/react/bold-duotone';
 import {memo} from 'react';
 
 import {useContextState} from '../../redux/reducer';
-import {hideContextWindow} from '../Shared';
+import {hideContextWindow, useFocus} from '../Shared';
 import ConfirmElement from './ConfirmElement';
 
 /**
@@ -16,6 +16,7 @@ import ConfirmElement from './ConfirmElement';
 const TerminateProcess = memo(() => {
   const {t} = useTranslation();
   const id = useContextState('targetID');
+  const focusRef = useFocus();
 
   const onStop = () => {
     contextMenuIpc.send.stopAI(id);
@@ -39,7 +40,7 @@ const TerminateProcess = memo(() => {
               <RestartIcon className="shrink-0 size-3.5" />
               {t('common.relaunch', 'Relaunch')}
             </Button>
-            <Button size="sm" variant="danger" className="w-27" onPress={onStop} autoFocus>
+            <Button size="sm" ref={focusRef} variant="danger" className="w-27" onPress={onStop} autoFocus>
               <Power_Icon className="shrink-0 size-3.5" />
               {t('contextMenu.confirmTerminateButton', 'Terminate')}
             </Button>

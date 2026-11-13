@@ -4,7 +4,7 @@ import {Check, ShieldAlert} from 'lucide-react';
 import {memo} from 'react';
 
 import {useContextState} from '../../redux/reducer';
-import {hideContextWindow} from '../Shared';
+import {hideContextWindow, useFocus} from '../Shared';
 
 /**
  * AlertWindow Component
@@ -13,6 +13,7 @@ import {hideContextWindow} from '../Shared';
 const AlertWindow = memo(function AlertWindow() {
   const {t} = useTranslation();
   const {message} = useContextState('alertWindow');
+  const focusRef = useFocus();
 
   return (
     <div className="py-4 px-5 flex flex-col gap-y-3 draggable w-100">
@@ -24,7 +25,12 @@ const AlertWindow = memo(function AlertWindow() {
       </div>
 
       <div className="flex justify-end">
-        <Button className="notDraggable" onPress={hideContextWindow} aria-label={t('common.ok', 'OK')}>
+        <Button
+          ref={focusRef}
+          className="notDraggable"
+          onPress={hideContextWindow}
+          aria-label={t('common.ok', 'OK')}
+          autoFocus>
           <Check className="size-4" />
           {t('common.ok', 'OK')}
         </Button>

@@ -38,7 +38,7 @@ export default function ProcessExitSignal() {
                 <ExitIcon className="shrink-0 size-3.5" />
                 {t('contextMenu.confirmExitButton', 'Exit')}
               </Button>
-              <Button size="sm" ref={focusRef} variant="danger" className="w-25" onPress={exitWithY}>
+              <Button size="sm" ref={focusRef} variant="danger" className="w-25" onPress={exitWithY} autoFocus>
                 <ExitIcon className="shrink-0 size-3.5" />
                 {t('contextMenu.confirmExitButton', 'Exit')}
                 <Chip size="sm" className="bg-surface/30 shrink-0">
