@@ -913,6 +913,54 @@
         "underline": "Podkreślenie",
         "outline": "Kontur",
         "none": "Brak"
+      },
+      "scrollbarStyle": {
+        "title": "Styl paska przewijania",
+        "desc": "Wybierz między eleganckim, nowoczesnym paskiem przewijania a natywnym paskiem systemowym.",
+        "modern": "Nowoczesny (Nowy)",
+        "modernDesc": "Elegancki, pływający pasek przewijania z płynnymi efektami po najechaniu kursorem",
+        "native": "Natywny",
+        "nativeDesc": "Klasyczny, domyślny systemowy pasek przewijania"
+      },
+      "commandStatusDots": {
+        "title": "Kropki statusu poleceń",
+        "desc": "Pokazuj na żywo wskaźniki statusu (w trakcie, powodzenie, błąd i anulowano) na marginesie terminala."
+      },
+      "lineNumbers": {
+        "title": "Numery wierszy",
+        "desc": "Wyświetlaj numery wierszy wzdłuż lewej krawędzi terminala."
+      },
+      "stickyScroll": {
+        "title": "Przyklejone przewijanie (Sticky Scroll)",
+        "desc": "Przypnij nagłówek aktywnego polecenia u góry terminala podczas przewijania długich wyników."
+      },
+      "ipcThrottling": {
+        "title": "Grupowanie wyjścia IPC (16 ms)",
+        "desc": "Grupuj szybkie dane wyjściowe terminala w klatki 16 ms, aby zmniejszyć zużycie procesora i zapobiec zawieszaniu się interfejsu przy dużych logach."
+      },
+      "flowControl": {
+        "title": "Kontrola przepływu wyjścia",
+        "desc": "Ograniczaj duże serie danych wyjściowych terminala za pomocą górnych/dolnych progów, aby zachować responsywność interfejsu."
+      },
+      "pauseAfterExit": {
+        "title": "Pozostaw terminal otwarty w razie błędu",
+        "desc": "Wstrzymaj i wyświetl kod wyjścia, gdy proces zakończy się statusem innym niż zero, czekając na naciśnięcie klawisza przed zamknięciem."
+      },
+      "richPathLinkifier": {
+        "title": "Zaawansowane wykrywanie ścieżek i adresów URL",
+        "desc": "Wykrywaj ścieżki plików (w tym ścieżki względne CWD z numerami wierszy/kolumn), adresy URL plików i adresy IPv4 w wyjściu terminala, aby otwierać je kliknięciem."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Podświetlenia wyszukiwania na pasku przewijania",
+        "desc": "Podświetlaj dopasowania wyszukiwania w terminalu bezpośrednio na linijce przeglądu paska przewijania, aby ułatwić szybką nawigację."
+      },
+      "termStickers": {
+        "title": "Naklejki terminala",
+        "desc": "Kotwicz pływające plakietki, liczniki czasu i przypięte notatki do współrzędnych bufora terminala, które przewijają się wraz z wyjściem."
+      },
+      "linkTooltip": {
+        "title": "Podpowiedź po najechaniu na link",
+        "desc": "Pokazuj interaktywne okienko podglądu z szybkimi akcjami po najechaniu kursorem na linki w terminalu."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "Szybkie polecenie terminala 6",
           "desc": "Wyślij polecenie 6 do aktywnego terminala."
+        },
+        "terminalPrevCommand": {
+          "title": "Poprzednie polecenie",
+          "desc": "Przewiń do poprzedniego wiersza polecenia w aktywnym terminalu."
+        },
+        "terminalNextCommand": {
+          "title": "Następne polecenie",
+          "desc": "Przewiń do następnego wiersza polecenia w aktywnym terminalu."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Zaznacz wyjście polecenia",
+          "desc": "Zaznacz całe wyjście bieżącego polecenia w aktywnym terminalu."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "Nie udało się skopiować tekstu terminala do schowka!",
     "exportSuccess": "Pomyślnie zapisano dane terminala.",
     "exportFail": "Nie udało się zapisać tekstu terminala do pliku!",
-    "fontLoadFailed": "Nie udało się załadować czcionki terminala. Użyto czcionki zastępczej."
+    "fontLoadFailed": "Nie udało się załadować czcionki terminala. Użyto czcionki zastępczej.",
+    "commandPopover": {
+      "title": "Szczegóły polecenia",
+      "command": "Polecenie",
+      "emptyCommand": "(puste)",
+      "duration": "Czas trwania",
+      "statusRunning": "W trakcie",
+      "statusSuccess": "{code} (Powodzenie)",
+      "statusFailed": "{code} (Błąd)",
+      "statusCancelled": "Anulowano",
+      "copyCommand": "Kopiuj polecenie",
+      "copyOutput": "Kopiuj tylko wyjście",
+      "rerun": "Uruchom ponownie",
+      "commandCopied": "Skopiowano polecenie do schowka",
+      "outputCopied": "Skopiowano wyjście polecenia do schowka"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Przejdź do wiersza polecenia"
+    },
+    "stickers": {
+      "title": "Naklejki terminala",
+      "tooltip": "Przypnij naklejkę do terminala",
+      "placeholder": "Etykieta naklejki...",
+      "typeNote": "Notatka",
+      "typeBadge": "Plakietka",
+      "typeTimer": "Licznik czasu",
+      "pinAtCursor": "Przypnij przy kursorze",
+      "pinToSelection": "Przypnij do zaznaczenia",
+      "selectionTarget": "W{line}",
+      "clearSelectionTarget": "Zamiast tego przypnij przy kursorze",
+      "startTimer": "Przypnij licznik czasu",
+      "empty": "Nie przypięto jeszcze żadnych naklejek.",
+      "clearAll": "Wyczyść wszystko",
+      "jumpToLine": "Przejdź do wiersza {line}",
+      "remove": "Usuń naklejkę",
+      "toggleTimer": "Przełącz licznik czasu"
+    },
+    "linkTooltip": {
+      "hint": "Kliknij link, aby otworzyć",
+      "copyUrl": "Kopiuj adres URL",
+      "urlCopied": "Skopiowano adres URL do schowka",
+      "openExternal": "Zewnętrzna przeglądarka",
+      "openInApp": "Karta LynxHub"
+    },
+    "timer": {
+      "running": "W trakcie: {duration}s",
+      "took": "Zajęło {duration}s",
+      "cancelled": "Anulowano"
+    }
   },
   "quickWeb": {
     "title": "Szybkie strony (Quick Websites)",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Wybierz folder…",
       "noRecent": "Brak ostatnich katalogów",
       "noDirSelected": "Nie wybrano katalogu",
-      "errorOpening": "Błąd podczas otwierania katalogu"
+      "errorOpening": "Błąd podczas otwierania katalogu",
+      "current": "Bieżący"
     },
     "searchText": {
       "tooltip": "Szukaj tekstu",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Przewiń na górę",
-      "toBottom": "Przewiń na dół"
+      "toBottom": "Przewiń na dół",
+      "prevCommand": "Poprzednie polecenie",
+      "nextCommand": "Następne polecenie",
+      "selectCommandOutput": "Zaznacz wyjście polecenia"
     },
     "viewSwitch": {
       "switchToTerminal": "Przełącz na terminal",

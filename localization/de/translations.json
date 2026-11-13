@@ -913,6 +913,54 @@
         "underline": "Unterstrich",
         "outline": "Umriss",
         "none": "Keiner"
+      },
+      "scrollbarStyle": {
+        "title": "Bildlaufleisten-Stil",
+        "desc": "Wählen Sie zwischen der eleganten modernen Bildlaufleiste oder der nativen System-Bildlaufleiste.",
+        "modern": "Modern (Neu)",
+        "modernDesc": "Elegante, schwebende Bildlaufleiste mit sanften Hover-Effekten",
+        "native": "Nativ",
+        "nativeDesc": "Klassische Standard-Bildlaufleiste des Systems"
+      },
+      "commandStatusDots": {
+        "title": "Befehlsstatus-Punkte",
+        "desc": "Live-Statusanzeigen für laufende, erfolgreiche, fehlgeschlagene und abgebrochene Befehle in der Randleiste des Terminals anzeigen."
+      },
+      "lineNumbers": {
+        "title": "Zeilennummern",
+        "desc": "Zeilennummern am linken Rand des Terminals anzeigen."
+      },
+      "stickyScroll": {
+        "title": "Fixiertes Scrollen (Sticky Scroll)",
+        "desc": "Die aktive Befehlskopfzeile beim Scrollen durch lange Ausgaben oben im Terminal anheften."
+      },
+      "ipcThrottling": {
+        "title": "IPC-Ausgabe-Batching (16 ms)",
+        "desc": "Schnelle Terminalausgaben in 16-ms-Frames bündeln, um die CPU-Auslastung zu senken und ein Einfrieren der Oberfläche bei großen Logs zu verhindern."
+      },
+      "flowControl": {
+        "title": "Ausgabeflusssteuerung",
+        "desc": "Große Ausgabeschübe im Terminal mithilfe von oberen/unteren Schwellenwerten drosseln, um die Benutzeroberfläche reaktionsfähig zu halten."
+      },
+      "pauseAfterExit": {
+        "title": "Terminal bei Fehler geöffnet lassen",
+        "desc": "Pausieren und den Exit-Code anzeigen, wenn ein Prozess mit einem Status ungleich Null beendet wird, und vor dem Schließen auf einen Tastendruck warten."
+      },
+      "richPathLinkifier": {
+        "title": "Erweiterte Pfad- & URL-Verlinkung",
+        "desc": "Dateipfade (einschließlich relativ zum CWD angegebener Pfade mit Zeilen-/Spaltennummern), Datei-URLs und IPv4-Adressen in der Terminalausgabe erkennen, zodat sie per Klick geöffnet werden können."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Suchhervorhebungen in der Bildlaufleiste",
+        "desc": "Suchtreffer im Terminal zur schnellen Navigation direkt auf der Übersichtsleiste der Bildlaufleiste hervorheben."
+      },
+      "termStickers": {
+        "title": "Terminal-Sticker",
+        "desc": "Schwebende Badges, Timer und angeheftete Notizen an Pufferkoordinaten des Terminals verankern, die mit der Ausgabe mitscrollen."
+      },
+      "linkTooltip": {
+        "title": "Link-Vorschau beim Überfahren",
+        "desc": "Beim Zeigen auf Links im Terminal ein interaktives Vorschau-Popover mit Schnellaktionen anzeigen."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "Terminal-Schnellbefehl 6",
           "desc": "Befehl 6 an das aktive Terminal senden."
+        },
+        "terminalPrevCommand": {
+          "title": "Vorheriger Befehl",
+          "desc": "Zur vorherigen Eingabeaufforderung im aktiven Terminal scrollen."
+        },
+        "terminalNextCommand": {
+          "title": "Nächster Befehl",
+          "desc": "Zur nächsten Eingabeaufforderung im aktiven Terminal scrollen."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Befehlsausgabe auswählen",
+          "desc": "Die gesamte Ausgabe des aktuellen Befehls im aktiven Terminal auswählen."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "Terminaltext konnte nicht in die Zwischenablage kopiert werden!",
     "exportSuccess": "Terminaldaten erfolgreich gespeichert.",
     "exportFail": "Terminaltext konnte nicht in Datei gespeichert werden!",
-    "fontLoadFailed": "Terminalschriftart konnte nicht geladen werden. Fallback wird verwendet."
+    "fontLoadFailed": "Terminalschriftart konnte nicht geladen werden. Fallback wird verwendet.",
+    "commandPopover": {
+      "title": "Befehlsdetails",
+      "command": "Befehl",
+      "emptyCommand": "(leer)",
+      "duration": "Dauer",
+      "statusRunning": "Läuft",
+      "statusSuccess": "{code} (Erfolgreich)",
+      "statusFailed": "{code} (Fehlgeschlagen)",
+      "statusCancelled": "Abgebrochen",
+      "copyCommand": "Befehl kopieren",
+      "copyOutput": "Nur Ausgabe kopieren",
+      "rerun": "Erneut ausführen",
+      "commandCopied": "Befehl in die Zwischenablage kopiert",
+      "outputCopied": "Befehlsausgabe in die Zwischenablage kopiert"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Zur Eingabeaufforderung springen"
+    },
+    "stickers": {
+      "title": "Terminal-Sticker",
+      "tooltip": "Sticker an Terminal anheften",
+      "placeholder": "Sticker-Beschriftung...",
+      "typeNote": "Notiz",
+      "typeBadge": "Badge",
+      "typeTimer": "Timer",
+      "pinAtCursor": "Am Cursor anheften",
+      "pinToSelection": "An Auswahl anheften",
+      "selectionTarget": "Z{line}",
+      "clearSelectionTarget": "Stattdessen am Cursor anheften",
+      "startTimer": "Timer anheften",
+      "empty": "Noch keine Sticker angeheftet.",
+      "clearAll": "Alle löschen",
+      "jumpToLine": "Zu Zeile {line} springen",
+      "remove": "Sticker entfernen",
+      "toggleTimer": "Timer umschalten"
+    },
+    "linkTooltip": {
+      "hint": "Zum Öffnen auf den Link klicken",
+      "copyUrl": "URL kopieren",
+      "urlCopied": "URL in die Zwischenablage kopiert",
+      "openExternal": "Externer Browser",
+      "openInApp": "LynxHub-Tab"
+    },
+    "timer": {
+      "running": "Läuft: {duration}s",
+      "took": "Dauerte {duration}s",
+      "cancelled": "Abgebrochen"
+    }
   },
   "quickWeb": {
     "title": "Quick-Websites",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Ordner auswählen…",
       "noRecent": "Keine kürzlich verwendeten Verzeichnisse",
       "noDirSelected": "Kein Verzeichnis ausgewählt",
-      "errorOpening": "Fehler beim Öffnen des Verzeichnisses"
+      "errorOpening": "Fehler beim Öffnen des Verzeichnisses",
+      "current": "Aktuell"
     },
     "searchText": {
       "tooltip": "Nach Text suchen",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Nach oben scrollen",
-      "toBottom": "Nach unten scrollen"
+      "toBottom": "Nach unten scrollen",
+      "prevCommand": "Vorheriger Befehl",
+      "nextCommand": "Nächster Befehl",
+      "selectCommandOutput": "Befehlsausgabe auswählen"
     },
     "viewSwitch": {
       "switchToTerminal": "Zum Terminal wechseln",

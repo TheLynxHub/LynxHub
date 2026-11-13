@@ -913,6 +913,54 @@
         "underline": "밑줄 (Underline)",
         "outline": "윤곽선 (Outline)",
         "none": "없음"
+      },
+      "scrollbarStyle": {
+        "title": "스크롤바 스타일",
+        "desc": "세련된 모던 스크롤바 또는 시스템 기본 스크롤바 중에서 선택합니다.",
+        "modern": "모던 (신규)",
+        "modernDesc": "부드러운 호버 효과가 적용된 세련된 플로팅 스크롤바",
+        "native": "네이티브",
+        "nativeDesc": "클래식 시스템 기본 스크롤바"
+      },
+      "commandStatusDots": {
+        "title": "명령어 상태 점",
+        "desc": "터미널 여백(거터)에 실행 중, 성공, 실패 및 취소 상태 표시기를 실시간으로 표시합니다."
+      },
+      "lineNumbers": {
+        "title": "줄 번호",
+        "desc": "터미널 왼쪽 가장자리를 따라 줄 번호를 표시합니다."
+      },
+      "stickyScroll": {
+        "title": "스티키 스크롤 (Sticky Scroll)",
+        "desc": "긴 출력을 스크롤하는 동안 활성 명령어 헤더를 터미널 상단에 고정합니다."
+      },
+      "ipcThrottling": {
+        "title": "IPC 출력 배칭 (16ms)",
+        "desc": "빠른 터미널 출력을 16ms 프레임 단위로 묶어 대량의 로그 출력 시 CPU 사용량을 줄이고 UI 멈춤 현상을 방지합니다."
+      },
+      "flowControl": {
+        "title": "출력 흐름 제어",
+        "desc": "상한/하한 워터마크를 사용해 대규모 터미널 출력 폭주를 조절하여 UI 반응성을 유지합니다."
+      },
+      "pauseAfterExit": {
+        "title": "실패 시 터미널 열어 두기",
+        "desc": "프로세스가 0이 아닌 상태로 종료되면 일시 중지하고 종료 코드를 표시하며, 닫기 전에 키 입력을 기다립니다."
+      },
+      "richPathLinkifier": {
+        "title": "향상된 경로 및 URL 링크 변환기",
+        "desc": "터미널 출력에서 파일 경로(줄/열 번호가 포함된 CWD 상대 경로 포함), 파일 URL 및 IPv4 주소를 감지하여 클릭 시 열리도록 합니다."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "스크롤바 검색 강조 표시",
+        "desc": "빠른 탐색을 위해 터미널 검색 일치 항목을 스크롤바 개요 눈금자에 직접 강조 표시합니다."
+      },
+      "termStickers": {
+        "title": "터미널 스티커",
+        "desc": "출력과 함께 스크롤되는 터미널 버퍼 좌표에 플로팅 배지, 타이머 및 고정 메모를 고정합니다."
+      },
+      "linkTooltip": {
+        "title": "링크 호버 툴팁",
+        "desc": "터미널에서 링크 위에 마우스를 올리면 빠른 작업이 포함된 대화형 미리보기 팝오버를 표시합니다."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "터미널 빠른 명령어 6",
           "desc": "활성 터미널에 명령어 6을 전송합니다."
+        },
+        "terminalPrevCommand": {
+          "title": "이전 명령어",
+          "desc": "활성 터미널에서 이전 명령 프롬프트로 스크롤합니다."
+        },
+        "terminalNextCommand": {
+          "title": "다음 명령어",
+          "desc": "활성 터미널에서 다음 명령 프롬프트로 스크롤합니다."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "명령어 출력 선택",
+          "desc": "활성 터미널에서 현재 명령어의 모든 출력을 선택합니다."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "터미널 텍스트를 클립보드에 복사하지 못했습니다!",
     "exportSuccess": "터미널 데이터를 성공적으로 저장했습니다.",
     "exportFail": "터미널 텍스트를 파일로 저장하지 못했습니다!",
-    "fontLoadFailed": "터미널 글꼴을 불러오지 못했습니다. 대체 글꼴을 사용합니다."
+    "fontLoadFailed": "터미널 글꼴을 불러오지 못했습니다. 대체 글꼴을 사용합니다.",
+    "commandPopover": {
+      "title": "명령어 세부 정보",
+      "command": "명령어",
+      "emptyCommand": "(비어 있음)",
+      "duration": "소요 시간",
+      "statusRunning": "실행 중",
+      "statusSuccess": "{code} (성공)",
+      "statusFailed": "{code} (실패)",
+      "statusCancelled": "취소됨",
+      "copyCommand": "명령어 복사",
+      "copyOutput": "출력만 복사",
+      "rerun": "다시 실행",
+      "commandCopied": "명령어가 클립보드에 복사되었습니다",
+      "outputCopied": "명령어 출력이 클립보드에 복사되었습니다"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "명령 프롬프트로 이동"
+    },
+    "stickers": {
+      "title": "터미널 스티커",
+      "tooltip": "터미널에 스티커 고정",
+      "placeholder": "스티커 라벨...",
+      "typeNote": "메모",
+      "typeBadge": "배지",
+      "typeTimer": "타이머",
+      "pinAtCursor": "커서 위치에 고정",
+      "pinToSelection": "선택 영역에 고정",
+      "selectionTarget": "L{line}",
+      "clearSelectionTarget": "대신 커서 위치에 고정",
+      "startTimer": "타이머 고정",
+      "empty": "아직 고정된 스티커가 없습니다.",
+      "clearAll": "모두 지우기",
+      "jumpToLine": "{line}번째 줄로 이동",
+      "remove": "스티커 제거",
+      "toggleTimer": "타이머 전환"
+    },
+    "linkTooltip": {
+      "hint": "링크를 클릭하여 열기",
+      "copyUrl": "URL 복사",
+      "urlCopied": "URL이 클립보드에 복사되었습니다",
+      "openExternal": "외부 브라우저",
+      "openInApp": "LynxHub 탭"
+    },
+    "timer": {
+      "running": "실행 중: {duration}초",
+      "took": "{duration}초 소요됨",
+      "cancelled": "취소됨"
+    }
   },
   "quickWeb": {
     "title": "빠른 웹사이트",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Choose folder…",
       "noRecent": "No recent directories",
       "noDirSelected": "No directory selected",
-      "errorOpening": "Error opening directory"
+      "errorOpening": "Error opening directory",
+      "current": "현재"
     },
     "searchText": {
       "tooltip": "Search for text",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Scroll to top",
-      "toBottom": "Scroll to bottom"
+      "toBottom": "Scroll to bottom",
+      "prevCommand": "이전 명령어",
+      "nextCommand": "다음 명령어",
+      "selectCommandOutput": "명령어 출력 선택"
     },
     "viewSwitch": {
       "switchToTerminal": "Switch to Terminal",

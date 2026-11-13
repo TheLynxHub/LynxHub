@@ -913,6 +913,54 @@
         "underline": "Sublinhado",
         "outline": "Contorno",
         "none": "Nenhum"
+      },
+      "scrollbarStyle": {
+        "title": "Estilo da Barra de Deslocamento",
+        "desc": "Escolha entre a barra de deslocamento moderna e elegante ou a barra de deslocamento nativa do sistema.",
+        "modern": "Moderna (Novo)",
+        "modernDesc": "Barra de deslocamento flutuante e elegante com efeitos suaves ao passar o rato",
+        "native": "Nativa",
+        "nativeDesc": "Barra de deslocamento clássica predefinida do sistema"
+      },
+      "commandStatusDots": {
+        "title": "Pontos de Estado do Comando",
+        "desc": "Mostrar indicadores de estado em tempo real (em execução, sucesso, falha e cancelado) na margem do terminal."
+      },
+      "lineNumbers": {
+        "title": "Números de Linha",
+        "desc": "Apresentar números de linha ao longo da margem esquerda do terminal."
+      },
+      "stickyScroll": {
+        "title": "Deslocamento Fixo (Sticky Scroll)",
+        "desc": "Fixar o cabeçalho do comando ativo no topo do terminal enquanto desloca saídas longas."
+      },
+      "ipcThrottling": {
+        "title": "Agrupamento de Saída IPC (16 ms)",
+        "desc": "Agrupar saídas rápidas do terminal em fotogramas de 16 ms para reduzir a utilização do processador e evitar bloqueios da interface durante registos pesados."
+      },
+      "flowControl": {
+        "title": "Controlo do Fluxo de Saída",
+        "desc": "Limitar grandes picos de saída do terminal utilizando limites alto/baixo para manter a interface reativa."
+      },
+      "pauseAfterExit": {
+        "title": "Manter o Terminal Aberto em Caso de Falha",
+        "desc": "Pausar e apresentar o código de saída quando um processo termina com um estado diferente de zero, aguardando que uma tecla seja premida antes de fechar."
+      },
+      "richPathLinkifier": {
+        "title": "Criador Avançado de Ligações para Caminhos e URLs",
+        "desc": "Detetar caminhos de ficheiros (incluindo caminhos relativos ao CWD com números de linha/coluna), URLs de ficheiros e endereços IPv4 na saída do terminal para que um clique os abra."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Destaques de Pesquisa na Barra de Deslocamento",
+        "desc": "Destacar correspondências de pesquisa do terminal diretamente na régua de visão geral da barra de deslocamento para uma navegação rápida."
+      },
+      "termStickers": {
+        "title": "Autocolantes do Terminal",
+        "desc": "Ancorar emblemas flutuantes, temporizadores e notas fixadas às coordenadas da memória intermédia do terminal que se deslocam com a saída."
+      },
+      "linkTooltip": {
+        "title": "Dica de Ligação ao Passar o Rato",
+        "desc": "Mostrar uma janela de pré-visualização interativa com ações rápidas ao passar o rato sobre ligações no terminal."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "Comando Rápido do Terminal 6",
           "desc": "Enviar o comando 6 para o terminal ativo."
+        },
+        "terminalPrevCommand": {
+          "title": "Comando Anterior",
+          "desc": "Deslocar para a linha de comandos anterior no terminal ativo."
+        },
+        "terminalNextCommand": {
+          "title": "Comando Seguinte",
+          "desc": "Deslocar para a linha de comandos seguinte no terminal ativo."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Selecionar Saída do Comando",
+          "desc": "Selecionar toda a saída do comando atual no terminal ativo."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "Falha ao copiar o texto do terminal para a área de transferência!",
     "exportSuccess": "Dados do terminal guardados com sucesso.",
     "exportFail": "Falha ao guardar o texto do terminal em ficheiro!",
-    "fontLoadFailed": "Falha ao carregar o tipo de letra do terminal. A utilizar alternativa."
+    "fontLoadFailed": "Falha ao carregar o tipo de letra do terminal. A utilizar alternativa.",
+    "commandPopover": {
+      "title": "Detalhes do Comando",
+      "command": "Comando",
+      "emptyCommand": "(vazio)",
+      "duration": "Duração",
+      "statusRunning": "Em execução",
+      "statusSuccess": "{code} (Sucesso)",
+      "statusFailed": "{code} (Falhou)",
+      "statusCancelled": "Cancelado",
+      "copyCommand": "Copiar Comando",
+      "copyOutput": "Copiar Apenas a Saída",
+      "rerun": "Executar Novamente",
+      "commandCopied": "Comando copiado para a área de transferência",
+      "outputCopied": "Saída do comando copiada para a área de transferência"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Ir para a linha de comandos"
+    },
+    "stickers": {
+      "title": "Autocolantes do Terminal",
+      "tooltip": "Fixar autocolante no terminal",
+      "placeholder": "Etiqueta do autocolante...",
+      "typeNote": "Nota",
+      "typeBadge": "Emblema",
+      "typeTimer": "Temporizador",
+      "pinAtCursor": "Fixar no Cursor",
+      "pinToSelection": "Fixar na Seleção",
+      "selectionTarget": "L{line}",
+      "clearSelectionTarget": "Fixar antes no cursor",
+      "startTimer": "Fixar Temporizador",
+      "empty": "Ainda não existem autocolantes fixados.",
+      "clearAll": "Limpar Tudo",
+      "jumpToLine": "Ir para a linha {line}",
+      "remove": "Remover autocolante",
+      "toggleTimer": "Alternar temporizador"
+    },
+    "linkTooltip": {
+      "hint": "Clique na ligação para abrir",
+      "copyUrl": "Copiar URL",
+      "urlCopied": "URL copiado para a área de transferência",
+      "openExternal": "Navegador Externo",
+      "openInApp": "Separador do LynxHub"
+    },
+    "timer": {
+      "running": "Em execução: {duration}s",
+      "took": "Demorou {duration}s",
+      "cancelled": "Cancelado"
+    }
   },
   "quickWeb": {
     "title": "Websites Rápidos",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Escolher pasta…",
       "noRecent": "Sem diretórios recentes",
       "noDirSelected": "Nenhum diretório selecionado",
-      "errorOpening": "Erro ao abrir o diretório"
+      "errorOpening": "Erro ao abrir o diretório",
+      "current": "Atual"
     },
     "searchText": {
       "tooltip": "Pesquisar texto",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Deslocar para o topo",
-      "toBottom": "Deslocar para o fundo"
+      "toBottom": "Deslocar para o fundo",
+      "prevCommand": "Comando anterior",
+      "nextCommand": "Comando seguinte",
+      "selectCommandOutput": "Selecionar saída do comando"
     },
     "viewSwitch": {
       "switchToTerminal": "Mudar para o Terminal",

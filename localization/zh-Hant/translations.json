@@ -913,6 +913,54 @@
         "underline": "底線 (Underline)",
         "outline": "外框 (Outline)",
         "none": "無"
+      },
+      "scrollbarStyle": {
+        "title": "捲軸樣式",
+        "desc": "在俐落的現代捲軸與系統原生捲軸之間進行選擇。",
+        "modern": "現代（新）",
+        "modernDesc": "具備平滑懸停效果的俐落浮動捲軸",
+        "native": "原生",
+        "nativeDesc": "經典的系統預設捲軸"
+      },
+      "commandStatusDots": {
+        "title": "指令狀態圓點",
+        "desc": "在終端機邊欄即時顯示執行中、成功、失敗與已取消的狀態指示器。"
+      },
+      "lineNumbers": {
+        "title": "行號",
+        "desc": "沿著終端機左側邊緣顯示行號。"
+      },
+      "stickyScroll": {
+        "title": "黏性捲動 (Sticky Scroll)",
+        "desc": "在捲動瀏覽長輸出時，將作用中指令標頭釘選在終端機頂部。"
+      },
+      "ipcThrottling": {
+        "title": "IPC 輸出批次處理 (16ms)",
+        "desc": "將高頻終端機輸出合併為 16ms 的影格進行批次處理，以降低 CPU 使用率並防止在大量日誌輸出時介面凍結。"
+      },
+      "flowControl": {
+        "title": "輸出流量控制",
+        "desc": "使用高/低水位線節流大型終端機輸出突發，以保持介面靈敏回應。"
+      },
+      "pauseAfterExit": {
+        "title": "失敗時保持終端機開啟",
+        "desc": "當程序以非零狀態結束時暫停並顯示結束代碼，等待按鍵後再關閉。"
+      },
+      "richPathLinkifier": {
+        "title": "進階路徑與 URL 連結識別",
+        "desc": "偵測終端機輸出中的檔案路徑（包含附帶行/欄號的 CWD 相對路徑）、檔案 URL 及 IPv4 位址，使其可點擊開啟。"
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "捲軸搜尋醒目提示",
+        "desc": "直接在捲軸概覽尺規上醒目提示終端機搜尋符合項目，以便快速導覽。"
+      },
+      "termStickers": {
+        "title": "終端機貼紙",
+        "desc": "將浮動徽章、計時器與釘選備註錨定至隨輸出一起捲動的終端機緩衝區座標上。"
+      },
+      "linkTooltip": {
+        "title": "連結懸停工具提示",
+        "desc": "將滑鼠懸停在終端機中的連結上時，顯示包含快速操作的互動式預覽彈出視窗。"
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "終端機快速指令 6",
           "desc": "傳送指令 6 至目前終端機。"
+        },
+        "terminalPrevCommand": {
+          "title": "上一個指令",
+          "desc": "在作用中終端機捲動至上一個指令提示字元。"
+        },
+        "terminalNextCommand": {
+          "title": "下一個指令",
+          "desc": "在作用中終端機捲動至下一個指令提示字元。"
+        },
+        "terminalSelectCommandOutput": {
+          "title": "選取指令輸出",
+          "desc": "在作用中終端機選取目前指令的所有輸出。"
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "無法將終端機文字複製到剪貼簿！",
     "exportSuccess": "已成功儲存終端機資料。",
     "exportFail": "無法將終端機文字儲存至檔案！",
-    "fontLoadFailed": "終端機字型載入失敗，已改用備用字型。"
+    "fontLoadFailed": "終端機字型載入失敗，已改用備用字型。",
+    "commandPopover": {
+      "title": "指令詳細資訊",
+      "command": "指令",
+      "emptyCommand": "(空)",
+      "duration": "持續時間",
+      "statusRunning": "執行中",
+      "statusSuccess": "{code} (成功)",
+      "statusFailed": "{code} (失敗)",
+      "statusCancelled": "已取消",
+      "copyCommand": "複製指令",
+      "copyOutput": "僅複製輸出",
+      "rerun": "重新執行",
+      "commandCopied": "指令已複製到剪貼簿",
+      "outputCopied": "指令輸出已複製到剪貼簿"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "跳至指令提示字元"
+    },
+    "stickers": {
+      "title": "終端機貼紙",
+      "tooltip": "將貼紙釘選至終端機",
+      "placeholder": "貼紙標籤...",
+      "typeNote": "備註",
+      "typeBadge": "徽章",
+      "typeTimer": "計時器",
+      "pinAtCursor": "釘選於游標處",
+      "pinToSelection": "釘選至選取範圍",
+      "selectionTarget": "第 {line} 行",
+      "clearSelectionTarget": "改為釘選於游標處",
+      "startTimer": "釘選計時器",
+      "empty": "尚未釘選任何貼紙。",
+      "clearAll": "全部清除",
+      "jumpToLine": "跳至第 {line} 行",
+      "remove": "移除貼紙",
+      "toggleTimer": "切換計時器"
+    },
+    "linkTooltip": {
+      "hint": "點擊連結以開啟",
+      "copyUrl": "複製 URL",
+      "urlCopied": "URL 已複製到剪貼簿",
+      "openExternal": "外部瀏覽器",
+      "openInApp": "LynxHub 分頁"
+    },
+    "timer": {
+      "running": "執行中: {duration}秒",
+      "took": "耗時 {duration}秒",
+      "cancelled": "已取消"
+    }
   },
   "quickWeb": {
     "title": "快速網站",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "選擇資料夾…",
       "noRecent": "無最近使用的目錄",
       "noDirSelected": "尚未選擇目錄",
-      "errorOpening": "開啟目錄時發生錯誤"
+      "errorOpening": "開啟目錄時發生錯誤",
+      "current": "目前"
     },
     "searchText": {
       "tooltip": "搜尋文字",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "捲動至頂端",
-      "toBottom": "捲動至底端"
+      "toBottom": "捲動至底端",
+      "prevCommand": "上一個指令",
+      "nextCommand": "下一個指令",
+      "selectCommandOutput": "選取指令輸出"
     },
     "viewSwitch": {
       "switchToTerminal": "切換至終端機",

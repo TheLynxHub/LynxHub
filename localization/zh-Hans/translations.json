@@ -913,6 +913,54 @@
         "underline": "下划线 (Underline)",
         "outline": "空心框 (Outline)",
         "none": "无"
+      },
+      "scrollbarStyle": {
+        "title": "滚动条样式",
+        "desc": "在精致的现代滚动条与系统原生滚动条之间进行选择。",
+        "modern": "现代（新）",
+        "modernDesc": "具有平滑悬停效果的精致悬浮滚动条",
+        "native": "原生",
+        "nativeDesc": "经典的系统默认滚动条"
+      },
+      "commandStatusDots": {
+        "title": "命令状态圆点",
+        "desc": "在终端边栏实时显示运行中、成功、失败和已取消的状态指示器。"
+      },
+      "lineNumbers": {
+        "title": "行号",
+        "desc": "沿终端左侧边缘显示行号。"
+      },
+      "stickyScroll": {
+        "title": "粘性滚动 (Sticky Scroll)",
+        "desc": "在滚动浏览长输出时，将活动命令标题固定在终端顶部。"
+      },
+      "ipcThrottling": {
+        "title": "IPC 输出批处理 (16ms)",
+        "desc": "将高频终端输出合并为 16ms 的帧进行批处理，以降低 CPU 占用并防止在大量日志输出时界面卡顿。"
+      },
+      "flowControl": {
+        "title": "输出流控制",
+        "desc": "使用高/低水位线限制大规模终端输出突发，以保持界面响应流畅。"
+      },
+      "pauseAfterExit": {
+        "title": "失败时保持终端打开",
+        "desc": "当进程以非零状态退出时暂停并显示退出代码，等待按键后再关闭。"
+      },
+      "richPathLinkifier": {
+        "title": "增强路径与 URL 链接识别",
+        "desc": "检测终端输出中的文件路径（包括带行/列号的 CWD 相对路径）、文件 URL 和 IPv4 地址，使其可点击打开。"
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "滚动条搜索高亮",
+        "desc": "在滚动条概览标尺上直接高亮显示终端搜索匹配项，以便快速导航。"
+      },
+      "termStickers": {
+        "title": "终端贴纸",
+        "desc": "将悬浮徽章、计时器和固定便签锚定到随输出一起滚动的终端缓冲区坐标上。"
+      },
+      "linkTooltip": {
+        "title": "链接悬停提示框",
+        "desc": "将鼠标悬停在终端中的链接上时，显示带有快捷操作的交互式预览弹窗。"
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "终端快捷命令 6",
           "desc": "向当前活动终端发送快捷命令 6。"
+        },
+        "terminalPrevCommand": {
+          "title": "上一条命令",
+          "desc": "在活动终端中滚动到上一个命令提示符。"
+        },
+        "terminalNextCommand": {
+          "title": "下一条命令",
+          "desc": "在活动终端中滚动到下一个命令提示符。"
+        },
+        "terminalSelectCommandOutput": {
+          "title": "选择命令输出",
+          "desc": "在活动终端中选择当前命令的所有输出。"
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "复制终端文本到剪贴板失败！",
     "exportSuccess": "终端数据已成功保存。",
     "exportFail": "保存终端文本到文件失败！",
-    "fontLoadFailed": "终端字体加载失败，已使用后备字体。"
+    "fontLoadFailed": "终端字体加载失败，已使用后备字体。",
+    "commandPopover": {
+      "title": "命令详情",
+      "command": "命令",
+      "emptyCommand": "(空)",
+      "duration": "耗时",
+      "statusRunning": "运行中",
+      "statusSuccess": "{code} (成功)",
+      "statusFailed": "{code} (失败)",
+      "statusCancelled": "已取消",
+      "copyCommand": "复制命令",
+      "copyOutput": "仅复制输出",
+      "rerun": "重新运行",
+      "commandCopied": "命令已复制到剪贴板",
+      "outputCopied": "命令输出已复制到剪贴板"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "跳转到命令提示符"
+    },
+    "stickers": {
+      "title": "终端贴纸",
+      "tooltip": "将贴纸固定到终端",
+      "placeholder": "贴纸标签...",
+      "typeNote": "便签",
+      "typeBadge": "徽章",
+      "typeTimer": "计时器",
+      "pinAtCursor": "固定在光标处",
+      "pinToSelection": "固定到选中区域",
+      "selectionTarget": "第 {line} 行",
+      "clearSelectionTarget": "改为固定在光标处",
+      "startTimer": "固定计时器",
+      "empty": "尚未固定任何贴纸。",
+      "clearAll": "全部清除",
+      "jumpToLine": "跳转到第 {line} 行",
+      "remove": "移除贴纸",
+      "toggleTimer": "切换计时器"
+    },
+    "linkTooltip": {
+      "hint": "点击链接以打开",
+      "copyUrl": "复制 URL",
+      "urlCopied": "URL 已复制到剪贴板",
+      "openExternal": "外部浏览器",
+      "openInApp": "LynxHub 标签页"
+    },
+    "timer": {
+      "running": "运行中: {duration}秒",
+      "took": "耗时 {duration}秒",
+      "cancelled": "已取消"
+    }
   },
   "quickWeb": {
     "title": "快捷网站",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "选择文件夹…",
       "noRecent": "暂无最近使用的目录",
       "noDirSelected": "未选择目录",
-      "errorOpening": "打开目录时出错"
+      "errorOpening": "打开目录时出错",
+      "current": "当前"
     },
     "searchText": {
       "tooltip": "搜索文本",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "滚动到顶部",
-      "toBottom": "滚动到底部"
+      "toBottom": "滚动到底部",
+      "prevCommand": "上一条命令",
+      "nextCommand": "下一条命令",
+      "selectCommandOutput": "选择命令输出"
     },
     "viewSwitch": {
       "switchToTerminal": "切换到终端",

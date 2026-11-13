@@ -913,6 +913,54 @@
         "underline": "Alt Çizgi",
         "outline": "Ana Hat",
         "none": "Hiçbiri"
+      },
+      "scrollbarStyle": {
+        "title": "Kaydırma Çubuğu Stili",
+        "desc": "Şık modern kaydırma çubuğu veya sistemin yerleşik kaydırma çubuğu arasında seçim yapın.",
+        "modern": "Modern (Yeni)",
+        "modernDesc": "Yumuşak üzerine gelme efektlerine sahip şık, yüzen kaydırma çubuğu",
+        "native": "Yerleşik (Sistem)",
+        "nativeDesc": "Klasik sistem varsayılan kaydırma çubuğu"
+      },
+      "commandStatusDots": {
+        "title": "Komut Durum Noktaları",
+        "desc": "Terminal kenar boşluğunda canlı çalışan, başarılı, başarısız ve iptal edilen durum göstergelerini gösterin."
+      },
+      "lineNumbers": {
+        "title": "Satır Numaraları",
+        "desc": "Terminalin sol kenarı boyunca satır numaralarını görüntüleyin."
+      },
+      "stickyScroll": {
+        "title": "Yapışkan Kaydırma (Sticky Scroll)",
+        "desc": "Uzun çıktılar arasında gezinirken etkin komut başlığını terminalin üst kısmına sabitleyin."
+      },
+      "ipcThrottling": {
+        "title": "IPC Çıktı Gruplama (16ms)",
+        "desc": "Yoğun günlükler sırasında CPU kullanımını azaltmak ve arayüz donmalarını önlemek için hızlı terminal çıktısını 16ms'lik karelere gruplayın."
+      },
+      "flowControl": {
+        "title": "Çıktı Akış Kontrolü",
+        "desc": "Arayüzün duyarlı kalmasını sağlamak için yüksek/düşük eşik değerleri kullanarak büyük terminal çıktı patlamalarını sınırlandırın."
+      },
+      "pauseAfterExit": {
+        "title": "Hata Durumunda Terminali Açık Tut",
+        "desc": "Bir işlem sıfır dışında bir durumla çıktığında duraklatıp çıkış kodunu gösterin ve kapatmadan önce bir tuşa basılmasını bekleyin."
+      },
+      "richPathLinkifier": {
+        "title": "Zengin Yol ve URL Bağlantılandırıcı",
+        "desc": "Tıklandığında açılmaları için terminal çıktısındaki dosya yollarını (satır/sütun numaralı CWD bağıl yolları dahil), dosya URL'lerini ve IPv4 adreslerini algılayın."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Kaydırma Çubuğu Arama Vurguları",
+        "desc": "Hızlı gezinme için terminal arama eşleşmelerini doğrudan kaydırma çubuğu genel bakış cetvelinde vurgulayın."
+      },
+      "termStickers": {
+        "title": "Terminal Çıkartmaları",
+        "desc": "Yüzen rozetleri, zamanlayıcıları ve sabitlenmiş notları çıktıyla birlikte kayan terminal arabelleği koordinatlarına sabitleyin."
+      },
+      "linkTooltip": {
+        "title": "Bağlantı Üzerine Gelme İpucu",
+        "desc": "Terminaldeki bağlantıların üzerine gelindiğinde hızlı eylemler içeren etkileşimli bir önizleme penceresi gösterin."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "Terminal Hızlı Komut 6",
           "desc": "Etkin terminale 6. komutu gönderin."
+        },
+        "terminalPrevCommand": {
+          "title": "Önceki Komut",
+          "desc": "Etkin terminalde önceki komut istemine kaydırın."
+        },
+        "terminalNextCommand": {
+          "title": "Sonraki Komut",
+          "desc": "Etkin terminalde sonraki komut istemine kaydırın."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Komut Çıktısını Seç",
+          "desc": "Etkin terminalde mevcut komutun tüm çıktısını seçin."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "Terminal metni panoya kopyalanamadı!",
     "exportSuccess": "Terminal verileri başarıyla kaydedildi.",
     "exportFail": "Terminal metni dosyaya kaydedilemedi!",
-    "fontLoadFailed": "Terminal yazı tipi yüklenemedi. Yedek yazı tipi kullanılıyor."
+    "fontLoadFailed": "Terminal yazı tipi yüklenemedi. Yedek yazı tipi kullanılıyor.",
+    "commandPopover": {
+      "title": "Komut Ayrıntıları",
+      "command": "Komut",
+      "emptyCommand": "(boş)",
+      "duration": "Süre",
+      "statusRunning": "Çalışıyor",
+      "statusSuccess": "{code} (Başarılı)",
+      "statusFailed": "{code} (Başarısız)",
+      "statusCancelled": "İptal Edildi",
+      "copyCommand": "Komutu Kopyala",
+      "copyOutput": "Yalnızca Çıktıyı Kopyala",
+      "rerun": "Yeniden Çalıştır",
+      "commandCopied": "Komut panoya kopyalandı",
+      "outputCopied": "Komut çıktısı panoya kopyalandı"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Komut istemine atla"
+    },
+    "stickers": {
+      "title": "Terminal Çıkartmaları",
+      "tooltip": "Çıkartmayı terminale sabitle",
+      "placeholder": "Çıkartma etiketi...",
+      "typeNote": "Not",
+      "typeBadge": "Rozet",
+      "typeTimer": "Zamanlayıcı",
+      "pinAtCursor": "İmlece Sabitle",
+      "pinToSelection": "Seçime Sabitle",
+      "selectionTarget": "S{line}",
+      "clearSelectionTarget": "Bunun yerine imlece sabitle",
+      "startTimer": "Zamanlayıcı Sabitle",
+      "empty": "Henüz sabitlenmiş çıkartma yok.",
+      "clearAll": "Tümünü Temizle",
+      "jumpToLine": "{line}. satıra atla",
+      "remove": "Çıkartmayı kaldır",
+      "toggleTimer": "Zamanlayıcıyı aç/kapat"
+    },
+    "linkTooltip": {
+      "hint": "Açmak için bağlantıya tıklayın",
+      "copyUrl": "URL'yi Kopyala",
+      "urlCopied": "URL panoya kopyalandı",
+      "openExternal": "Harici Tarayıcı",
+      "openInApp": "LynxHub Sekmesi"
+    },
+    "timer": {
+      "running": "Çalışıyor: {duration}sn",
+      "took": "{duration}sn sürdü",
+      "cancelled": "İptal Edildi"
+    }
   },
   "quickWeb": {
     "title": "Hızlı Web Siteleri",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Klasör seçin…",
       "noRecent": "Son kullanılan dizin yok",
       "noDirSelected": "Dizin seçilmedi",
-      "errorOpening": "Dizin açılırken hata oluştu"
+      "errorOpening": "Dizin açılırken hata oluştu",
+      "current": "Mevcut"
     },
     "searchText": {
       "tooltip": "Metin ara",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "En üste kaydır",
-      "toBottom": "En alta kaydır"
+      "toBottom": "En alta kaydır",
+      "prevCommand": "Önceki komut",
+      "nextCommand": "Sonraki komut",
+      "selectCommandOutput": "Komut çıktısını seç"
     },
     "viewSwitch": {
       "switchToTerminal": "Terminale Geç",

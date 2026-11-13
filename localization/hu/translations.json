@@ -913,6 +913,54 @@
         "underline": "Aláhúzás",
         "outline": "Körvonal",
         "none": "Nincs"
+      },
+      "scrollbarStyle": {
+        "title": "Görgetősáv stílusa",
+        "desc": "Válasszon a letisztult modern görgetősáv vagy a rendszer natív görgetősávja között.",
+        "modern": "Modern (Új)",
+        "modernDesc": "Letisztult, lebegő görgetősáv finom rámutatási effektusokkal",
+        "native": "Natív",
+        "nativeDesc": "Klasszikus alapértelmezett rendszergörgetősáv"
+      },
+      "commandStatusDots": {
+        "title": "Parancsállapot-jelző pontok",
+        "desc": "Élő futó, sikeres, sikertelen és megszakított állapotjelzők megjelenítése a terminál margóján."
+      },
+      "lineNumbers": {
+        "title": "Sorszámok",
+        "desc": "Sorszámok megjelenítése a terminál bal széle mentén."
+      },
+      "stickyScroll": {
+        "title": "Rögzített görgetés (Sticky Scroll)",
+        "desc": "Az aktív parancs fejlécének rögzítése a terminál tetején hosszú kimenetek görgetése közben."
+      },
+      "ipcThrottling": {
+        "title": "IPC-kimenet kötegelése (16 ms)",
+        "desc": "A gyors terminálkimenet 16 ms-os képkockákba kötegelése a CPU-használat csökkentése és a felület lefagyásának megelőzése érdekében nagy naplózások során."
+      },
+      "flowControl": {
+        "title": "Kimenetáramlás-vezérlés",
+        "desc": "A nagy terminálkimeneti löketek szabályozása felső/alsó küszöbértékekkel a felhasználói felület reszponzivitásának megőrzése érdekében."
+      },
+      "pauseAfterExit": {
+        "title": "Terminál nyitva tartása hiba esetén",
+        "desc": "Szüneteltetés és a kilépési kód megjelenítése, ha egy folyamat nem nulla állapottal lép ki, billentyűleütésre várva a bezárás előtt."
+      },
+      "richPathLinkifier": {
+        "title": "Bővített elérésiút- és URL-felismerő",
+        "desc": "Fájlelérési utak (beleértve a CWD-relatív utakat sor-/oszlopszámokkal), fájl-URL-ek és IPv4-címek felismerése a terminál kimenetében, hogy kattintásra megnyíljanak."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Keresési találatok kiemelése a görgetősávon",
+        "desc": "A terminál keresési találatainak közvetlen kiemelése a görgetősáv áttekintő sávján a gyors navigáció érdekében."
+      },
+      "termStickers": {
+        "title": "Terminálmatricák",
+        "desc": "Lebegő jelvények, időzítők és kitűzött jegyzetek rögzítése a terminálpuffer koordinátáihoz, amelyek együtt görgetődnek a kimenettel."
+      },
+      "linkTooltip": {
+        "title": "Hivatkozás előnézeti buborék",
+        "desc": "Interaktív előnézeti ablak megjelenítése gyorsműveletekkel, amikor az egérmutatót a terminálban lévő hivatkozások fölé viszi."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "6. terminál-gyorsparancs",
           "desc": "A 6. parancs küldése az aktív terminálnak."
+        },
+        "terminalPrevCommand": {
+          "title": "Előző parancs",
+          "desc": "Görgetés az előző parancssorhoz az aktív terminálban."
+        },
+        "terminalNextCommand": {
+          "title": "Következő parancs",
+          "desc": "Görgetés a következő parancssorhoz az aktív terminálban."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Parancskimenet kijelölése",
+          "desc": "Az aktuális parancs teljes kimenetének kijelölése az aktív terminálban."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "Nem sikerült a terminál szövegét a vágólapra másolni!",
     "exportSuccess": "A terminál adatai sikeresen mentve.",
     "exportFail": "Nem sikerült menteni a terminál szövegét a fájlba!",
-    "fontLoadFailed": "A terminál betűtípusát nem sikerült betölteni. Tartalék betűtípus használata."
+    "fontLoadFailed": "A terminál betűtípusát nem sikerült betölteni. Tartalék betűtípus használata.",
+    "commandPopover": {
+      "title": "Parancs részletei",
+      "command": "Parancs",
+      "emptyCommand": "(üres)",
+      "duration": "Időtartam",
+      "statusRunning": "Fut",
+      "statusSuccess": "{code} (Sikeres)",
+      "statusFailed": "{code} (Sikertelen)",
+      "statusCancelled": "Megszakítva",
+      "copyCommand": "Parancs másolása",
+      "copyOutput": "Csak a kimenet másolása",
+      "rerun": "Újrafuttatás",
+      "commandCopied": "Parancs a vágólapra másolva",
+      "outputCopied": "Parancskimenet a vágólapra másolva"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Ugrás a parancssorhoz"
+    },
+    "stickers": {
+      "title": "Terminálmatricák",
+      "tooltip": "Matrica kitűzése a terminálra",
+      "placeholder": "Matrica címkéje...",
+      "typeNote": "Jegyzet",
+      "typeBadge": "Jelvény",
+      "typeTimer": "Időzítő",
+      "pinAtCursor": "Kitűzés a kurzorhoz",
+      "pinToSelection": "Kitűzés a kijelöléshez",
+      "selectionTarget": "{line}. sor",
+      "clearSelectionTarget": "Kitűzés inkább a kurzorhoz",
+      "startTimer": "Időzítő kitűzése",
+      "empty": "Még nincsenek kitűzött matricák.",
+      "clearAll": "Összes törlése",
+      "jumpToLine": "Ugrás a(z) {line}. sorra",
+      "remove": "Matrica eltávolítása",
+      "toggleTimer": "Időzítő indítása/leállítása"
+    },
+    "linkTooltip": {
+      "hint": "Kattintson a hivatkozásra a megnyitáshoz",
+      "copyUrl": "URL másolása",
+      "urlCopied": "URL a vágólapra másolva",
+      "openExternal": "Külső böngésző",
+      "openInApp": "LynxHub-lap"
+    },
+    "timer": {
+      "running": "Fut: {duration}s",
+      "took": "Időtartam: {duration}s",
+      "cancelled": "Megszakítva"
+    }
   },
   "quickWeb": {
     "title": "Gyors weboldalak",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Mappa kiválasztása…",
       "noRecent": "Nincsenek legutóbbi könyvtárak",
       "noDirSelected": "Nincs kiválasztott könyvtár",
-      "errorOpening": "Hiba a könyvtár megnyitásakor"
+      "errorOpening": "Hiba a könyvtár megnyitásakor",
+      "current": "Jelenlegi"
     },
     "searchText": {
       "tooltip": "Szöveg keresése",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Görgetés a tetejére",
-      "toBottom": "Görgetés az aljára"
+      "toBottom": "Görgetés az aljára",
+      "prevCommand": "Előző parancs",
+      "nextCommand": "Következő parancs",
+      "selectCommandOutput": "Parancskimenet kijelölése"
     },
     "viewSwitch": {
       "switchToTerminal": "Váltás a terminálra",

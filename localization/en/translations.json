@@ -1613,7 +1613,10 @@
       "clearAll": "Clear All",
       "jumpToLine": "Jump to line {line}",
       "remove": "Remove sticker",
-      "toggleTimer": "Toggle timer"
+      "toggleTimer": "Toggle timer",
+      "pinToSelection": "Pin to Selection",
+      "selectionTarget": "L{line}",
+      "clearSelectionTarget": "Pin at cursor instead"
     },
     "linkTooltip": {
       "hint": "Click link to open",

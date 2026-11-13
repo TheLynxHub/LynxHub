@@ -913,6 +913,54 @@
         "underline": "Understrek",
         "outline": "Omriss",
         "none": "Ingen"
+      },
+      "scrollbarStyle": {
+        "title": "Rullefeltstil",
+        "desc": "Velg mellom det elegante moderne rullefeltet eller systemets eget rullefelt.",
+        "modern": "Moderne (Ny)",
+        "modernDesc": "Elegant, flytende rullefelt med jevne peke-effekter",
+        "native": "Systemstandard",
+        "nativeDesc": "Klassisk standardrullefelt fra systemet"
+      },
+      "commandStatusDots": {
+        "title": "Statusprikker for kommandoer",
+        "desc": "Vis sanntidsindikatorer for kjørende, vellykket, mislykket og avbrutt status i terminalmargen."
+      },
+      "lineNumbers": {
+        "title": "Linjenumre",
+        "desc": "Vis linjenumre langs venstre kant av terminalen."
+      },
+      "stickyScroll": {
+        "title": "Festet rulling (Sticky Scroll)",
+        "desc": "Fest den aktive kommandooverskriften øverst i terminalen mens du ruller gjennom lange utdata."
+      },
+      "ipcThrottling": {
+        "title": "IPC-utdatabatching (16 ms)",
+        "desc": "Samle raske terminalutdata i 16 ms-rammer for å redusere CPU-bruk og forhindre at grensesnittet fryser under tunge logger."
+      },
+      "flowControl": {
+        "title": "Flytkontroll for utdata",
+        "desc": "Begrens store mengder terminalutdata ved hjelp av høy-/lavvannsmerker for å holde brukergrensesnittet responsivt."
+      },
+      "pauseAfterExit": {
+        "title": "Hold terminalen åpen ved feil",
+        "desc": "Sett på pause og vis avslutningskoden når en prosess avsluttes med en status ulik null, og vent på et tastetrykk før lukking."
+      },
+      "richPathLinkifier": {
+        "title": "Utvidet bane- og URL-lenking",
+        "desc": "Oppdag filbaner (inkludert CWD-relative baner med linje-/kolonnenumre), fil-URL-er og IPv4-adresser i terminalutdata slik at de åpnes ved klikk."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Søkeuthevinger i rullefeltet",
+        "desc": "Uthev søketreff i terminalen direkte på rullefeltets oversiktslinjal for rask navigering."
+      },
+      "termStickers": {
+        "title": "Terminalklistremerker",
+        "desc": "Forankre flytende merker, tidtakere og festede notater til koordinater i terminalbufferen som ruller sammen med utdataene."
+      },
+      "linkTooltip": {
+        "title": "Verktøytips ved peking på lenke",
+        "desc": "Vis en interaktiv forhåndsvisning med hurtighandlinger når du holder musepekeren over lenker i terminalen."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "Hurtigkommando 6 for terminal",
           "desc": "Send kommando 6 til aktiv terminal."
+        },
+        "terminalPrevCommand": {
+          "title": "Forrige kommando",
+          "desc": "Rull til forrige kommandolinje i den aktive terminalen."
+        },
+        "terminalNextCommand": {
+          "title": "Neste kommando",
+          "desc": "Rull til neste kommandolinje i den aktive terminalen."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Velg kommandoutdata",
+          "desc": "Velg alle utdata fra gjeldende kommando i den aktive terminalen."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "Kunne ikke kopiere terminaltekst til utklippstavlen!",
     "exportSuccess": "Terminaldata ble lagret.",
     "exportFail": "Kunne ikke lagre terminaltekst til fil!",
-    "fontLoadFailed": "Kunne ikke laste inn terminalskrift. Bruker reserveskrift."
+    "fontLoadFailed": "Kunne ikke laste inn terminalskrift. Bruker reserveskrift.",
+    "commandPopover": {
+      "title": "Kommandodetaljer",
+      "command": "Kommando",
+      "emptyCommand": "(tom)",
+      "duration": "Varighet",
+      "statusRunning": "Kjører",
+      "statusSuccess": "{code} (Vellykket)",
+      "statusFailed": "{code} (Mislyktes)",
+      "statusCancelled": "Avbrutt",
+      "copyCommand": "Kopier kommando",
+      "copyOutput": "Kopier kun utdata",
+      "rerun": "Kjør på nytt",
+      "commandCopied": "Kommando kopiert til utklippstavlen",
+      "outputCopied": "Kommandoutdata kopiert til utklippstavlen"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Hopp til kommandolinjen"
+    },
+    "stickers": {
+      "title": "Terminalklistremerker",
+      "tooltip": "Fest klistremerke til terminalen",
+      "placeholder": "Klistremerkeetikett...",
+      "typeNote": "Notat",
+      "typeBadge": "Merke",
+      "typeTimer": "Tidtaker",
+      "pinAtCursor": "Fest ved markør",
+      "pinToSelection": "Fest til utvalg",
+      "selectionTarget": "L{line}",
+      "clearSelectionTarget": "Fest ved markør i stedet",
+      "startTimer": "Fest tidtaker",
+      "empty": "Ingen klistremerker festet ennå.",
+      "clearAll": "Tøm alle",
+      "jumpToLine": "Hopp til linje {line}",
+      "remove": "Fjern klistremerke",
+      "toggleTimer": "Slå tidtaker av/på"
+    },
+    "linkTooltip": {
+      "hint": "Klikk på lenken for å åpne",
+      "copyUrl": "Kopier URL",
+      "urlCopied": "URL kopiert til utklippstavlen",
+      "openExternal": "Ekstern nettleser",
+      "openInApp": "LynxHub-fane"
+    },
+    "timer": {
+      "running": "Kjører: {duration}s",
+      "took": "Tok {duration}s",
+      "cancelled": "Avbrutt"
+    }
   },
   "quickWeb": {
     "title": "Hurtignettsteder",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Velg mappe…",
       "noRecent": "Ingen nylige kataloger",
       "noDirSelected": "Ingen katalog valgt",
-      "errorOpening": "Feil ved åpning av katalog"
+      "errorOpening": "Feil ved åpning av katalog",
+      "current": "Gjeldende"
     },
     "searchText": {
       "tooltip": "Søk etter tekst",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Rull til toppen",
-      "toBottom": "Rull til bunnen"
+      "toBottom": "Rull til bunnen",
+      "prevCommand": "Forrige kommando",
+      "nextCommand": "Neste kommando",
+      "selectCommandOutput": "Velg kommandoutdata"
     },
     "viewSwitch": {
       "switchToTerminal": "Bytt til terminal",

@@ -913,6 +913,54 @@
         "underline": "Subliniere",
         "outline": "Contur",
         "none": "Niciunul"
+      },
+      "scrollbarStyle": {
+        "title": "Stilul barei de derulare",
+        "desc": "Alegeți între bara de derulare modernă și elegantă sau bara de derulare nativă a sistemului.",
+        "modern": "Modernă (Nou)",
+        "modernDesc": "Bară de derulare plutitoare și elegantă, cu efecte fluide la trecerea cursorului",
+        "native": "Nativă",
+        "nativeDesc": "Bara de derulare clasică implicită a sistemului"
+      },
+      "commandStatusDots": {
+        "title": "Puncte de stare pentru comenzi",
+        "desc": "Afișați indicatori de stare în timp real (în execuție, reușit, eșuat și anulat) pe marginea terminalului."
+      },
+      "lineNumbers": {
+        "title": "Numere de linie",
+        "desc": "Afișați numerele de linie de-a lungul marginii din stânga a terminalului."
+      },
+      "stickyScroll": {
+        "title": "Derulare fixată (Sticky Scroll)",
+        "desc": "Fixați antetul comenzii active în partea de sus a terminalului în timpul derulării ieșirilor lungi."
+      },
+      "ipcThrottling": {
+        "title": "Grupare ieșire IPC (16 ms)",
+        "desc": "Grupați ieșirea rapidă a terminalului în cadre de 16 ms pentru a reduce utilizarea procesorului și a preveni blocarea interfeței în timpul jurnalelor intense."
+      },
+      "flowControl": {
+        "title": "Controlul fluxului de ieșire",
+        "desc": "Limitați rafalele mari de ieșire ale terminalului folosind praguri superioare/inferioare pentru a menține interfața receptivă."
+      },
+      "pauseAfterExit": {
+        "title": "Păstrați terminalul deschis în caz de eșec",
+        "desc": "Puneți pe pauză și afișați codul de ieșire când un proces se încheie cu o stare diferită de zero, așteptând apăsarea unei taste înainte de închidere."
+      },
+      "richPathLinkifier": {
+        "title": "Convertor avansat de căi și URL-uri în linkuri",
+        "desc": "Detectați căile de fișiere (inclusiv căile relative la CWD cu numere de linie/coloană), URL-urile de fișiere și adresele IPv4 în ieșirea terminalului, astfel încât să se deschidă la clic."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Evidențieri de căutare pe bara de derulare",
+        "desc": "Evidențiați potrivirile căutării din terminal direct pe rigla de prezentare a barei de derulare pentru o navigare rapidă."
+      },
+      "termStickers": {
+        "title": "Stickere de terminal",
+        "desc": "Ancorați insigne plutitoare, cronometre și note fixate la coordonatele bufferului terminalului care derulează împreună cu ieșirea."
+      },
+      "linkTooltip": {
+        "title": "Balon explicativ la trecerea peste link",
+        "desc": "Afișați o fereastră interactivă de previzualizare cu acțiuni rapide la trecerea cursorului peste linkurile din terminal."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "Comandă rapidă terminal 6",
           "desc": "Trimite comanda 6 către terminalul activ."
+        },
+        "terminalPrevCommand": {
+          "title": "Comanda anterioară",
+          "desc": "Derulați la promptul de comandă anterior în terminalul activ."
+        },
+        "terminalNextCommand": {
+          "title": "Comanda următoare",
+          "desc": "Derulați la promptul de comandă următor în terminalul activ."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Selectați ieșirea comenzii",
+          "desc": "Selectați toată ieșirea comenzii curente în terminalul activ."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "Copierea textului din terminal în clipboard a eșuat!",
     "exportSuccess": "Datele terminalului au fost salvate cu succes.",
     "exportFail": "Salvarea textului din terminal în fișier a eșuat!",
-    "fontLoadFailed": "Încărcarea fontului pentru terminal a eșuat. Se folosește fontul de rezervă."
+    "fontLoadFailed": "Încărcarea fontului pentru terminal a eșuat. Se folosește fontul de rezervă.",
+    "commandPopover": {
+      "title": "Detalii comandă",
+      "command": "Comandă",
+      "emptyCommand": "(gol)",
+      "duration": "Durată",
+      "statusRunning": "În execuție",
+      "statusSuccess": "{code} (Reușit)",
+      "statusFailed": "{code} (Eșuat)",
+      "statusCancelled": "Anulat",
+      "copyCommand": "Copiați comanda",
+      "copyOutput": "Copiați doar ieșirea",
+      "rerun": "rulați din nou",
+      "commandCopied": "Comanda a fost copiată în clipboard",
+      "outputCopied": "Ieșirea comenzii a fost copiată în clipboard"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Salt la promptul de comandă"
+    },
+    "stickers": {
+      "title": "Stickere de terminal",
+      "tooltip": "Fixați stickerul în terminal",
+      "placeholder": "Etichetă sticker...",
+      "typeNote": "Notă",
+      "typeBadge": "Insignă",
+      "typeTimer": "Cronometru",
+      "pinAtCursor": "Fixați la cursor",
+      "pinToSelection": "Fixați la selecție",
+      "selectionTarget": "L{line}",
+      "clearSelectionTarget": "Fixați la cursor în schimb",
+      "startTimer": "Fixați cronometrul",
+      "empty": "Niciun sticker fixat încă.",
+      "clearAll": "Ștergeți tot",
+      "jumpToLine": "Salt la linia {line}",
+      "remove": "Eliminați stickerul",
+      "toggleTimer": "Comutați cronometrul"
+    },
+    "linkTooltip": {
+      "hint": "Faceți clic pe link pentru a deschide",
+      "copyUrl": "Copiați URL-ul",
+      "urlCopied": "URL-ul a fost copiat în clipboard",
+      "openExternal": "Browser extern",
+      "openInApp": "Filă LynxHub"
+    },
+    "timer": {
+      "running": "În execuție: {duration}s",
+      "took": "A durat {duration}s",
+      "cancelled": "Anulat"
+    }
   },
   "quickWeb": {
     "title": "Site-uri Quick Web",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Alege dosarul…",
       "noRecent": "Niciun director recent",
       "noDirSelected": "Niciun director selectat",
-      "errorOpening": "Eroare la deschiderea directorului"
+      "errorOpening": "Eroare la deschiderea directorului",
+      "current": "Curent"
     },
     "searchText": {
       "tooltip": "Caută text",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Derulează sus",
-      "toBottom": "Derulează jos"
+      "toBottom": "Derulează jos",
+      "prevCommand": "Comanda anterioară",
+      "nextCommand": "Comanda următoare",
+      "selectCommandOutput": "Selectați ieșirea comenzii"
     },
     "viewSwitch": {
       "switchToTerminal": "Comută la terminal",

@@ -913,6 +913,54 @@
         "underline": "Souligné",
         "outline": "Contour",
         "none": "Aucun"
+      },
+      "scrollbarStyle": {
+        "title": "Style de la barre de défilement",
+        "desc": "Choisissez entre la barre de défilement moderne et épurée ou la barre native du système.",
+        "modern": "Moderne (Nouveau)",
+        "modernDesc": "Barre de défilement flottante et épurée avec des effets de survol fluides",
+        "native": "Native",
+        "nativeDesc": "Barre de défilement classique par défaut du système"
+      },
+      "commandStatusDots": {
+        "title": "Points d'état des commandes",
+        "desc": "Afficher en direct les indicateurs d'état (en cours, réussite, échec et annulé) dans la marge du terminal."
+      },
+      "lineNumbers": {
+        "title": "Numéros de ligne",
+        "desc": "Afficher les numéros de ligne le long du bord gauche du terminal."
+      },
+      "stickyScroll": {
+        "title": "Défilement épinglé (Sticky Scroll)",
+        "desc": "Épingler l'en-tête de la commande active en haut du terminal lors du défilement de longues sorties."
+      },
+      "ipcThrottling": {
+        "title": "Regroupement des sorties IPC (16 ms)",
+        "desc": "Regrouper les sorties rapides du terminal en trames de 16 ms pour réduire l'utilisation du processeur et éviter les gels de l'interface lors de journaux lourds."
+      },
+      "flowControl": {
+        "title": "Contrôle du flux de sortie",
+        "desc": "Réguler les grandes rafales de sortie du terminal à l'aide de seuils haut/bas pour garder l'interface réactive."
+      },
+      "pauseAfterExit": {
+        "title": "Garder le terminal ouvert en cas d'échec",
+        "desc": "Mettre en pause et afficher le code de sortie lorsqu'un processus se termine avec un état différent de zéro, en attendant l'appui sur une touche avant de fermer."
+      },
+      "richPathLinkifier": {
+        "title": "Détecteur enrichi de chemins et d'URL",
+        "desc": "Détecter les chemins de fichiers (y compris les chemins relatifs au répertoire courant avec numéros de ligne/colonne), les URL de fichiers et les adresses IPv4 dans la sortie du terminal pour les ouvrir d'un clic."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Surlignements de recherche dans la barre de défilement",
+        "desc": "Surligner les correspondances de recherche du terminal directement sur la règle d'aperçu de la barre de défilement pour une navigation rapide."
+      },
+      "termStickers": {
+        "title": "Autocollants du terminal",
+        "desc": "Ancrer des badges flottants, des minuteurs et des notes épinglées aux coordonnées du tampon du terminal qui défilent avec la sortie."
+      },
+      "linkTooltip": {
+        "title": "Infobulle de survol des liens",
+        "desc": "Afficher une fenêtre d'aperçu interactive avec des actions rapides lors du survol des liens dans le terminal."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "Commande rapide de terminal 6",
           "desc": "Envoyer la commande 6 au terminal actif."
+        },
+        "terminalPrevCommand": {
+          "title": "Commande précédente",
+          "desc": "Faire défiler jusqu'à l'invite de commande précédente dans le terminal actif."
+        },
+        "terminalNextCommand": {
+          "title": "Commande suivante",
+          "desc": "Faire défiler jusqu'à l'invite de commande suivante dans le terminal actif."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Sélectionner la sortie de la commande",
+          "desc": "Sélectionner toute la sortie de la commande actuelle dans le terminal actif."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "Échec de la copie du texte du terminal dans le presse-papiers!",
     "exportSuccess": "Données du terminal enregistrées avec succès.",
     "exportFail": "Échec de l'enregistrement du texte du terminal dans le fichier!",
-    "fontLoadFailed": "Échec du chargement de la police du terminal. Utilisation de la police de secours."
+    "fontLoadFailed": "Échec du chargement de la police du terminal. Utilisation de la police de secours.",
+    "commandPopover": {
+      "title": "Détails de la commande",
+      "command": "Commande",
+      "emptyCommand": "(vide)",
+      "duration": "Durée",
+      "statusRunning": "En cours",
+      "statusSuccess": "{code} (Réussite)",
+      "statusFailed": "{code} (Échec)",
+      "statusCancelled": "Annulé",
+      "copyCommand": "Copier la commande",
+      "copyOutput": "Copier la sortie seulement",
+      "rerun": "Réexécuter",
+      "commandCopied": "Commande copiée dans le presse-papiers",
+      "outputCopied": "Sortie de la commande copiée dans le presse-papiers"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Aller à l'invite de commande"
+    },
+    "stickers": {
+      "title": "Autocollants du terminal",
+      "tooltip": "Épingler un autocollant au terminal",
+      "placeholder": "Étiquette de l'autocollant...",
+      "typeNote": "Note",
+      "typeBadge": "Badge",
+      "typeTimer": "Minuteur",
+      "pinAtCursor": "Épingler au curseur",
+      "pinToSelection": "Épingler à la sélection",
+      "selectionTarget": "L{line}",
+      "clearSelectionTarget": "Épingler au curseur à la place",
+      "startTimer": "Épingler un minuteur",
+      "empty": "Aucun autocollant épinglé pour l'instant.",
+      "clearAll": "Tout effacer",
+      "jumpToLine": "Aller à la ligne {line}",
+      "remove": "Retirer l'autocollant",
+      "toggleTimer": "Activer/désactiver le minuteur"
+    },
+    "linkTooltip": {
+      "hint": "Cliquez sur le lien pour l'ouvrir",
+      "copyUrl": "Copier l'URL",
+      "urlCopied": "URL copiée dans le presse-papiers",
+      "openExternal": "Navigateur externe",
+      "openInApp": "Onglet LynxHub"
+    },
+    "timer": {
+      "running": "En cours : {duration}s",
+      "took": "A pris {duration}s",
+      "cancelled": "Annulé"
+    }
   },
   "quickWeb": {
     "title": "Sites Web rapides",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Choisir un dossier…",
       "noRecent": "Aucun répertoire récent",
       "noDirSelected": "Aucun répertoire sélectionné",
-      "errorOpening": "Erreur lors de l'ouverture du répertoire"
+      "errorOpening": "Erreur lors de l'ouverture du répertoire",
+      "current": "Actuel"
     },
     "searchText": {
       "tooltip": "Rechercher du texte",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Défiler vers le haut",
-      "toBottom": "Défiler vers le bas"
+      "toBottom": "Défiler vers le bas",
+      "prevCommand": "Commande précédente",
+      "nextCommand": "Commande suivante",
+      "selectCommandOutput": "Sélectionner la sortie de la commande"
     },
     "viewSwitch": {
       "switchToTerminal": "Basculer vers le terminal",

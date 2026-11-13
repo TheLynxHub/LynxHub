@@ -913,6 +913,54 @@
         "underline": "アンダーライン",
         "outline": "アウトライン",
         "none": "なし"
+      },
+      "scrollbarStyle": {
+        "title": "スクロールバーのスタイル",
+        "desc": "洗練されたモダンスクロールバー、またはシステム標準のスクロールバーから選択します。",
+        "modern": "モダン (新規)",
+        "modernDesc": "滑らかなホバー効果を備えた、洗練されたフローティングスクロールバー",
+        "native": "ネイティブ",
+        "nativeDesc": "従来のシステム標準スクロールバー"
+      },
+      "commandStatusDots": {
+        "title": "コマンドステータスドット",
+        "desc": "ターミナルのガターに、実行中・成功・失敗・キャンセルのライブステータスインジケーターを表示します。"
+      },
+      "lineNumbers": {
+        "title": "行番号",
+        "desc": "ターミナルの左端に行番号を表示します。"
+      },
+      "stickyScroll": {
+        "title": "スティッキースクロール",
+        "desc": "長い出力をスクロールしている間、アクティブなコマンドヘッダーをターミナルの上部に固定表示します。"
+      },
+      "ipcThrottling": {
+        "title": "IPC 出力バッチ処理 (16ms)",
+        "desc": "高速なターミナル出力を 16ms のフレームにまとめ、大量のログ出力時の CPU 使用率を抑えて UI のフリーズを防ぎます。"
+      },
+      "flowControl": {
+        "title": "出力フロー制御",
+        "desc": "ハイ/ローウォーターマークを使用して大量のターミナル出力バーストを制限し、UI の応答성을維持します。"
+      },
+      "pauseAfterExit": {
+        "title": "失敗時にターミナルを開いたままにする",
+        "desc": "プロセスが非ゼロのステータスで終了した際に一時停止して終了コードを表示し、キーが押されるまで閉じずに待機します。"
+      },
+      "richPathLinkifier": {
+        "title": "リッチパス＆URL リンキファイアー",
+        "desc": "ターミナル出力内のファイルパス（行・列番号付きの CWD 相対パスを含む）、ファイル URL、IPv4 アドレスを検出し、クリックで開けるようにします。"
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "スクロールバーの検索ハイライト",
+        "desc": "すばやく移動できるよう、ターミナルの検索一致箇所をスクロールバーの概要ルーラー上に直接ハイライト表示します。"
+      },
+      "termStickers": {
+        "title": "ターミナルステッカー",
+        "desc": "フローティングバッジ、タイマー、固定メモをターミナルバッファの座標にアンカーし、出力と一緒にスクロールさせます。"
+      },
+      "linkTooltip": {
+        "title": "リンクホバーツールチップ",
+        "desc": "ターミナル内のリンクにカーソルを合わせた際、クイックアクション付きのインタラクティブなプレビューポップオーバーを表示します。"
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "ターミナルクイックコマンド 6",
           "desc": "アクティブなターミナルにコマンド 6 を送信します。"
+        },
+        "terminalPrevCommand": {
+          "title": "前のコマンド",
+          "desc": "アクティブなターミナルで前のコマンドプロンプトまでスクロールします。"
+        },
+        "terminalNextCommand": {
+          "title": "次のコマンド",
+          "desc": "アクティブなターミナルで次のコマンドプロンプトまでスクロールします。"
+        },
+        "terminalSelectCommandOutput": {
+          "title": "コマンド出力を選択",
+          "desc": "アクティブなターミナルで現在のコマンドのすべての出力を選択します。"
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "ターミナルのテキストをクリップボードにコピーできませんでした！",
     "exportSuccess": "ターミナルデータを正常に保存しました。",
     "exportFail": "ターミナルのテキストをファイルに保存できませんでした！",
-    "fontLoadFailed": "ターミナルフォントの読み込みに失敗しました。フォールバックを使用します。"
+    "fontLoadFailed": "ターミナルフォントの読み込みに失敗しました。フォールバックを使用します。",
+    "commandPopover": {
+      "title": "コマンドの詳細",
+      "command": "コマンド",
+      "emptyCommand": "(空)",
+      "duration": "所要時間",
+      "statusRunning": "実行中",
+      "statusSuccess": "{code} (成功)",
+      "statusFailed": "{code} (失敗)",
+      "statusCancelled": "キャンセル済み",
+      "copyCommand": "コマンドをコピー",
+      "copyOutput": "出力のみをコピー",
+      "rerun": "再実行",
+      "commandCopied": "コマンドをクリップボードにコピーしました",
+      "outputCopied": "コマンド出力をクリップボードにコピーしました"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "コマンドプロンプトへ移動"
+    },
+    "stickers": {
+      "title": "ターミナルステッカー",
+      "tooltip": "ターミナルにステッカーを固定",
+      "placeholder": "ステッカーのラベル...",
+      "typeNote": "メモ",
+      "typeBadge": "バッジ",
+      "typeTimer": "タイマー",
+      "pinAtCursor": "カーソル位置に固定",
+      "pinToSelection": "選択範囲に固定",
+      "selectionTarget": "L{line}",
+      "clearSelectionTarget": "代わりにカーソル位置に固定",
+      "startTimer": "タイマーを固定",
+      "empty": "固定されたステッカーはまだありません。",
+      "clearAll": "すべてクリア",
+      "jumpToLine": "{line} 行目へ移動",
+      "remove": "ステッカーを削除",
+      "toggleTimer": "タイマーを切り替え"
+    },
+    "linkTooltip": {
+      "hint": "リンクをクリックして開く",
+      "copyUrl": "URL をコピー",
+      "urlCopied": "URL をクリップボードにコピーしました",
+      "openExternal": "外部ブラウザ",
+      "openInApp": "LynxHub タブ"
+    },
+    "timer": {
+      "running": "実行中: {duration}秒",
+      "took": "所要時間 {duration}秒",
+      "cancelled": "キャンセル済み"
+    }
   },
   "quickWeb": {
     "title": "クイックWebサイト",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "フォルダを選択…",
       "noRecent": "最近のディレクトリはありません",
       "noDirSelected": "ディレクトリが選択されていません",
-      "errorOpening": "ディレクトリを開く際にエラーが発生しました"
+      "errorOpening": "ディレクトリを開く際にエラーが発生しました",
+      "current": "現在"
     },
     "searchText": {
       "tooltip": "テキストを検索",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "一番上へスクロール",
-      "toBottom": "一番下へスクロール"
+      "toBottom": "一番下へスクロール",
+      "prevCommand": "前のコマンド",
+      "nextCommand": "次のコマンド",
+      "selectCommandOutput": "コマンド出力を選択"
     },
     "viewSwitch": {
       "switchToTerminal": "ターミナルに切り替え",

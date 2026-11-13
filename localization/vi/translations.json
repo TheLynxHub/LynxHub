@@ -913,6 +913,54 @@
         "underline": "Gạch dưới",
         "outline": "Khung viền",
         "none": "Không có"
+      },
+      "scrollbarStyle": {
+        "title": "Kiểu thanh cuộn",
+        "desc": "Chọn giữa thanh cuộn hiện đại tinh tế hoặc thanh cuộn gốc của hệ thống.",
+        "modern": "Hiện đại (Mới)",
+        "modernDesc": "Thanh cuộn nổi tinh tế với hiệu ứng di chuột mượt mà",
+        "native": "Gốc hệ thống",
+        "nativeDesc": "Thanh cuộn mặc định cổ điển của hệ thống"
+      },
+      "commandStatusDots": {
+        "title": "Chấm trạng thái lệnh",
+        "desc": "Hiển thị trực tiếp các chỉ báo trạng thái đang chạy, thành công, thất bại và đã hủy ở lề terminal."
+      },
+      "lineNumbers": {
+        "title": "Số dòng",
+        "desc": "Hiển thị số dòng dọc theo cạnh trái của terminal."
+      },
+      "stickyScroll": {
+        "title": "Cuộn ghim (Sticky Scroll)",
+        "desc": "Ghim tiêu đề lệnh đang hoạt động ở đầu terminal khi cuộn qua các kết quả đầu ra dài."
+      },
+      "ipcThrottling": {
+        "title": "Gom nhóm đầu ra IPC (16ms)",
+        "desc": "Gom các đầu ra terminal nhanh thành từng khung 16ms để giảm mức sử dụng CPU và ngăn đơ giao diện khi có log nặng."
+      },
+      "flowControl": {
+        "title": "Kiểm soát luồng đầu ra",
+        "desc": "Điều tiết các đợt đầu ra terminal lớn bằng ngưỡng cao/thấp để giữ cho giao diện luôn phản hồi nhanh."
+      },
+      "pauseAfterExit": {
+        "title": "Giữ Terminal mở khi thất bại",
+        "desc": "Tạm dừng và hiển thị mã thoát khi một tiến trình kết thúc với trạng thái khác không, chờ nhấn phím trước khi đóng."
+      },
+      "richPathLinkifier": {
+        "title": "Nhận diện liên kết đường dẫn & URL nâng cao",
+        "desc": "Phát hiện đường dẫn tệp (bao gồm đường dẫn tương đối CWD có số dòng/cột), URL tệp và địa chỉ IPv4 trong đầu ra terminal để nhấp vào là mở."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Đánh dấu tìm kiếm trên thanh cuộn",
+        "desc": "Đánh dấu các kết quả khớp khi tìm kiếm trong terminal trực tiếp trên thước tổng quan của thanh cuộn để điều hướng nhanh."
+      },
+      "termStickers": {
+        "title": "Nhãn dán Terminal",
+        "desc": "Neo các huy hiệu nổi, bộ hẹn giờ và ghi chú đã ghim vào tọa độ bộ đệm terminal cuộn theo đầu ra."
+      },
+      "linkTooltip": {
+        "title": "Chú giải khi di chuột qua liên kết",
+        "desc": "Hiển thị khung xem trước tương tác với các thao tác nhanh khi di chuột qua liên kết trong terminal."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "Lệnh nhanh Terminal 6",
           "desc": "Gửi lệnh 6 tới terminal đang hoạt động."
+        },
+        "terminalPrevCommand": {
+          "title": "Lệnh trước",
+          "desc": "Cuộn đến dấu nhắc lệnh trước đó trong terminal đang hoạt động."
+        },
+        "terminalNextCommand": {
+          "title": "Lệnh tiếp theo",
+          "desc": "Cuộn đến dấu nhắc lệnh tiếp theo trong terminal đang hoạt động."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Chọn đầu ra của lệnh",
+          "desc": "Chọn toàn bộ đầu ra của lệnh hiện tại trong terminal đang hoạt động."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "Không thể sao chép văn bản terminal vào bộ nhớ tạm!",
     "exportSuccess": "Đã lưu dữ liệu terminal thành công.",
     "exportFail": "Không thể lưu văn bản terminal ra tệp!",
-    "fontLoadFailed": "Không thể tải phông chữ terminal. Đang sử dụng phông chữ dự phòng."
+    "fontLoadFailed": "Không thể tải phông chữ terminal. Đang sử dụng phông chữ dự phòng.",
+    "commandPopover": {
+      "title": "Chi tiết lệnh",
+      "command": "Lệnh",
+      "emptyCommand": "(trống)",
+      "duration": "Thời lượng",
+      "statusRunning": "Đang chạy",
+      "statusSuccess": "{code} (Thành công)",
+      "statusFailed": "{code} (Thất bại)",
+      "statusCancelled": "Đã hủy",
+      "copyCommand": "Sao chép lệnh",
+      "copyOutput": "Chỉ sao chép đầu ra",
+      "rerun": "Chạy lại",
+      "commandCopied": "Đã sao chép lệnh vào bộ nhớ tạm",
+      "outputCopied": "Đã sao chép đầu ra lệnh vào bộ nhớ tạm"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Nhảy đến dấu nhắc lệnh"
+    },
+    "stickers": {
+      "title": "Nhãn dán Terminal",
+      "tooltip": "Ghim nhãn dán vào terminal",
+      "placeholder": "Nhãn của nhãn dán...",
+      "typeNote": "Ghi chú",
+      "typeBadge": "Huy hiệu",
+      "typeTimer": "Bộ hẹn giờ",
+      "pinAtCursor": "Ghim tại con trỏ",
+      "pinToSelection": "Ghim vào vùng chọn",
+      "selectionTarget": "D{line}",
+      "clearSelectionTarget": "Ghim tại con trỏ thay thế",
+      "startTimer": "Ghim bộ hẹn giờ",
+      "empty": "Chưa có nhãn dán nào được ghim.",
+      "clearAll": "Xóa tất cả",
+      "jumpToLine": "Nhảy đến dòng {line}",
+      "remove": "Xóa nhãn dán",
+      "toggleTimer": "Bật/tắt bộ hẹn giờ"
+    },
+    "linkTooltip": {
+      "hint": "Nhấp vào liên kết để mở",
+      "copyUrl": "Sao chép URL",
+      "urlCopied": "Đã sao chép URL vào bộ nhớ tạm",
+      "openExternal": "Trình duyệt ngoài",
+      "openInApp": "Thẻ LynxHub"
+    },
+    "timer": {
+      "running": "Đang chạy: {duration}s",
+      "took": "Mất {duration}s",
+      "cancelled": "Đã hủy"
+    }
   },
   "quickWeb": {
     "title": "Trang Quick Web",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Chọn thư mục…",
       "noRecent": "Không có thư mục gần đây",
       "noDirSelected": "Chưa chọn thư mục nào",
-      "errorOpening": "Lỗi khi mở thư mục"
+      "errorOpening": "Lỗi khi mở thư mục",
+      "current": "Hiện tại"
     },
     "searchText": {
       "tooltip": "Tìm kiếm văn bản",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Cuộn lên đầu",
-      "toBottom": "Cuộn xuống cuối"
+      "toBottom": "Cuộn xuống cuối",
+      "prevCommand": "Lệnh trước",
+      "nextCommand": "Lệnh tiếp theo",
+      "selectCommandOutput": "Chọn đầu ra của lệnh"
     },
     "viewSwitch": {
       "switchToTerminal": "Chuyển sang Terminal",

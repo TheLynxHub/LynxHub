@@ -913,6 +913,54 @@
         "underline": "Sottolineatura",
         "outline": "Contorno",
         "none": "Nessuno"
+      },
+      "scrollbarStyle": {
+        "title": "Stile barra di scorrimento",
+        "desc": "Scegli tra l'elegante barra di scorrimento moderna o quella nativa del sistema.",
+        "modern": "Moderna (Nuovo)",
+        "modernDesc": "Barra di scorrimento flottante ed elegante con effetti fluidi al passaggio del mouse",
+        "native": "Nativa",
+        "nativeDesc": "Barra di scorrimento classica predefinita del sistema"
+      },
+      "commandStatusDots": {
+        "title": "Indicatori di stato dei comandi",
+        "desc": "Mostra indicatori di stato in tempo reale (in esecuzione, riuscito, fallito e annullato) nel margine del terminale."
+      },
+      "lineNumbers": {
+        "title": "Numeri di riga",
+        "desc": "Visualizza i numeri di riga lungo il bordo sinistro del terminale."
+      },
+      "stickyScroll": {
+        "title": "Scorrimento fisso (Sticky Scroll)",
+        "desc": "Fissa l'intestazione del comando attivo nella parte superiore del terminale durante lo scorrimento di output lunghi."
+      },
+      "ipcThrottling": {
+        "title": "Raggruppamento output IPC (16 ms)",
+        "desc": "Raggruppa l'output rapido del terminale in frame da 16 ms per ridurre l'uso della CPU ed evitare blocchi dell'interfaccia durante log intensi."
+      },
+      "flowControl": {
+        "title": "Controllo del flusso di output",
+        "desc": "Limita le grandi raffiche di output del terminale usando soglie alta/bassa per mantenere reattiva l'interfaccia utente."
+      },
+      "pauseAfterExit": {
+        "title": "Mantieni aperto il terminale in caso di errore",
+        "desc": "Metti in pausa e mostra il codice di uscita quando un processo termina con uno stato diverso da zero, attendendo la pressione di un tasto prima di chiudere."
+      },
+      "richPathLinkifier": {
+        "title": "Rilevamento avanzato percorsi e URL",
+        "desc": "Rileva percorsi di file (inclusi percorsi relativi alla CWD con numeri di riga/colonna), URL di file e indirizzi IPv4 nell'output del terminale per aprirli con un clic."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Evidenziazioni di ricerca nella barra di scorrimento",
+        "desc": "Evidenzia le corrispondenze di ricerca del terminale direttamente sul righello di panoramica della barra di scorrimento per una navigazione rapida."
+      },
+      "termStickers": {
+        "title": "Sticker del terminale",
+        "desc": "Ancora badge flottanti, timer e note fissate alle coordinate del buffer del terminale che scorrono insieme all'output."
+      },
+      "linkTooltip": {
+        "title": "Suggerimento al passaggio sui link",
+        "desc": "Mostra un popover di anteprima interattivo con azioni rapide al passaggio del mouse sui link nel terminale."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "Comando rapido terminale 6",
           "desc": "Invia il comando 6 al terminale attivo."
+        },
+        "terminalPrevCommand": {
+          "title": "Comando precedente",
+          "desc": "Scorri al prompt dei comandi precedente nel terminale attivo."
+        },
+        "terminalNextCommand": {
+          "title": "Comando successivo",
+          "desc": "Scorri al prompt dei comandi successivo nel terminale attivo."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Seleziona output del comando",
+          "desc": "Seleziona tutto l'output del comando corrente nel terminale attivo."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "Impossibile copiare il testo del terminale negli appunti!",
     "exportSuccess": "Dati del terminale salvati correttamente.",
     "exportFail": "Impossibile salvare il testo del terminale su file!",
-    "fontLoadFailed": "Impossibile caricare il carattere del terminale. Utilizzo del carattere di riserva."
+    "fontLoadFailed": "Impossibile caricare il carattere del terminale. Utilizzo del carattere di riserva.",
+    "commandPopover": {
+      "title": "Dettagli comando",
+      "command": "Comando",
+      "emptyCommand": "(vuoto)",
+      "duration": "Durata",
+      "statusRunning": "In esecuzione",
+      "statusSuccess": "{code} (Riuscito)",
+      "statusFailed": "{code} (Fallito)",
+      "statusCancelled": "Annullato",
+      "copyCommand": "Copia comando",
+      "copyOutput": "Copia solo output",
+      "rerun": "Riesegui",
+      "commandCopied": "Comando copiato negli appunti",
+      "outputCopied": "Output del comando copiato negli appunti"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Vai al prompt dei comandi"
+    },
+    "stickers": {
+      "title": "Sticker del terminale",
+      "tooltip": "Fissa sticker al terminale",
+      "placeholder": "Etichetta sticker...",
+      "typeNote": "Nota",
+      "typeBadge": "Badge",
+      "typeTimer": "Timer",
+      "pinAtCursor": "Fissa al cursore",
+      "pinToSelection": "Fissa alla selezione",
+      "selectionTarget": "R{line}",
+      "clearSelectionTarget": "Fissa invece al cursore",
+      "startTimer": "Fissa timer",
+      "empty": "Nessuno sticker ancora fissato.",
+      "clearAll": "Cancella tutto",
+      "jumpToLine": "Vai alla riga {line}",
+      "remove": "Rimuovi sticker",
+      "toggleTimer": "Attiva/disattiva timer"
+    },
+    "linkTooltip": {
+      "hint": "Fai clic sul link per aprire",
+      "copyUrl": "Copia URL",
+      "urlCopied": "URL copiato negli appunti",
+      "openExternal": "Browser esterno",
+      "openInApp": "Scheda LynxHub"
+    },
+    "timer": {
+      "running": "In esecuzione: {duration}s",
+      "took": "Ha richiesto {duration}s",
+      "cancelled": "Annullato"
+    }
   },
   "quickWeb": {
     "title": "Siti Quick Web",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Scegli cartella…",
       "noRecent": "Nessuna cartella recente",
       "noDirSelected": "Nessuna cartella selezionata",
-      "errorOpening": "Errore durante l'apertura della cartella"
+      "errorOpening": "Errore durante l'apertura della cartella",
+      "current": "Corrente"
     },
     "searchText": {
       "tooltip": "Cerca testo",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Scorri in alto",
-      "toBottom": "Scorri in basso"
+      "toBottom": "Scorri in basso",
+      "prevCommand": "Comando precedente",
+      "nextCommand": "Comando successivo",
+      "selectCommandOutput": "Seleziona output del comando"
     },
     "viewSwitch": {
       "switchToTerminal": "Passa al terminale",

@@ -913,6 +913,54 @@
         "underline": "Underline",
         "outline": "Outline",
         "none": "Wala"
+      },
+      "scrollbarStyle": {
+        "title": "Estilo ng Scrollbar",
+        "desc": "Pumili sa pagitan ng makinis na modernong scrollbar o ng native na scrollbar ng system.",
+        "modern": "Moderno (Bago)",
+        "modernDesc": "Makinis at lumulutang na scrollbar na may banayad na hover effect",
+        "native": "Native",
+        "nativeDesc": "Klasikong default na scrollbar ng system"
+      },
+      "commandStatusDots": {
+        "title": "Mga Tuldok ng Status ng Command",
+        "desc": "Magpakita ng live na indicator ng status para sa tumatakbo, matagumpay, nabigo, at kinansela sa gutter ng terminal."
+      },
+      "lineNumbers": {
+        "title": "Mga Numero ng Linya",
+        "desc": "Ipakita ang mga numero ng linya sa kaliwang gilid ng terminal."
+      },
+      "stickyScroll": {
+        "title": "Sticky Scroll",
+        "desc": "I-pin ang header ng aktibong command sa tuktok ng terminal habang nag-i-scroll sa mahahabang output."
+      },
+      "ipcThrottling": {
+        "title": "IPC Output Batching (16ms)",
+        "desc": "I-batch ang mabilis na output ng terminal sa mga 16ms frame upang mabawasan ang paggamit ng CPU at maiwasan ang pag-freeze ng UI habang mabigat ang mga log."
+      },
+      "flowControl": {
+        "title": "Kontrol sa Daloy ng Output",
+        "desc": "Limitahan ang malalaking bugso ng output sa terminal gamit ang high/low watermark upang mapanatiling mabilis tumugon ang UI."
+      },
+      "pauseAfterExit": {
+        "title": "Panatilihing Bukas ang Terminal Kapag Nabigo",
+        "desc": "I-pause at ipakita ang exit code kapag nag-exit ang isang proseso nang may non-zero status, at maghintay ng pagpindot sa key bago magsara."
+      },
+      "richPathLinkifier": {
+        "title": "Rich Path at URL Linkifier",
+        "desc": "Tukuyin ang mga file path (kabilang ang mga CWD-relative path na may numero ng linya/column), mga file URL, at mga IPv4 address sa output ng terminal upang mabuksan ang mga ito kapag na-click."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Mga Highlight ng Paghahanap sa Scrollbar",
+        "desc": "I-highlight nang direkta ang mga tugma sa paghahanap sa terminal sa overview ruler ng scrollbar para sa mabilis na pag-navigate."
+      },
+      "termStickers": {
+        "title": "Mga Sticker sa Terminal",
+        "desc": "Mag-anchor ng mga lumulutang na badge, timer, at naka-pin na tala sa mga coordinate ng terminal buffer na sumasabay sa pag-scroll ng output."
+      },
+      "linkTooltip": {
+        "title": "Tooltip sa Pag-hover sa Link",
+        "desc": "Magpakita ng interactive na preview popover na may mabibilis na aksyon kapag nag-hover sa mga link sa terminal."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "Terminal Quick Command 6",
           "desc": "Ipadala ang command 6 sa aktibong terminal."
+        },
+        "terminalPrevCommand": {
+          "title": "Nakaraang Command",
+          "desc": "Mag-scroll sa nakaraang command prompt sa aktibong terminal."
+        },
+        "terminalNextCommand": {
+          "title": "Susunod na Command",
+          "desc": "Mag-scroll sa susunod na command prompt sa aktibong terminal."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Piliin ang Output ng Command",
+          "desc": "Piliin ang lahat ng output ng kasalukuyang command sa aktibong terminal."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "Nabigong kopyahin ang teksto ng terminal sa clipboard!",
     "exportSuccess": "Matagumpay na na-save ang data ng terminal.",
     "exportFail": "Nabigong i-save ang teksto ng terminal sa file!",
-    "fontLoadFailed": "Nabigong mag-load ang font ng terminal. Gumagamit ng fallback."
+    "fontLoadFailed": "Nabigong mag-load ang font ng terminal. Gumagamit ng fallback.",
+    "commandPopover": {
+      "title": "Mga Detalye ng Command",
+      "command": "Command",
+      "emptyCommand": "(walang laman)",
+      "duration": "Tagal",
+      "statusRunning": "Tumatakbo",
+      "statusSuccess": "{code} (Tagumpay)",
+      "statusFailed": "{code} (Nabigo)",
+      "statusCancelled": "Kinansela",
+      "copyCommand": "Kopyahin ang Command",
+      "copyOutput": "Kopyahin ang Output Lang",
+      "rerun": "Patakbuhin Muli",
+      "commandCopied": "Nakopya ang command sa clipboard",
+      "outputCopied": "Nakopya ang output ng command sa clipboard"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Lumaktaw sa command prompt"
+    },
+    "stickers": {
+      "title": "Mga Sticker sa Terminal",
+      "tooltip": "Mag-pin ng sticker sa terminal",
+      "placeholder": "Label ng sticker...",
+      "typeNote": "Tala",
+      "typeBadge": "Badge",
+      "typeTimer": "Timer",
+      "pinAtCursor": "I-pin sa Cursor",
+      "pinToSelection": "I-pin sa Pinili",
+      "selectionTarget": "L{line}",
+      "clearSelectionTarget": "I-pin na lang sa cursor",
+      "startTimer": "Mag-pin ng Timer",
+      "empty": "Wala pang naka-pin na sticker.",
+      "clearAll": "I-clear Lahat",
+      "jumpToLine": "Lumaktaw sa linya {line}",
+      "remove": "Alisin ang sticker",
+      "toggleTimer": "I-toggle ang timer"
+    },
+    "linkTooltip": {
+      "hint": "I-click ang link para buksan",
+      "copyUrl": "Kopyahin ang URL",
+      "urlCopied": "Nakopya ang URL sa clipboard",
+      "openExternal": "External na Browser",
+      "openInApp": "Tab ng LynxHub"
+    },
+    "timer": {
+      "running": "Tumatakbo: {duration}s",
+      "took": "Tumagal nang {duration}s",
+      "cancelled": "Kinansela"
+    }
   },
   "quickWeb": {
     "title": "Mga Quick Website",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Pumili ng folder…",
       "noRecent": "Walang kamakailang direktoryo",
       "noDirSelected": "Walang napiling direktoryo",
-      "errorOpening": "Error sa pagbubukas ng direktoryo"
+      "errorOpening": "Error sa pagbubukas ng direktoryo",
+      "current": "Kasalukuyan"
     },
     "searchText": {
       "tooltip": "Maghanap ng teksto",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Mag-scroll sa itaas",
-      "toBottom": "Mag-scroll sa ibaba"
+      "toBottom": "Mag-scroll sa ibaba",
+      "prevCommand": "Nakaraang command",
+      "nextCommand": "Susunod na command",
+      "selectCommandOutput": "Piliin ang output ng command"
     },
     "viewSwitch": {
       "switchToTerminal": "Lumipat sa Terminal",

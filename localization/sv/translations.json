@@ -913,6 +913,54 @@
         "underline": "Understreck",
         "outline": "Kontur",
         "none": "Ingen"
+      },
+      "scrollbarStyle": {
+        "title": "Rullningslistens stil",
+        "desc": "Välj mellan den eleganta moderna rullningslisten eller systemets inbyggda rullningslist.",
+        "modern": "Modern (Ny)",
+        "modernDesc": "Elegant, svävande rullningslist med mjuka hovringseffekter",
+        "native": "Systemstandard",
+        "nativeDesc": "Klassisk standardrullningslist från systemet"
+      },
+      "commandStatusDots": {
+        "title": "Statuspunkter för kommandon",
+        "desc": "Visa statusindikatorer i realtid för pågående, lyckade, misslyckade och avbrutna kommandon i terminalmarginalen."
+      },
+      "lineNumbers": {
+        "title": "Radnummer",
+        "desc": "Visa radnummer längs den vänstra kanten av terminalen."
+      },
+      "stickyScroll": {
+        "title": "Fäst rullning (Sticky Scroll)",
+        "desc": "Fäst det aktiva kommandots rubrik längst upp i terminalen när du rullar genom långa utdata."
+      },
+      "ipcThrottling": {
+        "title": "IPC-utdatabatchning (16 ms)",
+        "desc": "Gruppera snabba terminalutdata i 16 ms-ramar för att minska CPU-användningen och förhindra att gränssnittet fryser vid tunga loggar."
+      },
+      "flowControl": {
+        "title": "Flödeskontroll för utdata",
+        "desc": "Begränsa stora skurar av terminalutdata med höga/låga tröskelvärden för att hålla gränssnittet responsivt."
+      },
+      "pauseAfterExit": {
+        "title": "Håll terminalen öppen vid fel",
+        "desc": "Pausa och visa slutkoden när en process avslutas med en status skild från noll, och vänta på en knapptryckning innan stängning."
+      },
+      "richPathLinkifier": {
+        "title": "Utökad sökvägs- och URL-länkning",
+        "desc": "Identifiera filsökvägar (inklusive CWD-relativa sökvägar med rad-/kolumnnummer), fil-URL:er och IPv4-adresser i terminalutdata så att de öppnas vid klick."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Sökmarkeringar i rullningslisten",
+        "desc": "Markera sökträffar i terminalen direkt på rullningslistens översiktslinjal för snabb navigering."
+      },
+      "termStickers": {
+        "title": "Terminalklistermärken",
+        "desc": "Förankra svävande märken, timers och fästa anteckningar vid koordinater i terminalbufferten som rullar med utdata."
+      },
+      "linkTooltip": {
+        "title": "Verktygstips vid länkhovring",
+        "desc": "Visa en interaktiv förhandsgranskning med snabbåtgärder när du håller muspekaren över länkar i terminalen."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "Snabbkommando 6 för terminal",
           "desc": "Skicka kommando 6 till aktiv terminal."
+        },
+        "terminalPrevCommand": {
+          "title": "Föregående kommando",
+          "desc": "Rulla till föregående kommandoprompt i den aktiva terminalen."
+        },
+        "terminalNextCommand": {
+          "title": "Nästa kommando",
+          "desc": "Rulla till nästa kommandoprompt i den aktiva terminalen."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Markera kommandoutdata",
+          "desc": "Markera alla utdata från det aktuella kommandot i den aktiva terminalen."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "Kunde inte kopiera terminaltext till urklipp!",
     "exportSuccess": "Terminaldata har sparats.",
     "exportFail": "Kunde inte spara terminaltext till fil!",
-    "fontLoadFailed": "Terminalteckensnittet kunde inte läsas in. Använder reservteckensnitt."
+    "fontLoadFailed": "Terminalteckensnittet kunde inte läsas in. Använder reservteckensnitt.",
+    "commandPopover": {
+      "title": "Kommandodetaljer",
+      "command": "Kommando",
+      "emptyCommand": "(tom)",
+      "duration": "Varaktighet",
+      "statusRunning": "Körs",
+      "statusSuccess": "{code} (Lyckades)",
+      "statusFailed": "{code} (Misslyckades)",
+      "statusCancelled": "Avbruten",
+      "copyCommand": "Kopiera kommando",
+      "copyOutput": "Kopiera endast utdata",
+      "rerun": "Kör igen",
+      "commandCopied": "Kommando kopierat till urklipp",
+      "outputCopied": "Kommandoutdata kopierade till urklipp"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Hoppa till kommandoprompt"
+    },
+    "stickers": {
+      "title": "Terminalklistermärken",
+      "tooltip": "Fäst klistermärke i terminalen",
+      "placeholder": "Klistermärkesetikett...",
+      "typeNote": "Anteckning",
+      "typeBadge": "Märke",
+      "typeTimer": "Timer",
+      "pinAtCursor": "Fäst vid markör",
+      "pinToSelection": "Fäst vid markering",
+      "selectionTarget": "R{line}",
+      "clearSelectionTarget": "Fäst vid markör i stället",
+      "startTimer": "Fäst timer",
+      "empty": "Inga klistermärken fästa ännu.",
+      "clearAll": "Rensa alla",
+      "jumpToLine": "Hoppa till rad {line}",
+      "remove": "Ta bort klistermärke",
+      "toggleTimer": "Växla timer"
+    },
+    "linkTooltip": {
+      "hint": "Klicka på länken för att öppna",
+      "copyUrl": "Kopiera URL",
+      "urlCopied": "URL kopierad till urklipp",
+      "openExternal": "Extern webbläsare",
+      "openInApp": "LynxHub-flik"
+    },
+    "timer": {
+      "running": "Körs: {duration}s",
+      "took": "Tog {duration}s",
+      "cancelled": "Avbruten"
+    }
   },
   "quickWeb": {
     "title": "Snabbwebbplatser",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Välj mapp…",
       "noRecent": "Inga senaste kataloger",
       "noDirSelected": "Ingen katalog vald",
-      "errorOpening": "Fel vid öppning av katalog"
+      "errorOpening": "Fel vid öppning av katalog",
+      "current": "Aktuell"
     },
     "searchText": {
       "tooltip": "Sök efter text",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Rulla längst upp",
-      "toBottom": "Rulla längst ner"
+      "toBottom": "Rulla längst ner",
+      "prevCommand": "Föregående kommando",
+      "nextCommand": "Nästa kommando",
+      "selectCommandOutput": "Markera kommandoutdata"
     },
     "viewSwitch": {
       "switchToTerminal": "Växla till terminal",

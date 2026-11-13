@@ -913,6 +913,54 @@
         "underline": "Subrayado",
         "outline": "Contorno",
         "none": "Ninguno"
+      },
+      "scrollbarStyle": {
+        "title": "Estilo de la barra de desplazamiento",
+        "desc": "Elige entre la elegante barra de desplazamiento moderna o la barra nativa del sistema.",
+        "modern": "Moderna (Nuevo)",
+        "modernDesc": "Barra de desplazamiento flotante y elegante con efectos suaves al pasar el cursor",
+        "native": "Nativa",
+        "nativeDesc": "Barra de desplazamiento clásica predeterminada del sistema"
+      },
+      "commandStatusDots": {
+        "title": "Puntos de estado de comandos",
+        "desc": "Muestra indicadores de estado en vivo (en ejecución, exitoso, fallido y cancelado) en el margen de la terminal."
+      },
+      "lineNumbers": {
+        "title": "Números de línea",
+        "desc": "Muestra los números de línea en el borde izquierdo de la terminal."
+      },
+      "stickyScroll": {
+        "title": "Desplazamiento fijo (Sticky Scroll)",
+        "desc": "Fija el encabezado del comando activo en la parte superior de la terminal mientras te desplazas por salidas extensas."
+      },
+      "ipcThrottling": {
+        "title": "Agrupamiento de salida IPC (16 ms)",
+        "desc": "Agrupa la salida rápida de la terminal en cuadros de 16 ms para reducir el uso de CPU y evitar que la interfaz se congele durante registros pesados."
+      },
+      "flowControl": {
+        "title": "Control de flujo de salida",
+        "desc": "Regula las ráfagas grandes de salida de la terminal usando límites alto/bajo para mantener la interfaz fluida."
+      },
+      "pauseAfterExit": {
+        "title": "Mantener la terminal abierta si ocurre un error",
+        "desc": "Pausa y muestra el código de salida cuando un proceso finaliza con un estado distinto de cero, esperando que se presione una tecla antes de cerrar."
+      },
+      "richPathLinkifier": {
+        "title": "Convertidor avanzado de rutas y URL en enlaces",
+        "desc": "Detecta rutas de archivos (incluidas rutas relativas al CWD con números de línea/columna), URL de archivos y direcciones IPv4 en la salida de la terminal para abrirlas con un clic."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Resaltados de búsqueda en la barra de desplazamiento",
+        "desc": "Resalta las coincidencias de búsqueda de la terminal directamente en la regla general de la barra de desplazamiento para navegar rápidamente."
+      },
+      "termStickers": {
+        "title": "Stickers de la terminal",
+        "desc": "Ancla insignias flotantes, temporizadores y notas fijadas a las coordenadas del búfer de la terminal que se desplazan junto con la salida."
+      },
+      "linkTooltip": {
+        "title": "Vista previa de enlaces al pasar el cursor",
+        "desc": "Muestra una ventana emergente de vista previa interactiva con acciones rápidas al pasar el cursor sobre enlaces en la terminal."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "Comando rápido de terminal 6",
           "desc": "Enviar comando 6 a la terminal activa."
+        },
+        "terminalPrevCommand": {
+          "title": "Comando anterior",
+          "desc": "Desplazarse al símbolo del sistema anterior en la terminal activa."
+        },
+        "terminalNextCommand": {
+          "title": "Comando siguiente",
+          "desc": "Desplazarse al símbolo del sistema siguiente en la terminal activa."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Seleccionar salida del comando",
+          "desc": "Seleccionar toda la salida del comando actual en la terminal activa."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "¡Error al copiar el texto de la terminal al portapapeles!",
     "exportSuccess": "Datos de la terminal guardados correctamente.",
     "exportFail": "¡Error al guardar el texto de la terminal en el archivo!",
-    "fontLoadFailed": "Error al cargar la fuente de la terminal. Usando fuente alternativa."
+    "fontLoadFailed": "Error al cargar la fuente de la terminal. Usando fuente alternativa.",
+    "commandPopover": {
+      "title": "Detalles del comando",
+      "command": "Comando",
+      "emptyCommand": "(vacío)",
+      "duration": "Duración",
+      "statusRunning": "En ejecución",
+      "statusSuccess": "{code} (Éxito)",
+      "statusFailed": "{code} (Falló)",
+      "statusCancelled": "Cancelado",
+      "copyCommand": "Copiar comando",
+      "copyOutput": "Copiar solo la salida",
+      "rerun": "Volver a ejecutar",
+      "commandCopied": "Comando copiado al portapapeles",
+      "outputCopied": "Salida del comando copiada al portapapeles"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Ir al símbolo del sistema"
+    },
+    "stickers": {
+      "title": "Stickers de la terminal",
+      "tooltip": "Fijar sticker en la terminal",
+      "placeholder": "Etiqueta del sticker...",
+      "typeNote": "Nota",
+      "typeBadge": "Insignia",
+      "typeTimer": "Temporizador",
+      "pinAtCursor": "Fijar en el cursor",
+      "pinToSelection": "Fijar en la selección",
+      "selectionTarget": "L{line}",
+      "clearSelectionTarget": "Fijar en el cursor en su lugar",
+      "startTimer": "Fijar temporizador",
+      "empty": "Aún no hay stickers fijados.",
+      "clearAll": "Borrar todo",
+      "jumpToLine": "Ir a la línea {line}",
+      "remove": "Quitar sticker",
+      "toggleTimer": "Alternar temporizador"
+    },
+    "linkTooltip": {
+      "hint": "Haz clic en el enlace para abrirlo",
+      "copyUrl": "Copiar URL",
+      "urlCopied": "URL copiada al portapapeles",
+      "openExternal": "Navegador externo",
+      "openInApp": "Pestaña de LynxHub"
+    },
+    "timer": {
+      "running": "En ejecución: {duration}s",
+      "took": "Tomó {duration}s",
+      "cancelled": "Cancelado"
+    }
   },
   "quickWeb": {
     "title": "Sitios web rápidos",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Elegir carpeta…",
       "noRecent": "No hay directorios recientes",
       "noDirSelected": "Ningún directorio seleccionado",
-      "errorOpening": "Error al abrir el directorio"
+      "errorOpening": "Error al abrir el directorio",
+      "current": "Actual"
     },
     "searchText": {
       "tooltip": "Buscar texto",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Desplazarse arriba",
-      "toBottom": "Desplazarse abajo"
+      "toBottom": "Desplazarse abajo",
+      "prevCommand": "Comando anterior",
+      "nextCommand": "Comando siguiente",
+      "selectCommandOutput": "Seleccionar salida del comando"
     },
     "viewSwitch": {
       "switchToTerminal": "Cambiar a la terminal",

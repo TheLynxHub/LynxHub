@@ -913,6 +913,54 @@
         "underline": "Understregning",
         "outline": "Kontur",
         "none": "Ingen"
+      },
+      "scrollbarStyle": {
+        "title": "Rullepanelstil",
+        "desc": "Vælg mellem det elegante moderne rullepanel eller systemets oprindelige rullepanel.",
+        "modern": "Moderne (Ny)",
+        "modernDesc": "Elegant, svævende rullepanel med bløde hover-effekter",
+        "native": "Systemstandard",
+        "nativeDesc": "Klassisk standardrullepanel fra systemet"
+      },
+      "commandStatusDots": {
+        "title": "Statusprikker for kommandoer",
+        "desc": "Vis live-statusindikatorer for kørende, gennemført, mislykket og annulleret i terminalens margen."
+      },
+      "lineNumbers": {
+        "title": "Linjenumre",
+        "desc": "Vis linjenumre langs venstre kant af terminalen."
+      },
+      "stickyScroll": {
+        "title": "Fastgjort rulning (Sticky Scroll)",
+        "desc": "Fastgør den aktive kommandos overskrift øverst i terminalen, mens der rulles gennem lange output."
+      },
+      "ipcThrottling": {
+        "title": "IPC-outputbatching (16 ms)",
+        "desc": "Saml hurtigt terminaloutput i 16 ms-rammer for at reducere CPU-forbrug og forhindre, at brugerfladen fryser under tunge logfiler."
+      },
+      "flowControl": {
+        "title": "Styring af outputflow",
+        "desc": "Begræns store mængder terminaloutput ved hjælp af høj-/lavvandsmærker for at holde brugerfladen responsiv."
+      },
+      "pauseAfterExit": {
+        "title": "Hold terminalen åben ved fejl",
+        "desc": "Sæt på pause og vis afslutningskoden, når en proces afsluttes med en status forskellig fra nul, og vent på et tastetryk før lukning."
+      },
+      "richPathLinkifier": {
+        "title": "Udvidet sti- og URL-linkgenkendelse",
+        "desc": "Registrer filstier (inklusive CWD-relative stier med linje-/kolonnenumre), fil-URL'er og IPv4-adresser i terminaloutput, så de åbnes ved klik."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Søgefremhævninger i rullepanel",
+        "desc": "Fremhæv søgeresultater i terminalen direkte på rullepanelets oversigtslinje for hurtig navigation."
+      },
+      "termStickers": {
+        "title": "Terminal-klistermærker",
+        "desc": "Fastgør svævende badges, timere og fastgjorte noter til koordinater i terminalbufferen, som ruller med outputtet."
+      },
+      "linkTooltip": {
+        "title": "Værktøjstip ved link-hover",
+        "desc": "Vis en interaktiv forhåndsvisnings-popover med hurtige handlinger, når musen holdes over links i terminalen."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "Terminal hurtigkommando 6",
           "desc": "Send kommando 6 til aktiv terminal."
+        },
+        "terminalPrevCommand": {
+          "title": "Forrige kommando",
+          "desc": "Rul til forrige kommandoprompt i den aktive terminal."
+        },
+        "terminalNextCommand": {
+          "title": "Næste kommando",
+          "desc": "Rul til næste kommandoprompt i den aktive terminal."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Vælg kommandooutput",
+          "desc": "Vælg alt output fra den aktuelle kommando i den aktive terminal."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "Kunne ikke kopiere terminaltekst til udklipsholder!",
     "exportSuccess": "Terminaldata blev gemt.",
     "exportFail": "Kunne ikke gemme terminaltekst til fil!",
-    "fontLoadFailed": "Terminalskrifttypen kunne ikke indlæses. Bruger reserveskrifttype."
+    "fontLoadFailed": "Terminalskrifttypen kunne ikke indlæses. Bruger reserveskrifttype.",
+    "commandPopover": {
+      "title": "Kommandodetaljer",
+      "command": "Kommando",
+      "emptyCommand": "(tom)",
+      "duration": "Varighed",
+      "statusRunning": "Kører",
+      "statusSuccess": "{code} (Gennemført)",
+      "statusFailed": "{code} (Mislykket)",
+      "statusCancelled": "Annulleret",
+      "copyCommand": "Kopiér kommando",
+      "copyOutput": "Kopiér kun output",
+      "rerun": "Kør igen",
+      "commandCopied": "Kommando kopieret til udklipsholder",
+      "outputCopied": "Kommandooutput kopieret til udklipsholder"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Hop til kommandoprompt"
+    },
+    "stickers": {
+      "title": "Terminal-klistermærker",
+      "tooltip": "Fastgør klistermærke til terminal",
+      "placeholder": "Klistermærkeetiket...",
+      "typeNote": "Note",
+      "typeBadge": "Badge",
+      "typeTimer": "Timer",
+      "pinAtCursor": "Fastgør ved markør",
+      "pinToSelection": "Fastgør til markering",
+      "selectionTarget": "L{line}",
+      "clearSelectionTarget": "Fastgør ved markør i stedet",
+      "startTimer": "Fastgør timer",
+      "empty": "Ingen klistermærker fastgjort endnu.",
+      "clearAll": "Ryd alle",
+      "jumpToLine": "Hop til linje {line}",
+      "remove": "Fjern klistermærke",
+      "toggleTimer": "Slå timer til/fra"
+    },
+    "linkTooltip": {
+      "hint": "Klik på linket for at åbne",
+      "copyUrl": "Kopiér URL",
+      "urlCopied": "URL kopieret til udklipsholder",
+      "openExternal": "Ekstern browser",
+      "openInApp": "LynxHub-fane"
+    },
+    "timer": {
+      "running": "Kører: {duration}s",
+      "took": "Tog {duration}s",
+      "cancelled": "Annulleret"
+    }
   },
   "quickWeb": {
     "title": "Hurtige websteder",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Vælg mappe…",
       "noRecent": "Ingen seneste mapper",
       "noDirSelected": "Ingen mappe valgt",
-      "errorOpening": "Fejl ved åbning af mappe"
+      "errorOpening": "Fejl ved åbning af mappe",
+      "current": "Aktuel"
     },
     "searchText": {
       "tooltip": "Søg efter tekst",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Rul til toppen",
-      "toBottom": "Rul til bunden"
+      "toBottom": "Rul til bunden",
+      "prevCommand": "Forrige kommando",
+      "nextCommand": "Næste kommando",
+      "selectCommandOutput": "Vælg kommandooutput"
     },
     "viewSwitch": {
       "switchToTerminal": "Skift til terminal",

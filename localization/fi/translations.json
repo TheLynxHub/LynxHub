@@ -913,6 +913,54 @@
         "underline": "Alaviiva",
         "outline": "Ääriviiva",
         "none": "Ei mitään"
+      },
+      "scrollbarStyle": {
+        "title": "Vierityspalkin tyyli",
+        "desc": "Valitse tyylikkään modernin vierityspalkin tai järjestelmän oman vierityspalkin välillä.",
+        "modern": "Moderni (Uusi)",
+        "modernDesc": "Tyylikäs, kelluva vierityspalkki sulavilla kohdistustehosteilla",
+        "native": "Järjestelmän oma",
+        "nativeDesc": "Perinteinen järjestelmän oletusvierityspalkki"
+      },
+      "commandStatusDots": {
+        "title": "Komentojen tilapisteet",
+        "desc": "Näytä reaaliaikaiset käynnissä olevien, onnistuneiden, epäonnistuneiden ja peruutettujen komentojen tilailmaisimet päätteen reunuksessa."
+      },
+      "lineNumbers": {
+        "title": "Rivinumerot",
+        "desc": "Näytä rivinumerot päätteen vasemmassa reunassa."
+      },
+      "stickyScroll": {
+        "title": "Kiinnitetty vieritys (Sticky Scroll)",
+        "desc": "Kiinnitä aktiivisen komennon otsikko päätteen yläreunaan pitkiä tulosteita vieritettäessä."
+      },
+      "ipcThrottling": {
+        "title": "IPC-tulosteen eräajo (16 ms)",
+        "desc": "niputa nopea päätetuloste 16 ms:n kehyksiin suorittimen kuormituksen vähentämiseksi ja käyttöliittymän jumiutumisen estämiseksi raskaiden lokien aikana."
+      },
+      "flowControl": {
+        "title": "Tulostevirran hallinta",
+        "desc": "Rajoita suuria päätetulostepurskeita ylä- ja alarajojen avulla, jotta käyttöliittymä pysyy responsiivisena."
+      },
+      "pauseAfterExit": {
+        "title": "Pidä pääte avoinna virheen sattuessa",
+        "desc": "Keskeytä ja näytä poistumiskoodi, kun prosessi päättyy muuhun kuin nollatilaan, ja odota näppäimen painallusta ennen sulkemista."
+      },
+      "richPathLinkifier": {
+        "title": "Monipuolinen polku- ja URL-linkitin",
+        "desc": "Tunnista tiedostopolut (mukaan lukien CWD-suhteelliset polut rivi-/sarakenumeroineen), tiedosto-URL-osoitteet ja IPv4-osoitteet päätetulosteesta, jotta ne avautuvat napsauttamalla."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Vierityspalkin hakukorostukset",
+        "desc": "Korosta päätteen hakuosumat suoraan vierityspalkin yleiskatsausviivaimella nopeaa siirtymistä varten."
+      },
+      "termStickers": {
+        "title": "Päätetarrat",
+        "desc": "Kiinnitä kelluvia merkkejä, ajastimia ja muistiinpanoja päätteen puskurikoordinaatteihin, jotka vierivät tulosteen mukana."
+      },
+      "linkTooltip": {
+        "title": "Linkin kohdistusvihje",
+        "desc": "Näytä vuorovaikutteinen esikatseluikkuna pikatoiminnoilla, kun osoitin viedään linkkien päälle päätteessä."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "Päätteen pikakomento 6",
           "desc": "Lähetä komento 6 aktiiviseen päätteeseen."
+        },
+        "terminalPrevCommand": {
+          "title": "Edellinen komento",
+          "desc": "Vieritä edelliseen komentokehotteeseen aktiivisessa päätteessä."
+        },
+        "terminalNextCommand": {
+          "title": "Seuraava komento",
+          "desc": "Vieritä seuraavaan komentokehotteeseen aktiivisessa päätteessä."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Valitse komennon tuloste",
+          "desc": "Valitse nykyisen komennon koko tuloste aktiivisessa päätteessä."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "Päätteen tekstin kopiointi leikepöydälle epäonnistui!",
     "exportSuccess": "Päätteen tiedot tallennettiin onnistuneesti.",
     "exportFail": "Päätteen tekstin tallentaminen tiedostoon epäonnistui!",
-    "fontLoadFailed": "Päätteen fontin lataaminen epäonnistui. Käytetään varafonttia."
+    "fontLoadFailed": "Päätteen fontin lataaminen epäonnistui. Käytetään varafonttia.",
+    "commandPopover": {
+      "title": "Komennon tiedot",
+      "command": "Komento",
+      "emptyCommand": "(tyhjä)",
+      "duration": "Kesto",
+      "statusRunning": "Käynnissä",
+      "statusSuccess": "{code} (Onnistui)",
+      "statusFailed": "{code} (Epäonnistui)",
+      "statusCancelled": "Peruutettu",
+      "copyCommand": "Kopioi komento",
+      "copyOutput": "Kopioi vain tuloste",
+      "rerun": "Suorita uudelleen",
+      "commandCopied": "Komento kopioitu leikepöydälle",
+      "outputCopied": "Komennon tuloste kopioitu leikepöydälle"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Siirry komentokehotteeseen"
+    },
+    "stickers": {
+      "title": "Päätetarrat",
+      "tooltip": "Kiinnitä tarra päätteeseen",
+      "placeholder": "Tarran nimi...",
+      "typeNote": "Muistiinpano",
+      "typeBadge": "Merkki",
+      "typeTimer": "Ajastin",
+      "pinAtCursor": "Kiinnitä kohdistimeen",
+      "pinToSelection": "Kiinnitä valintaan",
+      "selectionTarget": "R{line}",
+      "clearSelectionTarget": "Kiinnitä sen sijaan kohdistimeen",
+      "startTimer": "Kiinnitä ajastin",
+      "empty": "Tarroja ei ole vielä kiinnitetty.",
+      "clearAll": "Tyhjennä kaikki",
+      "jumpToLine": "Siirry riville {line}",
+      "remove": "Poista tarra",
+      "toggleTimer": "Vaihda ajastimen tilaa"
+    },
+    "linkTooltip": {
+      "hint": "Avaa napsauttamalla linkkiä",
+      "copyUrl": "Kopioi URL-osoite",
+      "urlCopied": "URL-osoite kopioitu leikepöydälle",
+      "openExternal": "Ulkoinen selain",
+      "openInApp": "LynxHub-välilehti"
+    },
+    "timer": {
+      "running": "Käynnissä: {duration}s",
+      "took": "Kesti {duration}s",
+      "cancelled": "Peruutettu"
+    }
   },
   "quickWeb": {
     "title": "Pikasivustot",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Valitse kansio…",
       "noRecent": "Ei viimeaikaisia hakemistoja",
       "noDirSelected": "Hakemistoa ei ole valittu",
-      "errorOpening": "Virhe hakemistoa avattaessa"
+      "errorOpening": "Virhe hakemistoa avattaessa",
+      "current": "Nykyinen"
     },
     "searchText": {
       "tooltip": "Etsi tekstiä",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Vieritä ylös",
-      "toBottom": "Vieritä alas"
+      "toBottom": "Vieritä alas",
+      "prevCommand": "Edellinen komento",
+      "nextCommand": "Seuraava komento",
+      "selectCommandOutput": "Valitse komennon tuloste"
     },
     "viewSwitch": {
       "switchToTerminal": "Vaihda päätteeseen",

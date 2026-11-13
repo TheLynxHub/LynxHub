@@ -913,6 +913,54 @@
         "underline": "Onderstreping",
         "outline": "Omtrek",
         "none": "Geen"
+      },
+      "scrollbarStyle": {
+        "title": "Stijl van schuifbalk",
+        "desc": "Kies tussen de strakke moderne schuifbalk of de standaard schuifbalk van het systeem.",
+        "modern": "Modern (Nieuw)",
+        "modernDesc": "Strakke, zwevende schuifbalk met vloeiende hover-effecten",
+        "native": "Systeemstandaard",
+        "nativeDesc": "Klassieke standaard schuifbalk van het systeem"
+      },
+      "commandStatusDots": {
+        "title": "Statuspunten voor opdrachten",
+        "desc": "Toon live statusindicatoren voor actief, geslaagd, mislukt en geannuleerd in de zijlijn van de terminal."
+      },
+      "lineNumbers": {
+        "title": "Regelnummers",
+        "desc": "Geef regelnummers weer langs de linkerrand van de terminal."
+      },
+      "stickyScroll": {
+        "title": "Vastgezette scroll (Sticky Scroll)",
+        "desc": "Zet de koptekst van de actieve opdracht vast bovenaan de terminal tijdens het scrollen door lange uitvoer."
+      },
+      "ipcThrottling": {
+        "title": "IPC-uitvoer bundelen (16 ms)",
+        "desc": "Bundel snelle terminaluitvoer in frames van 16 ms om het CPU-gebruik te verlagen en vastlopen van de interface bij zware logs te voorkomen."
+      },
+      "flowControl": {
+        "title": "Uitvoerstroombeheer",
+        "desc": "Beperk grote pieken in terminaluitvoer met hoge/lage drempelwaarden om de gebruikersinterface responsief te houden."
+      },
+      "pauseAfterExit": {
+        "title": "Terminal openhouden bij fout",
+        "desc": "Pauzeer en toon de afsluitcode wanneer een proces eindigt met een status ongelijk aan nul, en wacht op een toetsaanslag voor het sluiten."
+      },
+      "richPathLinkifier": {
+        "title": "Uitgebreide pad- & URL-linkherkenning",
+        "desc": "Detecteer bestandspaden (inclusief CWD-relatieve paden met regel-/kolomnummers), bestands-URL's en IPv4-adressen in terminaluitvoer zodat ze met een klik worden geopend."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Zoekmarkeringen op schuifbalk",
+        "desc": "Markeer zoekresultaten in de terminal rechtstreeks op de overzichtsliniaal van de schuifbalk voor snelle navigatie."
+      },
+      "termStickers": {
+        "title": "Terminalstickers",
+        "desc": "Veranker zwevende badges, timers en vastgezette notities aan coördinaten in de terminalbuffer die meescrollen met de uitvoer."
+      },
+      "linkTooltip": {
+        "title": "Tooltip bij aanwijzen van link",
+        "desc": "Toon een interactieve voorbeeld-popover met snelle acties wanneer u de muisaanwijzer op links in de terminal houdt."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "Terminal snelopdracht 6",
           "desc": "Stuur opdracht 6 naar de actieve terminal."
+        },
+        "terminalPrevCommand": {
+          "title": "Vorige opdracht",
+          "desc": "Scroll naar de vorige opdrachtprompt in de actieve terminal."
+        },
+        "terminalNextCommand": {
+          "title": "Volgende opdracht",
+          "desc": "Scroll naar de volgende opdrachtprompt in de actieve terminal."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Opdrachtuitvoer selecteren",
+          "desc": "Selecteer alle uitvoer van de huidige opdracht in de actieve terminal."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "Kopiëren van terminaltekst naar klembord mislukt!",
     "exportSuccess": "Terminalgegevens succesvol opgeslagen.",
     "exportFail": "Opslaan van terminaltekst naar bestand mislukt!",
-    "fontLoadFailed": "Laden van terminallettertype mislukt. Terugvaloptie wordt gebruikt."
+    "fontLoadFailed": "Laden van terminallettertype mislukt. Terugvaloptie wordt gebruikt.",
+    "commandPopover": {
+      "title": "Opdrachtdetails",
+      "command": "Opdracht",
+      "emptyCommand": "(leeg)",
+      "duration": "Duur",
+      "statusRunning": "Actief",
+      "statusSuccess": "{code} (Geslaagd)",
+      "statusFailed": "{code} (Mislukt)",
+      "statusCancelled": "Geannuleerd",
+      "copyCommand": "Opdracht kopiëren",
+      "copyOutput": "Alleen uitvoer kopiëren",
+      "rerun": "Opnieuw uitvoeren",
+      "commandCopied": "Opdracht gekopieerd naar klembord",
+      "outputCopied": "Opdrachtuitvoer gekopieerd naar klembord"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Ga naar opdrachtprompt"
+    },
+    "stickers": {
+      "title": "Terminalstickers",
+      "tooltip": "Sticker vastzetten in terminal",
+      "placeholder": "Stickerlabel...",
+      "typeNote": "Notitie",
+      "typeBadge": "Badge",
+      "typeTimer": "Timer",
+      "pinAtCursor": "Vastzetten bij cursor",
+      "pinToSelection": "Vastzetten aan selectie",
+      "selectionTarget": "R{line}",
+      "clearSelectionTarget": "In plaats daarvan vastzetten bij cursor",
+      "startTimer": "Timer vastzetten",
+      "empty": "Nog geen stickers vastgezet.",
+      "clearAll": "Alles wissen",
+      "jumpToLine": "Ga naar regel {line}",
+      "remove": "Sticker verwijderen",
+      "toggleTimer": "Timer in-/uitschakelen"
+    },
+    "linkTooltip": {
+      "hint": "Klik op link om te openen",
+      "copyUrl": "URL kopiëren",
+      "urlCopied": "URL gekopieerd naar klembord",
+      "openExternal": "Externe browser",
+      "openInApp": "LynxHub-tabblad"
+    },
+    "timer": {
+      "running": "Actief: {duration}s",
+      "took": "Duurde {duration}s",
+      "cancelled": "Geannuleerd"
+    }
   },
   "quickWeb": {
     "title": "Quick Websites",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Map kiezen…",
       "noRecent": "Geen recente mappen",
       "noDirSelected": "Geen map geselecteerd",
-      "errorOpening": "Fout bij openen van map"
+      "errorOpening": "Fout bij openen van map",
+      "current": "Huidige"
     },
     "searchText": {
       "tooltip": "Zoeken naar tekst",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Naar boven scrollen",
-      "toBottom": "Naar beneden scrollen"
+      "toBottom": "Naar beneden scrollen",
+      "prevCommand": "Vorige opdracht",
+      "nextCommand": "Volgende opdracht",
+      "selectCommandOutput": "Opdrachtuitvoer selecteren"
     },
     "viewSwitch": {
       "switchToTerminal": "Overschakelen naar Terminal",

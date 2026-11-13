@@ -913,6 +913,54 @@
         "underline": "Garis Bawah (Underline)",
         "outline": "Garis Tepi (Outline)",
         "none": "Tidak Ada"
+      },
+      "scrollbarStyle": {
+        "title": "Gaya Bilah Gulir",
+        "desc": "Pilih antara bilah gulir modern yang ramping atau bilah gulir bawaan sistem.",
+        "modern": "Modern (Baru)",
+        "modernDesc": "Bilah gulir mengambang yang ramping dengan efek hover halus",
+        "native": "Bawaan Sistem",
+        "nativeDesc": "Bilah gulir klasik bawaan sistem"
+      },
+      "commandStatusDots": {
+        "title": "Titik Status Perintah",
+        "desc": "Tampilkan indikator status langsung untuk perintah yang sedang berjalan, berhasil, gagal, dan dibatalkan di tepi terminal."
+      },
+      "lineNumbers": {
+        "title": "Nomor Baris",
+        "desc": "Tampilkan nomor baris di sepanjang tepi kiri terminal."
+      },
+      "stickyScroll": {
+        "title": "Gulir Lekat (Sticky Scroll)",
+        "desc": "Sematkan header perintah aktif di bagian atas terminal saat menggulir output yang panjang."
+      },
+      "ipcThrottling": {
+        "title": "Pengelompokan Output IPC (16 mdtk)",
+        "desc": "Kelompokkan output terminal yang cepat ke dalam bingkai 16 mdtk untuk mengurangi penggunaan CPU dan mencegah UI membeku saat log berat."
+      },
+      "flowControl": {
+        "title": "Kontrol Aliran Output",
+        "desc": "Batasi lonjakan output terminal yang besar menggunakan batas atas/bawah agar UI tetap responsif."
+      },
+      "pauseAfterExit": {
+        "title": "Biarkan Terminal Tetap Terbuka Saat Gagal",
+        "desc": "Jeda dan tampilkan kode keluar saat proses berhenti dengan status bukan nol, menunggu penekanan tombol sebelum menutup."
+      },
+      "richPathLinkifier": {
+        "title": "Penaut Jalur & URL Kaya",
+        "desc": "Deteksi jalur file (termasuk jalur relatif CWD dengan nomor baris/kolom), URL file, dan alamat IPv4 pada output terminal agar dapat dibuka saat diklik."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Sorotan Pencarian di Bilah Gulir",
+        "desc": "Sorot kecocokan pencarian terminal secara langsung pada penggaris ikhtisar bilah gulir untuk navigasi cepat."
+      },
+      "termStickers": {
+        "title": "Stiker Terminal",
+        "desc": "Kaitkan lencana mengambang, pengatur waktu, dan catatan yang disematkan ke koordinat buffer terminal yang ikut bergulir bersama output."
+      },
+      "linkTooltip": {
+        "title": "Tooltip Hover Tautan",
+        "desc": "Tampilkan popover pratinjau interaktif dengan tindakan cepat saat mengarahkan kursor ke tautan di terminal."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "Perintah Cepat Terminal 6",
           "desc": "Kirim perintah 6 ke terminal aktif."
+        },
+        "terminalPrevCommand": {
+          "title": "Perintah Sebelumnya",
+          "desc": "Gulir ke prompt perintah sebelumnya di terminal aktif."
+        },
+        "terminalNextCommand": {
+          "title": "Perintah Berikutnya",
+          "desc": "Gulir ke prompt perintah berikutnya di terminal aktif."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Pilih Output Perintah",
+          "desc": "Pilih semua output dari perintah saat ini di terminal aktif."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "Gagal menyalin teks terminal ke papan klip!",
     "exportSuccess": "Berhasil menyimpan data terminal.",
     "exportFail": "Gagal menyimpan teks terminal ke file!",
-    "fontLoadFailed": "Font terminal gagal dimuat. Menggunakan font cadangan."
+    "fontLoadFailed": "Font terminal gagal dimuat. Menggunakan font cadangan.",
+    "commandPopover": {
+      "title": "Detail Perintah",
+      "command": "Perintah",
+      "emptyCommand": "(kosong)",
+      "duration": "Durasi",
+      "statusRunning": "Berjalan",
+      "statusSuccess": "{code} (Berhasil)",
+      "statusFailed": "{code} (Gagal)",
+      "statusCancelled": "Dibatalkan",
+      "copyCommand": "Salin Perintah",
+      "copyOutput": "Salin Output Saja",
+      "rerun": "Jalankan Ulang",
+      "commandCopied": "Perintah disalin ke papan klip",
+      "outputCopied": "Output perintah disalin ke papan klip"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Lompat ke prompt perintah"
+    },
+    "stickers": {
+      "title": "Stiker Terminal",
+      "tooltip": "Sematkan stiker ke terminal",
+      "placeholder": "Label stiker...",
+      "typeNote": "Catatan",
+      "typeBadge": "Lencana",
+      "typeTimer": "Pengatur Waktu",
+      "pinAtCursor": "Sematkan di Kursor",
+      "pinToSelection": "Sematkan ke Pilihan",
+      "selectionTarget": "L{line}",
+      "clearSelectionTarget": "Sematkan di kursor saja",
+      "startTimer": "Sematkan Pengatur Waktu",
+      "empty": "Belum ada stiker yang disematkan.",
+      "clearAll": "Hapus Semua",
+      "jumpToLine": "Lompat ke baris {line}",
+      "remove": "Hapus stiker",
+      "toggleTimer": "Alihkan pengatur waktu"
+    },
+    "linkTooltip": {
+      "hint": "Klik tautan untuk membuka",
+      "copyUrl": "Salin URL",
+      "urlCopied": "URL disalin ke papan klip",
+      "openExternal": "Browser Eksternal",
+      "openInApp": "Tab LynxHub"
+    },
+    "timer": {
+      "running": "Berjalan: {duration}d",
+      "took": "Memakan waktu {duration}d",
+      "cancelled": "Dibatalkan"
+    }
   },
   "quickWeb": {
     "title": "Situs Web Cepat",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Pilih folder…",
       "noRecent": "Tidak ada direktori terbaru",
       "noDirSelected": "Tidak ada direktori yang dipilih",
-      "errorOpening": "Kesalahan saat membuka direktori"
+      "errorOpening": "Kesalahan saat membuka direktori",
+      "current": "Saat Ini"
     },
     "searchText": {
       "tooltip": "Cari teks",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Gulir ke atas",
-      "toBottom": "Gulir ke bawah"
+      "toBottom": "Gulir ke bawah",
+      "prevCommand": "Perintah sebelumnya",
+      "nextCommand": "Perintah berikutnya",
+      "selectCommandOutput": "Pilih output perintah"
     },
     "viewSwitch": {
       "switchToTerminal": "Beralih ke Terminal",

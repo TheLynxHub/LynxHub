@@ -913,6 +913,54 @@
         "underline": "Podtržítko",
         "outline": "Obrys",
         "none": "Žádný"
+      },
+      "scrollbarStyle": {
+        "title": "Styl posuvníku",
+        "desc": "Vyberte mezi elegantním moderním posuvníkem nebo nativním posuvníkem systému.",
+        "modern": "Moderní (Nový)",
+        "modernDesc": "Elegantní plovoucí posuvník s plynulými efekty při najetí myší",
+        "native": "Nativní",
+        "nativeDesc": "Klasický výchozí posuvník systému"
+      },
+      "commandStatusDots": {
+        "title": "Indikátory stavu příkazů",
+        "desc": "Zobrazit živé indikátory běžícího, úspěšného, neúspěšného a zrušeného stavu na okraji terminálu."
+      },
+      "lineNumbers": {
+        "title": "Čísla řádků",
+        "desc": "Zobrazit čísla řádků podél levého okraje terminálu."
+      },
+      "stickyScroll": {
+        "title": "Připnuté posouvání (Sticky Scroll)",
+        "desc": "Připnout záhlaví aktivního příkazu v horní části terminálu při procházení dlouhých výstupů."
+      },
+      "ipcThrottling": {
+        "title": "Dávkování výstupu IPC (16 ms)",
+        "desc": "Seskupovat rychlý výstup terminálu do 16ms snímků pro snížení vytížení CPU a zabránění zamrzání rozhraní při rozsáhlých výpisech."
+      },
+      "flowControl": {
+        "title": "Řízení toku výstupu",
+        "desc": "Omezovat velké nárazy výstupu terminálu pomocí horní a dolní meze pro zachování plynulé odezvy rozhraní."
+      },
+      "pauseAfterExit": {
+        "title": "Ponechat terminál otevřený při selhání",
+        "desc": "Pozastavit a zobrazit návratový kód, když proces skončí s nenulovým stavem, a před zavřením počkat na stisknutí klávesy."
+      },
+      "richPathLinkifier": {
+        "title": "Rozšířené rozpoznávání cest a URL",
+        "desc": "Detekovat cesty k souborům (včetně cest relativních k CWD s čísly řádků/sloupců), URL souborů a adresy IPv4 ve výstupu terminálu a umožnit jejich otevření kliknutím."
+      },
+      "overviewRulerSearchHighlights": {
+        "title": "Zvýraznění hledání v posuvníku",
+        "desc": "Zvýraznit shody vyhledávání v terminálu přímo na přehledovém pravítku posuvníku pro rychlou navigaci."
+      },
+      "termStickers": {
+        "title": "Nálepky terminálu",
+        "desc": "Ukotvit plovoucí štítky, časovače a připnuté poznámky ke souřadnicím vyrovnávací paměti terminálu, které se posouvají spolu s výstupem."
+      },
+      "linkTooltip": {
+        "title": "Náhled odkazu při najetí myší",
+        "desc": "Zobrazit interaktivní vyskakovací náhled s rychlými akcemi při najetí myší na odkazy v terminálu."
       }
     },
     "browser": {
@@ -1179,6 +1227,18 @@
         "terminalQuick6": {
           "title": "Rychlý příkaz terminálu 6",
           "desc": "Odešle příkaz 6 do aktivního terminálu."
+        },
+        "terminalPrevCommand": {
+          "title": "Předchozí příkaz",
+          "desc": "Posunout na předchozí příkazový řádek v aktivním terminálu."
+        },
+        "terminalNextCommand": {
+          "title": "Další příkaz",
+          "desc": "Posunout na další příkazový řádek v aktivním terminálu."
+        },
+        "terminalSelectCommandOutput": {
+          "title": "Vybrat výstup příkazu",
+          "desc": "Vybrat veškerý výstup aktuálního příkazu v aktivním terminálu."
         }
       }
     },
@@ -1521,7 +1581,55 @@
     "copyFail": "Nepodařilo se zkopírovat text terminálu do schránky!",
     "exportSuccess": "Data terminálu byla úspěšně uložena.",
     "exportFail": "Nepodařilo se uložit text terminálu do souboru!",
-    "fontLoadFailed": "Písmo terminálu se nepodařilo načíst. Používá se záložní písmo."
+    "fontLoadFailed": "Písmo terminálu se nepodařilo načíst. Používá se záložní písmo.",
+    "commandPopover": {
+      "title": "Podrobnosti příkazu",
+      "command": "Příkaz",
+      "emptyCommand": "(prázdný)",
+      "duration": "Trvání",
+      "statusRunning": "Běží",
+      "statusSuccess": "{code} (Úspěch)",
+      "statusFailed": "{code} (Selhalo)",
+      "statusCancelled": "Zrušeno",
+      "copyCommand": "Kopírovat příkaz",
+      "copyOutput": "Kopírovat pouze výstup",
+      "rerun": "Spustit znovu",
+      "commandCopied": "Příkaz zkopírován do schránky",
+      "outputCopied": "Výstup příkazu zkopírován do schránky"
+    },
+    "stickyScroll": {
+      "scrollToCommand": "Přejít na příkazový řádek"
+    },
+    "stickers": {
+      "title": "Nálepky terminálu",
+      "tooltip": "Připnout nálepku do terminálu",
+      "placeholder": "Popisek nálepky...",
+      "typeNote": "Poznámka",
+      "typeBadge": "Štítek",
+      "typeTimer": "Časovač",
+      "pinAtCursor": "Připnout na pozici kurzoru",
+      "pinToSelection": "Připnout k výběru",
+      "selectionTarget": "Ř{line}",
+      "clearSelectionTarget": "Místo toho připnout na pozici kurzoru",
+      "startTimer": "Připnout časovač",
+      "empty": "Zatím nejsou připnuty žádné nálepky.",
+      "clearAll": "Vymazat vše",
+      "jumpToLine": "Přejít na řádek {line}",
+      "remove": "Odstranit nálepku",
+      "toggleTimer": "Přepnout časovač"
+    },
+    "linkTooltip": {
+      "hint": "Kliknutím na odkaz otevřete",
+      "copyUrl": "Kopírovat URL",
+      "urlCopied": "Adresa URL zkopírována do schránky",
+      "openExternal": "Externí prohlížeč",
+      "openInApp": "Karta LynxHub"
+    },
+    "timer": {
+      "running": "Běží: {duration}s",
+      "took": "Trvalo {duration}s",
+      "cancelled": "Zrušeno"
+    }
   },
   "quickWeb": {
     "title": "Rychlé weby",
@@ -1743,7 +1851,8 @@
       "chooseFolder": "Vybrat složku…",
       "noRecent": "Žádné nedávné adresáře",
       "noDirSelected": "Není vybrán žádný adresář",
-      "errorOpening": "Chyba při otevírání adresáře"
+      "errorOpening": "Chyba při otevírání adresáře",
+      "current": "Aktuální"
     },
     "searchText": {
       "tooltip": "Hledat text",
@@ -1759,7 +1868,10 @@
     },
     "scroll": {
       "toTop": "Posunout nahoru",
-      "toBottom": "Posunout dolů"
+      "toBottom": "Posunout dolů",
+      "prevCommand": "Předchozí příkaz",
+      "nextCommand": "Další příkaz",
+      "selectCommandOutput": "Vybrat výstup příkazu"
     },
     "viewSwitch": {
       "switchToTerminal": "Přepnout na terminál",
