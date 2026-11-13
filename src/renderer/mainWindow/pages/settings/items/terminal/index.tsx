@@ -25,6 +25,7 @@ import Reset from './Reset';
 import ResizeDelay from './ResizeDelay';
 import RichPathLinkifier from './RichPathLinkifier';
 import ScrollBack from './ScrollBack';
+import ScrollbarStyle from './ScrollbarStyle';
 import SendYWithExit from './SendYWithExit';
 import StickyScroll from './StickyScroll';
 import TermStickers from './TermStickers';
@@ -54,6 +55,7 @@ export default function SettingsTerminal() {
       <CursorStyle />
       <CursorInactiveStyle />
       <BlinkCursor />
+      <ScrollbarStyle />
       <OutputColor />
       <CommandStatusDots />
       <LineNumbers />

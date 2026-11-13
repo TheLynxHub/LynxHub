@@ -39,6 +39,7 @@ const createDefaultTerminalState = (): TerminalState => ({
   overviewRulerSearchHighlights: true,
   termStickers: true,
   linkTooltip: true,
+  scrollbarStyle: 'modern',
 });
 
 // Default initial state - actual values come from preloadedState in Store.ts

@@ -11,6 +11,7 @@ import {
   TaskbarStatus,
   TerminalCursorInactiveStyle,
   TerminalCursorStyle,
+  TerminalScrollbarStyle,
   TerminalUseConpty,
   TooltipStatus,
 } from './ipc';
@@ -146,6 +147,7 @@ export type TerminalStorage = {
   overviewRulerSearchHighlights: boolean;
   termStickers: boolean;
   linkTooltip: boolean;
+  scrollbarStyle: TerminalScrollbarStyle;
 };
 
 /**

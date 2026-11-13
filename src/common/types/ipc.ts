@@ -21,6 +21,7 @@ export type TooltipStatus = 'essential' | 'full' | 'none';
 export type TerminalUseConpty = 'auto' | 'yes' | 'no';
 export type TerminalCursorStyle = 'bar' | 'block' | 'underline';
 export type TerminalCursorInactiveStyle = 'bar' | 'block' | 'underline' | 'outline' | 'none';
+export type TerminalScrollbarStyle = 'modern' | 'native';
 
 export type GitProgressState = 'Progress' | 'Failed' | 'Completed';
 export type GitProgressResult<T extends GitProgressState> = T extends 'Progress'

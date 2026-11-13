@@ -6,6 +6,7 @@ import TermStickers from '@lynx/features/session/terminal/components/TermSticker
 import {useAppState} from '@lynx/redux/reducers/app';
 import {useTerminalStat} from '@lynx/redux/reducers/terminal';
 import {AppDispatch} from '@lynx/redux/store';
+import {TerminalScrollbarStyle} from '@lynx_common/types/ipc';
 import {FitAddon} from '@xterm/addon-fit';
 import {IProgressState} from '@xterm/addon-progress';
 import {SearchAddon} from '@xterm/addon-search';
@@ -47,6 +48,7 @@ export interface XTermCoreProps {
   overviewRulerSearchHighlights?: boolean;
   termStickers?: boolean;
   linkTooltip?: boolean;
+  scrollbarStyle?: TerminalScrollbarStyle;
 
   // Enable PTY write (for interactive terminals)
   enablePtyWrite?: boolean;
@@ -86,6 +88,7 @@ const XTermCore = memo(
         overviewRulerSearchHighlights: overviewRulerSearchHighlightsOverride,
         termStickers: termStickersOverride,
         linkTooltip: linkTooltipOverride,
+        scrollbarStyle: scrollbarStyleOverride,
         enablePtyWrite = true,
         enableResizeNotify = true,
         minResizeCols = MIN_RESIZE_COLS,
@@ -132,6 +135,7 @@ const XTermCore = memo(
         overviewRulerSearchHighlightsOverride ?? terminalSettings.overviewRulerSearchHighlights ?? true;
       const termStickers = termStickersOverride ?? terminalSettings.termStickers ?? true;
       const linkTooltip = linkTooltipOverride ?? terminalSettings.linkTooltip ?? true;
+      const scrollbarStyle = scrollbarStyleOverride ?? terminalSettings.scrollbarStyle ?? 'modern';
 
       const handleCommandClick = useCallback((event: CommandDecorationClickEvent) => {
         const closed = lastClosedRef.current;
@@ -303,7 +307,11 @@ const XTermCore = memo(
       const terminalPaddingLeftClass = commandStatusDots ? 'pl-5' : lineNumbers ? 'pl-2' : 'pl-3';
 
       return (
-        <div dir="ltr" className={`flex size-full min-h-0 overflow-hidden ${className}`}>
+        <div
+          className={`flex size-full min-h-0 overflow-hidden ${
+            scrollbarStyle === 'native' ? 'terminal-scrollbar-native' : 'terminal-scrollbar-modern'
+          } ${className}`}
+          dir="ltr">
           <div
             aria-hidden="true"
             ref={lineNumbersContainerRef}

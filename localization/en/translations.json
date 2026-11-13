@@ -839,6 +839,14 @@
       "cursorBlock": "Block",
       "cursorUnderline": "Underline",
       "cursorBlink": "Blink Cursor",
+      "scrollbarStyle": {
+        "title": "Scrollbar Style",
+        "desc": "Select between the sleek modern scrollbar or the system native scrollbar.",
+        "modern": "Modern (New)",
+        "modernDesc": "Sleek, floating scrollbar with smooth hover effects",
+        "native": "Native",
+        "nativeDesc": "Classic system default scrollbar"
+      },
       "ligatures": {
         "title": "Font Ligatures",
         "desc": "Enable programming ligatures."

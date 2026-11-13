@@ -71,6 +71,7 @@ export const BUILTIN_SECTION_SEARCH_TEXTS: Record<string, string> = {
     'Cursor Style bar block underline caret ' +
     'Cursor Inactive Style unfocused cursor outline none ' +
     'Blink Cursor blinking cursor ' +
+    'Scrollbar Style modern new native sleek terminal scrollbar thumb track ' +
     'Colorize Output Text terminal colors errors warnings success info debug ANSI colors syntax highlighting ' +
     'IPC Output Batching 16ms throttling databatcher performance 60fps ' +
     'Close Tab on Terminal Exit process exit auto close ' +
