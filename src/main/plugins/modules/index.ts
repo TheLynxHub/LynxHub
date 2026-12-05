@@ -174,13 +174,18 @@ export default class ModuleManager {
   private async loadDevModule(disabledCards: Set<string>) {
     try {
       const devRoot = this.getDevFolderPath('module');
+      const entryPath = path.join(devRoot, 'src', 'main.ts');
+      if (!fs.existsSync(entryPath)) {
+        console.log('No dev module found, skipping...');
+        return;
+      }
+
       const moduleName = await this.getModuleName(devRoot);
       const utils = this.getUtils(moduleName);
 
       if (!utils) return;
 
-      // @ts-ignore
-      const initialModule: MainModuleImportType = await import(/* @vite-ignore */ '../../../../module/src/main.ts');
+      const initialModule: MainModuleImportType = await import('@lynx_module/main');
       const initFn =
         typeof initialModule.default === 'function'
           ? initialModule.default

@@ -79,11 +79,14 @@ export default class ExtensionManager {
    */
   private async importDevExtension(): Promise<void> {
     try {
-      const initial: ExtensionImport_Main = await import(
-        // @ts-ignore
-        /* @vite-ignore */ '../../../../extension/src/main/lynxExtension.ts'
-      );
       const devExtensionRoot = this.getDevFolderPath('extension');
+      const entryPath = path.join(devExtensionRoot, 'src', 'main', 'lynxExtension.ts');
+      if (!fs.existsSync(entryPath)) {
+        console.log('No dev extension found, skipping...');
+        return;
+      }
+
+      const initial: ExtensionImport_Main = await import('@lynx_extension/main/lynxExtension');
       const name = await this.getExtensionName(devExtensionRoot);
       const extensionUtils = new ExtensionUtils(name);
 
