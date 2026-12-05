@@ -9,6 +9,7 @@ module_out
 *.log*
 
 .idea
+.codegraph
 package-lock.json
 
 module
