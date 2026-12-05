@@ -14,7 +14,6 @@
 [![Docs](https://assets.lynxhub.app/statics/link-docs.svg?v3)](https://docs.lynxhub.app)
 
 [![Discord](https://assets.lynxhub.app/statics/button-discord.svg?v3)](https://discord.gg/e8rBzhtcnK)
-[![Patreon](https://assets.lynxhub.app/statics/button-patreon.svg?v3)](https://www.patreon.com/LynxHub)
 
 ![LynxHub Dashboard](/readme/lynxhub_screenshot.png)
 
@@ -29,7 +28,6 @@ _An open-source, highly modular environment built for AI power users to configur
 - [🧩 Ecosystem (Extensions & Modules)](#-ecosystem)
 - [💻 Development & Architecture](#-development--architecture)
 - [🤝 Contributing](#-contributing)
-- [❤️‍🔥 Support & Sponsors](#%EF%B8%8F%E2%80%8D-support--sponsors)
 
 ---
 
@@ -79,23 +77,9 @@ LynxHub consolidates your AI workflow into a single, unified workspace.
 
 ## 📦 Installation
 
-### 1. Prerequisites
-
 - **Git:** [Download](https://git-scm.com/downloads)
 - **Powershell 7+:** [Download](https://github.com/PowerShell/PowerShell/releases/latest) _(Windows Only)_
-
-### 2. Download LynxHub
-
-| Channel          | Version                                                         | Release Date |
-| ---------------- | --------------------------------------------------------------- | ------------ |
-| **Insider**      | [V3.7.0](https://www.patreon.com/collection/1557749)            | 2026-11-14   |
-| **Early Access** | [V3.7.0](https://www.patreon.com/collection/714004)             | 2026-11-14   |
-| **Public**       | [V3.6.1](https://github.com/TheLynxHub/LynxHub/releases/latest) | 2026-10-09   |
-
-> [!TIP]  
-> 💡 Support development and get early access to LynxHub Core updates, premium extensions, and exclusive modules by joining our [**Patreon**](#%EF%B8%8F%E2%80%8D-support--sponsors).
-
-### 3. Launching on macOS
+- Download LynxHub from [Releases](https://github.com/TheLynxHub/LynxHub/releases/latest) and install.
 
 > [!NOTE]  
 > LynxHub is currently an unsigned macOS application. To bypass the initial security warning:
@@ -160,37 +144,23 @@ npm run build
 
 ## 🤝 Contributing
 
-As a solo maintainer, community contributions are the lifeblood of this project. Whether it's fixing a bug or building a new module, your help is deeply appreciated.
+Feel free to contribute, whether it's a quick bug fix or a whole new plugin, all help is welcome.
 
-- **Core Code:** Submit PRs for bug fixes, UI improvements, or IPC optimizations.
-- **Ecosystem:** Develop and share your own custom Extensions or Modules.
-- **Feedback:** Open issues for feature requests tagged as `enhancement`.
+- Core Code: Submit PRs for bug fixes, UI improvements, or IPC optimizations.
+- Ecosystem: Build and share your own custom extensions or modules.
+- Feedback: Open an issue for feature requests and tag it with enhancement.
 
 ---
 
-## ❤️‍🔥 Support & Sponsors
+### 🏆 Sponsors
 
-Sustainable development relies on community backing. Support ongoing maintenance and future features while unlocking exclusive perks:
-
-[![Patreon](https://assets.lynxhub.app/statics/patreon-badge.svg)](https://www.patreon.com/LynxHub)
-
-**[Join the LynxHub Patreon!](https://www.patreon.com/LynxHub)**  
-_(For one-time donations, check out the [Patreon Shop](https://www.Patreon.com/LynxHub/Shop))_
-
-### Supporter Benefits
-
-- 🚀 **Insider and Early Access Builds:** Immediate access to new features, extensions, and modules.
-- 🎬 **Behind-the-Scenes:** Development roadmaps and priority input on upcoming features.
-- ⭐ **Recognition:** Your name immortalized in the GitHub README and in-app credits.
-- 🛠️ **Priority Support:** Direct assistance and an exclusive Discord role.
-
-### 🏆 Gold Sponsors
-
-Massive thanks to my Gold Sponsors:
+Massive thanks to my Sponsors:
 
 | ![Resolita][resolita]                           |
 | ----------------------------------------------- |
 | [**Resolita**](https://www.patreon.com/LynxHub) |
+
+[![Patreon](https://assets.lynxhub.app/statics/button-patreon.svg?v3)](https://www.patreon.com/LynxHub)
 
 ---
 
