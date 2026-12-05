@@ -10,7 +10,7 @@ import pluginsIpc from '@lynx_shared/ipc/plugins';
 import userIpc from '@lynx_shared/ipc/user';
 import {useTranslation} from '@lynx_shared/localization';
 import AddBreadcrumb_Renderer from '@lynx_shared/sentry/Breadcrumbs';
-import {CrownIcon, Login3Icon, Logout3Icon, RefreshIcon, SettingsIcon} from '@solar-icons/react/bold-duotone';
+import {Login3Icon, Logout3Icon, RefreshIcon, SettingsIcon} from '@solar-icons/react/bold-duotone';
 import {X} from 'lucide-react';
 import {memo, useCallback, useState} from 'react';
 import {useDispatch} from 'react-redux';
@@ -203,62 +203,6 @@ const Profile_Account = memo(() => {
           )}
         </div>
       </Card.Content>
-
-      {isLoggedIn && !userData.connectedProviders?.includes('patreon') && (
-        <div
-          className={
-            'mx-5 mb-4 p-3 rounded-xl bg-orange-500/10 border border-orange-500/20 ' +
-            'flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-orange-600 dark:text-orange-400'
-          }>
-          <div className="space-y-0.5">
-            <p className="text-xs font-bold">{t('dashboard.patreonNotConnected', 'Patreon Not Connected')}</p>
-            <p className="text-[11px] text-muted-foreground/80 leading-normal">
-              {t(
-                'dashboard.connectPatreonDesc',
-                'Connect your Patreon account on the website to unlock Early Access or Insider updates.',
-              )}
-            </p>
-          </div>
-          <Button
-            size="sm"
-            variant="secondary"
-            onPress={() => window.open(`${LYNXHUB_WEBSITE}/account`)}
-            className="font-bold shrink-0 self-start sm:self-center cursor-pointer bg-surface hover:bg-surface-hover">
-            <div className="flex items-center gap-2">
-              <SiPatreon className="size-3.5 shrink-0 text-LynxPurple" />
-              <span>{t('dashboard.connectPatreon', 'Connect Patreon')}</span>
-            </div>
-          </Button>
-        </div>
-      )}
-
-      {isLoggedIn && userData.connectedProviders?.includes('patreon') && userData.subscribeStage === 'public' && (
-        <div
-          className={
-            'mx-5 mb-4 p-3 rounded-xl bg-purple-500/10 border border-purple-500/20 ' +
-            'flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-purple-600 dark:text-purple-400'
-          }>
-          <div className="space-y-0.5">
-            <p className="text-xs font-bold">{t('dashboard.noActiveSupporterTier', 'No Active Supporter Tier')}</p>
-            <p className="text-[11px] text-muted-foreground/80 leading-normal">
-              {t(
-                'dashboard.upgradePatreonDesc',
-                'Upgrade your Patreon membership to get access to Early Access or Insider updates.',
-              )}
-            </p>
-          </div>
-          <Button
-            size="sm"
-            variant="primary"
-            onPress={() => window.open(`${LYNXHUB_WEBSITE}/account`)}
-            className="font-bold shrink-0 self-start sm:self-center cursor-pointer">
-            <div className="flex items-center gap-1">
-              <CrownIcon className="size-3.5 shrink-0" />
-              <span>{t('dashboard.upgradeToAccess', 'Upgrade to Access')}</span>
-            </div>
-          </Button>
-        </div>
-      )}
 
       {isLoggedIn && (
         <div className="border-t border-border/30 mx-5 pb-1 space-y-2">

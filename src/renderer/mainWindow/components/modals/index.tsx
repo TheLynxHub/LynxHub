@@ -5,7 +5,6 @@ import {RestartModal} from './RestartModal';
 import StarRepoModal from './StarRepoModal';
 import UpdateApp from './updateApp';
 import UpdatingNotification from './updateCard';
-import UpgradePromoModal from './UpgradePromoModal';
 
 /**
  * Main Modals container component.
@@ -22,7 +21,6 @@ const Modals = memo(() => {
     <>
       <RestartModal />
       <UpdatingNotification />
-      <UpgradePromoModal />
       <StarRepoModal />
 
       {ReplaceUpdateApp ? <ReplaceUpdateApp /> : <UpdateApp />}

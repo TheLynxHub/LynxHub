@@ -7,24 +7,20 @@ import {useDispatch} from 'react-redux';
 
 /**
  * Hook to track user active usage days and duration.
- * Triggers the tier upgrade promo modal (6 days & 6 hours or 20 active days)
- * and the GitHub star promo modal (3 days & 3 hours or 10 active days) under appropriate conditions.
+ * Triggers the GitHub star promo modal (3 days & 3 hours or 10 active days) under appropriate conditions.
  * Ensures mutual exclusivity, cooldown spacing, and support for non-GitHub connected users.
  */
 export default function useUsageTracker() {
   const dispatch = useDispatch();
-  const updateChannel = useUserState('updateChannel');
   const userData = useUserState('userData');
   const isGitHubConnected = userData?.connectedProviders?.includes('github') || false;
 
-  const showUpgradePromo = useAppState('showUpgradePromo');
   const showStarPromo = useAppState('showStarPromo');
-  const isAnyPromoOpen = showUpgradePromo || showStarPromo;
-  const isAnyPromoOpenRef = useRef(isAnyPromoOpen);
+  const isAnyPromoOpenRef = useRef(showStarPromo);
 
   useEffect(() => {
-    isAnyPromoOpenRef.current = isAnyPromoOpen;
-  }, [isAnyPromoOpen]);
+    isAnyPromoOpenRef.current = showStarPromo;
+  }, [showStarPromo]);
 
   useEffect(() => {
     // Generate today's date string in local YYYY-MM-DD format
@@ -37,12 +33,11 @@ export default function useUsageTracker() {
     const checkAndTriggerPromos = (
       activeDays: string[],
       totalUsageTime: number,
-      hasSeenUpgradePromo: boolean,
       hasSeenStarPromo: boolean,
       hasStarredRepo: boolean,
       lastPromoShownActiveDaysCount: number | undefined,
     ) => {
-      // 1. Mutual Exclusivity: Do not trigger if any promo modal is currently open
+      // 1. Mutual Exclusivity: Do not trigger if promo modal is currently open
       if (isAnyPromoOpenRef.current) {
         return;
       }
@@ -55,25 +50,10 @@ export default function useUsageTracker() {
         return;
       }
 
-      // 3. Upgrade Promo: 6 active days & 6 hours (21600 seconds) OR 20 active days
-      // Must only be shown after the user has seen the Star promo (or already starred the repo)
-      const upgradeThresholdMet = (activeDays.length >= 6 && totalUsageTime >= 21600) || activeDays.length >= 20;
-
-      if (
-        upgradeThresholdMet &&
-        !hasSeenUpgradePromo &&
-        (hasSeenStarPromo || hasStarredRepo) &&
-        updateChannel === 'public'
-      ) {
-        dispatch(appActions.setAppState({key: 'showUpgradePromo', value: true}));
-        storageIpc.update('app', {lastPromoShownActiveDaysCount: activeDays.length});
-        return;
-      }
-
-      // 4. Star Repo Promo: 3 active days & 3 hours (10800 seconds) OR 10 active days
+      // 3. Star Repo Promo: 3 active days & 3 hours (10800 seconds) OR 10 active days
       const starThresholdMet = (activeDays.length >= 3 && totalUsageTime >= 10800) || activeDays.length >= 10;
 
-      if (starThresholdMet && !hasSeenStarPromo && !hasStarredRepo && updateChannel === 'public') {
+      if (starThresholdMet && !hasSeenStarPromo && !hasStarredRepo) {
         if (isGitHubConnected) {
           // Double check with GitHub API first if they have starred it
           userIpc.account.checkGitHubStar().then(res => {
@@ -96,7 +76,6 @@ export default function useUsageTracker() {
     storageIpc.get('app').then(appData => {
       const activeDays = appData.activeDays || [];
       const totalUsageTime = appData.totalUsageTime || 0;
-      const hasSeenUpgradePromo = appData.hasSeenUpgradePromo || false;
       const hasSeenStarPromo = appData.hasSeenStarPromo || false;
       const hasStarredRepo = appData.hasStarredRepo || false;
       const lastPromoShownActiveDaysCount = appData.lastPromoShownActiveDaysCount;
@@ -110,7 +89,6 @@ export default function useUsageTracker() {
       checkAndTriggerPromos(
         updatedActiveDays,
         totalUsageTime,
-        hasSeenUpgradePromo,
         hasSeenStarPromo,
         hasStarredRepo,
         lastPromoShownActiveDaysCount,
@@ -122,7 +100,6 @@ export default function useUsageTracker() {
       storageIpc.get('app').then(appData => {
         const activeDays = appData.activeDays || [];
         const totalUsageTime = appData.totalUsageTime || 0;
-        const hasSeenUpgradePromo = appData.hasSeenUpgradePromo || false;
         const hasSeenStarPromo = appData.hasSeenStarPromo || false;
         const hasStarredRepo = appData.hasStarredRepo || false;
         const lastPromoShownActiveDaysCount = appData.lastPromoShownActiveDaysCount;
@@ -142,7 +119,6 @@ export default function useUsageTracker() {
         checkAndTriggerPromos(
           updatedActiveDays,
           newTotalUsageTime,
-          hasSeenUpgradePromo,
           hasSeenStarPromo,
           hasStarredRepo,
           lastPromoShownActiveDaysCount,
@@ -151,5 +127,5 @@ export default function useUsageTracker() {
     }, 60000);
 
     return () => clearInterval(interval);
-  }, [dispatch, updateChannel, isGitHubConnected]);
+  }, [dispatch, isGitHubConnected]);
 }

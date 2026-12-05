@@ -187,32 +187,12 @@ export async function removeOldInstallations(folder: string) {
 
 /**
  * Checks compatibility based on subscription stage.
+ * All plugin stages are unlocked as the app is fully free and open source.
  */
 function checkSubscriptionStageCompatibility(
-  version: VersionItem,
-  currentStage: SubscribeStages,
+  _version: VersionItem,
+  _currentStage: SubscribeStages,
 ): {compatible: boolean; reason: string | undefined} {
-  if (currentStage === 'insider') return {compatible: true, reason: undefined};
-
-  if (currentStage === 'early_access' && version.stage === 'insider') {
-    return {
-      compatible: false,
-      reason:
-        `Version ${version.version} is only available for Insider subscribers.` +
-        `\nPlease upgrade your plan to get access.`,
-    };
-  }
-
-  if (currentStage === 'public' && version.stage !== 'public') {
-    const requiredStage = version.stage === 'insider' ? 'Insider' : 'Early Access';
-    return {
-      compatible: false,
-      reason:
-        `Version ${version.version} requires an ${requiredStage} or higher subscription.` +
-        `\nPlease upgrade your plan to get access.`,
-    };
-  }
-
   return {compatible: true, reason: undefined};
 }
 
