@@ -1,0 +1,518 @@
+name: Build and Release Artifacts (Multi-Arch)
+
+on:
+  workflow_dispatch:
+    inputs:
+      node_version:
+        description: 'Select NodeJS version'
+        required: true
+        type: string
+        default: '24.16.0'
+      python_version:
+        description: 'Select Python version'
+        required: true
+        type: string
+        default: '3.13'
+      enable_publish_never:
+        description: 'Set "--publish never" to build'
+        required: true
+        type: boolean
+        default: false
+
+env:
+  REPO_OWNER: 'TheLynxHub'
+  PUBLIC_REPO_NAME: 'LynxHub'
+
+jobs:
+  build-linux-x64:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ github.event.inputs.node_version }}
+          cache: 'npm'
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ github.event.inputs.python_version }}
+
+      - name: Cache node_modules
+        uses: actions/cache@v6
+        with:
+          path: node_modules
+          key: linux-x64-npm-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: linux-x64-npm-
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Install Electron binary
+        run: node node_modules/electron/install.js
+
+      - name: Get Package Version
+        id: package_version
+        run: echo "version=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
+
+      - name: Build Linux x64
+        env:
+          PUBLISH_ARGS: ${{ github.event.inputs.enable_publish_never == 'true' && '-- --publish never' || '' }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm run build:linux_portable_x64 ${{ env.PUBLISH_ARGS }}
+          npm run build:linux_x64 ${{ env.PUBLISH_ARGS }}
+
+      - name: Rename yml files with arch suffix
+        run: |
+          cd dist
+          for f in *.yml; do
+            if [ -f "$f" ] && [ "$f" != "builder-debug.yml" ]; then
+              base="${f%.yml}"
+              mv "$f" "${base}-x64.yml"
+            fi
+          done
+
+      - name: Upload yml artifacts for merge
+        uses: actions/upload-artifact@v7
+        with:
+          name: yml-linux-x64
+          path: |
+            dist/*-x64.yml
+            !dist/builder-debug*.yml
+          retention-days: 1
+
+      - name: Upload to Public Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: V${{ steps.package_version.outputs.version }}
+          name: V${{ steps.package_version.outputs.version }}
+          body: V${{ steps.package_version.outputs.version }}
+          draft: true
+          prerelease: false
+          repository: ${{ env.REPO_OWNER }}/${{ env.PUBLIC_REPO_NAME }}
+          token: ${{ secrets.KINDABRAZY_LYNXHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          files: |
+            dist/*.AppImage
+            dist/*.rpm
+            dist/*.deb
+            dist/*.tar.gz
+
+    outputs:
+      version: ${{ steps.package_version.outputs.version }}
+
+  build-linux-arm:
+    runs-on: ubuntu-26.04-arm
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ github.event.inputs.node_version }}
+          cache: 'npm'
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ github.event.inputs.python_version }}
+
+      - name: Cache node_modules
+        uses: actions/cache@v6
+        with:
+          path: node_modules
+          key: linux-arm-npm-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: linux-arm-npm-
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Install Electron binary
+        run: node node_modules/electron/install.js
+
+      - name: Get Package Version
+        id: package_version
+        run: echo "version=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
+
+      - name: Build Linux ARM
+        env:
+          PUBLISH_ARGS: ${{ github.event.inputs.enable_publish_never == 'true' && '-- --publish never' || '' }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm run build:linux_portable_arm ${{ env.PUBLISH_ARGS }}
+          npm run build:linux_arm ${{ env.PUBLISH_ARGS }}
+
+      - name: Rename yml files with arch suffix
+        run: |
+          cd dist
+          for f in *.yml; do
+            if [ -f "$f" ] && [ "$f" != "builder-debug.yml" ]; then
+              if [[ "$f" != *"-arm64.yml" ]]; then
+                base="${f%.yml}"
+                mv "$f" "${base}-arm64.yml"
+              fi
+            fi
+          done
+
+      - name: Upload yml artifacts for merge
+        uses: actions/upload-artifact@v7
+        with:
+          name: yml-linux-arm
+          path: |
+            dist/*-arm64.yml
+            dist/latest-linux-arm64.yml
+            !dist/builder-debug*.yml
+          retention-days: 1
+
+      - name: Upload to Public Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: V${{ steps.package_version.outputs.version }}
+          name: V${{ steps.package_version.outputs.version }}
+          body: V${{ steps.package_version.outputs.version }}
+          draft: true
+          prerelease: false
+          repository: ${{ env.REPO_OWNER }}/${{ env.PUBLIC_REPO_NAME }}
+          token: ${{ secrets.KINDABRAZY_LYNXHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          files: |
+            dist/*.AppImage
+            dist/*.rpm
+            dist/*.deb
+            dist/*.tar.gz
+
+  build-windows-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ github.event.inputs.node_version }}
+          cache: 'npm'
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ github.event.inputs.python_version }}
+
+      - name: Cache node_modules
+        uses: actions/cache@v6
+        with:
+          path: node_modules
+          key: windows-x64-npm-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: windows-x64-npm-
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Install Electron binary
+        run: node node_modules/electron/install.js
+
+      - name: Get Package Version
+        id: package_version
+        run: echo "version=$(node -p "require('./package.json').version")" >> $env:GITHUB_OUTPUT
+
+      - name: Build Windows x64
+        env:
+          PUBLISH_ARGS: ${{ github.event.inputs.enable_publish_never == 'true' && '-- --publish never' || '' }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm run build:win_portable_x64 ${{ env.PUBLISH_ARGS }}
+          npm run build:win_x64 ${{ env.PUBLISH_ARGS }}
+
+      - name: Rename yml files with arch suffix
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path dist -Filter *.yml | Where-Object { $_.Name -ne "builder-debug.yml" } | ForEach-Object {
+            $newName = $_.BaseName + "-x64.yml"
+            Rename-Item -Path $_.FullName -NewName $newName
+          }
+
+      - name: Upload yml artifacts for merge
+        uses: actions/upload-artifact@v7
+        with:
+          name: yml-windows-x64
+          path: |
+            dist/*-x64.yml
+            !dist/builder-debug*.yml
+          retention-days: 1
+
+      - name: Upload to Public Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: V${{ steps.package_version.outputs.version }}
+          name: V${{ steps.package_version.outputs.version }}
+          body: V${{ steps.package_version.outputs.version }}
+          draft: true
+          prerelease: false
+          repository: ${{ env.REPO_OWNER }}/${{ env.PUBLIC_REPO_NAME }}
+          token: ${{ secrets.KINDABRAZY_LYNXHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          files: |
+            dist/*.exe
+            dist/*.zip
+            dist/*.blockmap
+
+  build-windows-arm:
+    runs-on: windows-11-vs2026-arm
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ github.event.inputs.node_version }}
+          cache: 'npm'
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ github.event.inputs.python_version }}
+
+      - name: Cache node_modules
+        uses: actions/cache@v6
+        with:
+          path: node_modules
+          key: windows-arm-npm-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: windows-arm-npm-
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Install Electron binary
+        run: node node_modules/electron/install.js
+
+      - name: Get Package Version
+        id: package_version
+        run: echo "version=$(node -p "require('./package.json').version")" >> $env:GITHUB_OUTPUT
+
+      - name: Build Windows ARM
+        env:
+          PUBLISH_ARGS: ${{ github.event.inputs.enable_publish_never == 'true' && '-- --publish never' || '' }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm run build:win_portable_arm ${{ env.PUBLISH_ARGS }}
+          npm run build:win_arm ${{ env.PUBLISH_ARGS }}
+
+      - name: Rename yml files with arch suffix
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path dist -Filter *.yml | Where-Object { $_.Name -ne "builder-debug.yml" } | ForEach-Object {
+            $newName = $_.BaseName + "-arm64.yml"
+            Rename-Item -Path $_.FullName -NewName $newName
+          }
+
+      - name: Upload yml artifacts for merge
+        uses: actions/upload-artifact@v7
+        with:
+          name: yml-windows-arm
+          path: |
+            dist/*-arm64.yml
+            !dist/builder-debug*.yml
+          retention-days: 1
+
+      - name: Upload to Public Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: V${{ steps.package_version.outputs.version }}
+          name: V${{ steps.package_version.outputs.version }}
+          body: V${{ steps.package_version.outputs.version }}
+          draft: true
+          prerelease: false
+          repository: ${{ env.REPO_OWNER }}/${{ env.PUBLIC_REPO_NAME }}
+          token: ${{ secrets.KINDABRAZY_LYNXHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          files: |
+            dist/*.exe
+            dist/*.zip
+            dist/*.blockmap
+
+  build-macos-x64:
+    runs-on: macos-26-intel
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ github.event.inputs.node_version }}
+          cache: 'npm'
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ github.event.inputs.python_version }}
+
+      - name: Cache node_modules
+        uses: actions/cache@v6
+        with:
+          path: node_modules
+          key: macos-x64-npm-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: macos-x64-npm-
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Install Electron binary
+        run: node node_modules/electron/install.js
+
+      - name: Get Package Version
+        id: package_version
+        run: echo "version=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
+
+      - name: Build macOS x64
+        env:
+          PUBLISH_ARGS: ${{ github.event.inputs.enable_publish_never == 'true' && '-- --publish never' || '' }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run build:mac_x64 ${{ env.PUBLISH_ARGS }}
+
+      - name: Rename yml files with arch suffix
+        run: |
+          cd dist
+          for f in *.yml; do
+            if [ -f "$f" ] && [ "$f" != "builder-debug.yml" ]; then
+              base="${f%.yml}"
+              mv "$f" "${base}-x64.yml"
+            fi
+          done
+
+      - name: Upload yml artifacts for merge
+        uses: actions/upload-artifact@v7
+        with:
+          name: yml-macos-x64
+          path: |
+            dist/*-x64.yml
+            !dist/builder-debug*.yml
+          retention-days: 1
+
+      - name: Upload to Public Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: V${{ steps.package_version.outputs.version }}
+          name: V${{ steps.package_version.outputs.version }}
+          body: V${{ steps.package_version.outputs.version }}
+          draft: true
+          prerelease: false
+          repository: ${{ env.REPO_OWNER }}/${{ env.PUBLIC_REPO_NAME }}
+          token: ${{ secrets.KINDABRAZY_LYNXHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          files: |
+            dist/*.dmg
+            dist/*.zip
+            dist/*.blockmap
+
+  build-macos-arm:
+    runs-on: macos-26
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ github.event.inputs.node_version }}
+          cache: 'npm'
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ github.event.inputs.python_version }}
+
+      - name: Cache node_modules
+        uses: actions/cache@v6
+        with:
+          path: node_modules
+          key: macos-arm-npm-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: macos-arm-npm-
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Install Electron binary
+        run: node node_modules/electron/install.js
+
+      - name: Get Package Version
+        id: package_version
+        run: echo "version=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
+
+      - name: Build macOS ARM
+        env:
+          PUBLISH_ARGS: ${{ github.event.inputs.enable_publish_never == 'true' && '-- --publish never' || '' }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run build:mac_arm ${{ env.PUBLISH_ARGS }}
+
+      - name: Rename yml files with arch suffix
+        run: |
+          cd dist
+          for f in *.yml; do
+            if [ -f "$f" ] && [ "$f" != "builder-debug.yml" ]; then
+              base="${f%.yml}"
+              mv "$f" "${base}-arm64.yml"
+            fi
+          done
+
+      - name: Upload yml artifacts for merge
+        uses: actions/upload-artifact@v7
+        with:
+          name: yml-macos-arm
+          path: |
+            dist/*-arm64.yml
+            !dist/builder-debug*.yml
+          retention-days: 1
+
+      - name: Upload to Public Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: V${{ steps.package_version.outputs.version }}
+          name: V${{ steps.package_version.outputs.version }}
+          body: V${{ steps.package_version.outputs.version }}
+          draft: true
+          prerelease: false
+          repository: ${{ env.REPO_OWNER }}/${{ env.PUBLIC_REPO_NAME }}
+          token: ${{ secrets.KINDABRAZY_LYNXHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          files: |
+            dist/*.dmg
+            dist/*.zip
+            dist/*.blockmap
+
+  merge-release-yml:
+    needs: [build-linux-x64, build-linux-arm, build-windows-x64, build-windows-arm, build-macos-x64, build-macos-arm]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ github.event.inputs.python_version }}
+
+      - name: Download all yml artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: yml-*
+          merge-multiple: true
+          path: yml-files
+
+      - name: List downloaded files
+        run: ls -la yml-files/
+
+      - name: Merge yml files per platform
+        run: python .github/scripts/merge_release_yml.py
+
+      - name: Upload merged yml to Public Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: V${{ needs.build-linux-x64.outputs.version }}
+          name: V${{ needs.build-linux-x64.outputs.version }}
+          body: V${{ needs.build-linux-x64.outputs.version }}
+          draft: true
+          prerelease: false
+          repository: ${{ env.REPO_OWNER }}/${{ env.PUBLIC_REPO_NAME }}
+          token: ${{ secrets.KINDABRAZY_LYNXHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          files: merged/*.yml
