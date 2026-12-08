@@ -8,12 +8,12 @@
 
 **Cross-platform, extensible terminal and browser for AI management.**
 
-[![GitHub Metrics](https://assets.lynxhub.app/statics/row1-metrics.svg?v3)](https://github.com/TheLynxHub/LynxHub/releases)
+[![GitHub Metrics](https://assets.lynxhub.app/statics/row1-metrics.svg?v4)](https://github.com/TheLynxHub/LynxHub/releases)
 
-[![Website](https://assets.lynxhub.app/statics/link-website.svg?v3)](https://lynxhub.app)
-[![Docs](https://assets.lynxhub.app/statics/link-docs.svg?v3)](https://docs.lynxhub.app)
+[![Website](https://assets.lynxhub.app/statics/link-website.svg?v4)](https://lynxhub.app)
+[![Docs](https://assets.lynxhub.app/statics/link-docs.svg?v4)](https://docs.lynxhub.app)
 
-[![Discord](https://assets.lynxhub.app/statics/button-discord.svg?v3)](https://discord.gg/e8rBzhtcnK)
+[![Discord](https://assets.lynxhub.app/statics/button-discord.svg?v4)](https://discord.gg/e8rBzhtcnK)
 
 ![LynxHub Dashboard](/readme/lynxhub_screenshot.png)
 
@@ -156,11 +156,8 @@ Feel free to contribute, whether it's a quick bug fix or a whole new plugin, all
 
 Massive thanks to my Sponsors:
 
-| ![Resolita][resolita]                           |
-| ----------------------------------------------- |
-| [**Resolita**](https://www.patreon.com/LynxHub) |
+[![GitHub Metrics](https://assets.lynxhub.app/statics/sponsors.svg?v4)](https://github.com/TheLynxHub/LynxHub/releases)
 
-[![Patreon](https://assets.lynxhub.app/statics/button-patreon.svg?v3)](https://www.patreon.com/LynxHub)
 
 ---
 
@@ -172,5 +169,3 @@ Massive thanks to my Sponsors:
 **© 2026 LynxHub.**
 
 </div>
-
-[resolita]: https://wsrv.nl/?url=https://c10.patreonusercontent.com/4/patreon-media/p/user/215565457/f96f7d12b2284a189e4490daabb17891/eyJ3IjoyMDB9/2.jpg?token-hash=u4ebFSw-hnpdOD8fu0ME1mlH--jNPPMJPG-0icor0no%3D&h=90&w=90&fit=cover&mask=circle
