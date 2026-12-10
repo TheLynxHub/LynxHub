@@ -3,7 +3,6 @@ import SettingsSection from '@lynx/components/SettingsSection';
 import {useUserState} from '@lynx/redux/reducers/user';
 import {PATREON_URL} from '@lynx_common/consts';
 import {PatreonSupporter, PatreonSupporterTier} from '@lynx_common/types';
-import staticsIpc from '@lynx_shared/ipc/statics';
 import {useTranslation} from '@lynx_shared/localization';
 import {
   CrownStarIcon,
@@ -14,7 +13,7 @@ import {
 } from '@solar-icons/react/bold-duotone';
 import {ArrowRightUpIcon} from '@solar-icons/react/line-duotone';
 import {Plus} from 'lucide-react';
-import {memo, ReactNode, useEffect, useMemo, useState} from 'react';
+import {memo, ReactNode, useMemo, useState} from 'react';
 export const DashboardCreditsId = 'settings_credits_elem';
 
 interface TierStyle {
@@ -64,22 +63,9 @@ const formatMemberSince = (dateString: string) => {
   }
 };
 
-const DashboardCredits = memo(() => {
+const DashboardCredits = memo(({supporters}: {supporters: PatreonSupporter[]}) => {
   const {t} = useTranslation();
   const [expandedTier, setExpandedTier] = useState<PatreonSupporterTier | null>(null);
-  const [supporters, setSupporters] = useState<PatreonSupporter[]>([]);
-
-  useEffect(() => {
-    let mounted = true;
-    staticsIpc.getPatrons().then(data => {
-      if (mounted && data) {
-        setSupporters(data);
-      }
-    });
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   const groupedSupporters = useMemo(
     () =>
@@ -103,6 +89,8 @@ const DashboardCredits = memo(() => {
   const isLoggedIn = useUserState('isLoggedIn');
   const userData = useUserState('userData');
   const hasConnectedPatreon = isLoggedIn && userData.connectedProviders?.includes('patreon');
+
+  if (supporters.length === 0) return null;
 
   return (
     <SettingsSection

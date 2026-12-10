@@ -1,4 +1,5 @@
 import {extensionsData} from '@lynx/plugins/extensions/loader';
+import {PatreonSupporter} from '@lynx_common/types';
 import {ComponentType, memo, useMemo} from 'react';
 
 import DashboardAbout, {DashboardAboutId} from './content/About';
@@ -18,14 +19,14 @@ export const dashboardSectionId = {
 /**
  * Renders all dashboard sections including built-in and plugin-added ones.
  */
-export const DashboardSections = memo(() => {
+export const DashboardSections = memo(({supporters}: {supporters: PatreonSupporter[]}) => {
   const content = useMemo(() => extensionsData.customizePages.dashboard.add.content as ComponentType<any>[], []);
 
   return (
     <>
       <DashboardProfile />
       <DashboardUpdate />
-      <DashboardCredits />
+      <DashboardCredits supporters={supporters} />
       <DashboardAbout />
       <DashboardReportIssue />
 

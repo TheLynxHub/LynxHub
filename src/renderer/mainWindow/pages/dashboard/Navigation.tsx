@@ -23,7 +23,7 @@ type GroupProps = {
   danger?: boolean;
 };
 
-const useDashboardGroupSections = (): GroupProps[] => {
+const useDashboardGroupSections = (showCredits: boolean): GroupProps[] => {
   const {t, locale} = useTranslation();
   return useMemo(
     () => [
@@ -45,11 +45,15 @@ const useDashboardGroupSections = (): GroupProps[] => {
       {
         title: t('dashboard.info', 'Info'),
         items: [
-          {
-            title: t('dashboard.credits', 'Credits'),
-            icon: <HeartPulse2Icon className="size-4 shrink-0" />,
-            elementId: dashboardSectionId.DashboardCreditsId,
-          },
+          ...(showCredits
+            ? [
+                {
+                  title: t('dashboard.credits', 'Credits'),
+                  icon: <HeartPulse2Icon className="size-4 shrink-0" />,
+                  elementId: dashboardSectionId.DashboardCreditsId,
+                },
+              ]
+            : []),
           {
             title: t('nav.about', 'About'),
             icon: <InfoCircleIcon className="size-4 shrink-0" />,
@@ -63,7 +67,7 @@ const useDashboardGroupSections = (): GroupProps[] => {
         ],
       },
     ],
-    [t, locale],
+    [t, locale, showCredits],
   );
 };
 
@@ -120,15 +124,19 @@ const DashboardGroupSection = memo(
   },
 );
 
-const DashboardNavigation = memo(() => {
+const DashboardNavigation = memo(({showCredits}: {showCredits: boolean}) => {
   const {t} = useTranslation();
-  const groupSections = useDashboardGroupSections();
+  const groupSections = useDashboardGroupSections(showCredits);
   const buttons = useMemo(
     () => extensionsData.customizePages.dashboard.add.navButton as React.ComponentType<any>[],
     [],
   );
 
-  const activeSection = useScrollSpy(allItemIds);
+  const itemIds = useMemo(
+    () => (showCredits ? allItemIds : allItemIds.filter(id => id !== dashboardSectionId.DashboardCreditsId)),
+    [showCredits],
+  );
+  const activeSection = useScrollSpy(itemIds);
 
   return (
     <Card variant="secondary" className="h-full my-2 w-48 shrink-0">
