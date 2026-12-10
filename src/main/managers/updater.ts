@@ -110,4 +110,10 @@ export function checkForUpdate() {
       appManager?.getMainWindow()?.setProgressBar(-1);
     }
   });
+
+  classHolder.appManager?.onReadyToShow(() => {
+    autoUpdater.checkForUpdates().catch(e => {
+      console.warn('autoUpdater.checkForUpdates failed:', e?.message || e);
+    });
+  });
 }

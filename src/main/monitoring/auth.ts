@@ -1,19 +1,16 @@
 import {LYNXHUB_WEBSITE} from '@lynx_common/consts';
 import {UserAccountData} from '@lynx_common/types';
-import {isDev, toMs} from '@lynx_common/utils';
+import {isDev} from '@lynx_common/utils';
 import {applicationIpc} from '@lynx_main/ipc/application';
 import {userIpc} from '@lynx_main/ipc/user';
 import classHolder from '@lynx_main/managers/classHolder';
 import axios from 'axios';
 import {app, ipcMain, shell} from 'electron';
-import {autoUpdater} from 'electron-updater';
 
 import {deleteCachedUser, deleteTokens, getCachedUser, getTokens, saveCachedUser, saveTokens} from './token';
 
 // Constants
 export const AUTH_LOGIN_KEY = isDev() ? 'LynxHub-Dev-Auth-Login-User' : 'LynxHub-Auth-Login-User';
-const UPDATE_CHECK_COOLDOWN = toMs(15, 'minutes');
-let lastUpdateCheckTime = 0;
 
 // Pending login promise resolvers
 let pendingLoginResolve: ((value: UserAccountData) => void) | null = null;
@@ -50,8 +47,6 @@ async function processTokenLogin(token: string) {
     await saveTokens(AUTH_LOGIN_KEY, token);
     await saveCachedUser(AUTH_LOGIN_KEY, userData);
 
-    // Check for public updates and notify renderer
-    checkForAppUpdate(true);
     userIpc.account.send.onUserDataChange(userData);
 
     if (pendingLoginResolve) {
@@ -147,26 +142,6 @@ export async function checkExistingLogin(): Promise<{
 }
 
 /**
- * Configures the auto-updater for public GitHub releases and checks for updates.
- */
-function checkForAppUpdate(force: boolean = false) {
-  autoUpdater.setFeedURL({
-    provider: 'github',
-    owner: 'TheLynxHub',
-    repo: 'LynxHub',
-    private: false,
-  });
-
-  const now = Date.now();
-  if (force || now - lastUpdateCheckTime >= UPDATE_CHECK_COOLDOWN) {
-    lastUpdateCheckTime = now;
-    autoUpdater.checkForUpdates().catch(e => {
-      console.warn('autoUpdater.checkForUpdates failed:', e?.message || e);
-    });
-  }
-}
-
-/**
  * Sets up IPC listeners for Account authentication (which redirects to website auth).
  */
 export default function Auth() {
@@ -175,12 +150,8 @@ export default function Auth() {
       const existingLogin = await checkExistingLogin();
 
       if (existingLogin.isLoggedIn && existingLogin.userData) {
-        if (!existingLogin.isOffline) {
-          checkForAppUpdate(false);
-        }
         return existingLogin.userData;
       } else {
-        checkForAppUpdate(false);
         return null;
       }
     } catch (e) {
@@ -211,13 +182,11 @@ export default function Auth() {
     try {
       await deleteTokens(AUTH_LOGIN_KEY);
       await deleteCachedUser(AUTH_LOGIN_KEY);
-      checkForAppUpdate(true);
       userIpc.account.send.onUserDataChange(null);
       return;
     } catch (error) {
       await deleteTokens(AUTH_LOGIN_KEY);
       await deleteCachedUser(AUTH_LOGIN_KEY);
-      checkForAppUpdate(true);
       userIpc.account.send.onUserDataChange(null);
       throw error;
     }

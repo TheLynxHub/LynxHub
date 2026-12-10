@@ -67,6 +67,8 @@ const baseConfig = {
   },
   publish: {
     provider: 'github',
+    owner: 'TheLynxHub',
+    repo: 'LynxHub',
   },
 };
 
