@@ -37,38 +37,42 @@ export default function useUsageTracker() {
       hasStarredRepo: boolean,
       lastPromoShownActiveDaysCount: number | undefined,
     ) => {
-      // 1. Mutual Exclusivity: Do not trigger if promo modal is currently open
-      if (isAnyPromoOpenRef.current) {
+      if (isAnyPromoOpenRef.current || hasSeenStarPromo || hasStarredRepo) {
         return;
       }
 
-      // 2. Cooldown check: At least 3 active days must pass between promo modals
-      const cooldownMet =
-        lastPromoShownActiveDaysCount === undefined || activeDays.length - lastPromoShownActiveDaysCount >= 3;
+      // 1st prompt: 3 active days & 3 hours (10800s) OR 10 active days
+      const isFirstPrompt =
+        lastPromoShownActiveDaysCount === undefined &&
+        ((activeDays.length >= 3 && totalUsageTime >= 10800) || activeDays.length >= 10);
 
-      if (!cooldownMet) {
+      // 2nd (final) reminder: 30+ active days after 1st prompt if user clicked "Maybe Later"
+      const isFollowUpPrompt =
+        lastPromoShownActiveDaysCount !== undefined && activeDays.length - lastPromoShownActiveDaysCount >= 30;
+
+      if (!isFirstPrompt && !isFollowUpPrompt) {
         return;
       }
 
-      // 3. Star Repo Promo: 3 active days & 3 hours (10800 seconds) OR 10 active days
-      const starThresholdMet = (activeDays.length >= 3 && totalUsageTime >= 10800) || activeDays.length >= 10;
+      const triggerPromo = () => {
+        dispatch(appActions.setAppState({key: 'showStarPromo', value: true}));
+        storageIpc.update('app', {
+          lastPromoShownActiveDaysCount: activeDays.length,
+          ...(isFollowUpPrompt ? {hasSeenStarPromo: true} : {}),
+        });
+      };
 
-      if (starThresholdMet && !hasSeenStarPromo && !hasStarredRepo) {
-        if (isGitHubConnected) {
-          // Double check with GitHub API first if they have starred it
-          userIpc.account.checkGitHubStar().then(res => {
-            if (res.starred) {
-              storageIpc.update('app', {hasStarredRepo: true});
-            } else {
-              dispatch(appActions.setAppState({key: 'showStarPromo', value: true}));
-              storageIpc.update('app', {lastPromoShownActiveDaysCount: activeDays.length});
-            }
-          });
-        } else {
-          // Show star promo even if GitHub is not connected (modal will adapt)
-          dispatch(appActions.setAppState({key: 'showStarPromo', value: true}));
-          storageIpc.update('app', {lastPromoShownActiveDaysCount: activeDays.length});
-        }
+      if (isGitHubConnected) {
+        // Double check with GitHub API first if they have starred it
+        userIpc.account.checkGitHubStar().then(res => {
+          if (res.starred) {
+            storageIpc.update('app', {hasStarredRepo: true});
+          } else {
+            triggerPromo();
+          }
+        });
+      } else {
+        triggerPromo();
       }
     };
 

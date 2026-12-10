@@ -1,21 +1,21 @@
 import {Button, Modal} from '@heroui/react';
-import {SiGithub} from '@icons-pack/react-simple-icons';
+import {SiGithub, SiPatreon} from '@icons-pack/react-simple-icons';
 import {appActions, useAppState} from '@lynx/redux/reducers/app';
 import {useUserState} from '@lynx/redux/reducers/user';
-import {GITHUB_URL} from '@lynx_common/consts';
+import {GITHUB_URL, PATREON_URL} from '@lynx_common/consts';
 import storageIpc from '@lynx_shared/ipc/storage';
 import userIpc from '@lynx_shared/ipc/user';
 import {useTranslation} from '@lynx_shared/localization';
-import {StarIcon} from '@solar-icons/react/bold-duotone';
+import {HandHeartIcon} from '@solar-icons/react/bold-duotone/hand-heart';
+import {StarIcon} from '@solar-icons/react/bold-duotone/star';
 import {useCallback, useState} from 'react';
 import {useDispatch} from 'react-redux';
 
 import TabModal from '../TabModal';
 
 /**
- * Modal that prompts users to star the GitHub repository
- * after they have active usage of 3 days and 3 hours (or 10 active days).
- * Adapts dynamically based on whether the user's GitHub account is connected.
+ * Combined modal that invites active users to support LynxHub
+ * by starring the GitHub repository or supporting on Patreon.
  */
 export default function StarRepoModal() {
   const {t} = useTranslation();
@@ -29,13 +29,14 @@ export default function StarRepoModal() {
   const [success, setSuccess] = useState(false);
 
   const handleClose = useCallback(
-    (starred: boolean) => {
+    (dismissForever: boolean, starred = false) => {
       dispatch(appActions.setAppState({key: 'showStarPromo', value: false}));
-      storageIpc.update('app', {hasSeenStarPromo: true});
+      if (dismissForever || starred) {
+        storageIpc.update('app', {hasSeenStarPromo: true});
+      }
       if (starred) {
         storageIpc.update('app', {hasStarredRepo: true});
       }
-      // Reset state for next mount if applicable
       setTimeout(() => {
         setError(null);
         setSuccess(false);
@@ -53,62 +54,116 @@ export default function StarRepoModal() {
       if (res.success) {
         setSuccess(true);
         setTimeout(() => {
-          handleClose(true);
+          handleClose(true, true);
         }, 1500);
       } else {
         setError(res.error || t('app.star.starFailed', 'Failed to star repository.'));
         setIsPending(false);
       }
-    } catch (err) {
+    } catch {
       setError(t('common.unexpectedError', 'An unexpected error occurred.'));
       setIsPending(false);
     }
-  }, [handleClose]);
+  }, [handleClose, t]);
 
   const handleManualStar = useCallback(() => {
     window.open(GITHUB_URL);
-    handleClose(true); // Treat as starred/handled since they are going to github
+    handleClose(true, true);
   }, [handleClose]);
 
+  const handlePatreonSupport = useCallback(() => {
+    window.open(PATREON_URL);
+    handleClose(true, false);
+  }, [handleClose]);
+
+  const githubAction = isGitHubConnected ? (
+    <Button
+      size="sm"
+      variant="primary"
+      onPress={handleStar}
+      isDisabled={success}
+      isPending={isPending}
+      className="shrink-0 font-semibold cursor-pointer">
+      {!isPending && <StarIcon className="size-4 shrink-0" />}
+      {success ? t('app.star.thankYou', 'Starred!') : t('app.star.starOnGitHub', 'Star on GitHub')}
+    </Button>
+  ) : (
+    <Button size="sm" variant="primary" onPress={handleManualStar} className="shrink-0 font-semibold cursor-pointer">
+      <StarIcon className="size-4 shrink-0" />
+      {t('app.star.starOnGitHub', 'Star on GitHub')}
+    </Button>
+  );
+
   return (
-    <TabModal size="lg" isOpen={showStarPromo} onOpenChange={() => handleClose(false)} isKeyboardDismissDisabled>
+    <TabModal
+      size="lg"
+      isDismissable={false}
+      isOpen={showStarPromo}
+      onOpenChange={() => handleClose(false)}
+      isKeyboardDismissDisabled>
       <Modal.Header>
         <Modal.Heading className="flex items-center gap-x-2 text-warning">
-          <StarIcon className="size-6 shrink-0 animate-pulse" />
-          <span>{t('app.star.title', 'Support LynxHub on GitHub')}</span>
+          <HandHeartIcon className="size-6 shrink-0" />
+          <span>{t('app.support.title', 'Enjoying LynxHub?')}</span>
         </Modal.Heading>
       </Modal.Header>
-      <Modal.Body className="space-y-4">
+      <Modal.Body className="space-y-3">
         <p className="text-sm leading-relaxed text-foreground select-none">
           {t(
-            'app.star.body',
-            'I hope you are enjoying your experience with LynxHub! If you do, please consider starring' +
-              ' LynxHub official repository on GitHub. It helps increase project visibility' +
-              ' and supports my ongoing development.',
+            'app.support.body',
+            'LynxHub is free and open-source. If it helps your workflow, consider starring the repository' +
+              ' on GitHub or supporting ongoing development on Patreon.',
           )}
         </p>
 
-        <div className="flex gap-3 bg-default/40 p-4 rounded-2xl border border-divider/50 items-center">
-          <div className="p-2.5 bg-warning/10 rounded-xl inline-flex shrink-0">
-            <SiGithub className="size-6 text-foreground shrink-0" />
+        <div
+          className={'flex items-center justify-between gap-3 bg-default/40 p-3.5 rounded-2xl border border-border/50'}>
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="p-2.5 bg-warning/10 rounded-xl inline-flex shrink-0">
+              <SiGithub className="size-5 text-foreground shrink-0" />
+            </div>
+            <div className="space-y-0.5 min-w-0">
+              <h4 className="text-xs font-bold text-foreground">TheLynxHub/LynxHub</h4>
+              <p className="text-[11px] text-muted leading-relaxed select-none">
+                {t('app.star.freeNote', 'Starring is completely free and takes just a second.')}
+              </p>
+            </div>
           </div>
-          <div className="space-y-0.5">
-            <h4 className="text-xs font-bold text-foreground">TheLynxHub/LynxHub</h4>
-            <p className="text-[11px] text-muted-foreground leading-relaxed select-none">
-              {t('app.star.freeNote', 'Starring is completely free and takes just a second.')}
-            </p>
+          {githubAction}
+        </div>
+
+        <div
+          className={'flex items-center justify-between gap-3 bg-default/40 p-3.5 rounded-2xl border border-border/50'}>
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="p-2.5 bg-LynxPurple/15 rounded-xl inline-flex shrink-0">
+              <SiPatreon className="size-5 text-LynxPurple shrink-0" />
+            </div>
+            <div className="space-y-0.5 min-w-0">
+              <h4 className="text-xs font-bold text-foreground">
+                {t('app.support.patreonTitle', 'Support on Patreon')}
+              </h4>
+              <p className="text-[11px] text-muted leading-relaxed select-none">
+                {t('app.support.patreonNote', 'Help keep LynxHub free, active, and independent.')}
+              </p>
+            </div>
           </div>
+          <Button
+            size="sm"
+            variant="secondary"
+            onPress={handlePatreonSupport}
+            className="shrink-0 font-semibold cursor-pointer">
+            <HandHeartIcon className="size-4 shrink-0" />
+            {t('app.support.becomePatron', 'Support')}
+          </Button>
         </div>
 
         {error && (
           <div className="text-xs text-danger bg-danger/10 px-3 py-2 rounded-xl border border-danger/20 select-none">
             {error}
             <span className="block mt-1">
-              You can also{' '}
               <button onClick={handleManualStar} className="underline hover:text-danger font-semibold cursor-pointer">
-                {t('app.star.starManually', 'star it manually in the browser')}
+                {t('app.star.starManually', 'Star it manually in the browser')}
               </button>
-              .
             </span>
           </div>
         )}
@@ -126,26 +181,13 @@ export default function StarRepoModal() {
           </div>
         )}
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer className="flex items-center justify-between">
+        <Button variant="ghost" isDisabled={isPending || success} onPress={() => handleClose(true)}>
+          {t('app.support.dontShowAgain', "Don't show again")}
+        </Button>
         <Button variant="tertiary" isDisabled={isPending || success} onPress={() => handleClose(false)}>
           {t('app.star.maybeLater', 'Maybe Later')}
         </Button>
-        {isGitHubConnected ? (
-          <Button
-            variant="primary"
-            onPress={handleStar}
-            isDisabled={success}
-            isPending={isPending}
-            className="font-bold cursor-pointer">
-            {!isPending && <StarIcon className="size-4 shrink-0" />}
-            {success ? t('app.star.thankYou', 'Starred!') : t('app.star.starOnGitHub', 'Star Repository')}
-          </Button>
-        ) : (
-          <Button variant="primary" onPress={handleManualStar} className="font-bold cursor-pointer">
-            <StarIcon className="size-4 shrink-0" />
-            {t('app.star.starOnGitHub', 'Star on GitHub')}
-          </Button>
-        )}
       </Modal.Footer>
     </TabModal>
   );

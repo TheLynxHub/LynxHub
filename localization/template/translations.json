@@ -1894,6 +1894,14 @@
       "reportNotice": "If the issue persists, please consider reporting it on GitHub issues.",
       "githubIssues": "GitHub Issues"
     },
+    "support": {
+      "title": "Enjoying LynxHub?",
+      "body": "LynxHub is free and open-source. If it helps your workflow, consider starring the repository on GitHub or supporting ongoing development on Patreon.",
+      "patreonTitle": "Support on Patreon",
+      "patreonNote": "Help keep LynxHub free, active, and independent.",
+      "becomePatron": "Support",
+      "dontShowAgain": "Don't show again"
+    },
     "star": {
       "title": "Support LynxHub on GitHub",
       "body": "I hope you are enjoying your experience with LynxHub! If you do, please consider starring LynxHub official repository on GitHub. It helps increase project visibility and supports my ongoing development.",
