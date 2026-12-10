@@ -1399,18 +1399,7 @@
     "closeTabTitle": "סגירת כרטיסייה",
     "closeTabMessage": "האם אתה בטוח שברצונך לסגור כרטיסייה זו?",
     "updateAppTitle": "עדכון זמין עבור LynxHub",
-    "updateAppMessage": "גרסה חדשה של LynxHub זמינה להורדה.",
-    "upgradePromo": {
-      "title": "קבל גישה לעדכוני פרימיום",
-      "description": "אם אתה נהנה מהשימוש ב-LynxHub, רוצה לתמוך בפיתוח השוטף ולקבל גישה להטבות בלעדיות לתומכים, שקול לשדרג את דרגת המנוי שלך ב-Patreon:",
-      "earlyAccessTitle": "דרגת גישה מוקדמת (Early Access)",
-      "earlyAccessDesc": "קבל עדכוני לקוח, הרחבות ומודולים שבועיים עד חודשיים לפני השחרור הציבורי. כולל ערוץ Discord לגישה מוקדמת וזכויות הצבעה.",
-      "insiderTitle": "גרסאות ליליות (Insider Nightly)",
-      "insiderDesc": "גישה לגרסאות הפיתוח החדשניות ביותר (Insider Nightly Builds - פי 2 יותר גרסאות) עם עדכונים ליליים ללקוח, להרחבות ולמודולים.",
-      "prioritySupportTitle": "תמיכה בעדיפות וקרדיטים",
-      "prioritySupportDesc": "דרגות תמיכה גבוהות יותר (Platinum ו-Diamond) זוכות להופעת שמן ברשימת הקרדיטים של האפליקציה ולתמיכה בעדיפות עם גישה ישירה למפתח.",
-      "upgradeNow": "שדרג כעת"
-    }
+    "updateAppMessage": "גרסה חדשה של LynxHub זמינה להורדה."
   },
   "browser": {
     "urlPlaceholder": "חפש או הזן כתובת אינטרנט...",
@@ -1666,18 +1655,11 @@
     "sync": "סנכרן",
     "logout": "התנתק",
     "login": "התחבר",
-    "patreonNotConnected": "Patreon אינו מחובר",
-    "patreonNotConnectedDesc": "חבר את חשבון ה-Patreon שלך באתר כדי לפתוח גישה לעדכוני גישה מוקדמת (Early Access) או Insider.",
-    "connectPatreon": "חבר את Patreon",
     "feedbackTitle": "עזרה ומשוב",
     "feedbackType": "סוג משוב",
     "reportIssue": "דיווח על תקלה",
     "featureRequest": "בקשת תכונה חדשה",
     "generalFeedback": "משוב כללי",
-    "connectPatreonDesc": "חבר את חשבון ה-Patreon שלך באתר כדי לפתוח גישה לעדכוני גישה מוקדמת (Early Access) או Insider.",
-    "noActiveSupporterTier": "אין דרגת תומך פעילה",
-    "upgradePatreonDesc": "שדרג את מנוי ה-Patreon שלך כדי לקבל גישה לעדכוני גישה מוקדמת (Early Access) או Insider.",
-    "upgradeToAccess": "שדרג לקבלת גישה",
     "primary": "ראשי",
     "linked": "מקושר",
     "notLinked": "לא מקושר",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "עמוד GitHub נפתח בדפדפן שלך עם הפרטים שהזנת מראש.",
     "feedbackFailedDesc": "נא לנסות שוב או לשלוח ישירות ב-GitHub.",
     "updates": "עדכונים",
-    "insider": "Insider",
     "latest": "אחרון",
-    "earlyAccess": "גישה מוקדמת",
-    "preview": "תצוגה מקדימה",
-    "public": "ציבורי",
     "update": "עדכן",
     "account": "חשבון",
     "info": "מידע",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "התראות",
     "empty": "אין התראות עדיין!",
-    "upgradeToGetAccess": "שדרג לקבלת גישה",
-    "imageAlt": "תמונת התראה",
-    "exclusiveVersionNotice": "גרסה זו בלעדית לחברי {tier}. שדרג את התוכנית שלך כדי לפתוח גישה להורדות."
+    "imageAlt": "תמונת התראה"
   },
   "markdown": {
     "contentNotAccessible": "התוכן אינו נגיש.",

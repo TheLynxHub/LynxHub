@@ -1399,18 +1399,7 @@
     "closeTabTitle": "Luk fane",
     "closeTabMessage": "Er du sikker på, at du vil lukke denne fane?",
     "updateAppTitle": "LynxHub-opdatering tilgængelig",
-    "updateAppMessage": "En ny version af LynxHub er klar til download.",
-    "upgradePromo": {
-      "title": "Lås op for Premium-opdateringer",
-      "description": "Hvis du nyder at bruge LynxHub, ønsker at støtte den løbende udvikling og få adgang til eksklusive fordele for støtter, kan du overveje at opgradere dit niveau på Patreon:",
-      "earlyAccessTitle": "Early Access-niveau",
-      "earlyAccessDesc": "Få klient-, udvidelses- og modulopdateringer 2 uger til 2 måneder tidligere end offentlige udgivelser. Inkluderer Early Access Discord-kanal og stemmeret.",
-      "insiderTitle": "Insider Nightly-builds",
-      "insiderDesc": "Få adgang til de allernyeste Insider Nightly Builds (2x flere builds) med natlige opdateringer til klient, udvidelser og moduler.",
-      "prioritySupportTitle": "Prioriteret support og rulletekster",
-      "prioritySupportDesc": "Højere sponsorniveauer (Platin og Diamant) får deres navn vist i applikationens rulletekster samt prioriteret support med direkte adgang til udvikleren.",
-      "upgradeNow": "Opgrader nu"
-    }
+    "updateAppMessage": "En ny version af LynxHub er klar til download."
   },
   "browser": {
     "urlPlaceholder": "Søg eller indtast webadresse...",
@@ -1666,18 +1655,11 @@
     "sync": "Synkroniser",
     "logout": "Log ud",
     "login": "Log ind",
-    "patreonNotConnected": "Patreon ikke forbundet",
-    "patreonNotConnectedDesc": "Forbind din Patreon-konto på webstedet for at låse op for Early Access- eller Insider-opdateringer.",
-    "connectPatreon": "Forbind Patreon",
     "feedbackTitle": "Hjælp og feedback",
     "feedbackType": "Feedbacktype",
     "reportIssue": "Rapportér problem",
     "featureRequest": "Funktionsønske",
     "generalFeedback": "Generel feedback",
-    "connectPatreonDesc": "Forbind din Patreon-konto på webstedet for at låse op for Early Access- eller Insider-opdateringer.",
-    "noActiveSupporterTier": "Intet aktivt støtteniveau",
-    "upgradePatreonDesc": "Opgrader dit Patreon-medlemskab for at få adgang til Early Access- eller Insider-opdateringer.",
-    "upgradeToAccess": "Opgrader for at få adgang",
     "primary": "Primær",
     "linked": "Tilknyttet",
     "notLinked": "Ikke tilknyttet",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "GitHub-siden er blevet åbnet i din browser med dine forududfyldte oplysninger.",
     "feedbackFailedDesc": "Prøv venligst igen, eller indsend direkte på GitHub.",
     "updates": "Opdateringer",
-    "insider": "Insider",
     "latest": "Seneste",
-    "earlyAccess": "Early Access",
-    "preview": "Forhåndsvisning",
-    "public": "Offentlig",
     "update": "Opdater",
     "account": "Konto",
     "info": "Info",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "Notifikationer",
     "empty": "Ingen notifikationer endnu!",
-    "upgradeToGetAccess": "Opgrader for at få adgang",
-    "imageAlt": "Notifikationsbillede",
-    "exclusiveVersionNotice": "Denne version er eksklusiv for {tier}-medlemmer. Opgrader dit abonnement for at låse op for downloads."
+    "imageAlt": "Notifikationsbillede"
   },
   "markdown": {
     "contentNotAccessible": "Indholdet er ikke tilgængeligt.",

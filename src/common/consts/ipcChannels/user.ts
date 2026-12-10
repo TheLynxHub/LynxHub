@@ -7,12 +7,10 @@ export const userChannels = {
     getInfo: 'account:getInfo',
     login: 'account:login',
     logout: 'account:logout',
-    updateChannel: 'account:updateChannel',
     checkGitHubStar: 'account:checkGitHubStar',
     starGitHubRepo: 'account:starGitHubRepo',
     submitFeedback: 'account:submitFeedback',
 
-    onReleaseChannel: 'account:onReleaseChannel',
     onUserDataChange: 'account:onUserDataChange',
   },
 } as const;

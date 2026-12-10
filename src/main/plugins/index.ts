@@ -3,7 +3,6 @@ import {createWriteStream, existsSync, mkdirSync, readdirSync, renameSync} from 
 import {dirname, join} from 'node:path';
 
 import {LYNXHUB_WEBSITE} from '@lynx_common/consts';
-import {SubscribeStages} from '@lynx_common/types';
 import {
   PluginAddresses,
   PluginInstalledItem,
@@ -461,15 +460,14 @@ export class PluginManager {
   /**
    * Checks if a specific plugin requires synchronization.
    * @param id - The plugin ID.
-   * @param stage - The subscription stage.
    * @returns True if sync is required (and added to list), false otherwise.
    */
-  private async checkSinglePluginSync(id: string, stage: SubscribeStages): Promise<boolean> {
+  private async checkSinglePluginSync(id: string): Promise<boolean> {
     try {
       const activeVer = this.resolveActiveVersion(id);
       if (!activeVer) return false;
 
-      const targetItem = await isSyncRequired(id, activeVer, stage);
+      const targetItem = await isSyncRequired(id, activeVer);
       if (!targetItem) {
         this.syncList_remove(id);
         return false;
@@ -485,12 +483,11 @@ export class PluginManager {
 
   /**
    * Checks for synchronization updates for all installed plugins.
-   * @param stage - The subscription stage.
    */
-  public async checkForSync(stage: SubscribeStages): Promise<void> {
+  public async checkForSync(): Promise<void> {
     try {
       for (const plugin of this.installed) {
-        await this.checkSinglePluginSync(plugin.id, stage);
+        await this.checkSinglePluginSync(plugin.id);
       }
     } catch (error) {
       console.error('Error checking for all updates:', error);

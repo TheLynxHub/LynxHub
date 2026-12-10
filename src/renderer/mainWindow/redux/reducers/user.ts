@@ -1,4 +1,4 @@
-import {SubscribeStages, UserAccountData} from '@lynx_common/types';
+import {UserAccountData} from '@lynx_common/types';
 import {createSlice, PayloadAction} from '@reduxjs/toolkit';
 import {useSelector} from 'react-redux';
 
@@ -7,7 +7,6 @@ import {RootState} from '../store';
 type UserState = {
   userData: UserAccountData;
   isLoggedIn: boolean;
-  updateChannel: SubscribeStages;
 };
 
 type UserStateValueByKey = {
@@ -16,14 +15,11 @@ type UserStateValueByKey = {
 
 const initialState: UserState = {
   userData: {
-    tier: 'Not available',
     name: 'Guest',
     imageUrl: '',
-    subscribeStage: 'public',
     connectedProviders: [],
   },
   isLoggedIn: false,
-  updateChannel: 'public',
 };
 
 const userSlice = createSlice({
@@ -41,9 +37,6 @@ const userSlice = createSlice({
     },
     resetUserState: <K extends keyof UserState>(state: UserState, action: PayloadAction<K>) => {
       state[action.payload] = initialState[action.payload];
-    },
-    setUpdateChannel: (state: UserState, action: PayloadAction<SubscribeStages>) => {
-      state.updateChannel = action.payload;
     },
   },
 });

@@ -1399,18 +1399,7 @@
     "closeTabTitle": "Sekmeyi Kapat",
     "closeTabMessage": "Bu sekmeyi kapatmak istediğinizden emin misiniz?",
     "updateAppTitle": "LynxHub Güncellemesi Mevcut",
-    "updateAppMessage": "LynxHub'ın yeni bir sürümü indirilmeye hazır.",
-    "upgradePromo": {
-      "title": "Premium Güncellemelerin Kilidini Açın",
-      "description": "LynxHub'ı kullanmaktan keyif alıyorsanız, devam eden geliştirmeyi desteklemek ve özel destekçi avantajlarına erişmek istiyorsanız Patreon kademenizi yükseltmeyi düşünün:",
-      "earlyAccessTitle": "Erken Erişim (Early Access) Kademesi",
-      "earlyAccessDesc": "İstemci, uzantı ve modül güncellemelerini genel sürümlerden 2 hafta ila 2 ay daha erken alın. Erken Erişim Discord kanalını ve oy haklarını içerir.",
-      "insiderTitle": "Insider Nightly Derlemeleri",
-      "insiderDesc": "Günlük istemci, uzantı ve modül güncellemeleriyle en yeni Insider Nightly Derlemelerine (2 kat daha fazla derleme) erişin.",
-      "prioritySupportTitle": "Öncelikli Destek ve Teşekkürler",
-      "prioritySupportDesc": "Daha yüksek sponsor kademeleri (Platinum ve Diamond), adlarının uygulama jeneriğinde yer almasını ve doğrudan geliştirici erişimiyle Öncelikli Destek almasını sağlar.",
-      "upgradeNow": "Şimdi Yükselt"
-    }
+    "updateAppMessage": "LynxHub'ın yeni bir sürümü indirilmeye hazır."
   },
   "browser": {
     "urlPlaceholder": "Arayın veya web adresi girin...",
@@ -1666,18 +1655,11 @@
     "sync": "Senkronize Et",
     "logout": "Çıkış Yap",
     "login": "Giriş Yap",
-    "patreonNotConnected": "Patreon Bağlı Değil",
-    "patreonNotConnectedDesc": "Erken Erişim veya Insider güncellemelerinin kilidini açmak için web sitesinde Patreon hesabınızı bağlayın.",
-    "connectPatreon": "Patreon'u Bağla",
     "feedbackTitle": "Yardım ve Geri Bildirim",
     "feedbackType": "Geri Bildirim Türü",
     "reportIssue": "Sorun Bildir",
     "featureRequest": "Özellik İsteği",
     "generalFeedback": "Genel Geri Bildirim",
-    "connectPatreonDesc": "Erken Erişim veya Insider güncellemelerinin kilidini açmak için web sitesinde Patreon hesabınızı bağlayın.",
-    "noActiveSupporterTier": "Etkin Destekçi Kademesi Yok",
-    "upgradePatreonDesc": "Erken Erişim veya Insider güncellemelerine erişmek için Patreon üyeliğinizi yükseltin.",
-    "upgradeToAccess": "Erişmek İçin Yükselt",
     "primary": "Birincil",
     "linked": "Bağlı",
     "notLinked": "Bağlı Değil",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "GitHub sayfası, önceden doldurulmuş bilgilerinizle tarayıcınızda açıldı.",
     "feedbackFailedDesc": "Lütfen tekrar deneyin veya doğrudan GitHub üzerinden gönderin.",
     "updates": "Güncellemeler",
-    "insider": "Insider",
     "latest": "En Son",
-    "earlyAccess": "Erken Erişim",
-    "preview": "Önizleme",
-    "public": "Genel (Public)",
     "update": "Güncelle",
     "account": "Hesap",
     "info": "Bilgi",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "Bildirimler",
     "empty": "Henüz bildirim yok!",
-    "upgradeToGetAccess": "Erişmek İçin Yükseltin",
-    "imageAlt": "Bildirim görseli",
-    "exclusiveVersionNotice": "Bu sürüm {tier} üyelerine özeldir. İndirmelerin kilidini açmak için planınızı yükseltin."
+    "imageAlt": "Bildirim görseli"
   },
   "markdown": {
     "contentNotAccessible": "İçeriğe erişilemiyor.",

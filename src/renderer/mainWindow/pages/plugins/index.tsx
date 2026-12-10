@@ -1,5 +1,4 @@
 import {pluginsActions} from '@lynx/redux/reducers/plugins';
-import {useUserState} from '@lynx/redux/reducers/user';
 import {AppDispatch} from '@lynx/redux/store';
 import pluginsIpc from '@lynx_shared/ipc/plugins';
 import {memo, useEffect} from 'react';
@@ -16,14 +15,13 @@ import Preview from './preview';
  */
 function useInitializePlugins() {
   const dispatch = useDispatch<AppDispatch>();
-  const updateChannel = useUserState('updateChannel');
 
   useEffect(() => {
     pluginsIpc.getInstalledList().then(items => {
       dispatch(pluginsActions.setPluginsState({key: 'installedList', value: items}));
     });
 
-    pluginsIpc.checkForSync(updateChannel);
+    pluginsIpc.checkForSync();
 
     pluginsIpc.getUnloadedList().then(items => {
       const allFailures = [...items, ...getRendererFailures()];
@@ -31,7 +29,7 @@ function useInitializePlugins() {
       const uniqueFailures = allFailures.filter((item, index, self) => self.findIndex(f => f.id === item.id) === index);
       dispatch(pluginsActions.setPluginsState({key: 'unloadedList', value: uniqueFailures}));
     });
-  }, [dispatch, updateChannel]);
+  }, [dispatch]);
 }
 
 /**

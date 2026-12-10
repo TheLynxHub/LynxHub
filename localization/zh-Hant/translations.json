@@ -1399,18 +1399,7 @@
     "closeTabTitle": "關閉分頁",
     "closeTabMessage": "您確定要關閉此分頁嗎？",
     "updateAppTitle": "有可用的 LynxHub 更新",
-    "updateAppMessage": "有新版本的 LynxHub 可供下載。",
-    "upgradePromo": {
-      "title": "解鎖進階更新",
-      "description": "如果您喜歡使用 LynxHub，並希望支持持續開發且獲得贊助者專屬福利，歡迎考慮在 Patreon 上升級您的贊助方案：",
-      "earlyAccessTitle": "搶先體驗方案 (Early Access)",
-      "earlyAccessDesc": "比公開版本提早 2 週至 2 個月獲得用戶端、擴充功能與模組更新。包含搶先體驗 Discord 頻道與投票權。",
-      "insiderTitle": "Insider Nightly 測試版",
-      "insiderDesc": "存取最前線的 Insider Nightly 建置版本（建置頻率加倍），包含每夜更新的用戶端、擴充功能與模組。",
-      "prioritySupportTitle": "優先支援與致謝名單",
-      "prioritySupportDesc": "高階贊助方案（白金與鑽石）可將名稱列入應用程式致謝名單，並享有直接聯繫開發者的優先支援服務。",
-      "upgradeNow": "立即升級"
-    }
+    "updateAppMessage": "有新版本的 LynxHub 可供下載。"
   },
   "browser": {
     "urlPlaceholder": "搜尋或輸入網址...",
@@ -1666,18 +1655,11 @@
     "sync": "同步",
     "logout": "登出",
     "login": "登入",
-    "patreonNotConnected": "尚未連結 Patreon",
-    "patreonNotConnectedDesc": "請在網站上連結您的 Patreon 帳戶，以解鎖搶先體驗或 Insider 更新。",
-    "connectPatreon": "連結 Patreon",
     "feedbackTitle": "說明與意見回饋",
     "feedbackType": "回饋類型",
     "reportIssue": "回報問題",
     "featureRequest": "功能請求",
     "generalFeedback": "一般意見回饋",
-    "connectPatreonDesc": "請在網站上連結您的 Patreon 帳戶，以解鎖搶先體驗或 Insider 更新。",
-    "noActiveSupporterTier": "無有效的贊助方案",
-    "upgradePatreonDesc": "升級您的 Patreon 會員資格，即可存取搶先體驗或 Insider 更新。",
-    "upgradeToAccess": "升級以取得權限",
     "primary": "主要",
     "linked": "已連結",
     "notLinked": "未連結",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "已在您的瀏覽器中開啟 GitHub 頁面，並預先填入了您的詳細資訊。",
     "feedbackFailedDesc": "請再試一次，或直接前往 GitHub 提交。",
     "updates": "更新",
-    "insider": "Insider",
     "latest": "最新",
-    "earlyAccess": "搶先體驗",
-    "preview": "預覽版",
-    "public": "公開版",
     "update": "更新",
     "account": "帳戶",
     "info": "資訊",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "通知",
     "empty": "目前尚無任何通知！",
-    "upgradeToGetAccess": "升級以取得權限",
-    "imageAlt": "通知圖片",
-    "exclusiveVersionNotice": "此版本為 {tier} 會員專屬。升級您的方案即可解鎖下載。"
+    "imageAlt": "通知圖片"
   },
   "markdown": {
     "contentNotAccessible": "無法存取內容。",

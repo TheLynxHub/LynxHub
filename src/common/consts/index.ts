@@ -23,10 +23,6 @@ export const LYNXHUB_WEBSITE = import.meta.env.DEV ? 'http://localhost:3000' : '
 export const LYNXHUB_DOCS = 'https://docs.lynxhub.app';
 /** Releases page URL */
 export const RELEASES_PAGE = `${LYNXHUB_HOMEPAGE}/releases`;
-/** Early access releases page URL */
-export const EARLY_RELEASES_PAGE = 'https://www.patreon.com/collection/714004';
-/** Insider releases page URL */
-export const INSIDER_RELEASES_PAGE = 'https://www.patreon.com/collection/1557749';
 
 /** Author email */
 export const EMAIL: string = packageJson.author.email;

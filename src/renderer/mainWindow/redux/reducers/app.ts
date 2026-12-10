@@ -22,7 +22,6 @@ const initialState: AppState = {
   navBar: true,
   appTitle: undefined,
   initializer: {showWizard: false, isUpgradeFlow: false},
-  showUpgradePromo: false,
   showStarPromo: false,
 };
 

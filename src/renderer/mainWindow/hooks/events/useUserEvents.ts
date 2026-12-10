@@ -13,7 +13,6 @@ export const useUserAccount = () => {
   const isOnline = useAppState('isOnline');
 
   useEffect(() => {
-    const offReleaseChannel = userIpc.account.onReleaseChannel(stage => dispatch(userActions.setUpdateChannel(stage)));
     const offUserDataChange = userIpc.account.onUserDataChange(userData => {
       if (userData) {
         dispatch(userActions.setUserState({key: 'userData', value: userData}));
@@ -25,7 +24,6 @@ export const useUserAccount = () => {
     });
 
     return () => {
-      offReleaseChannel();
       offUserDataChange();
     };
   }, [dispatch]);

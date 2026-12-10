@@ -1399,18 +1399,7 @@
     "closeTabTitle": "Tabblad sluiten",
     "closeTabMessage": "Weet je zeker dat je dit tabblad wilt sluiten?",
     "updateAppTitle": "LynxHub-update beschikbaar",
-    "updateAppMessage": "Er is een nieuwe versie van LynxHub beschikbaar om te downloaden.",
-    "upgradePromo": {
-      "title": "Ontgrendel Premium-updates",
-      "description": "Als je LynxHub graag gebruikt, de doorlopende ontwikkeling wilt steunen en toegang wilt krijgen tot exclusieve voordelen voor supporters, overweeg dan om je niveau op Patreon te upgraden:",
-      "earlyAccessTitle": "Early Access-niveau",
-      "earlyAccessDesc": "Ontvang client-, extensie- en module-updates 2 weken tot 2 maanden eerder dan publieke releases. Inclusief toegang tot het Early Access Discord-kanaal en stemrecht.",
-      "insiderTitle": "Insider Nightly-builds",
-      "insiderDesc": "Krijg toegang tot de allernieuwste Insider Nightly Builds (2x zoveel builds) met dagelijkse updates voor de client, extensies en modules.",
-      "prioritySupportTitle": "Prioriteitsondersteuning & Credits",
-      "prioritySupportDesc": "Hogere sponsorniveaus (Platinum & Diamond) krijgen een naamsvermelding in de aftiteling van de applicatie en prioriteitsondersteuning met direct contact met de ontwikkelaar.",
-      "upgradeNow": "Nu upgraden"
-    }
+    "updateAppMessage": "Er is een nieuwe versie van LynxHub beschikbaar om te downloaden."
   },
   "browser": {
     "urlPlaceholder": "Zoek of voer webadres in...",
@@ -1666,18 +1655,11 @@
     "sync": "Synchroniseren",
     "logout": "Uitloggen",
     "login": "Inloggen",
-    "patreonNotConnected": "Patreon niet gekoppeld",
-    "patreonNotConnectedDesc": "Koppel je Patreon-account op de website om Early Access- of Insider-updates te ontgrendelen.",
-    "connectPatreon": "Patreon koppelen",
     "feedbackTitle": "Hulp & Feedback",
     "feedbackType": "Type feedback",
     "reportIssue": "Probleem melden",
     "featureRequest": "Functieverzoek",
     "generalFeedback": "Algemene feedback",
-    "connectPatreonDesc": "Koppel je Patreon-account op de website om Early Access- of Insider-updates te ontgrendelen.",
-    "noActiveSupporterTier": "Geen actief supporterniveau",
-    "upgradePatreonDesc": "Upgrade je Patreon-lidmaatschap om toegang te krijgen tot Early Access- of Insider-updates.",
-    "upgradeToAccess": "Upgraden voor toegang",
     "primary": "Primair",
     "linked": "Gekoppeld",
     "notLinked": "Niet gekoppeld",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "De GitHub-pagina is in je browser geopend met je vooraf ingevulde gegevens.",
     "feedbackFailedDesc": "Probeer het opnieuw of dien het rechtstreeks in op GitHub.",
     "updates": "Updates",
-    "insider": "Insider",
     "latest": "Nieuwste",
-    "earlyAccess": "Early Access",
-    "preview": "Voorbeeld",
-    "public": "Openbaar",
     "update": "Bijwerken",
     "account": "Account",
     "info": "Info",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "Meldingen",
     "empty": "Nog geen meldingen!",
-    "upgradeToGetAccess": "Upgraden voor toegang",
-    "imageAlt": "Meldingsafbeelding",
-    "exclusiveVersionNotice": "Deze versie is exclusief voor {tier}-leden. Upgrade je abonnement om downloads te ontgrendelen."
+    "imageAlt": "Meldingsafbeelding"
   },
   "markdown": {
     "contentNotAccessible": "Inhoud is niet toegankelijk.",

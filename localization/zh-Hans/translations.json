@@ -1399,18 +1399,7 @@
     "closeTabTitle": "关闭标签页",
     "closeTabMessage": "确定要关闭此标签页吗？",
     "updateAppTitle": "LynxHub 有可用更新",
-    "updateAppMessage": "新版本的 LynxHub 已可供下载。",
-    "upgradePromo": {
-      "title": "解锁专属更新",
-      "description": "如果您喜欢使用 LynxHub，希望支持项目的持续开发并获得赞助者专属权益，欢迎考虑在 Patreon 上升级您的赞助等级：",
-      "earlyAccessTitle": "抢先体验 (Early Access) 等级",
-      "earlyAccessDesc": "比公开版本提前 2 周至 2 个月获取客户端、扩展和模块更新。包含抢先体验专属 Discord 频道及新功能投票权。",
-      "insiderTitle": "内测每夜版 (Insider Nightly)",
-      "insiderDesc": "访问最前沿的 Insider 每夜构建版（更新频率翻倍），第一时间体验每夜更新的客户端、扩展与模块。",
-      "prioritySupportTitle": "优先支持与鸣谢名单",
-      "prioritySupportDesc": "更高等级的赞助者（白金与钻石）将把名字列入应用内的鸣谢名单，并享有直连开发者的优先技术支持。",
-      "upgradeNow": "立即升级"
-    }
+    "updateAppMessage": "新版本的 LynxHub 已可供下载。"
   },
   "browser": {
     "urlPlaceholder": "搜索或输入网址...",
@@ -1666,18 +1655,11 @@
     "sync": "同步",
     "logout": "退出登录",
     "login": "登录",
-    "patreonNotConnected": "未绑定 Patreon",
-    "patreonNotConnectedDesc": "在官方网站上绑定您的 Patreon 账户，即可解锁抢先体验 (Early Access) 或内测版 (Insider) 更新。",
-    "connectPatreon": "绑定 Patreon",
     "feedbackTitle": "帮助与反馈",
     "feedbackType": "反馈类型",
     "reportIssue": "报告问题",
     "featureRequest": "功能建议",
     "generalFeedback": "一般反馈",
-    "connectPatreonDesc": "在官方网站上绑定您的 Patreon 账户，即可解锁抢先体验 (Early Access) 或内测版 (Insider) 更新。",
-    "noActiveSupporterTier": "当前无生效的赞助等级",
-    "upgradePatreonDesc": "升级您的 Patreon 会员等级以获取抢先体验 (Early Access) 或内测版 (Insider) 更新权限。",
-    "upgradeToAccess": "升级以获取权限",
     "primary": "主账号",
     "linked": "已关联",
     "notLinked": "未关联",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "已在浏览器中打开 GitHub 页面并预填了您提供的详细信息。",
     "feedbackFailedDesc": "请重试或直接在 GitHub 上提交。",
     "updates": "更新",
-    "insider": "内测版 (Insider)",
     "latest": "最新版",
-    "earlyAccess": "抢先体验 (Early Access)",
-    "preview": "预览版",
-    "public": "公开版",
     "update": "更新",
     "account": "账户",
     "info": "信息",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "通知",
     "empty": "暂无通知！",
-    "upgradeToGetAccess": "升级以获取权限",
-    "imageAlt": "通知配图",
-    "exclusiveVersionNotice": "此版本为 {tier} 会员专享。请升级您的订阅计划以解锁下载。"
+    "imageAlt": "通知配图"
   },
   "markdown": {
     "contentNotAccessible": "内容无法访问。",

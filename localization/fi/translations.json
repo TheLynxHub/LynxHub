@@ -1399,18 +1399,7 @@
     "closeTabTitle": "Sulje välilehti",
     "closeTabMessage": "Haluatko varmasti sulkea tämän välilehden?",
     "updateAppTitle": "LynxHub-päivitys saatavilla",
-    "updateAppMessage": "Uusi LynxHub-versio on ladattavissa.",
-    "upgradePromo": {
-      "title": "Avaa Premium-päivitykset",
-      "description": "Jos nautit LynxHubin käytöstä, haluat tukea jatkuvaa kehitystyötä ja saada käyttöösi eksklusiivisia tukijaetuja, harkitse tukitason päivittämistä Patreonissa:",
-      "earlyAccessTitle": "Early Access -taso",
-      "earlyAccessDesc": "Saat sovelluksen, laajennusten ja moduulien päivitykset 2 viikosta 2 kuukauteen ennen julkisia julkaisuja. Sisältää pääsyn Early Access Discord -kanavalle ja äänestysoikeuden.",
-      "insiderTitle": "Insider Nightly -käännökset",
-      "insiderDesc": "Pääsy uusimpiin Insider Nightly -kehitysversioihin (2x enemmän julkaisuja), jotka sisältävät päivittäiset sovellus-, laajennus- ja moduulipäivitykset.",
-      "prioritySupportTitle": "Ensisijainen tuki ja kiitokset",
-      "prioritySupportDesc": "Korkeammat tukijatasot (Platinum ja Diamond) saavat nimensä näkyviin sovelluksen kiitoksiin sekä ensisijaisen tuen suoralla yhteydellä kehittäjään.",
-      "upgradeNow": "Päivitä nyt"
-    }
+    "updateAppMessage": "Uusi LynxHub-versio on ladattavissa."
   },
   "browser": {
     "urlPlaceholder": "Hae tai kirjoita verkko-osoite...",
@@ -1666,18 +1655,11 @@
     "sync": "Synkronoi",
     "logout": "Kirjaudu ulos",
     "login": "Kirjaudu sisään",
-    "patreonNotConnected": "Patreonia ei ole yhdistetty",
-    "patreonNotConnectedDesc": "Yhdistä Patreon-tilisi verkkosivustolla saadaksesi Early Access- tai Insider-päivitykset käyttöösi.",
-    "connectPatreon": "Yhdistä Patreon",
     "feedbackTitle": "Ohje ja palaute",
     "feedbackType": "Palautteen tyyppi",
     "reportIssue": "Ilmoita ongelmasta",
     "featureRequest": "Ominaisuustoive",
     "generalFeedback": "Yleinen palaute",
-    "connectPatreonDesc": "Yhdistä Patreon-tilisi verkkosivustolla saadaksesi Early Access- tai Insider-päivitykset käyttöösi.",
-    "noActiveSupporterTier": "Ei aktiivista tukijatasoa",
-    "upgradePatreonDesc": "Päivitä Patreon-jäsenyytesi saadaksesi pääsyn Early Access- tai Insider-päivityksiin.",
-    "upgradeToAccess": "Päivitä saadaksesi käyttöoikeuden",
     "primary": "Ensisijainen",
     "linked": "Yhdistetty",
     "notLinked": "Ei yhdistetty",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "GitHub-sivu on avattu selaimeesi esitäytetyillä tiedoillasi.",
     "feedbackFailedDesc": "Yritä uudelleen tai lähetä ilmoitus suoraan GitHubissa.",
     "updates": "Päivitykset",
-    "insider": "Insider",
     "latest": "Uusin",
-    "earlyAccess": "Early Access",
-    "preview": "Esiversio",
-    "public": "Julkinen",
     "update": "Päivitä",
     "account": "Tili",
     "info": "Tiedot",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "Ilmoitukset",
     "empty": "Ei vielä ilmoituksia!",
-    "upgradeToGetAccess": "Päivitä saadaksesi käyttöoikeuden",
-    "imageAlt": "Ilmoituksen kuva",
-    "exclusiveVersionNotice": "Tämä versio on tarkoitettu yksinomaan tason {tier} jäsenille. Päivitä tilauksesi avataksesi lataukset."
+    "imageAlt": "Ilmoituksen kuva"
   },
   "markdown": {
     "contentNotAccessible": "Sisältö ei ole saatavilla.",

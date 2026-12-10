@@ -1399,18 +1399,7 @@
     "closeTabTitle": "Zavřít panel",
     "closeTabMessage": "Opravdu chcete zavřít tento panel?",
     "updateAppTitle": "Dostupná aktualizace LynxHubu",
-    "updateAppMessage": "Ke stažení je k dispozici nová verze aplikace LynxHub.",
-    "upgradePromo": {
-      "title": "Odemkněte prémiové aktualizace",
-      "description": "Pokud rádi používáte LynxHub, chcete podpořit pokračující vývoj a získat přístup k exkluzivním výhodám pro podporovatele, zvažte navýšení své úrovně na Patreonu:",
-      "earlyAccessTitle": "Úroveň Early Access",
-      "earlyAccessDesc": "Získejte aktualizace klienta, rozšíření a modulů o 2 týdny až 2 měsíce dříve než veřejná vydání. Zahrnuje kanál Early Access na Discordu a hlasovací práva.",
-      "insiderTitle": "Noční sestavení Insider",
-      "insiderDesc": "Získejte přístup k nejnovějším nočním sestavením Insider (2× více sestavení) s každodenními aktualizacemi klienta, rozšíření a modulů.",
-      "prioritySupportTitle": "Prioritní podpora a uvedení v zásluhách",
-      "prioritySupportDesc": "Vyšší sponzorské úrovně (Platinum a Diamond) získají uvedení svého jména v zásluhách aplikace a prioritní podporu s přímým přístupem k vývojáři.",
-      "upgradeNow": "Přejít na vyšší úroveň"
-    }
+    "updateAppMessage": "Ke stažení je k dispozici nová verze aplikace LynxHub."
   },
   "browser": {
     "urlPlaceholder": "Hledejte nebo zadejte webovou adresu...",
@@ -1666,18 +1655,11 @@
     "sync": "Synchronizovat",
     "logout": "Odhlásit se",
     "login": "Přihlásit se",
-    "patreonNotConnected": "Patreon není propojen",
-    "patreonNotConnectedDesc": "Propojte svůj účet Patreon na webu a odemkněte aktualizace Early Access nebo Insider.",
-    "connectPatreon": "Propojit Patreon",
     "feedbackTitle": "Nápověda a zpětná vazba",
     "feedbackType": "Typ zpětné vazby",
     "reportIssue": "Nahlásit problém",
     "featureRequest": "Návrh funkce",
     "generalFeedback": "Obecná zpětná vazba",
-    "connectPatreonDesc": "Propojte svůj účet Patreon na webu a odemkněte aktualizace Early Access nebo Insider.",
-    "noActiveSupporterTier": "Žádná aktivní úroveň podporovatele",
-    "upgradePatreonDesc": "Navyšte své členství na Patreonu a získejte přístup k aktualizacím Early Access nebo Insider.",
-    "upgradeToAccess": "Navýšit pro přístup",
     "primary": "Primární",
     "linked": "Propojeno",
     "notLinked": "Nepropojeno",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "Ve vašem prohlížeči byla otevřena stránka GitHubu s předvyplněnými údaji.",
     "feedbackFailedDesc": "Zkuste to prosím znovu nebo zpětnou vazbu odešlete přímo na GitHubu.",
     "updates": "Aktualizace",
-    "insider": "Insider",
     "latest": "Nejnovější",
-    "earlyAccess": "Early Access",
-    "preview": "Ukázka (Preview)",
-    "public": "Veřejné",
     "update": "Aktualizovat",
     "account": "Účet",
     "info": "Informace",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "Oznámení",
     "empty": "Zatím žádná oznámení!",
-    "upgradeToGetAccess": "Navyšte úroveň pro získání přístupu",
-    "imageAlt": "Vizuál oznámení",
-    "exclusiveVersionNotice": "Tato verze je exkluzivní pro členy úrovně {tier}. Navyšte svůj tarif a odemkněte stahování."
+    "imageAlt": "Vizuál oznámení"
   },
   "markdown": {
     "contentNotAccessible": "Obsah není přístupný.",

@@ -1399,18 +1399,7 @@
     "closeTabTitle": "タブを閉じる",
     "closeTabMessage": "このタブを閉じてもよろしいですか？",
     "updateAppTitle": "LynxHubのアップデートが利用可能です",
-    "updateAppMessage": "新しいバージョンのLynxHubがダウンロード可能です。",
-    "upgradePromo": {
-      "title": "プレミアムアップデートをアンロック",
-      "description": "LynxHubを気に入っていただき、継続的な開発の支援やサポーター限定特典へのアクセスをご希望の場合は、Patreonでのティアのアップグレードをご検討ください:",
-      "earlyAccessTitle": "アーリーアクセスティア (Early Access)",
-      "earlyAccessDesc": "一般公開より2週間〜2ヶ月早くクライアント、拡張機能、モジュールのアップデートを入手できます。アーリーアクセス限定のDiscordチャンネルと投票権が含まれます。",
-      "insiderTitle": "インサイダーナイトリービルド (Insider Nightly)",
-      "insiderDesc": "クライアント、拡張機能、モジュールの毎晩のアップデートを含む最先端のInsider Nightlyビルド（通常の2倍以上のビルド頻度）にアクセスできます。",
-      "prioritySupportTitle": "優先サポートとクレジット掲載",
-      "prioritySupportDesc": "上位のスポンサーティア（プラチナ＆ダイヤモンド）は、アプリケーションのクレジットに名前が掲載され、開発者に直接アクセスできる優先サポートを受けられます。",
-      "upgradeNow": "今すぐアップグレード"
-    }
+    "updateAppMessage": "新しいバージョンのLynxHubがダウンロード可能です。"
   },
   "browser": {
     "urlPlaceholder": "検索またはWebアドレスを入力...",
@@ -1666,18 +1655,11 @@
     "sync": "同期",
     "logout": "ログアウト",
     "login": "ログイン",
-    "patreonNotConnected": "Patreonが未連携です",
-    "patreonNotConnectedDesc": "ウェブサイトでPatreonアカウントを連携すると、Early AccessまたはInsiderアップデートをアンロックできます。",
-    "connectPatreon": "Patreonを連携",
     "feedbackTitle": "ヘルプとフィードバック",
     "feedbackType": "フィードバックの種類",
     "reportIssue": "問題を報告",
     "featureRequest": "機能リクエスト",
     "generalFeedback": "一般的なフィードバック",
-    "connectPatreonDesc": "ウェブサイトでPatreonアカウントを連携すると、Early AccessまたはInsiderアップデートをアンロックできます。",
-    "noActiveSupporterTier": "有効なサポーターティアがありません",
-    "upgradePatreonDesc": "Patreonメンバーシップをアップグレードして、Early AccessまたはInsiderアップデートにアクセスしましょう。",
-    "upgradeToAccess": "アップグレードしてアクセス",
     "primary": "プライマリ",
     "linked": "連携済み",
     "notLinked": "未連携",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "詳細が事前入力された状態で、ブラウザにてGitHubページが開かれました。",
     "feedbackFailedDesc": "もう一度お試しいただくか、GitHubで直接送信してください。",
     "updates": "アップデート",
-    "insider": "Insider",
     "latest": "最新",
-    "earlyAccess": "Early Access",
-    "preview": "プレビュー",
-    "public": "公開版",
     "update": "更新",
     "account": "アカウント",
     "info": "情報",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "通知",
     "empty": "通知はまだありません！",
-    "upgradeToGetAccess": "アップグレードしてアクセス権を取得",
-    "imageAlt": "通知ビジュアル",
-    "exclusiveVersionNotice": "このバージョンは {tier} メンバー限定です。ダウンロードをアンロックするにはプランをアップグレードしてください。"
+    "imageAlt": "通知ビジュアル"
   },
   "markdown": {
     "contentNotAccessible": "コンテンツにアクセスできません。",

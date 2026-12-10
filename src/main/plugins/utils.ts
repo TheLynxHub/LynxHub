@@ -3,7 +3,6 @@ import {platform} from 'node:os';
 import {resolve} from 'node:path';
 
 import {EXTENSION_API_VERSION, LYNXHUB_WEBSITE, MODULE_API_VERSION} from '@lynx_common/consts';
-import {SubscribeStages} from '@lynx_common/types';
 import {
   PluginEngines,
   PluginItem,
@@ -24,20 +23,19 @@ import {rcompare, satisfies, valid} from 'semver';
 import ShowToastWindow from '../childWindows/toast';
 
 /**
- * Finds the target version compatible with the given type and stage.
+ * Finds the latest compatible version for the given plugin type.
  * Sorts versions by semver descending to ensure the newest compatible version is chosen.
  * @param versions - List of available versions.
  * @param type - The type of plugin (module or extension).
- * @param stage - The subscription stage.
  * @returns The compatible version item or undefined.
  */
-export function getTargetVersion(versions: PluginVersions, type: 'module' | 'extension', stage: SubscribeStages) {
+export function getTargetVersion(versions: PluginVersions, type: 'module' | 'extension') {
   const sorted = [...versions].sort((a, b) => {
     const vA = valid(a.version) ? a.version : '0.0.0';
     const vB = valid(b.version) ? b.version : '0.0.0';
     return rcompare(vA, vB);
   });
-  return sorted.find(version => isVersionCompatible(version, type, stage).compatible);
+  return sorted.find(version => isVersionCompatible(version, type).compatible);
 }
 
 /**
@@ -56,22 +54,17 @@ export async function getVersionByCommit(id: string, commit: string) {
 /**
  * Checks if an update is available and determines if it's an upgrade or downgrade.
  * @param id - Plugin ID.
- * @param currentCommit - The commit hash currently installed.
- * @param stage - The target subscription stage.
+ * @param currentVersion - The version currently installed.
  * @returns A PluginSyncItem if an update is available, otherwise undefined.
  */
-export async function isSyncRequired(
-  id: string,
-  currentVersion: string,
-  stage: SubscribeStages,
-): Promise<PluginSyncItem | undefined> {
+export async function isSyncRequired(id: string, currentVersion: string): Promise<PluginSyncItem | undefined> {
   const {staticManager} = classHolder;
   const versioning = await staticManager?.getPluginVersioningById(id);
   const metadata = await staticManager?.getPluginMetadataById(id);
 
   if (!versioning || !metadata) return undefined;
 
-  const targetVersion = getTargetVersion(versioning.versions, metadata.type, stage);
+  const targetVersion = getTargetVersion(versioning.versions, metadata.type);
 
   if (!targetVersion) return undefined;
 
@@ -90,7 +83,7 @@ export async function isSyncRequired(
 }
 
 /**
- * Gets the target version string for a plugin based on the current app stage.
+ * Gets the latest compatible version string for a plugin.
  * @param id - The plugin ID.
  * @returns The version string or undefined.
  */
@@ -101,9 +94,7 @@ export async function getTargetVersionByAppStage(id: string) {
 
   if (!versioning || !metadata) return undefined;
 
-  const stage = await staticManager!.getCurrentAppState();
-
-  return getTargetVersion(versioning.versions, metadata.type, stage)?.version;
+  return getTargetVersion(versioning.versions, metadata.type)?.version;
 }
 
 /**
@@ -186,17 +177,6 @@ export async function removeOldInstallations(folder: string) {
 }
 
 /**
- * Checks compatibility based on subscription stage.
- * All plugin stages are unlocked as the app is fully free and open source.
- */
-function checkSubscriptionStageCompatibility(
-  _version: VersionItem,
-  _currentStage: SubscribeStages,
-): {compatible: boolean; reason: string | undefined} {
-  return {compatible: true, reason: undefined};
-}
-
-/**
  * Checks compatibility based on the operating system platform.
  */
 function checkPlatformCompatibility(version: Pick<VersionItem, 'platforms' | 'version'>): {
@@ -266,19 +246,13 @@ function checkApiVersionCompatibility(
  * Checks if a version is compatible with the current environment.
  * @param version - The version item to check.
  * @param type - The type of plugin.
- * @param currentStage - The current subscription stage.
  * @returns Compatibility status and reason.
  */
 export function isVersionCompatible(
   version: VersionItem,
   type: 'module' | 'extension',
-  currentStage: SubscribeStages,
 ): {compatible: boolean; reason: string | undefined} {
-  const checks = [
-    () => checkPlatformCompatibility(version),
-    () => checkApiVersionCompatibility(version, type),
-    () => checkSubscriptionStageCompatibility(version, currentStage),
-  ];
+  const checks = [() => checkPlatformCompatibility(version), () => checkApiVersionCompatibility(version, type)];
 
   for (const check of checks) {
     const result = check();
@@ -289,11 +263,10 @@ export function isVersionCompatible(
 }
 
 /**
- * Gets the list of available plugins for the current stage.
- * @param currentStage - The current subscription stage.
+ * Gets the list of available plugins.
  * @returns A list of plugin items.
  */
-export async function getList(currentStage: SubscribeStages): Promise<PluginItem[]> {
+export async function getList(): Promise<PluginItem[]> {
   const {staticManager} = classHolder;
 
   const list = await staticManager!.getPluginsList();
@@ -311,11 +284,7 @@ export async function getList(currentStage: SubscribeStages): Promise<PluginItem
 
   for (const item of list) {
     const versions: VersionItemValidated[] = item.versioning.versions.map(v => {
-      const {compatible: isCompatible, reason: incompatibleReason} = isVersionCompatible(
-        v,
-        item.metadata.type,
-        currentStage,
-      );
+      const {compatible: isCompatible, reason: incompatibleReason} = isVersionCompatible(v, item.metadata.type);
       return {...v, isCompatible, incompatibleReason};
     });
 

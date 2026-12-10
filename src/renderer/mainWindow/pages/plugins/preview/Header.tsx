@@ -1,6 +1,5 @@
 import {Avatar, Button, Chip, Description, Label} from '@heroui/react';
 import {usePluginsState} from '@lynx/redux/reducers/plugins';
-import {useUserState} from '@lynx/redux/reducers/user';
 import {formatNumber} from '@lynx/utils';
 import {PluginInstalledItem} from '@lynx_common/types/plugins';
 import {extractGitUrl, getCacheUrl, getFallbackString} from '@lynx_common/utils';
@@ -37,10 +36,6 @@ export default function PluginPreviewHeader({installedPlugin}: PluginPreviewHead
   const {t} = useTranslation();
   const selectedPlugin = usePluginsState('selectedPlugin');
   const syncList = usePluginsState('syncList');
-
-  // updateChannel is subscribed but only used to trigger recomputation when the user's
-  // subscription tier changes (which may affect available versions).
-  useUserState('updateChannel');
 
   const {resolvedVersion, releaseDate, isUpgradeAvailable, targetVersion, isInstalled} = useMemo(() => {
     const firstCompatibleVersion = selectedPlugin?.versions.find(v => v.isCompatible);

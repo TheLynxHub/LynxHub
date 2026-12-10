@@ -1399,18 +1399,7 @@
     "closeTabTitle": "Închide fila",
     "closeTabMessage": "Sigur doriți să închideți această filă?",
     "updateAppTitle": "Actualizare LynxHub disponibilă",
-    "updateAppMessage": "O nouă versiune de LynxHub este disponibilă pentru descărcare.",
-    "upgradePromo": {
-      "title": "Deblocați actualizările Premium",
-      "description": "Dacă vă place să utilizați LynxHub, doriți să susțineți dezvoltarea continuă și să obțineți acces la beneficii exclusive pentru susținători, luați în considerare trecerea la un nivel superior pe Patreon:",
-      "earlyAccessTitle": "Nivelul Early Access",
-      "earlyAccessDesc": "Obțineți actualizări pentru client, extensii și module cu 2 săptămâni până la 2 luni mai devreme decât lansările publice. Include canalul Discord Early Access și drepturi de vot.",
-      "insiderTitle": "Versiuni Insider Nightly",
-      "insiderDesc": "Accesați cele mai noi versiuni Insider Nightly (de 2 ori mai multe versiuni) cu actualizări zilnice pentru client, extensii și module.",
-      "prioritySupportTitle": "Suport prioritar și credite",
-      "prioritySupportDesc": "Nivelurile superioare de sponsorizare (Platinum și Diamond) au numele afișat în creditele aplicației și beneficiază de suport prioritar cu acces direct la dezvoltator.",
-      "upgradeNow": "Fă upgrade acum"
-    }
+    "updateAppMessage": "O nouă versiune de LynxHub este disponibilă pentru descărcare."
   },
   "browser": {
     "urlPlaceholder": "Caută sau introdu adresa web...",
@@ -1666,18 +1655,11 @@
     "sync": "Sincronizează",
     "logout": "Deconectare",
     "login": "Conectare",
-    "patreonNotConnected": "Patreon neconectat",
-    "patreonNotConnectedDesc": "Conectați-vă contul Patreon pe site-ul web pentru a debloca actualizările Early Access sau Insider.",
-    "connectPatreon": "Conectează Patreon",
     "feedbackTitle": "Ajutor și feedback",
     "feedbackType": "Tip de feedback",
     "reportIssue": "Raportează o problemă",
     "featureRequest": "Solicitare de funcționalitate",
     "generalFeedback": "Feedback general",
-    "connectPatreonDesc": "Conectați-vă contul Patreon pe site-ul web pentru a debloca actualizările Early Access sau Insider.",
-    "noActiveSupporterTier": "Niciun nivel de susținător activ",
-    "upgradePatreonDesc": "Faceți upgrade abonamentului Patreon pentru a obține acces la actualizările Early Access sau Insider.",
-    "upgradeToAccess": "Fă upgrade pentru acces",
     "primary": "Principal",
     "linked": "Asociat",
     "notLinked": "Neasociat",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "Pagina GitHub a fost deschisă în browser cu detaliile dvs. precompletate.",
     "feedbackFailedDesc": "Încercați din nou sau trimiteți direct pe GitHub.",
     "updates": "Actualizări",
-    "insider": "Insider",
     "latest": "Ultima versiune",
-    "earlyAccess": "Early Access",
-    "preview": "Previzualizare",
-    "public": "Public",
     "update": "Actualizează",
     "account": "Cont",
     "info": "Informații",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "Notificări",
     "empty": "Nicio notificare încă!",
-    "upgradeToGetAccess": "Fă upgrade pentru a obține acces",
-    "imageAlt": "Imagine notificare",
-    "exclusiveVersionNotice": "Această versiune este exclusivă pentru membrii {tier}. Faceți upgrade abonamentului pentru a debloca descărcările."
+    "imageAlt": "Imagine notificare"
   },
   "markdown": {
     "contentNotAccessible": "Conținutul nu este accesibil.",

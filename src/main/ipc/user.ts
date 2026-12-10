@@ -1,5 +1,5 @@
 import {userChannels} from '@lynx_common/consts/ipcChannels/user';
-import {SubscribeStages, UserAccountData} from '@lynx_common/types';
+import {UserAccountData} from '@lynx_common/types';
 import {MainHT} from '@lynx_common/types/ipc';
 
 import lynxIpc from './ipcWrapper';
@@ -12,16 +12,9 @@ import {sendToMain} from './sender';
 export const userIpc = {
   account: {
     send: {
-      /** Sends release channel update */
-      onReleaseChannel: (channel: SubscribeStages) => sendToMain(userChannels.account.onReleaseChannel, channel),
       /** Sends user data change update */
       onUserDataChange: (userData: UserAccountData | null) =>
         sendToMain(userChannels.account.onUserDataChange, userData),
-    },
-    on: {
-      /** Listens for channel update request */
-      updateChannel: (callback: (channel: SubscribeStages | 'get') => void) =>
-        lynxIpc.on(userChannels.account.updateChannel, callback),
     },
     handle: {
       /** Handles get info request */

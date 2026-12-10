@@ -1,4 +1,4 @@
-import {APP_BUILD_NUMBER, EARLY_RELEASES_PAGE, INSIDER_RELEASES_PAGE, RELEASES_PAGE} from '@lynx_common/consts';
+import {APP_BUILD_NUMBER, RELEASES_PAGE} from '@lynx_common/consts';
 import {AppUpdateInfo, Changelog, UpdateDownloadProgress} from '@lynx_common/types';
 import applicationIpc from '@lynx_shared/ipc/application';
 import staticsIpc from '@lynx_shared/ipc/statics';
@@ -12,7 +12,6 @@ import {useCardsState} from '../../../redux/reducers/cards';
 import {modalActions, useModalsState} from '../../../redux/reducers/modals';
 import {settingsActions, useSettingsState} from '../../../redux/reducers/settings';
 import {useTabsState} from '../../../redux/reducers/tabs';
-import {useUserState} from '../../../redux/reducers/user';
 import {AppDispatch} from '../../../redux/store';
 
 export type ReleaseNote = {
@@ -25,10 +24,9 @@ export const useUpdateApp = () => {
   const activeTab = useTabsState('activeTab');
   const runningCard = useCardsState('runningCard');
   const checkCustomUpdate = useSettingsState('checkCustomUpdate');
-  const updateChannel = useUserState('updateChannel');
 
   const [releaseNotes, setReleaseNotes] = useState<ReleaseNote[]>([]);
-  const [updateInfo, setUpdateInfo] = useState<Omit<AppUpdateInfo, 'earlyAccess'> | undefined>(undefined);
+  const [updateInfo, setUpdateInfo] = useState<AppUpdateInfo | undefined>(undefined);
   const [downloadProgress, setDownloadProgress] = useState<UpdateDownloadProgress>();
   const [downloadState, setDownloadState] = useState<'failed' | 'completed' | 'progress' | undefined>(undefined);
   const [errorMsg, setErrorMsg] = useState<string>('');
@@ -96,11 +94,9 @@ export const useUpdateApp = () => {
   }, []);
 
   const openDownloadPage = useCallback(() => {
-    const isEA = updateChannel === 'early_access';
-    const isInsider = updateChannel === 'insider';
-    window.open(isInsider ? INSIDER_RELEASES_PAGE : isEA ? EARLY_RELEASES_PAGE : RELEASES_PAGE);
+    window.open(RELEASES_PAGE);
     dispatch(modalActions.closeUpdateApp());
-  }, [dispatch, updateChannel]);
+  }, [dispatch]);
 
   useEffect(() => {
     return () => {
@@ -115,30 +111,21 @@ export const useUpdateApp = () => {
       const result: ReleaseNote[] = [];
 
       const data = await staticsIpc.getReleases();
-      const insiderData = await staticsIpc.getInsider();
 
-      if (!data || !insiderData) return;
+      if (!data) return;
 
-      const isEA = updateChannel === 'early_access';
-      const isInsider = updateChannel === 'insider';
-
-      const latestBuild =
-        (isInsider ? insiderData.currentBuild : isEA ? data.earlyAccess.build : data.currentBuild) || 0;
+      const latestBuild = data.currentBuild || 0;
 
       if (latestBuild > APP_BUILD_NUMBER) {
-        const version =
-          (isInsider ? insiderData.currentVersion : isEA ? data.earlyAccess.version : data.currentVersion) || '';
-        const build = (isInsider ? insiderData.currentBuild : isEA ? data.earlyAccess.build : data.currentBuild) || 0;
-        const date =
-          (isInsider ? insiderData.releaseDate : isEA ? data.earlyAccess.releaseDate : data.releaseDate) || '';
+        const version = data.currentVersion || '';
+        const build = data.currentBuild || 0;
+        const date = data.releaseDate || '';
 
         setUpdateInfo({currentBuild: build, currentVersion: version, releaseDate: date});
 
-        const sourceData = isInsider ? insiderData : data;
+        if (isEmpty(data.changeLog)) return;
 
-        if (isEmpty(sourceData.changeLog)) return;
-
-        sourceData.changeLog.forEach(change => {
+        data.changeLog.forEach(change => {
           if (change.build <= APP_BUILD_NUMBER || change.build > latestBuild) return;
 
           result.push({
@@ -155,7 +142,7 @@ export const useUpdateApp = () => {
     if (isOpen) {
       fetchData();
     }
-  }, [isOpen, updateChannel, listenProgress]);
+  }, [isOpen, listenProgress]);
 
   const title = useMemo(() => {
     switch (downloadState) {

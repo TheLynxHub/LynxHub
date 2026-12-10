@@ -1399,18 +1399,7 @@
     "closeTabTitle": "ٹیب بند کریں",
     "closeTabMessage": "کیا آپ واقعی اس ٹیب کو بند کرنا چاہتے ہیں؟",
     "updateAppTitle": "LynxHub اپ ڈیٹ دستیاب ہے",
-    "updateAppMessage": "ڈاؤن لوڈ کے لیے LynxHub کا نیا ورژن دستیاب ہے۔",
-    "upgradePromo": {
-      "title": "پریمیم اپ ڈیٹس ان لاک کریں",
-      "description": "اگر آپ LynxHub کے استعمال سے لطف اندوز ہوتے ہیں، جاری ترقی میں تعاون کرنا چاہتے ہیں، اور خصوصی حامی فوائد تک رسائی حاصل کرنا چاہتے ہیں، تو Patreon پر اپنے درجے (tier) کو اپ گریڈ کرنے پر غور کریں:",
-      "earlyAccessTitle": "ارلی ایکسیس (Early Access) درجہ",
-      "earlyAccessDesc": "عوامی ریلیز سے 2 ہفتے سے 2 ماہ پہلے کلائنٹ، ایکسٹینشن اور ماڈیول اپ ڈیٹس حاصل کریں۔ اس میں ارلی ایکسیس Discord چینل اور ووٹنگ کے حقوق شامل ہیں۔",
-      "insiderTitle": "انسائیڈر نائٹلی بلڈز (Insider Nightly builds)",
-      "insiderDesc": "نائٹلی کلائنٹ، ایکسٹینشن اور ماڈیول اپ ڈیٹس کے ساتھ جدید ترین انسائیڈر نائٹلی بلڈز (2 گنا زیادہ بلڈز) تک رسائی حاصل کریں۔",
-      "prioritySupportTitle": "ترجیحی سپورٹ اور کریڈٹس",
-      "prioritySupportDesc": "اعلیٰ اسپانسر درجات (Platinum اور Diamond) کا نام ایپلیکیشن کریڈٹس میں شامل کیا جاتا ہے اور انہیں ڈویلپر تک براہ راست رسائی کے ساتھ ترجیحی سپورٹ ملتی ہے۔",
-      "upgradeNow": "ابھی اپ گریڈ کریں"
-    }
+    "updateAppMessage": "ڈاؤن لوڈ کے لیے LynxHub کا نیا ورژن دستیاب ہے۔"
   },
   "browser": {
     "urlPlaceholder": "تلاش کریں یا ویب ایڈریس درج کریں...",
@@ -1666,18 +1655,11 @@
     "sync": "سنک کریں",
     "logout": "لاگ آؤٹ",
     "login": "لاگ ان",
-    "patreonNotConnected": "Patreon منسلک نہیں ہے",
-    "patreonNotConnectedDesc": "ارلی ایکسیس یا انسائیڈر اپ ڈیٹس کو ان لاک کرنے کے لیے ویب سائٹ پر اپنا Patreon اکاؤنٹ منسلک کریں۔",
-    "connectPatreon": "Patreon منسلک کریں",
     "feedbackTitle": "مدد اور رائے (Feedback)",
     "feedbackType": "رائے کی قسم",
     "reportIssue": "مسئلہ رپورٹ کریں",
     "featureRequest": "نئی خصوصیت کی درخواست",
     "generalFeedback": "عمومی رائے",
-    "connectPatreonDesc": "ارلی ایکسیس یا انسائیڈر اپ ڈیٹس کو ان لاک کرنے کے لیے ویب سائٹ پر اپنا Patreon اکاؤنٹ منسلک کریں۔",
-    "noActiveSupporterTier": "کوئی فعال حامی درجہ نہیں ہے",
-    "upgradePatreonDesc": "ارلی ایکسیس یا انسائیڈر اپ ڈیٹس تک رسائی حاصل کرنے کے لیے اپنی Patreon رکنیت کو اپ گریڈ کریں۔",
-    "upgradeToAccess": "رسائی کے لیے اپ گریڈ کریں",
     "primary": "بنیادی",
     "linked": "منسلک",
     "notLinked": "غیر منسلک",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "آپ کی پہلے سے پُر کردہ تفصیلات کے ساتھ آپ کے براؤزر میں GitHub کا صفحہ کھول دیا گیا ہے۔",
     "feedbackFailedDesc": "براہ کرم دوبارہ کوشش کریں یا براہ راست GitHub پر جمع کرائیں۔",
     "updates": "اپ ڈیٹس",
-    "insider": "انسائیڈر (Insider)",
     "latest": "تازہ ترین",
-    "earlyAccess": "ارلی ایکسیس (Early Access)",
-    "preview": "پیش نظارہ",
-    "public": "عوامی (Public)",
     "update": "اپ ڈیٹ",
     "account": "اکاؤنٹ",
     "info": "معلومات",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "اطلاعات",
     "empty": "ابھی تک کوئی اطلاعات نہیں ہیں!",
-    "upgradeToGetAccess": "رسائی حاصل کرنے کے لیے اپ گریڈ کریں",
-    "imageAlt": "اطلاع کی تصویر",
-    "exclusiveVersionNotice": "یہ ورژن صرف {tier} اراکین کے لیے مخصوص ہے۔ ڈاؤن لوڈز کو ان لاک کرنے کے لیے اپنے پلان کو اپ گریڈ کریں۔"
+    "imageAlt": "اطلاع کی تصویر"
   },
   "markdown": {
     "contentNotAccessible": "مواد قابل رسائی نہیں ہے۔",

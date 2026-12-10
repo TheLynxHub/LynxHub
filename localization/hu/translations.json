@@ -1399,18 +1399,7 @@
     "closeTabTitle": "Lap bezárása",
     "closeTabMessage": "Biztosan be szeretné zárni ezt a lapot?",
     "updateAppTitle": "LynxHub-frissítés érhető el",
-    "updateAppMessage": "A LynxHub új verziója elérhető letöltésre.",
-    "upgradePromo": {
-      "title": "Prémium frissítések feloldása",
-      "description": "Ha szívesen használja a LynxHubot, szeretné támogatni a folyamatos fejlesztést, és exkluzív támogatói előnyökhöz jutna, fontolja meg tagsági szintjének frissítését a Patreonon:",
-      "earlyAccessTitle": "Early Access szint",
-      "earlyAccessDesc": "Jusson hozzá a kliens-, bővítmény- és modulfrissítésekhez 2 héttel vagy akár 2 hónappal a nyilvános megjelenés előtt. Tartalmazza az Early Access Discord-csatornát és a szavazati jogot.",
-      "insiderTitle": "Insider Nightly buildek",
-      "insiderDesc": "Hozzáférés a legfrissebb Insider Nightly buildekhez (2x több build) napi szintű kliens-, bővítmény- és modulfrissítésekkel.",
-      "prioritySupportTitle": "Kiemelt támogatás és stáblista",
-      "prioritySupportDesc": "A magasabb támogatói szintek (Platinum és Diamond) neve megjelenik az alkalmazás stáblistáján, valamint kiemelt támogatást kapnak közvetlen fejlesztői eléréssel.",
-      "upgradeNow": "Szintléptetés most"
-    }
+    "updateAppMessage": "A LynxHub új verziója elérhető letöltésre."
   },
   "browser": {
     "urlPlaceholder": "Keresés vagy webcím megadása...",
@@ -1666,18 +1655,11 @@
     "sync": "Szinkronizálás",
     "logout": "Kijelentkezés",
     "login": "Bejelentkezés",
-    "patreonNotConnected": "A Patreon nincs összekapcsolva",
-    "patreonNotConnectedDesc": "Kapcsolja össze Patreon-fiókját a weboldalon az Early Access vagy Insider frissítések feloldásához.",
-    "connectPatreon": "Patreon összekapcsolása",
     "feedbackTitle": "Súgó és visszajelzés",
     "feedbackType": "Visszajelzés típusa",
     "reportIssue": "Hiba jelentése",
     "featureRequest": "Funkciókérés",
     "generalFeedback": "Általános visszajelzés",
-    "connectPatreonDesc": "Kapcsolja össze Patreon-fiókját a weboldalon az Early Access vagy Insider frissítések feloldásához.",
-    "noActiveSupporterTier": "Nincs aktív támogatói szint",
-    "upgradePatreonDesc": "Frissítse Patreon-tagságát, hogy hozzáférjen az Early Access vagy Insider frissítésekhez.",
-    "upgradeToAccess": "Szintléptetés a hozzáféréshez",
     "primary": "Elsődleges",
     "linked": "Összekapcsolva",
     "notLinked": "Nincs összekapcsolva",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "A GitHub-oldal megnyílt a böngészőjében az előre kitöltött adatokkal.",
     "feedbackFailedDesc": "Kérjük, próbálja újra, vagy küldje be közvetlenül a GitHubon.",
     "updates": "Frissítések",
-    "insider": "Insider",
     "latest": "Legújabb",
-    "earlyAccess": "Early Access",
-    "preview": "Előnézet",
-    "public": "Nyilvános",
     "update": "Frissítés",
     "account": "Fiók",
     "info": "Információ",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "Értesítések",
     "empty": "Még nincsenek értesítések!",
-    "upgradeToGetAccess": "Szintléptetés a hozzáféréshez",
-    "imageAlt": "Értesítési kép",
-    "exclusiveVersionNotice": "Ez a verzió kizárólag a(z) {tier} szintű tagok számára érhető el. Frissítse csomagját a letöltések feloldásához."
+    "imageAlt": "Értesítési kép"
   },
   "markdown": {
     "contentNotAccessible": "A tartalom nem érhető el.",

@@ -1399,18 +1399,7 @@
     "closeTabTitle": "Isara ang Tab",
     "closeTabMessage": "Sigurado ka bang gusto mong isara ang tab na ito?",
     "updateAppTitle": "May Available na Update sa LynxHub",
-    "updateAppMessage": "May bagong bersyon ng LynxHub na available para i-download.",
-    "upgradePromo": {
-      "title": "I-unlock ang Mga Premium na Update",
-      "description": "Kung nasisiyahan ka sa paggamit ng LynxHub, gustong suportahan ang patuloy na pag-develop, at makakuha ng access sa mga eksklusibong benepisyo ng tagasuporta, pag-isipang i-upgrade ang iyong tier sa Patreon:",
-      "earlyAccessTitle": "Early Access Tier",
-      "earlyAccessDesc": "Makakuha ng mga update sa client, extension, at module nang 2 linggo hanggang 2 buwan na mas maaga kaysa sa mga pampublikong release. May kasamang Early Access Discord channel at mga karapatan sa pagboto.",
-      "insiderTitle": "Mga Insider Nightly build",
-      "insiderDesc": "Mag-access ng pinakabagong Insider Nightly Builds (2x na mas maraming build) na may gabi-gabing mga update sa client, extension, at module.",
-      "prioritySupportTitle": "Priority Support at Mga Credit",
-      "prioritySupportDesc": "Ang mas matataas na tier ng sponsor (Platinum at Diamond) ay itatampok ang kanilang pangalan sa mga credit ng application at makakakuha ng Priority Support na may direktang access sa developer.",
-      "upgradeNow": "Mag-upgrade Ngayon"
-    }
+    "updateAppMessage": "May bagong bersyon ng LynxHub na available para i-download."
   },
   "browser": {
     "urlPlaceholder": "Maghanap o maglagay ng web address...",
@@ -1666,18 +1655,11 @@
     "sync": "I-sync",
     "logout": "Mag-logout",
     "login": "Mag-login",
-    "patreonNotConnected": "Hindi Nakakonekta ang Patreon",
-    "patreonNotConnectedDesc": "Ikonekta ang iyong Patreon account sa website upang ma-unlock ang mga Early Access o Insider na update.",
-    "connectPatreon": "Ikonekta ang Patreon",
     "feedbackTitle": "Tulong at Feedback",
     "feedbackType": "Uri ng Feedback",
     "reportIssue": "Mag-report ng Isyu",
     "featureRequest": "Kahilingan sa Feature",
     "generalFeedback": "Pangkalahatang Feedback",
-    "connectPatreonDesc": "Ikonekta ang iyong Patreon account sa website upang ma-unlock ang mga Early Access o Insider na update.",
-    "noActiveSupporterTier": "Walang Aktibong Supporter Tier",
-    "upgradePatreonDesc": "I-upgrade ang iyong membership sa Patreon upang makakuha ng access sa mga Early Access o Insider na update.",
-    "upgradeToAccess": "Mag-upgrade upang Maka-access",
     "primary": "Pangunahin",
     "linked": "Naka-link",
     "notLinked": "Hindi Naka-link",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "Binuksan ang pahina ng GitHub sa iyong browser kasama ang iyong mga paunang napunang detalye.",
     "feedbackFailedDesc": "Pakisubukang muli o direktang magpasa sa GitHub.",
     "updates": "Mga Update",
-    "insider": "Insider",
     "latest": "Pinakabago",
-    "earlyAccess": "Early Access",
-    "preview": "Preview",
-    "public": "Pampubliko",
     "update": "I-update",
     "account": "Account",
     "info": "Impormasyon",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "Mga Notification",
     "empty": "Wala pang notification!",
-    "upgradeToGetAccess": "Mag-upgrade upang Makakuha ng Access",
-    "imageAlt": "Visual ng notification",
-    "exclusiveVersionNotice": "Ang bersyong ito ay eksklusibo sa mga miyembro ng {tier}. I-upgrade ang iyong plano upang ma-unlock ang mga download."
+    "imageAlt": "Visual ng notification"
   },
   "markdown": {
     "contentNotAccessible": "Hindi ma-access ang nilalaman.",

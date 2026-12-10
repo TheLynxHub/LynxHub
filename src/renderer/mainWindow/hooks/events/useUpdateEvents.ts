@@ -4,7 +4,6 @@ import {modalActions, useModalsState} from '@lynx/redux/reducers/modals';
 import {pluginsActions} from '@lynx/redux/reducers/plugins';
 import {settingsActions} from '@lynx/redux/reducers/settings';
 import {useTabsState} from '@lynx/redux/reducers/tabs';
-import {useUserState} from '@lynx/redux/reducers/user';
 import {AppDispatch} from '@lynx/redux/store';
 import {APP_BUILD_NUMBER} from '@lynx_common/consts';
 import {toMs} from '@lynx_common/utils';
@@ -60,11 +59,10 @@ export const useCheckCardsUpdate = () => {
 export const useCheckPluginsUpdate = () => {
   const dispatch = useDispatch<AppDispatch>();
   const moduleUpdateInterval = useRef<NodeJS.Timeout>(undefined);
-  const updateChannel = useUserState('updateChannel');
 
   useEffect(() => {
     const checkForUpdate = () => {
-      pluginsIpc.checkForSync(updateChannel);
+      pluginsIpc.checkForSync();
     };
 
     checkForUpdate();
@@ -80,7 +78,7 @@ export const useCheckPluginsUpdate = () => {
       moduleUpdateInterval.current = undefined;
       removeListener();
     };
-  }, [dispatch, updateChannel]);
+  }, [dispatch]);
 };
 
 /**
@@ -98,16 +96,11 @@ export const useListenForUpdateError = () => {
       dispatch(settingsActions.setSettingsState({key: 'checkCustomUpdate', value: true}));
 
       try {
-        const insider = await staticsIpc.getInsider();
         const releases = await staticsIpc.getReleases();
 
-        if (!insider || !releases) return;
+        if (!releases) return;
 
-        if (
-          insider.currentBuild > APP_BUILD_NUMBER ||
-          releases.earlyAccess.build > APP_BUILD_NUMBER ||
-          releases.currentBuild > APP_BUILD_NUMBER
-        ) {
+        if (releases.currentBuild > APP_BUILD_NUMBER) {
           dispatch(settingsActions.setSettingsState({key: 'updateAvailable', value: true}));
           topToast.info('New Update Available!');
 

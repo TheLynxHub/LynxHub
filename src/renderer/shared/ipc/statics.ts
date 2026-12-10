@@ -1,5 +1,5 @@
 import {staticsChannels} from '@lynx_common/consts/ipcChannels/statics';
-import type {AppUpdateData, AppUpdateInsiderData, NotificationData, PatreonSupporter} from '@lynx_common/types';
+import type {AppUpdateData, NotificationData, PatreonSupporter} from '@lynx_common/types';
 
 import lynxIpc from './lynxIpc';
 
@@ -11,9 +11,6 @@ const staticsIpc = {
 
   // Gets app release information
   getReleases: () => lynxIpc.invoke<AppUpdateData | undefined>(staticsChannels.getReleases),
-
-  // Gets insider build information
-  getInsider: () => lynxIpc.invoke<AppUpdateInsiderData | undefined>(staticsChannels.getInsider),
 
   // Gets notification data
   getNotification: () => lynxIpc.invoke<OptionalList<NotificationData>>(staticsChannels.getNotification),

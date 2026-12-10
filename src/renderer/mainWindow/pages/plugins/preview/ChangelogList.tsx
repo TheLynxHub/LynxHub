@@ -1,13 +1,10 @@
 import {Chip, ScrollShadow} from '@heroui/react';
 import {usePluginsState} from '@lynx/redux/reducers/plugins';
-import {SubscribeStages} from '@lynx_common/types';
 import {ChangelogItem, ChangelogSubItem, PluginChangelog} from '@lynx_common/types/plugins';
 import {useTranslation} from '@lynx_shared/localization';
 import {motion} from 'framer-motion';
 import {Bug, ChevronRight, HelpCircle, Sparkles, Zap} from 'lucide-react';
 import {memo} from 'react';
-
-import {getStageColor, getStageDisplayName} from './utils';
 
 /**
  * Sanitizes category strings by removing any leading emojis/icons coming from the backend data.
@@ -156,13 +153,12 @@ interface VersionHistoryCardProps {
   versionData: PluginChangelog;
   index: number;
   isInstalledVersion: boolean;
-  stage: SubscribeStages | undefined;
 }
 
 /**
  * Micro-density Version Card utilizing core Tailwind variables to support Light and Dark mode flawlessly.
  */
-function VersionHistoryCard({versionData, index, isInstalledVersion, stage}: VersionHistoryCardProps) {
+function VersionHistoryCard({versionData, index, isInstalledVersion}: VersionHistoryCardProps) {
   const {t} = useTranslation();
   const isLatest = index === 0;
 
@@ -211,16 +207,6 @@ function VersionHistoryCard({versionData, index, isInstalledVersion, stage}: Ver
             )}
           </div>
         </div>
-
-        {stage && (
-          <Chip
-            size="sm"
-            variant="secondary"
-            color={getStageColor(stage)}
-            className="font-bold text-[9px] uppercase tracking-wider h-5">
-            {getStageDisplayName(stage)}
-          </Chip>
-        )}
       </div>
 
       {/* Changes list body */}
@@ -250,18 +236,14 @@ const PluginChangelogList = memo(() => {
       className="size-full overflow-hidden">
       <ScrollShadow className="gap-y-4 px-4 py-4 size-full">
         <div className="max-w-4xl mx-auto space-y-4 pb-6">
-          {selectedPlugin?.changes.map((version, index) => {
-            const stage = selectedPlugin?.versions.find(v => v.version === version.version)?.stage;
-            return (
-              <VersionHistoryCard
-                index={index}
-                stage={stage}
-                key={version.version}
-                versionData={version}
-                isInstalledVersion={version.version === installedVersion}
-              />
-            );
-          })}
+          {selectedPlugin?.changes.map((version, index) => (
+            <VersionHistoryCard
+              index={index}
+              key={version.version}
+              versionData={version}
+              isInstalledVersion={version.version === installedVersion}
+            />
+          ))}
         </div>
       </ScrollShadow>
     </motion.div>

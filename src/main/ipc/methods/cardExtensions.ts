@@ -145,10 +145,9 @@ export async function disableExtension(disable: boolean, dir: string): Promise<s
  * @param data - Object containing the directory path and ID for progress tracking.
  */
 export async function updateAllExtensions(data: {id: string; dir: string}) {
-  const {pluginManager, staticManager} = classHolder;
-  if (pluginManager && staticManager) {
-    const stage = await staticManager.getCurrentAppState();
-    await pluginManager.checkForSync(stage);
+  const {pluginManager} = classHolder;
+  if (pluginManager) {
+    await pluginManager.checkForSync();
   }
 
   utilsIpc.send.onUpdateAllExtensions({

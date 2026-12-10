@@ -1,7 +1,6 @@
 import {Badge, Button, Drawer, Label, ProgressBar, ScrollShadow, useOverlayState} from '@heroui/react';
 import EmptyStateCard from '@lynx/components/EmptyStateCard';
 import {tabsActions} from '@lynx/redux/reducers/tabs';
-import {useUserState} from '@lynx/redux/reducers/user';
 import {AppDispatch} from '@lynx/redux/store';
 import {AvailablePageIDs, LYNXHUB_WEBSITE, PageID, PageTitles} from '@lynx_common/consts';
 import {NotificationAction, NotificationData} from '@lynx_common/types';
@@ -112,7 +111,6 @@ interface NotificationItemProps {
   /** Callback to close the notification drawer, usually after navigating. */
   onCloseDrawer: () => void;
   delay?: number;
-  userEntitlement: string;
 }
 
 /**
@@ -126,7 +124,6 @@ function NotificationItem({
   onNavigatePage,
   onCloseDrawer,
   delay,
-  userEntitlement,
 }: NotificationItemProps) {
   const {t} = useTranslation();
   const shouldReduceMotion = useReducedMotion();
@@ -177,23 +174,6 @@ function NotificationItem({
   let actionsList: NotificationAction[] = [];
   if (actions) {
     actionsList = typeof actions === 'string' ? JSON.parse(actions) : actions;
-  }
-
-  // Check version access
-  const isRestrictedRelease = releaseType === 'EA' || releaseType === 'INSIDER';
-  const hasReleaseAccess =
-    !isRestrictedRelease ||
-    (releaseType === 'EA' && (userEntitlement === 'EA' || userEntitlement === 'INSIDER')) ||
-    (releaseType === 'INSIDER' && userEntitlement === 'INSIDER');
-
-  if (!hasReleaseAccess) {
-    actionsList = [
-      {
-        label: t('notification.upgradeToGetAccess', 'Upgrade to Get Access'),
-        url: '/pricing',
-        variant: 'solid',
-      },
-    ];
   }
 
   const handleActionPress = (url: string) => {
@@ -272,23 +252,6 @@ function NotificationItem({
               </div>
             )}
 
-            {!hasReleaseAccess && (
-              <div
-                className={
-                  'mt-2.5 p-2.5 bg-warning/10 border border-warning/20 rounded-xl ' +
-                  'flex items-start gap-1.5 text-[10px] text-warning font-semibold leading-normal'
-                }>
-                <ShieldWarningIcon className="size-3.5 mt-0.5 shrink-0" />
-                <span>
-                  {t(
-                    'notification.exclusiveVersionNotice',
-                    'This version is exclusive to {tier} members. Upgrade your plan to unlock downloads.',
-                    {tier: releaseType === 'INSIDER' ? 'Insider' : 'Early Access'},
-                  )}
-                </span>
-              </div>
-            )}
-
             {actionsList.length > 0 && (
               <div className="flex flex-wrap gap-2 mt-3.5">
                 {actionsList.map((act, i) => {
@@ -336,7 +299,6 @@ export default function HomeNotificationDrawer() {
   const shouldReduceMotion = useReducedMotion();
 
   const {notifications, isRefreshing, markAsRead} = useNotificationsData();
-  const updateChannel = useUserState('updateChannel');
 
   const handleOpenDrawer = useCallback(() => {
     AddBreadcrumb_Renderer(`Open Notifications`);
@@ -354,12 +316,6 @@ export default function HomeNotificationDrawer() {
     },
     [dispatch],
   );
-
-  const userEntitlement = useMemo(() => {
-    if (updateChannel === 'insider') return 'INSIDER';
-    if (updateChannel === 'early_access') return 'EA';
-    return 'FREE';
-  }, [updateChannel]);
 
   const hasWarningOrDanger = useMemo(() => {
     return notifications.some(notif => notif.style === 'warning' || notif.style === 'danger');
@@ -432,7 +388,6 @@ export default function HomeNotificationDrawer() {
                               onRead={markAsRead}
                               delay={index * 0.04}
                               onCloseDrawer={state.close}
-                              userEntitlement={userEntitlement}
                               onNavigatePage={handleNavigatePage}
                             />
                           ))}

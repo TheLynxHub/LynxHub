@@ -1,11 +1,9 @@
-import {Chip, Description, Key, Label, ListBox, Select} from '@heroui/react';
+import {Description, Key, Label, ListBox, Select} from '@heroui/react';
 import {usePluginsState} from '@lynx/redux/reducers/plugins';
 import pluginsIpc from '@lynx_shared/ipc/plugins';
 import {useTranslation} from '@lynx_shared/localization';
 import {BoxMinimalisticIcon} from '@solar-icons/react/bold-duotone';
 import {useCallback, useMemo} from 'react';
-
-import {getStageColor, getStageDisplayName} from './utils';
 
 /**
  * Props for the {@link PluginVersionSelector} component.
@@ -88,9 +86,6 @@ export default function PluginVersionSelector({currentVersion}: PluginVersionSel
                   version.incompatibleReason ? 'text-warning' : 'text-success'
                 }`}>
                 {version.version}
-                <Chip size="sm" variant="soft" color={getStageColor(version.stage)}>
-                  {getStageDisplayName(version.stage)}
-                </Chip>
               </Label>
               {version.incompatibleReason && (
                 <Description className="text-warning/50 w-full">{version.incompatibleReason}</Description>

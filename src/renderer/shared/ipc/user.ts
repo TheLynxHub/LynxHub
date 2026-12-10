@@ -1,5 +1,5 @@
 import {userChannels} from '@lynx_common/consts/ipcChannels/user';
-import type {SubscribeStages, UserAccountData} from '@lynx_common/types';
+import type {UserAccountData} from '@lynx_common/types';
 
 import lynxIpc from './lynxIpc';
 
@@ -23,13 +23,7 @@ const userIpc = {
       body: string;
     }): Promise<{success: boolean; url?: string; error?: string}> =>
       lynxIpc.invoke(userChannels.account.submitFeedback, feedback),
-    // Updates subscription channel
-    updateChannel: (channel: SubscribeStages | 'get'): void =>
-      lynxIpc.send(userChannels.account.updateChannel, channel),
 
-    // Listens for release channel changes
-    onReleaseChannel: (result: (stage: SubscribeStages) => void) =>
-      lynxIpc.on(userChannels.account.onReleaseChannel, result),
     // Listens for user data changes
     onUserDataChange: (result: (userData: UserAccountData | null) => void) =>
       lynxIpc.on(userChannels.account.onUserDataChange, result),

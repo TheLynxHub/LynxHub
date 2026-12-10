@@ -1,4 +1,4 @@
-import {Avatar, Button, Card, Description, Label, Spinner} from '@heroui/react';
+import {Avatar, Button, Card, Label, Spinner} from '@heroui/react';
 import {SiGithub, SiGoogle, SiPatreon} from '@icons-pack/react-simple-icons';
 import {appActions, useAppState} from '@lynx/redux/reducers/app';
 import {userActions, useUserState} from '@lynx/redux/reducers/user';
@@ -53,7 +53,7 @@ const Profile_Account = memo(() => {
       .then(() => {
         dispatch(userActions.resetUserState('userData'));
         dispatch(userActions.resetUserState('isLoggedIn'));
-        pluginsIpc.checkForSync('public');
+        pluginsIpc.checkForSync();
       })
       .catch(console.warn)
       .finally(() => setIsLoading(false));
@@ -95,12 +95,12 @@ const Profile_Account = memo(() => {
         if (data) {
           dispatch(userActions.setUserState({key: 'userData', value: data}));
           dispatch(userActions.setUserState({key: 'isLoggedIn', value: true}));
-          pluginsIpc.checkForSync(data.subscribeStage);
+          pluginsIpc.checkForSync();
           bottomToast.success(t('dashboard.accountSync.syncSuccess', 'Account synced successfully'));
         } else {
           dispatch(userActions.resetUserState('userData'));
           dispatch(userActions.resetUserState('isLoggedIn'));
-          pluginsIpc.checkForSync('public');
+          pluginsIpc.checkForSync();
           bottomToast.warning(t('dashboard.accountSync.sessionExpiredTitle', 'Session expired'), {
             description: t('dashboard.accountSync.sessionExpiredDesc', 'Please log in again.'),
           });
@@ -133,7 +133,6 @@ const Profile_Account = memo(() => {
               onClick={e => e.stopPropagation()}>
               {userData.name}
             </Label>
-            <Description>{userData.tier}</Description>
           </div>
         </div>
 

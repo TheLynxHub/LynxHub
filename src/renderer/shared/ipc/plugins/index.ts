@@ -1,5 +1,4 @@
 import {pluginChannels} from '@lynx_common/consts/ipcChannels/plugins';
-import type {SubscribeStages} from '@lynx_common/types';
 import type {
   PluginAddresses,
   PluginInstalledItem,
@@ -11,8 +10,8 @@ import type {
 import lynxIpc from '../lynxIpc';
 
 const pluginsIpc = {
-  // Gets list of available plugins for subscription stage
-  getList: (stage: SubscribeStages) => lynxIpc.invoke<PluginItem[]>(pluginChannels.getList, stage),
+  // Gets list of available plugins
+  getList: () => lynxIpc.invoke<PluginItem[]>(pluginChannels.getList),
 
   // Gets plugin server addresses
   getAddresses: () => lynxIpc.invoke<PluginAddresses>(pluginChannels.getAddresses),
@@ -39,8 +38,8 @@ const pluginsIpc = {
   syncAll: (items: {id: string; version: string; commit?: string}[]) =>
     lynxIpc.invoke<string[]>(pluginChannels.syncAll, items),
 
-  // Checks for available sync updates based on subscription stage
-  checkForSync: (stage: SubscribeStages) => lynxIpc.invoke<void>(pluginChannels.checkForSync, stage),
+  // Checks for available sync updates
+  checkForSync: () => lynxIpc.invoke<void>(pluginChannels.checkForSync),
 
   // Listens for plugin sync availability events
   onSyncAvailable: (result: (cards: PluginSyncItem[]) => void) => lynxIpc.on(pluginChannels.onSyncAvailable, result),

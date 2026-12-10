@@ -1399,18 +1399,7 @@
     "closeTabTitle": "إغلاق علامة التبويب",
     "closeTabMessage": "هل أنت متأكد من رغبتك في إغلاق علامة التبويب هذه؟",
     "updateAppTitle": "يتوفر تحديث لـ LynxHub",
-    "updateAppMessage": "يتوفر إصدار جديد من LynxHub للتنزيل.",
-    "upgradePromo": {
-      "title": "افتح التحديثات المميزة",
-      "description": "إذا كنت تستمتع باستخدام LynxHub، وترغب في دعم التطوير المستمر، والحصول على مزايا حصرية للداعمين، ففكر في ترقية فئتك على Patreon:",
-      "earlyAccessTitle": "فئة الوصول المبكر (Early Access)",
-      "earlyAccessDesc": "احصل على تحديثات التطبيق والملحقات والوحدات قبل أسبوعين إلى شهرين من الإصدارات العامة. يتضمن ذلك قناة Discord للوصول المبكر وحقوق التصويت.",
-      "insiderTitle": "إصدارات Insider الليلية",
-      "insiderDesc": "احصل على أحدث إصدارات Insider الليلية التجريبية (ضعف عدد الإصدارات) مع تحديثات ليلية للتطبيق والملحقات والوحدات.",
-      "prioritySupportTitle": "الدعم ذو الأولوية وقائمة الشكر",
-      "prioritySupportDesc": "تحصل فئات الرعاية الأعلى (البلاتينية والماسية) على إدراج أسمائها في قائمة شكر التطبيق ودعم ذي أولوية مع تواصل مباشر مع المطور.",
-      "upgradeNow": "الترقية الآن"
-    }
+    "updateAppMessage": "يتوفر إصدار جديد من LynxHub للتنزيل."
   },
   "browser": {
     "urlPlaceholder": "ابحث أو أدخل عنوان ويب...",
@@ -1666,18 +1655,11 @@
     "sync": "مزامنة",
     "logout": "تسجيل الخروج",
     "login": "تسجيل الدخول",
-    "patreonNotConnected": "حساب Patreon غير متصل",
-    "patreonNotConnectedDesc": "اربط حساب Patreon الخاص بك على الموقع الإلكتروني لفتح تحديثات الوصول المبكر أو Insider.",
-    "connectPatreon": "ربط حساب Patreon",
     "feedbackTitle": "المساعدة والملاحظات",
     "feedbackType": "نوع الملاحظات",
     "reportIssue": "الإبلاغ عن مشكلة",
     "featureRequest": "طلب ميزة",
     "generalFeedback": "ملاحظات عامة",
-    "connectPatreonDesc": "اربط حساب Patreon الخاص بك على الموقع الإلكتروني لفتح تحديثات الوصول المبكر أو Insider.",
-    "noActiveSupporterTier": "لا توجد فئة داعم نشطة",
-    "upgradePatreonDesc": "قم بترقية عضويتك في Patreon للحصول على تحديثات الوصول المبكر أو Insider.",
-    "upgradeToAccess": "الترقية للوصول",
     "primary": "أساسي",
     "linked": "مرتبط",
     "notLinked": "غير مرتبط",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "تم فتح صفحة GitHub في متصفحك مع تعبئة التفاصيل الخاصة بك مسبقاً.",
     "feedbackFailedDesc": "يرجى المحاولة مرة أخرى أو الإرسال مباشرة على GitHub.",
     "updates": "التحديثات",
-    "insider": "Insider",
     "latest": "الأحدث",
-    "earlyAccess": "الوصول المبكر",
-    "preview": "معاينة",
-    "public": "عام",
     "update": "تحديث",
     "account": "الحساب",
     "info": "معلومات",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "الإشعارات",
     "empty": "لا توجد إشعارات بعد!",
-    "upgradeToGetAccess": "قم بالترقية للحصول على صلاحية الوصول",
-    "imageAlt": "صورة الإشعار",
-    "exclusiveVersionNotice": "هذا الإصدار حصري لأعضاء فئة {tier}. قم بترقية خطتك لفتح التنزيلات."
+    "imageAlt": "صورة الإشعار"
   },
   "markdown": {
     "contentNotAccessible": "لا يمكن الوصول إلى المحتوى.",

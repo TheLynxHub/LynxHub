@@ -1399,18 +1399,7 @@
     "closeTabTitle": "Fechar Separador",
     "closeTabMessage": "Tem a certeza de que pretende fechar este separador?",
     "updateAppTitle": "Atualização do LynxHub Disponível",
-    "updateAppMessage": "Está disponível uma nova versão do LynxHub para transferência.",
-    "upgradePromo": {
-      "title": "Desbloquear Atualizações Premium",
-      "description": "Se gosta de utilizar o LynxHub, quer apoiar o desenvolvimento contínuo e ter acesso a benefícios exclusivos para apoiantes, considere atualizar o seu nível no Patreon:",
-      "earlyAccessTitle": "Nível de Acesso Antecipado (Early Access)",
-      "earlyAccessDesc": "Obtenha atualizações do cliente, extensões e módulos 2 semanas a 2 meses antes dos lançamentos públicos. Inclui canal de Discord de Acesso Antecipado e direito de voto.",
-      "insiderTitle": "Compilações Insider Nightly",
-      "insiderDesc": "Aceda a compilações Insider Nightly de ponta (2x mais compilações) com atualizações diárias do cliente, extensões e módulos.",
-      "prioritySupportTitle": "Suporte Prioritário e Créditos",
-      "prioritySupportDesc": "Os níveis de patrocínio mais elevados (Platina e Diamante) têm o seu nome em destaque nos créditos da aplicação e Suporte Prioritário com acesso direto ao programador.",
-      "upgradeNow": "Atualizar Plano Agora"
-    }
+    "updateAppMessage": "Está disponível uma nova versão do LynxHub para transferência."
   },
   "browser": {
     "urlPlaceholder": "Pesquise ou introduza um endereço web...",
@@ -1666,18 +1655,11 @@
     "sync": "Sincronizar",
     "logout": "Terminar Sessão",
     "login": "Iniciar Sessão",
-    "patreonNotConnected": "Patreon Não Associado",
-    "patreonNotConnectedDesc": "Associe a sua conta Patreon no website para desbloquear atualizações de Acesso Antecipado ou Insider.",
-    "connectPatreon": "Associar Patreon",
     "feedbackTitle": "Ajuda e Comentários",
     "feedbackType": "Tipo de Comentário",
     "reportIssue": "Comunicar Problema",
     "featureRequest": "Pedido de Funcionalidade",
     "generalFeedback": "Comentário Geral",
-    "connectPatreonDesc": "Associe a sua conta Patreon no website para desbloquear atualizações de Acesso Antecipado ou Insider.",
-    "noActiveSupporterTier": "Sem Nível de Apoiante Ativo",
-    "upgradePatreonDesc": "Atualize a sua subscrição no Patreon para obter acesso a atualizações de Acesso Antecipado ou Insider.",
-    "upgradeToAccess": "Atualizar para Aceder",
     "primary": "Principal",
     "linked": "Associada",
     "notLinked": "Não Associada",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "A página do GitHub foi aberta no seu navegador com os seus detalhes pré-preenchidos.",
     "feedbackFailedDesc": "Por favor, tente novamente ou envie diretamente no GitHub.",
     "updates": "Atualizações",
-    "insider": "Insider",
     "latest": "Mais Recente",
-    "earlyAccess": "Acesso Antecipado",
-    "preview": "Pré-visualização",
-    "public": "Público",
     "update": "Atualizar",
     "account": "Conta",
     "info": "Informação",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "Notificações",
     "empty": "Ainda não existem notificações!",
-    "upgradeToGetAccess": "Atualizar Plano para Obter Acesso",
-    "imageAlt": "Imagem da notificação",
-    "exclusiveVersionNotice": "Esta versão é exclusiva para membros {tier}. Atualize o seu plano para desbloquear as transferências."
+    "imageAlt": "Imagem da notificação"
   },
   "markdown": {
     "contentNotAccessible": "O conteúdo não está acessível.",

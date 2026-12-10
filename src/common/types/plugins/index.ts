@@ -1,4 +1,4 @@
-import type {OsPlatforms, SubscribeStages} from '../index';
+import type {OsPlatforms} from '../index';
 
 /**
  * Definition of engines supported by a plugin.
@@ -45,8 +45,6 @@ export type VersionItem = {
   version: string;
   /** The commit hash associated with this version. */
   commit?: string;
-  /** The release stage (e.g., stable, beta). */
-  stage: SubscribeStages;
   /** The engines required by this version. */
   engines: PluginEngines;
   /** The platforms supported by this version. */

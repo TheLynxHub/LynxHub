@@ -1399,18 +1399,7 @@
     "closeTabTitle": "Đóng Tab",
     "closeTabMessage": "Bạn có chắc chắn muốn đóng tab này không?",
     "updateAppTitle": "Có bản cập nhật LynxHub",
-    "updateAppMessage": "Đã có phiên bản mới của LynxHub sẵn sàng để tải xuống.",
-    "upgradePromo": {
-      "title": "Mở khóa các bản cập nhật Cao cấp",
-      "description": "Nếu bạn yêu thích việc sử dụng LynxHub, muốn hỗ trợ quá trình phát triển liên tục và nhận được các quyền lợi độc quyền dành cho người ủng hộ, hãy cân nhắc nâng cấp hạng thành viên của bạn trên Patreon:",
-      "earlyAccessTitle": "Hạng Truy cập sớm (Early Access)",
-      "earlyAccessDesc": "Nhận các bản cập nhật ứng dụng khách, tiện ích mở rộng và mô-đun sớm hơn từ 2 tuần đến 2 tháng so với bản phát hành công khai. Bao gồm kênh Discord Early Access và quyền biểu quyết.",
-      "insiderTitle": "Bản dựng Insider Nightly",
-      "insiderDesc": "Truy cập các bản dựng Insider Nightly tiên tiến nhất (nhiều bản dựng hơn gấp 2 lần) với các bản cập nhật ứng dụng khách, tiện ích mở rộng và mô-đun hàng đêm.",
-      "prioritySupportTitle": "Hỗ trợ ưu tiên & Vinh danh",
-      "prioritySupportDesc": "Các hạng tài trợ cao hơn (Bạch kim & Kim cương) sẽ được vinh danh tên trong phần giới thiệu ứng dụng và nhận Hỗ trợ ưu tiên trực tiếp từ nhà phát triển.",
-      "upgradeNow": "Nâng cấp ngay"
-    }
+    "updateAppMessage": "Đã có phiên bản mới của LynxHub sẵn sàng để tải xuống."
   },
   "browser": {
     "urlPlaceholder": "Tìm kiếm hoặc nhập địa chỉ web...",
@@ -1666,18 +1655,11 @@
     "sync": "Đồng bộ",
     "logout": "Đăng xuất",
     "login": "Đăng nhập",
-    "patreonNotConnected": "Chưa kết nối Patreon",
-    "patreonNotConnectedDesc": "Kết nối tài khoản Patreon của bạn trên trang web để mở khóa các bản cập nhật Early Access hoặc Insider.",
-    "connectPatreon": "Kết nối Patreon",
     "feedbackTitle": "Trợ giúp & Phản hồi",
     "feedbackType": "Loại phản hồi",
     "reportIssue": "Báo cáo sự cố",
     "featureRequest": "Yêu cầu tính năng",
     "generalFeedback": "Phản hồi chung",
-    "connectPatreonDesc": "Kết nối tài khoản Patreon của bạn trên trang web để mở khóa các bản cập nhật Early Access hoặc Insider.",
-    "noActiveSupporterTier": "Chưa có hạng người ủng hộ đang hoạt động",
-    "upgradePatreonDesc": "Nâng cấp tư cách thành viên Patreon của bạn để có quyền truy cập vào các bản cập nhật Early Access hoặc Insider.",
-    "upgradeToAccess": "Nâng cấp để truy cập",
     "primary": "Chính",
     "linked": "Đã liên kết",
     "notLinked": "Chưa liên kết",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "Trang GitHub đã được mở trong trình duyệt của bạn với các chi tiết được điền sẵn.",
     "feedbackFailedDesc": "Vui lòng thử lại hoặc gửi trực tiếp trên GitHub.",
     "updates": "Cập nhật",
-    "insider": "Insider",
     "latest": "Mới nhất",
-    "earlyAccess": "Truy cập sớm",
-    "preview": "Xem trước",
-    "public": "Công khai",
     "update": "Cập nhật",
     "account": "Tài khoản",
     "info": "Thông tin",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "Thông báo",
     "empty": "Chưa có thông báo nào!",
-    "upgradeToGetAccess": "Nâng cấp để nhận quyền truy cập",
-    "imageAlt": "Hình ảnh thông báo",
-    "exclusiveVersionNotice": "Phiên bản này dành riêng cho các thành viên hạng {tier}. Hãy nâng cấp gói của bạn để mở khóa tải xuống."
+    "imageAlt": "Hình ảnh thông báo"
   },
   "markdown": {
     "contentNotAccessible": "Không thể truy cập nội dung.",

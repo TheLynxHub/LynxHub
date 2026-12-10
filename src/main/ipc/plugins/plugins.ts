@@ -1,5 +1,4 @@
 import {pluginChannels} from '@lynx_common/consts/ipcChannels/plugins';
-import {SubscribeStages} from '@lynx_common/types';
 import {MainHT} from '@lynx_common/types/ipc';
 import {
   PluginAddresses,
@@ -82,11 +81,11 @@ export default async function listenPlugins() {
     }
   });
 
-  // Checks for available sync updates based on subscription stage
-  pluginsIpc.handle.checkForSync(stage => pluginManager.checkForSync(stage));
+  // Checks for available sync updates
+  pluginsIpc.handle.checkForSync(() => pluginManager.checkForSync());
 
-  // Gets list of available plugins for subscription stage
-  pluginsIpc.handle.getList(stage => getList(stage));
+  // Gets list of available plugins
+  pluginsIpc.handle.getList(() => getList());
 
   // Updates sync list entry for plugin
   pluginsIpc.handle.updateSyncList((id, version) => pluginManager.updateSyncItem(id, version));
@@ -102,8 +101,7 @@ export const pluginsIpc = {
   },
   handle: {
     /** Gets list of available plugins from remote source */
-    getList: (callback: (stage: SubscribeStages) => MainHT<PluginItem[]>) =>
-      lynxIpc.handle(pluginChannels.getList, callback),
+    getList: (callback: () => MainHT<PluginItem[]>) => lynxIpc.handle(pluginChannels.getList, callback),
     /** Gets locally available plugin addresses */
     getAddresses: (callback: () => MainHT<PluginAddresses>) => lynxIpc.handle(pluginChannels.getAddresses, callback),
     /** Gets list of installed plugins */
@@ -123,8 +121,7 @@ export const pluginsIpc = {
     syncAll: (callback: (items: {id: string; version: string; commit?: string}[]) => MainHT<string[]>) =>
       lynxIpc.handle(pluginChannels.syncAll, callback),
     /** Checks for updates */
-    checkForSync: (callback: (stage: SubscribeStages) => MainHT<void>) =>
-      lynxIpc.handle(pluginChannels.checkForSync, callback),
+    checkForSync: (callback: () => MainHT<void>) => lynxIpc.handle(pluginChannels.checkForSync, callback),
     /** Updates a specific item in the sync list */
     updateSyncList: (callback: (id: string, version: string) => MainHT<void>) =>
       lynxIpc.handle(pluginChannels.updateSyncList, callback),

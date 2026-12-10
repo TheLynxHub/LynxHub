@@ -142,11 +142,6 @@ export type AppUpdateInfo = {
   currentVersion: string;
   currentBuild: number;
   releaseDate: string;
-  earlyAccess: {
-    version: string;
-    build: number;
-    releaseDate: string;
-  };
 };
 
 /**
@@ -155,7 +150,6 @@ export type AppUpdateInfo = {
 export type AppUpdateData = AppUpdateInfo & {
   changeLog: {build: number; version: string; changes: Changelog[]}[];
 };
-export type AppUpdateInsiderData = Omit<AppUpdateData, 'earlyAccess'>;
 
 export type FolderNames =
   | typeof PLUGINS_FOLDER_NAME
@@ -165,10 +159,8 @@ export type FolderNames =
   | typeof LOCALIZATIONS_FOLDER_NAME;
 
 export type UserAccountData = {
-  tier: string;
   name: string;
   imageUrl: string;
-  subscribeStage: SubscribeStages;
   connectedProviders?: string[];
 };
 
@@ -232,8 +224,6 @@ export type NotificationData = {
   releaseType?: string | null;
   releaseVersion?: string | null;
   publicVersion?: string | null;
-  eaVersion?: string | null;
-  insiderVersion?: string | null;
   createdAt?: string;
   updatedAt?: string;
 };
@@ -314,7 +304,6 @@ export type CardState = {
   setTitle: (title: string) => void;
 } & CardOverlayState;
 
-export type SubscribeStages = 'insider' | 'early_access' | 'public';
 export type SearchQuerySites = 'Google' | 'DuckDuckGo' | 'Reddit' | 'ChatGPT' | 'Perplexity' | 'Claude';
 
 export type ElementResizeData = {width: number; height: number; dpr: number; x?: number; y?: number};

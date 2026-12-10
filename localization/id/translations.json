@@ -1399,18 +1399,7 @@
     "closeTabTitle": "Tutup Tab",
     "closeTabMessage": "Apakah Anda yakin ingin menutup tab ini?",
     "updateAppTitle": "Pembaruan LynxHub Tersedia",
-    "updateAppMessage": "Versi baru LynxHub tersedia untuk diunduh.",
-    "upgradePromo": {
-      "title": "Buka Akses Pembaruan Premium",
-      "description": "Jika Anda senang menggunakan LynxHub, ingin mendukung pengembangan berkelanjutan, dan mendapatkan akses ke manfaat eksklusif pendukung, pertimbangkan untuk meningkatkan tingkatan (tier) Anda di Patreon:",
-      "earlyAccessTitle": "Tingkat Early Access",
-      "earlyAccessDesc": "Dapatkan pembaruan klien, ekstensi, dan modul 2 minggu hingga 2 bulan lebih awal dari rilis publik. Termasuk saluran Discord Early Access dan hak suara.",
-      "insiderTitle": "Build Nightly Insider",
-      "insiderDesc": "Akses Build Nightly Insider terbaru (2x lebih banyak build) dengan pembaruan klien, ekstensi, dan modul setiap malam.",
-      "prioritySupportTitle": "Dukungan Prioritas & Kredit",
-      "prioritySupportDesc": "Tingkat sponsor yang lebih tinggi (Platinum & Diamond) akan menampilkan nama mereka di kredit aplikasi serta mendapatkan Dukungan Prioritas dengan akses langsung ke pengembang.",
-      "upgradeNow": "Tingkatkan Sekarang"
-    }
+    "updateAppMessage": "Versi baru LynxHub tersedia untuk diunduh."
   },
   "browser": {
     "urlPlaceholder": "Cari atau masukkan alamat web...",
@@ -1666,18 +1655,11 @@
     "sync": "Sinkronkan",
     "logout": "Keluar",
     "login": "Masuk",
-    "patreonNotConnected": "Patreon Belum Terhubung",
-    "patreonNotConnectedDesc": "Hubungkan akun Patreon Anda di situs web untuk membuka pembaruan Early Access atau Insider.",
-    "connectPatreon": "Hubungkan Patreon",
     "feedbackTitle": "Bantuan & Masukan",
     "feedbackType": "Jenis Masukan",
     "reportIssue": "Laporkan Masalah",
     "featureRequest": "Permintaan Fitur",
     "generalFeedback": "Masukan Umum",
-    "connectPatreonDesc": "Hubungkan akun Patreon Anda di situs web untuk membuka pembaruan Early Access atau Insider.",
-    "noActiveSupporterTier": "Tidak Ada Tingkat Pendukung Aktif",
-    "upgradePatreonDesc": "Tingkatkan keanggotaan Patreon Anda untuk mendapatkan akses ke pembaruan Early Access atau Insider.",
-    "upgradeToAccess": "Tingkatkan untuk Mengakses",
     "primary": "Utama",
     "linked": "Terhubung",
     "notLinked": "Tidak Terhubung",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "Halaman GitHub telah dibuka di browser Anda dengan detail yang telah diisi sebelumnya.",
     "feedbackFailedDesc": "Silakan coba lagi atau kirim langsung di GitHub.",
     "updates": "Pembaruan",
-    "insider": "Insider",
     "latest": "Terbaru",
-    "earlyAccess": "Early Access",
-    "preview": "Pratinjau",
-    "public": "Publik",
     "update": "Perbarui",
     "account": "Akun",
     "info": "Info",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "Notifikasi",
     "empty": "Belum ada notifikasi!",
-    "upgradeToGetAccess": "Tingkatkan untuk Mendapatkan Akses",
-    "imageAlt": "Visual notifikasi",
-    "exclusiveVersionNotice": "Versi ini eksklusif untuk anggota {tier}. Tingkatkan paket Anda untuk membuka kunci unduhan."
+    "imageAlt": "Visual notifikasi"
   },
   "markdown": {
     "contentNotAccessible": "Konten tidak dapat diakses.",

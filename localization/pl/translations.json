@@ -1399,18 +1399,7 @@
     "closeTabTitle": "Zamknij kartę",
     "closeTabMessage": "Czy na pewno chcesz zamknąć tę kartę?",
     "updateAppTitle": "Dostępna aktualizacja LynxHub",
-    "updateAppMessage": "Nowa wersja LynxHub jest dostępna do pobrania.",
-    "upgradePromo": {
-      "title": "Odblokuj aktualizacje Premium",
-      "description": "Jeśli lubisz korzystać z LynxHub, chcesz wesprzeć dalszy rozwój projektu i uzyskać dostęp do ekskluzywnych korzyści dla wspierających, rozważ ulepszenie swojego progu na Patreonie:",
-      "earlyAccessTitle": "Próg Wczesnego Dostępu (Early Access)",
-      "earlyAccessDesc": "Otrzymuj aktualizacje klienta, rozszerzeń i modułów od 2 tygodni do 2 miesięcy wcześniej niż publiczne wydania. Obejmuje dostęp do kanału Early Access na Discordzie oraz prawo głosu.",
-      "insiderTitle": "Kompilacje Insider Nightly",
-      "insiderDesc": "Uzyskaj dostęp do najnowszych kompilacji Insider Nightly (2x więcej wydań) z codziennymi aktualizacjami klienta, rozszerzeń i modułów.",
-      "prioritySupportTitle": "Priorytetowe wsparcie i podziękowania",
-      "prioritySupportDesc": "Wyższe progi sponsorskie (Platinum i Diamond) otrzymują wyróżnienie na liście twórców i wspierających w aplikacji oraz priorytetowe wsparcie z bezpośrednim kontaktem z deweloperem.",
-      "upgradeNow": "Ulepsz teraz"
-    }
+    "updateAppMessage": "Nowa wersja LynxHub jest dostępna do pobrania."
   },
   "browser": {
     "urlPlaceholder": "Szukaj lub wprowadź adres strony...",
@@ -1666,18 +1655,11 @@
     "sync": "Synchronizuj",
     "logout": "Wyloguj się",
     "login": "Zaloguj się",
-    "patreonNotConnected": "Patreon niepołączony",
-    "patreonNotConnectedDesc": "Połącz swoje konto Patreon na stronie internetowej, aby odblokować aktualizacje Early Access lub Insider.",
-    "connectPatreon": "Połącz z Patreonem",
     "feedbackTitle": "Pomoc i opinie",
     "feedbackType": "Typ zgłoszenia",
     "reportIssue": "Zgłoś problem",
     "featureRequest": "Propozycja funkcji",
     "generalFeedback": "Ogólna opinia",
-    "connectPatreonDesc": "Połącz swoje konto Patreon na stronie internetowej, aby odblokować aktualizacje Early Access lub Insider.",
-    "noActiveSupporterTier": "Brak aktywnego progu wsparcia",
-    "upgradePatreonDesc": "Ulepsz swoje członkostwo na Patreonie, aby uzyskać dostęp do aktualizacji Early Access lub Insider.",
-    "upgradeToAccess": "Ulepsz, aby uzyskać dostęp",
     "primary": "Główne",
     "linked": "Połączono",
     "notLinked": "Niepołączono",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "Strona GitHub została otwarta w przeglądarce ze wstępnie wypełnionymi szczegółami.",
     "feedbackFailedDesc": "Spróbuj ponownie lub wyślij zgłoszenie bezpośrednio na GitHubie.",
     "updates": "Aktualizacje",
-    "insider": "Insider",
     "latest": "Najnowsza",
-    "earlyAccess": "Wczesny dostęp",
-    "preview": "Podgląd",
-    "public": "Publiczna",
     "update": "Aktualizuj",
     "account": "Konto",
     "info": "Informacje",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "Powiadomienia",
     "empty": "Brak powiadomień!",
-    "upgradeToGetAccess": "Ulepsz, aby uzyskać dostęp",
-    "imageAlt": "Grafika powiadomienia",
-    "exclusiveVersionNotice": "Ta wersja jest dostępna wyłącznie dla członków progu {tier}. Ulepsz swój plan, aby odblokować pobieranie."
+    "imageAlt": "Grafika powiadomienia"
   },
   "markdown": {
     "contentNotAccessible": "Zawartość jest niedostępna.",

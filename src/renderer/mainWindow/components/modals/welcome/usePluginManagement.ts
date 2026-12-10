@@ -14,7 +14,7 @@ export function useAvailablePlugins() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    pluginsIpc.getList('public').then(list => {
+    pluginsIpc.getList().then(list => {
       const compatibleList = list.filter(item => item.isCompatible && item.url !== MAIN_MODULE_URL);
       const finalList: ExtensionItem[] = compatibleList.map(item => ({
         id: item.metadata.id,

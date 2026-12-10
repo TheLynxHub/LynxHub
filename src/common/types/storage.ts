@@ -107,7 +107,6 @@ export type AppConfigStorage = {
   anonymousId: string;
   activeDays: string[];
   totalUsageTime: number;
-  hasSeenUpgradePromo: boolean;
   hasSeenStarPromo: boolean;
   hasStarredRepo: boolean;
   lastPromoShownActiveDaysCount?: number;

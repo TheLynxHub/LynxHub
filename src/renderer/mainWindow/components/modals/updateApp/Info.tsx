@@ -13,7 +13,7 @@ import {ReleaseNote} from './useUpdateApp';
 
 type Props = {
   releaseNotes: ReleaseNote[];
-  updateInfo: Omit<AppUpdateInfo, 'earlyAccess'> | undefined;
+  updateInfo: AppUpdateInfo | undefined;
 };
 
 /** Information and release notes about update */

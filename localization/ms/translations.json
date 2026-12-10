@@ -1399,18 +1399,7 @@
     "closeTabTitle": "Tutup Tab",
     "closeTabMessage": "Adakah anda pasti mahu menutup tab ini?",
     "updateAppTitle": "Kemas Kini LynxHub Tersedia",
-    "updateAppMessage": "Versi baharu LynxHub tersedia untuk dimuat turun.",
-    "upgradePromo": {
-      "title": "Buka Kunci Kemas Kini Premium",
-      "description": "Jika anda gemar menggunakan LynxHub, ingin menyokong pembangunan berterusan dan mendapatkan akses kepada manfaat penyokong eksklusif, pertimbangkan untuk menaik taraf peringkat anda di Patreon:",
-      "earlyAccessTitle": "Peringkat Akses Awal",
-      "earlyAccessDesc": "Dapatkan kemas kini klien, sambungan dan modul 2 minggu hingga 2 bulan lebih awal daripada keluaran awam. Termasuk saluran Discord Akses Awal dan hak mengundi.",
-      "insiderTitle": "Binaan Malam Insider",
-      "insiderDesc": "Akses Binaan Malam Insider terkini (2x lebih banyak binaan) dengan kemas kini klien, sambungan dan modul setiap malam.",
-      "prioritySupportTitle": "Sokongan Keutamaan & Penghargaan",
-      "prioritySupportDesc": "Peringkat penaja yang lebih tinggi (Platinum & Diamond) akan menampilkan nama mereka dalam penghargaan aplikasi dan Sokongan Keutamaan dengan akses terus kepada pembangun.",
-      "upgradeNow": "Naik Taraf Sekarang"
-    }
+    "updateAppMessage": "Versi baharu LynxHub tersedia untuk dimuat turun."
   },
   "browser": {
     "urlPlaceholder": "Cari atau masukkan alamat web...",
@@ -1666,18 +1655,11 @@
     "sync": "Segerakkan",
     "logout": "Log Keluar",
     "login": "Log Masuk",
-    "patreonNotConnected": "Patreon Tidak Disambungkan",
-    "patreonNotConnectedDesc": "Sambungkan akaun Patreon anda di laman web untuk membuka kunci kemas kini Akses Awal atau Insider.",
-    "connectPatreon": "Sambungkan Patreon",
     "feedbackTitle": "Bantuan & Maklum Balas",
     "feedbackType": "Jenis Maklum Balas",
     "reportIssue": "Laporkan Isu",
     "featureRequest": "Permintaan Ciri",
     "generalFeedback": "Maklum Balas Umum",
-    "connectPatreonDesc": "Sambungkan akaun Patreon anda di laman web untuk membuka kunci kemas kini Akses Awal atau Insider.",
-    "noActiveSupporterTier": "Tiada Peringkat Penyokong Aktif",
-    "upgradePatreonDesc": "Naik taraf keahlian Patreon anda untuk mendapatkan akses kepada kemas kini Akses Awal atau Insider.",
-    "upgradeToAccess": "Naik Taraf untuk Mengakses",
     "primary": "Utama",
     "linked": "Dipautkan",
     "notLinked": "Tidak Dipautkan",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "Halaman GitHub telah dibuka dalam pelayar anda dengan butiran yang telah diisi awal.",
     "feedbackFailedDesc": "Sila cuba lagi atau hantar terus di GitHub.",
     "updates": "Kemas Kini",
-    "insider": "Insider",
     "latest": "Terkini",
-    "earlyAccess": "Akses Awal",
-    "preview": "Pratonton",
-    "public": "Awam",
     "update": "Kemas Kini",
     "account": "Akaun",
     "info": "Maklumat",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "Pemberitahuan",
     "empty": "Belum ada pemberitahuan!",
-    "upgradeToGetAccess": "Naik Taraf untuk Mendapatkan Akses",
-    "imageAlt": "Visual pemberitahuan",
-    "exclusiveVersionNotice": "Versi ini eksklusif untuk ahli {tier}. Naik taraf pelan anda untuk membuka kunci muat turun."
+    "imageAlt": "Visual pemberitahuan"
   },
   "markdown": {
     "contentNotAccessible": "Kandungan tidak boleh diakses.",

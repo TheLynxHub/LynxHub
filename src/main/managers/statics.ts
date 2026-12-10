@@ -2,20 +2,14 @@ import {createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, ren
 import {join} from 'node:path';
 
 import {LYNXHUB_WEBSITE, STATICS_URL} from '@lynx_common/consts';
-import {
-  AppUpdateData,
-  AppUpdateInsiderData,
-  NotificationData,
-  PatreonSupporter,
-  SubscribeStages,
-} from '@lynx_common/types';
+import {AppUpdateData, NotificationData, PatreonSupporter} from '@lynx_common/types';
 import {PluginMetadata, PluginVersioning} from '@lynx_common/types/plugins';
 import {isDev, toMs} from '@lynx_common/utils';
 import {robustWipe} from '@lynx_main/utils/fileSystem';
 import {decompress} from '@lynxhub/7zip';
 import axios from 'axios';
 
-import {AUTH_LOGIN_KEY, getValidatedUserStage} from '../monitoring/auth';
+import {AUTH_LOGIN_KEY} from '../monitoring/auth';
 import {isConnectionError} from '../monitoring/sentry';
 import {getTokens} from '../monitoring/token';
 import classHolder from './classHolder';
@@ -351,10 +345,6 @@ export default class StaticsManager {
     return this.getDataAsJson<AppUpdateData>('releases.json');
   }
 
-  public async getInsider(): Promise<AppUpdateInsiderData | undefined> {
-    return this.getDataAsJson<AppUpdateInsiderData>('insider.json');
-  }
-
   public async getNotification(): Promise<NotificationData[] | undefined> {
     const now = Date.now();
     if (this.cachedNotifications && now - this.lastNotificationFetchTime < toMs(5, 'minutes')) {
@@ -425,15 +415,6 @@ export default class StaticsManager {
     const entry = Object.entries(urlMap).find(([_id, url]) => url === repositoryUrl);
 
     return entry ? entry[0] : undefined;
-  }
-
-  public async getCurrentAppState(): Promise<SubscribeStages> {
-    try {
-      return await getValidatedUserStage();
-    } catch (e) {
-      console.warn('StaticsManager: Error validating channel stage:', e);
-    }
-    return 'public';
   }
 
   public async getPluginsList(): Promise<PluginAvailableItem[]> {

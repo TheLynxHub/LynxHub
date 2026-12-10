@@ -90,7 +90,6 @@ const DashboardReportIssue = memo(() => {
           body += `- **App Version**: ${APP_VERSION}\n`;
           body += `- **OS Platform**: ${window.osPlatform || 'unknown'}\n`;
           body += `- **User Agent**: ${window.navigator?.userAgent || 'unknown'}\n`;
-          body += `- **User Tier**: ${isLoggedIn ? userData.tier : 'Guest'}\n`;
         }
       } else if (feedbackType === 'feature') {
         body = `### Feature Description\n${description.trim()}\n\n`;
@@ -144,8 +143,6 @@ const DashboardReportIssue = memo(() => {
       expectedActual,
       useCase,
       attachDiagnostics,
-      isLoggedIn,
-      userData.tier,
       isGitHubConnected,
       clearFormFields,
     ],
@@ -229,7 +226,7 @@ const DashboardReportIssue = memo(() => {
                   ? t('dashboard.issueTitlePlaceholder', 'e.g. App crashes when clicking sync button…')
                   : feedbackType === 'feature'
                     ? t('dashboard.featureTitlePlaceholder', 'e.g. Add dark theme option to main settings…')
-                    : t('dashboard.generalTitlePlaceholder', 'e.g. Question about support tiers…')
+                    : t('dashboard.generalTitlePlaceholder', 'e.g. Question about LynxHub…')
               }
               value={title}
               autoComplete="off"
@@ -309,10 +306,7 @@ const DashboardReportIssue = memo(() => {
                     <Checkbox.Indicator />
                   </Checkbox.Control>
                   <span>
-                    {t(
-                      'dashboard.includeDiagnostics',
-                      'Include system diagnostic information (OS, App Version, Login Tier)',
-                    )}
+                    {t('dashboard.includeDiagnostics', 'Include system diagnostic information (OS, App Version)')}
                   </span>
                 </Checkbox.Content>
               </Checkbox>

@@ -1399,18 +1399,7 @@
     "closeTabTitle": "탭 닫기",
     "closeTabMessage": "정말 이 탭을 닫으시겠습니까?",
     "updateAppTitle": "LynxHub 업데이트 가능",
-    "updateAppMessage": "새로운 버전의 LynxHub를 다운로드할 수 있습니다.",
-    "upgradePromo": {
-      "title": "프리미엄 업데이트 잠금 해제",
-      "description": "LynxHub를 유용하게 사용하고 계시며 지속적인 개발을 후원하고 독점 후원자 혜택을 받고 싶으시다면 Patreon에서 등급 업그레이드를 고려해 보세요:",
-      "earlyAccessTitle": "얼리 액세스(Early Access) 등급",
-      "earlyAccessDesc": "클라이언트, 확장 기능 및 모듈 업데이트를 일반 공개 릴리스보다 2주~2개월 먼저 받아보세요. 얼리 액세스 전용 Discord 채널 및 투표권이 포함됩니다.",
-      "insiderTitle": "인사이더 나이틀리(Insider Nightly) 빌드",
-      "insiderDesc": "매일 밤 제공되는 클라이언트, 확장 기능 및 모듈 업데이트가 포함된 최신 인사이더 나이틀리 빌드(2배 더 많은 빌드)에 액세스하세요.",
-      "prioritySupportTitle": "우선 지원 및 크레딧 등재",
-      "prioritySupportDesc": "상위 후원자 등급(플래티넘 및 다이아몬드)은 애플리케이션 크레딧에 이름이 등재되며 개발자와 직접 소통할 수 있는 우선 지원을 받습니다.",
-      "upgradeNow": "지금 업그레이드"
-    }
+    "updateAppMessage": "새로운 버전의 LynxHub를 다운로드할 수 있습니다."
   },
   "browser": {
     "urlPlaceholder": "검색 또는 웹 주소 입력...",
@@ -1666,18 +1655,11 @@
     "sync": "동기화",
     "logout": "로그아웃",
     "login": "로그인",
-    "patreonNotConnected": "Patreon이 연결되지 않음",
-    "patreonNotConnectedDesc": "얼리 액세스 또는 인사이더 업데이트를 잠금 해제하려면 웹사이트에서 Patreon 계정을 연결하세요.",
-    "connectPatreon": "Patreon 연결",
     "feedbackTitle": "도움말 및 피드백",
     "feedbackType": "피드백 유형",
     "reportIssue": "문제 보고",
     "featureRequest": "기능 요청",
     "generalFeedback": "일반 피드백",
-    "connectPatreonDesc": "얼리 액세스 또는 인사이더 업데이트를 잠금 해제하려면 웹사이트에서 Patreon 계정을 연결하세요.",
-    "noActiveSupporterTier": "활성 후원자 등급 없음",
-    "upgradePatreonDesc": "얼리 액세스 또는 인사이더 업데이트에 액세스하려면 Patreon 멤버십을 업그레이드하세요.",
-    "upgradeToAccess": "업그레이드하여 액세스",
     "primary": "기본",
     "linked": "연결됨",
     "notLinked": "연결 안 됨",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "입력하신 세부 정보가 미리 채워진 상태로 브라우저에서 GitHub 페이지가 열렸습니다.",
     "feedbackFailedDesc": "다시 시도하거나 GitHub에서 직접 제출해 주세요.",
     "updates": "업데이트",
-    "insider": "인사이더 (Insider)",
     "latest": "최신",
-    "earlyAccess": "얼리 액세스 (Early Access)",
-    "preview": "프리뷰",
-    "public": "일반 공개",
     "update": "업데이트",
     "account": "계정",
     "info": "정보",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "알림 센터",
     "empty": "새로운 알림이 없습니다",
-    "upgradeToGetAccess": "Upgrade to Get Access",
-    "imageAlt": "Notification visual",
-    "exclusiveVersionNotice": "This version is exclusive to {tier} members. Upgrade your plan to unlock downloads."
+    "imageAlt": "Notification visual"
   },
   "markdown": {
     "contentNotAccessible": "Content is not accessible.",

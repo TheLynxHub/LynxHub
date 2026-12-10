@@ -28,7 +28,6 @@ export type AppState = {
     showWizard: boolean;
     isUpgradeFlow: boolean;
   };
-  showUpgradePromo: boolean;
   showStarPromo: boolean;
 };
 

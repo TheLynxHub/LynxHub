@@ -1,6 +1,5 @@
 import {Button, Dropdown, Header, Label} from '@heroui/react';
 import {pluginsActions} from '@lynx/redux/reducers/plugins';
-import {useUserState} from '@lynx/redux/reducers/user';
 import {AppDispatch} from '@lynx/redux/store';
 import {PluginFilter, PluginItem} from '@lynx_common/types/plugins';
 import pluginsIpc from '@lynx_shared/ipc/plugins';
@@ -21,7 +20,6 @@ export function useFetchExtensions() {
   const [list, setList] = useState<PluginItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState<boolean>(false);
-  const updateChannel = useUserState('updateChannel');
 
   useEffect(() => {
     let isMounted = true;
@@ -29,7 +27,7 @@ export function useFetchExtensions() {
     async function fetchExtensionsList() {
       if (isMounted) setLoading(true);
       try {
-        const plugins = await pluginsIpc.getList(updateChannel);
+        const plugins = await pluginsIpc.getList();
         if (isMounted && !isEmpty(plugins)) {
           setList(plugins);
         }
@@ -55,7 +53,7 @@ export function useFetchExtensions() {
     return () => {
       isMounted = false;
     };
-  }, [updateChannel]);
+  }, []);
 
   return {list, loading, refreshing};
 }

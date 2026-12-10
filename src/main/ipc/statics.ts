@@ -1,5 +1,5 @@
 import {staticsChannels} from '@lynx_common/consts/ipcChannels/statics';
-import {AppUpdateData, AppUpdateInsiderData, NotificationData, PatreonSupporter} from '@lynx_common/types';
+import {AppUpdateData, NotificationData, PatreonSupporter} from '@lynx_common/types';
 import {MainHT} from '@lynx_common/types/ipc';
 import classHolder from '@lynx_main/managers/classHolder';
 
@@ -16,9 +16,6 @@ export default async function listenStatics() {
 
   // Gets app release information
   staticsIpc.handle.getReleases(() => staticManager.getReleases());
-
-  // Gets insider build information
-  staticsIpc.handle.getInsider(() => staticManager.getInsider());
 
   // Gets notification data
   staticsIpc.handle.getNotification(() => staticManager.getNotification());
@@ -37,9 +34,6 @@ export const staticsIpc = {
     /** Handles get releases request */
     getReleases: (callback: () => MainHT<AppUpdateData | undefined>) =>
       lynxIpc.handle(staticsChannels.getReleases, callback),
-    /** Handles get insider info request */
-    getInsider: (callback: () => MainHT<AppUpdateInsiderData | undefined>) =>
-      lynxIpc.handle(staticsChannels.getInsider, callback),
     /** Handles get notification request */
     getNotification: (callback: () => MainHT<NotificationData[] | undefined>) =>
       lynxIpc.handle(staticsChannels.getNotification, callback),

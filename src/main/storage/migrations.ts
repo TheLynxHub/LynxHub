@@ -303,7 +303,6 @@ export class StorageMigrationManager {
   private migrate_0_99() {
     this.storage.data.app.activeDays = [];
     this.storage.data.app.totalUsageTime = 0;
-    this.storage.data.app.hasSeenUpgradePromo = false;
   }
 
   private migrate_1_00() {

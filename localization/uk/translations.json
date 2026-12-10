@@ -1399,18 +1399,7 @@
     "closeTabTitle": "Закрити вкладку",
     "closeTabMessage": "Ви впевнені, що хочете закрити цю вкладку?",
     "updateAppTitle": "Доступне оновлення LynxHub",
-    "updateAppMessage": "Нова версія LynxHub доступна для завантаження.",
-    "upgradePromo": {
-      "title": "Розблокуйте преміум-оновлення",
-      "description": "Якщо вам подобається користуватися LynxHub, ви хочете підтримати подальшу розробку та отримати доступ до ексклюзивних переваг для спонсорів, розгляньте можливість підвищення рівня підписки на Patreon:",
-      "earlyAccessTitle": "Рівень раннього доступу (Early Access)",
-      "earlyAccessDesc": "Отримуйте оновлення клієнта, розширень і модулів на 2 тижні — 2 місяці раніше за публічні релізи. Включає закритий канал у Discord та право голосу.",
-      "insiderTitle": "Нічні збірки Insider",
-      "insiderDesc": "Доступ до найновіших нічних збірок Insider (у 2 рази більше збірок) із щоденними оновленнями клієнта, розширень і модулів.",
-      "prioritySupportTitle": "Пріоритетна підтримка та подяки",
-      "prioritySupportDesc": "Вищі рівні спонсорства (Platinum та Diamond) отримують згадку свого імені в розділі подяк програми та пріоритетну підтримку з прямим зв’язком із розробником.",
-      "upgradeNow": "Покращити зараз"
-    }
+    "updateAppMessage": "Нова версія LynxHub доступна для завантаження."
   },
   "browser": {
     "urlPlaceholder": "Пошук або введення вебадреси...",
@@ -1666,18 +1655,11 @@
     "sync": "Синхронізувати",
     "logout": "Вийти",
     "login": "Увійти",
-    "patreonNotConnected": "Patreon не підключено",
-    "patreonNotConnectedDesc": "Підключіть свій обліковий запис Patreon на вебсайті, щоб розблокувати оновлення Early Access або Insider.",
-    "connectPatreon": "Підключити Patreon",
     "feedbackTitle": "Допомога та відгуки",
     "feedbackType": "Тип звернення",
     "reportIssue": "Повідомити про проблему",
     "featureRequest": "Запит на нову функцію",
     "generalFeedback": "Загальний відгук",
-    "connectPatreonDesc": "Підключіть свій обліковий запис Patreon на вебсайті, щоб розблокувати оновлення Early Access або Insider.",
-    "noActiveSupporterTier": "Немає активного рівня підтримки",
-    "upgradePatreonDesc": "Підвищте рівень підписки на Patreon, щоб отримати доступ до оновлень Early Access або Insider.",
-    "upgradeToAccess": "Підвищити рівень для доступу",
     "primary": "Основний",
     "linked": "Підключено",
     "notLinked": "Не підключено",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "Сторінку GitHub із попередньо заповненими даними відкрито у вашому браузері.",
     "feedbackFailedDesc": "Спробуйте ще раз або створіть звернення безпосередньо на GitHub.",
     "updates": "Оновлення",
-    "insider": "Insider",
     "latest": "Остання версія",
-    "earlyAccess": "Ранній доступ",
-    "preview": "Попередня версія",
-    "public": "Публічна",
     "update": "Оновити",
     "account": "Обліковий запис",
     "info": "Інформація",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "Сповіщення",
     "empty": "Сповіщень ще немає!",
-    "upgradeToGetAccess": "Підвищити рівень для доступу",
-    "imageAlt": "Зображення сповіщення",
-    "exclusiveVersionNotice": "Ця версія ексклюзивна для учасників рівня {tier}. Оновіть підписку, щоб розблокувати завантаження."
+    "imageAlt": "Зображення сповіщення"
   },
   "markdown": {
     "contentNotAccessible": "Вміст недоступний.",

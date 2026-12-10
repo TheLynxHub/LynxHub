@@ -92,7 +92,6 @@ class BaseStorage {
       anonymousId: '',
       activeDays: [],
       totalUsageTime: 0,
-      hasSeenUpgradePromo: false,
       hasSeenStarPromo: false,
       hasStarredRepo: false,
       lastPromoShownActiveDaysCount: undefined,

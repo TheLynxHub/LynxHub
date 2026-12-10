@@ -1399,18 +1399,7 @@
     "closeTabTitle": "ปิดแท็บ",
     "closeTabMessage": "คุณแน่ใจหรือไม่ว่าต้องการปิดแท็บนี้?",
     "updateAppTitle": "มีอัปเดต LynxHub ใหม่",
-    "updateAppMessage": "มี LynxHub เวอร์ชันใหม่พร้อมให้ดาวน์โหลดแล้ว",
-    "upgradePromo": {
-      "title": "ปลดล็อกการอัปเดตระดับพรีเมียม",
-      "description": "หากคุณชื่นชอบการใช้งาน LynxHub ต้องการสนับสนุนการพัฒนาอย่างต่อเนื่อง และเข้าถึงสิทธิประโยชน์สุดพิเศษสำหรับผู้สนับสนุน ลองพิจารณาอัปเกรดระดับสมาชิกของคุณบน Patreon:",
-      "earlyAccessTitle": "ระดับ Early Access",
-      "earlyAccessDesc": "รับอัปเดตไคลเอนต์ ส่วนขยาย และโมดูลล่วงหน้าก่อนเปิดให้ใช้งานทั่วไป 2 สัปดาห์ถึง 2 เดือน พร้อมสิทธิ์เข้าถึงช่อง Discord สำหรับ Early Access และสิทธิ์ในการโหวตฟีเจอร์",
-      "insiderTitle": "บิลด์ Insider Nightly",
-      "insiderDesc": "เข้าถึงบิลด์ Insider Nightly ล่าสุด (มีบิลด์มากกว่าปกติ 2 เท่า) พร้อมการอัปเดตไคลเอนต์ ส่วนขยาย และโมดูลแบบรายคืน",
-      "prioritySupportTitle": "การสนับสนุนแบบเร่งด่วนและรายชื่อผู้สนับสนุน",
-      "prioritySupportDesc": "ผู้สนับสนุนระดับสูง (Platinum และ Diamond) จะได้รับการแสดงชื่อในเครดิตของแอปพลิเคชัน พร้อมการสนับสนุนแบบเร่งด่วนที่สามารถติดต่อผู้พัฒนาได้โดยตรง",
-      "upgradeNow": "อัปเกรดตอนนี้"
-    }
+    "updateAppMessage": "มี LynxHub เวอร์ชันใหม่พร้อมให้ดาวน์โหลดแล้ว"
   },
   "browser": {
     "urlPlaceholder": "ค้นหาหรือป้อนที่อยู่เว็บ...",
@@ -1666,18 +1655,11 @@
     "sync": "ซิงค์",
     "logout": "ออกจากระบบ",
     "login": "เข้าสู่ระบบ",
-    "patreonNotConnected": "ยังไม่ได้เชื่อมต่อ Patreon",
-    "patreonNotConnectedDesc": "เชื่อมต่อบัญชี Patreon ของคุณบนเว็บไซต์เพื่อปลดล็อกการอัปเดต Early Access หรือ Insider",
-    "connectPatreon": "เชื่อมต่อ Patreon",
     "feedbackTitle": "ความช่วยเหลือและข้อเสนอแนะ",
     "feedbackType": "ประเภทข้อเสนอแนะ",
     "reportIssue": "รายงานปัญหา",
     "featureRequest": "ขอฟีเจอร์ใหม่",
     "generalFeedback": "ข้อเสนอแนะทั่วไป",
-    "connectPatreonDesc": "เชื่อมต่อบัญชี Patreon ของคุณบนเว็บไซต์เพื่อปลดล็อกการอัปเดต Early Access หรือ Insider",
-    "noActiveSupporterTier": "ไม่มีระดับผู้สนับสนุนที่ใช้งานอยู่",
-    "upgradePatreonDesc": "อัปเกรดสมาชิก Patreon ของคุณเพื่อเข้าถึงการอัปเดต Early Access หรือ Insider",
-    "upgradeToAccess": "อัปเกรดเพื่อเข้าถึง",
     "primary": "หลัก",
     "linked": "เชื่อมโยงแล้ว",
     "notLinked": "ยังไม่ได้เชื่อมโยง",
@@ -1711,11 +1693,7 @@
     "feedbackPrefilledDesc": "เปิดหน้า GitHub ในเบราว์เซอร์ของคุณพร้อมรายละเอียดที่กรอกไว้ล่วงหน้าแล้ว",
     "feedbackFailedDesc": "กรุณาลองใหม่อีกครั้ง หรือส่งโดยตรงบน GitHub",
     "updates": "การอัปเดต",
-    "insider": "Insider",
     "latest": "ล่าสุด",
-    "earlyAccess": "Early Access",
-    "preview": "ดูตัวอย่าง",
-    "public": "สาธารณะ",
     "update": "อัปเดต",
     "account": "บัญชี",
     "info": "ข้อมูล",
@@ -1998,9 +1976,7 @@
   "notification": {
     "title": "การแจ้งเตือน",
     "empty": "ยังไม่มีการแจ้งเตือน!",
-    "upgradeToGetAccess": "อัปเกรดเพื่อรับสิทธิ์เข้าถึง",
-    "imageAlt": "ภาพประกอบการแจ้งเตือน",
-    "exclusiveVersionNotice": "เวอร์ชันนี้เป็นสิทธิ์พิเศษเฉพาะสมาชิก {tier} เท่านั้น อัปเกรดแผนของคุณเพื่อปลดล็อกการดาวน์โหลด"
+    "imageAlt": "ภาพประกอบการแจ้งเตือน"
   },
   "markdown": {
     "contentNotAccessible": "ไม่สามารถเข้าถึงเนื้อหาได้",
