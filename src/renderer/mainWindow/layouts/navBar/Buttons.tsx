@@ -1,6 +1,8 @@
-import {Avatar} from '@heroui/react';
+import {Avatar, Button} from '@heroui/react';
+import {SiDiscord, SiPatreon} from '@icons-pack/react-simple-icons';
 import {extensionsData} from '@lynx/plugins/extensions/loader';
 import {hasCardsByPath} from '@lynx/plugins/modules';
+import {useAppState} from '@lynx/redux/reducers/app';
 import {usePluginsState} from '@lynx/redux/reducers/plugins';
 import {useSettingsState} from '@lynx/redux/reducers/settings';
 import {useUserState} from '@lynx/redux/reducers/user';
@@ -17,13 +19,14 @@ import {
   TextPage_Icon,
   ToolsPage_Icon,
 } from '@lynx_assets/icons/pages';
-import {PageID, PageTitles} from '@lynx_common/consts';
+import {DISCORD_SERVER, PageID, PageTitles, PATREON_URL} from '@lynx_common/consts';
 import {getCacheUrl, getFallbackString} from '@lynx_common/utils';
 import {useTranslation} from '@lynx_shared/localization';
 import {isEmpty} from 'lodash-es';
 import {useMemo} from 'react';
 
 import NavigationDock, {NavItem} from './Dock';
+import Tooltip from './Tooltip';
 
 type Props = {tabID?: string; pageID?: string};
 
@@ -181,9 +184,48 @@ export function SettingsNav({pageID}: Props = {}) {
   }, [t, locale, syncList, appUpdateAvailable, isLoggedIn, userData]);
 
   return (
-    <>
+    <div className="flex flex-col items-center gap-2">
+      <CommunityLinks />
       <NavigationDock pageID={pageID} tabId="settings" items={settingsItems} />
       {!isEmpty(settingsBar) && settingsBar.map((NavButton, index) => <NavButton key={index} />)}
-    </>
+    </div>
+  );
+}
+
+/**
+ * Subtle community and support icon links displayed above the bottom settings dock.
+ */
+function CommunityLinks() {
+  const {t} = useTranslation();
+  const darkMode = useAppState('darkMode');
+
+  const discordLabel = t('nav.joinDiscord', 'Join Discord');
+  const patreonLabel = t('nav.supportPatreon', 'Support on Patreon');
+
+  return (
+    <div className="flex items-center justify-center gap-1">
+      <Tooltip isDark={darkMode} content={discordLabel}>
+        <Button
+          size="sm"
+          variant="ghost"
+          aria-label={discordLabel}
+          onPress={() => window.open(DISCORD_SERVER)}
+          className="text-muted hover:text-[#5865F2] transition-colors cursor-pointer"
+          isIconOnly>
+          <SiDiscord className="size-4" />
+        </Button>
+      </Tooltip>
+      <Tooltip isDark={darkMode} content={patreonLabel}>
+        <Button
+          size="sm"
+          variant="ghost"
+          aria-label={patreonLabel}
+          onPress={() => window.open(PATREON_URL)}
+          className="text-muted hover:text-LynxPurple transition-colors cursor-pointer"
+          isIconOnly>
+          <SiPatreon className="size-3.5" />
+        </Button>
+      </Tooltip>
+    </div>
   );
 }
