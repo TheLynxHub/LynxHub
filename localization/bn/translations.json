@@ -88,7 +88,13 @@
     "failedToCopy": "ক্লিপবোর্ডে কপি করতে ব্যর্থ হয়েছে!",
     "restartToApplyChanges": "পরিবর্তনগুলি প্রয়োগ করতে অনুগ্রহ করে অ্যাপটি রিস্টার্ট করুন।",
     "copiedToClipboard": "ক্লিপবোর্ডে কপি করা হয়েছে",
-    "copyFail": "কপি করতে ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+    "copyFail": "কপি করতে ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+    "add": "যোগ করুন",
+    "browser": "ব্রাউজার",
+    "default": "ডিফল্ট",
+    "terminal": "টার্মিনাল",
+    "updateAvailable": "আপডেট উপলব্ধ",
+    "url": "URL"
   },
   "nav": {
     "home": "হোম",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "সম্পর্কে"
+    "about": "সম্পর্কে",
+    "joinDiscord": "Discord-এ যোগ দিন",
+    "supportPatreon": "Patreon-এ সহায়তা করুন"
   },
   "titleBar": {
     "closeTab": "ট্যাব বন্ধ করুন",
@@ -454,7 +462,9 @@
             "label": "নির্বাচন করুন",
             "desc": "পূর্বনির্ধারিত মানের তালিকা থেকে নির্বাচন করুন"
           }
-        }
+        },
+        "emptyNoRecognized": "প্রদত্ত টেক্সট থেকে কোনো আর্গুমেন্ট শনাক্ত করা যায়নি।",
+        "emptyPasteConfig": "বিশ্লেষিত আর্গুমেন্ট দেখতে উপরে কনফিগারেশন টেক্সট পেস্ট করুন।"
       },
       "previewCopyTooltip": "প্রিভিউ ক্লিপবোর্ডে কপি করুন",
       "noPreviewAvailable": "প্রদর্শনের জন্য কোনো প্রিভিউ উপলব্ধ নেই",
@@ -1490,7 +1500,8 @@
     "folder": "ফোল্ডার",
     "backTo": "{name}-এ ফিরে যান",
     "emptyFolder": "খালি ফোল্ডার",
-    "emptyBar": "এখনও কোনো বুকমার্ক নেই। যোগ করতে রাইট ক্লিক করুন।"
+    "emptyBar": "এখনও কোনো বুকমার্ক নেই। যোগ করতে রাইট ক্লিক করুন।",
+    "namePlaceholder": "যেমন: GitHub"
   },
   "contextMenu": {
     "cut": "কাট করুন",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "পৃষ্ঠা পুনরায় লোড করুন",
       "reloadAria": "পৃষ্ঠা পুনরায় লোড করুন",
       "goHomeTooltip": "হোমে যান",
-      "goHomeAria": "হোমে যান"
+      "goHomeAria": "হোমে যান",
+      "stop": "থামান"
     },
     "volume": {
       "ariaMuted": "ভলিউম নিয়ন্ত্রণ (মিউট করা)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "ডাউনলোড সম্পন্ন",
       "downloadInProgress": "ডাউনলোড চলছে",
       "updateInformation": "আপডেট তথ্য"
+    },
+    "support": {
+      "title": "LynxHub ব্যবহার করে ভালো লাগছে?",
+      "body": "LynxHub বিনামূল্যে এবং ওপেন-সোর্স। এটি আপনার কাজে সাহায্য করলে GitHub-এ রিপোজিটরিতে স্টার দিন অথবা Patreon-এ চলমান উন্নয়নে সহায়তা করুন।",
+      "patreonTitle": "Patreon-এ সহায়তা করুন",
+      "patreonNote": "LynxHub-কে বিনামূল্যে, সক্রিয় এবং স্বাধীন রাখতে সাহায্য করুন।",
+      "becomePatron": "সহায়তা করুন",
+      "dontShowAgain": "আর দেখাবেন না"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "টার্মিনালে চলছে",
     "openedFiles": "ফাইলগুলো খোলা হয়েছে",
     "openedFilesCount": "ট্যাবে {count}টি ফাইল খোলা হয়েছে"
+  },
+  "extensions": {
+    "updating": "এক্সটেনশন আপডেট হচ্ছে"
   }
 }

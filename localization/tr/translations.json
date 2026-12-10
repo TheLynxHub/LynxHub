@@ -88,7 +88,13 @@
     "failedToCopy": "Panoya kopyalanamadı!",
     "restartToApplyChanges": "Değişiklikleri uygulamak için lütfen uygulamayı yeniden başlatın.",
     "copiedToClipboard": "Panoya kopyalandı",
-    "copyFail": "Kopyalanamadı. Lütfen tekrar deneyin."
+    "copyFail": "Kopyalanamadı. Lütfen tekrar deneyin.",
+    "add": "Ekle",
+    "browser": "Tarayıcı",
+    "default": "Varsayılan",
+    "terminal": "Terminal",
+    "updateAvailable": "Güncelleme mevcut",
+    "url": "URL"
   },
   "nav": {
     "home": "Ana Sayfa",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "Hakkında"
+    "about": "Hakkında",
+    "joinDiscord": "Discord'a Katıl",
+    "supportPatreon": "Patreon'da Destekle"
   },
   "titleBar": {
     "closeTab": "Sekmeyi kapat",
@@ -454,7 +462,9 @@
             "label": "Seçim",
             "desc": "Önceden tanımlanmış bir değer listesinden seçin"
           }
-        }
+        },
+        "emptyNoRecognized": "Sağlanan metinden herhangi bir argüman tanınamadı.",
+        "emptyPasteConfig": "Ayrıştırılan argümanları görmek için yapılandırma metnini yukarıya yapıştırın."
       },
       "previewCopyTooltip": "Önizlemeyi Panoya Kopyala",
       "noPreviewAvailable": "Görüntülenecek önizleme yok",
@@ -1490,7 +1500,8 @@
     "folder": "Klasör",
     "backTo": "{name} klasörüne dön",
     "emptyFolder": "Boş klasör",
-    "emptyBar": "Henüz yer işareti yok. Eklemek için sağ tıklayın."
+    "emptyBar": "Henüz yer işareti yok. Eklemek için sağ tıklayın.",
+    "namePlaceholder": "örn. GitHub"
   },
   "contextMenu": {
     "cut": "Kes",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "Sayfayı yeniden yükle",
       "reloadAria": "Sayfayı Yeniden Yükle",
       "goHomeTooltip": "Ana Sayfaya Git",
-      "goHomeAria": "Ana Sayfaya Git"
+      "goHomeAria": "Ana Sayfaya Git",
+      "stop": "Durdur"
     },
     "volume": {
       "ariaMuted": "Ses kontrolü (sessiz)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "İndirme Tamamlandı",
       "downloadInProgress": "İndirme Devam Ediyor",
       "updateInformation": "Güncelleme Bilgileri"
+    },
+    "support": {
+      "title": "LynxHub hoşunuza gitti mi?",
+      "body": "LynxHub ücretsiz ve açık kaynaklıdır. İş akışınıza yardımcı oluyorsa GitHub deposuna yıldız vermeyi veya Patreon üzerinden sürekli geliştirmeyi desteklemeyi düşünün.",
+      "patreonTitle": "Patreon'da Destekle",
+      "patreonNote": "LynxHub'ın ücretsiz, aktif ve bağımsız kalmasına yardımcı olun.",
+      "becomePatron": "Destekle",
+      "dontShowAgain": "Tekrar gösterme"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "Terminalde Çalıştırılıyor",
     "openedFiles": "Dosyalar Açıldı",
     "openedFilesCount": "{count} dosya sekmelerde açıldı"
+  },
+  "extensions": {
+    "updating": "Uzantılar Güncelleniyor"
   }
 }

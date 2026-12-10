@@ -88,7 +88,13 @@
     "failedToCopy": "คัดลอกไปยังคลิปบอร์ดไม่สำเร็จ!",
     "restartToApplyChanges": "หากต้องการใช้การเปลี่ยนแปลง กรุณารีสตาร์ทแอปพลิเคชัน",
     "copiedToClipboard": "คัดลอกไปยังคลิปบอร์ดแล้ว",
-    "copyFail": "คัดลอกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"
+    "copyFail": "คัดลอกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง",
+    "add": "เพิ่ม",
+    "browser": "เบราว์เซอร์",
+    "default": "ค่าเริ่มต้น",
+    "terminal": "เทอร์มินัล",
+    "updateAvailable": "มีอัปเดตพร้อมใช้งาน",
+    "url": "URL"
   },
   "nav": {
     "home": "หน้าหลัก",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "เกี่ยวกับ"
+    "about": "เกี่ยวกับ",
+    "joinDiscord": "เข้าร่วม Discord",
+    "supportPatreon": "สนับสนุนบน Patreon"
   },
   "titleBar": {
     "closeTab": "ปิดแท็บ",
@@ -454,7 +462,9 @@
             "label": "ตัวเลือก (Select)",
             "desc": "เลือกจากรายการค่าที่กำหนดไว้ล่วงหน้า"
           }
-        }
+        },
+        "emptyNoRecognized": "ไม่สามารถระบุอาร์กิวเมนต์จากข้อความที่ให้มาได้",
+        "emptyPasteConfig": "วางข้อความการตั้งค่าด้านบนเพื่อดูอาร์กิวเมนต์ที่แยกวิเคราะห์แล้ว"
       },
       "previewCopyTooltip": "คัดลอกตัวอย่างไปยังคลิปบอร์ด",
       "noPreviewAvailable": "ไม่มีตัวอย่างให้แสดง",
@@ -1490,7 +1500,8 @@
     "folder": "โฟลเดอร์",
     "backTo": "กลับไปยัง {name}",
     "emptyFolder": "โฟลเดอร์ว่างเปล่า",
-    "emptyBar": "ยังไม่มีบุ๊กมาร์ก คลิกขวาเพื่อเพิ่ม"
+    "emptyBar": "ยังไม่มีบุ๊กมาร์ก คลิกขวาเพื่อเพิ่ม",
+    "namePlaceholder": "เช่น GitHub"
   },
   "contextMenu": {
     "cut": "ตัด",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "โหลดหน้านี้ใหม่",
       "reloadAria": "โหลดหน้านี้ใหม่",
       "goHomeTooltip": "ไปที่หน้าหลัก",
-      "goHomeAria": "ไปที่หน้าหลัก"
+      "goHomeAria": "ไปที่หน้าหลัก",
+      "stop": "หยุด"
     },
     "volume": {
       "ariaMuted": "การควบคุมระดับเสียง (ปิดเสียงอยู่)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "ดาวน์โหลดเสร็จสมบูรณ์",
       "downloadInProgress": "กำลังดำเนินการดาวน์โหลด",
       "updateInformation": "ข้อมูลการอัปเดต"
+    },
+    "support": {
+      "title": "ชอบ LynxHub ไหม?",
+      "body": "LynxHub ใช้งานได้ฟรีและเป็นโอเพนซอร์ส หากช่วยงานของคุณได้ โปรดพิจารณากดดาวให้ที่เก็บโค้ดบน GitHub หรือสนับสนุนการพัฒนาอย่างต่อเนื่องบน Patreon",
+      "patreonTitle": "สนับสนุนบน Patreon",
+      "patreonNote": "ช่วยให้ LynxHub ยังคงฟรี ใช้งานได้ต่อเนื่อง และเป็นอิสระ",
+      "becomePatron": "สนับสนุน",
+      "dontShowAgain": "ไม่ต้องแสดงอีก"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "กำลังรันในเทอร์มินัล",
     "openedFiles": "เปิดไฟล์แล้ว",
     "openedFilesCount": "เปิด {count} ไฟล์ในแท็บแล้ว"
+  },
+  "extensions": {
+    "updating": "กำลังอัปเดตส่วนขยาย"
   }
 }

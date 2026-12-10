@@ -88,7 +88,13 @@
     "failedToCopy": "Kopírování do schránky se nezdařilo!",
     "restartToApplyChanges": "Pro použití změn prosím restartujte aplikaci.",
     "copiedToClipboard": "Zkopírováno do schránky",
-    "copyFail": "Kopírování se nezdařilo. Zkuste to prosím znovu."
+    "copyFail": "Kopírování se nezdařilo. Zkuste to prosím znovu.",
+    "add": "Přidat",
+    "browser": "Prohlížeč",
+    "default": "Výchozí",
+    "terminal": "Terminál",
+    "updateAvailable": "Aktualizace k dispozici",
+    "url": "URL"
   },
   "nav": {
     "home": "Domů",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "O aplikaci"
+    "about": "O aplikaci",
+    "joinDiscord": "Připojit se na Discord",
+    "supportPatreon": "Podpořit na Patreonu"
   },
   "titleBar": {
     "closeTab": "Zavřít panel",
@@ -454,7 +462,9 @@
             "label": "Výběr",
             "desc": "Výběr z předdefinovaného seznamu hodnot"
           }
-        }
+        },
+        "emptyNoRecognized": "Z poskytnutého textu nebylo možné rozpoznat žádné argumenty.",
+        "emptyPasteConfig": "Vložte text konfigurace výše pro zobrazení analyzovaných argumentů."
       },
       "previewCopyTooltip": "Kopírovat náhled do schránky",
       "noPreviewAvailable": "Žádný náhled k zobrazení",
@@ -1490,7 +1500,8 @@
     "folder": "Složka",
     "backTo": "Zpět do {name}",
     "emptyFolder": "Prázdná složka",
-    "emptyBar": "Zatím žádné záložky. Klikněte pravým tlačítkem pro přidání."
+    "emptyBar": "Zatím žádné záložky. Klikněte pravým tlačítkem pro přidání.",
+    "namePlaceholder": "např. GitHub"
   },
   "contextMenu": {
     "cut": "Vyjmout",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "Znovu načíst stránku",
       "reloadAria": "Znovu načíst stránku",
       "goHomeTooltip": "Přejít na Domů",
-      "goHomeAria": "Přejít na Domů"
+      "goHomeAria": "Přejít na Domů",
+      "stop": "Zastavit"
     },
     "volume": {
       "ariaMuted": "Ovládání hlasitosti (ztlumeno)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "Stahování dokončeno",
       "downloadInProgress": "Probíhá stahování",
       "updateInformation": "Informace o aktualizaci"
+    },
+    "support": {
+      "title": "Líbí se vám LynxHub?",
+      "body": "LynxHub je zdarma a open-source. Pokud vám pomáhá při práci, zvažte udělení hvězdičky repozitáři na GitHubu nebo podporu dalšího vývoje na Patreonu.",
+      "patreonTitle": "Podpořit na Patreonu",
+      "patreonNote": "Pomozte udržet LynxHub zdarma, aktivní a nezávislý.",
+      "becomePatron": "Podpořit",
+      "dontShowAgain": "Znovu nezobrazovat"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "Běží v terminálu",
     "openedFiles": "Soubory otevřeny",
     "openedFilesCount": "Otevřeno {count} souborů na kartách"
+  },
+  "extensions": {
+    "updating": "Aktualizace rozšíření"
   }
 }

@@ -88,7 +88,13 @@
     "failedToCopy": "クリップボードへのコピーに失敗しました！",
     "restartToApplyChanges": "変更を適用するには、アプリを再起動してください。",
     "copiedToClipboard": "クリップボードにコピーしました",
-    "copyFail": "コピーに失敗しました。もう一度お試しください。"
+    "copyFail": "コピーに失敗しました。もう一度お試しください。",
+    "add": "追加",
+    "browser": "ブラウザー",
+    "default": "デフォルト",
+    "terminal": "ターミナル",
+    "updateAvailable": "アップデートが利用可能",
+    "url": "URL"
   },
   "nav": {
     "home": "ホーム",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "概要"
+    "about": "概要",
+    "joinDiscord": "Discordに参加",
+    "supportPatreon": "Patreonで支援"
   },
   "titleBar": {
     "closeTab": "タブを閉じる",
@@ -454,7 +462,9 @@
             "label": "選択",
             "desc": "事前定義された値のリストから選択"
           }
-        }
+        },
+        "emptyNoRecognized": "入力されたテキストから引数を認識できませんでした。",
+        "emptyPasteConfig": "上に設定テキストを貼り付けると、解析された引数が表示されます。"
       },
       "previewCopyTooltip": "プレビューをクリップボードにコピー",
       "noPreviewAvailable": "表示できるプレビューがありません",
@@ -1490,7 +1500,8 @@
     "folder": "フォルダ",
     "backTo": "{name} に戻る",
     "emptyFolder": "空のフォルダ",
-    "emptyBar": "ブックマークはまだありません。右クリックして追加できます。"
+    "emptyBar": "ブックマークはまだありません。右クリックして追加できます。",
+    "namePlaceholder": "例: GitHub"
   },
   "contextMenu": {
     "cut": "切り取り",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "ページを再読み込み",
       "reloadAria": "ページを再読み込み",
       "goHomeTooltip": "ホームへ移動",
-      "goHomeAria": "ホームへ移動"
+      "goHomeAria": "ホームへ移動",
+      "stop": "停止"
     },
     "volume": {
       "ariaMuted": "音量調整 (ミュート中)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "ダウンロード完了",
       "downloadInProgress": "ダウンロード進行中",
       "updateInformation": "アップデート情報"
+    },
+    "support": {
+      "title": "LynxHubをお楽しみですか？",
+      "body": "LynxHubは無料のオープンソースです。作業の助けになっている場合は、GitHubリポジトリにスターを付けるか、Patreonで継続的な開発をご支援ください。",
+      "patreonTitle": "Patreonで支援する",
+      "patreonNote": "LynxHubを無料・活発・独立したプロジェクトとして維持するためにご協力ください。",
+      "becomePatron": "支援する",
+      "dontShowAgain": "今後表示しない"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "ターミナルで実行中",
     "openedFiles": "ファイルを開きました",
     "openedFilesCount": "{count} 個のファイルをタブで開きました"
+  },
+  "extensions": {
+    "updating": "拡張機能を更新中"
   }
 }

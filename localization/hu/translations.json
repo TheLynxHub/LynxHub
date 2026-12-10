@@ -88,7 +88,13 @@
     "failedToCopy": "Nem sikerült a vágólapra másolni!",
     "restartToApplyChanges": "A módosítások érvényesítéséhez indítsa újra az alkalmazást.",
     "copiedToClipboard": "Vágólapra másolva",
-    "copyFail": "Sikertelen másolás. Kérjük, próbálja újra."
+    "copyFail": "Sikertelen másolás. Kérjük, próbálja újra.",
+    "add": "Hozzáadás",
+    "browser": "Böngésző",
+    "default": "Alapértelmezett",
+    "terminal": "Terminál",
+    "updateAvailable": "Frissítés érhető el",
+    "url": "URL"
   },
   "nav": {
     "home": "Kezdőlap",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "Névjegy"
+    "about": "Névjegy",
+    "joinDiscord": "Csatlakozás a Discordhoz",
+    "supportPatreon": "Támogatás a Patreonon"
   },
   "titleBar": {
     "closeTab": "Lap bezárása",
@@ -454,7 +462,9 @@
             "label": "Legördülő lista",
             "desc": "Választás előre meghatározott értékek listájából"
           }
-        }
+        },
+        "emptyNoRecognized": "Nem ismerhetők fel argumentumok a megadott szövegből.",
+        "emptyPasteConfig": "Illessze be fent a konfigurációs szöveget az elemzett argumentumok megtekintéséhez."
       },
       "previewCopyTooltip": "Előnézet másolása a vágólapra",
       "noPreviewAvailable": "Nincs megjeleníthető előnézet",
@@ -1490,7 +1500,8 @@
     "folder": "Mappa",
     "backTo": "Vissza ide: {name}",
     "emptyFolder": "Üres mappa",
-    "emptyBar": "Még nincsenek könyvjelzők. Kattintson jobb gombbal a hozzáadáshoz."
+    "emptyBar": "Még nincsenek könyvjelzők. Kattintson jobb gombbal a hozzáadáshoz.",
+    "namePlaceholder": "pl. GitHub"
   },
   "contextMenu": {
     "cut": "Kivágás",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "Oldal újratöltése",
       "reloadAria": "Oldal újratöltése",
       "goHomeTooltip": "Ugrás a Kezdőlapra",
-      "goHomeAria": "Kezdőlap"
+      "goHomeAria": "Kezdőlap",
+      "stop": "Leállítás"
     },
     "volume": {
       "ariaMuted": "Hangerőszabályzó (némítva)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "A letöltés befejeződött",
       "downloadInProgress": "Letöltés folyamatban",
       "updateInformation": "Frissítési információk"
+    },
+    "support": {
+      "title": "Tetszik a LynxHub?",
+      "body": "A LynxHub ingyenes és nyílt forráskódú. Ha segíti a munkáját, fontolja meg a GitHub-tárhely megcsillagozását vagy a folyamatos fejlesztés támogatását a Patreonon.",
+      "patreonTitle": "Támogatás a Patreonon",
+      "patreonNote": "Segítsen megőrizni a LynxHubot ingyenesnek, aktívnak és függetlennek.",
+      "becomePatron": "Támogatás",
+      "dontShowAgain": "Ne jelenjen meg többé"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "Fut a terminálban",
     "openedFiles": "Fájlok megnyitva",
     "openedFilesCount": "{count} fájl megnyitva lapokon"
+  },
+  "extensions": {
+    "updating": "Bővítmények frissítése"
   }
 }

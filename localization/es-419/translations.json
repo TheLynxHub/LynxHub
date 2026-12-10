@@ -88,7 +88,13 @@
     "failedToCopy": "¡Error al copiar al portapapeles!",
     "restartToApplyChanges": "Para aplicar los cambios, por favor reinicia la aplicación.",
     "copiedToClipboard": "Copiado al portapapeles",
-    "copyFail": "Error al copiar. Por favor, inténtalo de nuevo."
+    "copyFail": "Error al copiar. Por favor, inténtalo de nuevo.",
+    "add": "Agregar",
+    "browser": "Navegador",
+    "default": "Predeterminado",
+    "terminal": "Terminal",
+    "updateAvailable": "Actualización disponible",
+    "url": "URL"
   },
   "nav": {
     "home": "Inicio",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "Acerca de"
+    "about": "Acerca de",
+    "joinDiscord": "Unirse a Discord",
+    "supportPatreon": "Apoyar en Patreon"
   },
   "titleBar": {
     "closeTab": "Cerrar pestaña",
@@ -454,7 +462,9 @@
             "label": "Selección",
             "desc": "Seleccionar de una lista predefinida de valores"
           }
-        }
+        },
+        "emptyNoRecognized": "No se pudieron reconocer argumentos del texto proporcionado.",
+        "emptyPasteConfig": "Pega el texto de configuración arriba para ver los argumentos analizados."
       },
       "previewCopyTooltip": "Copiar vista previa al portapapeles",
       "noPreviewAvailable": "No hay vista previa disponible para mostrar",
@@ -1490,7 +1500,8 @@
     "folder": "Carpeta",
     "backTo": "Volver a {name}",
     "emptyFolder": "Carpeta vacía",
-    "emptyBar": "Aún no hay marcadores. Haz clic derecho para agregar."
+    "emptyBar": "Aún no hay marcadores. Haz clic derecho para agregar.",
+    "namePlaceholder": "ej. GitHub"
   },
   "contextMenu": {
     "cut": "Cortar",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "Recargar página",
       "reloadAria": "Recargar página",
       "goHomeTooltip": "Ir al inicio",
-      "goHomeAria": "Ir al inicio"
+      "goHomeAria": "Ir al inicio",
+      "stop": "Detener"
     },
     "volume": {
       "ariaMuted": "Control de volumen (silenciado)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "Descarga completa",
       "downloadInProgress": "Descarga en curso",
       "updateInformation": "Información de la actualización"
+    },
+    "support": {
+      "title": "¿Te gusta LynxHub?",
+      "body": "LynxHub es gratuito y de código abierto. Si te ayuda en tu flujo de trabajo, considera darle una estrella al repositorio en GitHub o apoyar el desarrollo continuo en Patreon.",
+      "patreonTitle": "Apoyar en Patreon",
+      "patreonNote": "Ayuda a mantener LynxHub gratuito, activo e independiente.",
+      "becomePatron": "Apoyar",
+      "dontShowAgain": "No volver a mostrar"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "Ejecutándose en la terminal",
     "openedFiles": "Archivos abiertos",
     "openedFilesCount": "{count} archivos abiertos en pestañas"
+  },
+  "extensions": {
+    "updating": "Actualizando extensiones"
   }
 }

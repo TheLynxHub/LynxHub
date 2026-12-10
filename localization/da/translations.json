@@ -88,7 +88,13 @@
     "failedToCopy": "Kunne ikke kopiere til udklipsholder!",
     "restartToApplyChanges": "Genstart venligst appen for at anvende ændringerne.",
     "copiedToClipboard": "Kopieret til udklipsholder",
-    "copyFail": "Kunne ikke kopiere. Prøv venligst igen."
+    "copyFail": "Kunne ikke kopiere. Prøv venligst igen.",
+    "add": "Tilføj",
+    "browser": "Browser",
+    "default": "Standard",
+    "terminal": "Terminal",
+    "updateAvailable": "Opdatering tilgængelig",
+    "url": "URL"
   },
   "nav": {
     "home": "Hjem",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "Om"
+    "about": "Om",
+    "joinDiscord": "Deltag på Discord",
+    "supportPatreon": "Støt på Patreon"
   },
   "titleBar": {
     "closeTab": "Luk fane",
@@ -454,7 +462,9 @@
             "label": "Vælg",
             "desc": "Vælg fra en foruddefineret liste over værdier"
           }
-        }
+        },
+        "emptyNoRecognized": "Ingen argumenter kunne genkendes fra den angivne tekst.",
+        "emptyPasteConfig": "Indsæt konfigurationstekst ovenfor for at se fortolkede argumenter."
       },
       "previewCopyTooltip": "Kopiér forhåndsvisning til udklipsholder",
       "noPreviewAvailable": "Ingen forhåndsvisning tilgængelig at vise",
@@ -1490,7 +1500,8 @@
     "folder": "Mappe",
     "backTo": "Tilbage til {name}",
     "emptyFolder": "Tom mappe",
-    "emptyBar": "Ingen bogmærker endnu. Højreklik for at tilføje."
+    "emptyBar": "Ingen bogmærker endnu. Højreklik for at tilføje.",
+    "namePlaceholder": "f.eks. GitHub"
   },
   "contextMenu": {
     "cut": "Klip",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "Genindlæs side",
       "reloadAria": "Genindlæs side",
       "goHomeTooltip": "Gå til Hjem",
-      "goHomeAria": "Gå til Hjem"
+      "goHomeAria": "Gå til Hjem",
+      "stop": "Stop"
     },
     "volume": {
       "ariaMuted": "Lydstyrkekontrol (lydløs)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "Download fuldført",
       "downloadInProgress": "Download i gang",
       "updateInformation": "Opdateringsoplysninger"
+    },
+    "support": {
+      "title": "Kan du lide LynxHub?",
+      "body": "LynxHub er gratis og open source. Hvis det hjælper din arbejdsgang, kan du overveje at give arkivet en stjerne på GitHub eller støtte den løbende udvikling på Patreon.",
+      "patreonTitle": "Støt på Patreon",
+      "patreonNote": "Hjælp med at holde LynxHub gratis, aktiv og uafhængig.",
+      "becomePatron": "Støt",
+      "dontShowAgain": "Vis ikke igen"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "Kører i terminal",
     "openedFiles": "Filer åbnet",
     "openedFilesCount": "{count} filer åbnet i faner"
+  },
+  "extensions": {
+    "updating": "Opdaterer udvidelser"
   }
 }

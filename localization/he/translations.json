@@ -88,7 +88,13 @@
     "failedToCopy": "ההעתקה ללוח נכשלה!",
     "restartToApplyChanges": "כדי להחיל את השינויים, נא להפעיל מחדש את האפליקציה.",
     "copiedToClipboard": "הועתק ללוח",
-    "copyFail": "ההעתקה נכשלה. נא לנסות שוב."
+    "copyFail": "ההעתקה נכשלה. נא לנסות שוב.",
+    "add": "הוסף",
+    "browser": "דפדפן",
+    "default": "ברירת מחדל",
+    "terminal": "טרמינל",
+    "updateAvailable": "עדכון זמין",
+    "url": "כתובת URL"
   },
   "nav": {
     "home": "בית",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "אודות"
+    "about": "אודות",
+    "joinDiscord": "הצטרפו ל-Discord",
+    "supportPatreon": "תמיכה ב-Patreon"
   },
   "titleBar": {
     "closeTab": "סגור כרטיסייה",
@@ -454,7 +462,9 @@
             "label": "בחירה",
             "desc": "בחירה מתוך רשימת ערכים מוגדרת מראש"
           }
-        }
+        },
+        "emptyNoRecognized": "לא ניתן היה לזהות ארגומנטים מהטקסט שסופק.",
+        "emptyPasteConfig": "הדבק טקסט תצורה למעלה כדי לראות ארגומנטים מנותחים."
       },
       "previewCopyTooltip": "העתק תצוגה מקדימה ללוח",
       "noPreviewAvailable": "אין תצוגה מקדימה זמינה להצגה",
@@ -1490,7 +1500,8 @@
     "folder": "תיקייה",
     "backTo": "חזרה אל {name}",
     "emptyFolder": "תיקייה ריקה",
-    "emptyBar": "אין סימניות עדיין. לחץ לחיצה ימנית כדי להוסיף."
+    "emptyBar": "אין סימניות עדיין. לחץ לחיצה ימנית כדי להוסיף.",
+    "namePlaceholder": "לדוגמה: GitHub"
   },
   "contextMenu": {
     "cut": "גזור",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "טען עמוד מחדש",
       "reloadAria": "טען עמוד מחדש",
       "goHomeTooltip": "עבור לעמוד הבית",
-      "goHomeAria": "עמוד הבית"
+      "goHomeAria": "עמוד הבית",
+      "stop": "עצור"
     },
     "volume": {
       "ariaMuted": "בקרת עוצמת שמע (מושתק)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "ההורדה הושלמה",
       "downloadInProgress": "הורדה מתבצעת",
       "updateInformation": "פרטי עדכון"
+    },
+    "support": {
+      "title": "נהנים מ-LynxHub?",
+      "body": "LynxHub חינמי ובקוד פתוח. אם הוא עוזר לזרימת העבודה שלכם, שקלו לתת כוכב למאגר ב-GitHub או לתמוך בפיתוח המתמשך ב-Patreon.",
+      "patreonTitle": "תמיכה ב-Patreon",
+      "patreonNote": "עזרו לשמור על LynxHub חינמי, פעיל ועצמאי.",
+      "becomePatron": "תמיכה",
+      "dontShowAgain": "אל תציג שוב"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "רץ בטרמינל",
     "openedFiles": "קבצים נפתחו",
     "openedFilesCount": "{count} קבצים נפתחו בלשוניות"
+  },
+  "extensions": {
+    "updating": "מעדכן הרחבות"
   }
 }

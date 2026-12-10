@@ -88,7 +88,13 @@
     "failedToCopy": "無法複製到剪貼簿！",
     "restartToApplyChanges": "若要套用變更，請重新啟動應用程式。",
     "copiedToClipboard": "已複製到剪貼簿",
-    "copyFail": "複製失敗，請再試一次。"
+    "copyFail": "複製失敗，請再試一次。",
+    "add": "新增",
+    "browser": "瀏覽器",
+    "default": "預設",
+    "terminal": "終端機",
+    "updateAvailable": "有可用更新",
+    "url": "URL"
   },
   "nav": {
     "home": "首頁",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "關於"
+    "about": "關於",
+    "joinDiscord": "加入 Discord",
+    "supportPatreon": "在 Patreon 上支持"
   },
   "titleBar": {
     "closeTab": "關閉分頁",
@@ -454,7 +462,9 @@
             "label": "下拉選單",
             "desc": "從預先定義的清單中選擇值"
           }
-        }
+        },
+        "emptyNoRecognized": "無法從提供的文字中識別任何參數。",
+        "emptyPasteConfig": "在上方貼上設定文字以查看解析後的參數。"
       },
       "previewCopyTooltip": "複製預覽內容到剪貼簿",
       "noPreviewAvailable": "沒有可顯示的預覽內容",
@@ -1490,7 +1500,8 @@
     "folder": "資料夾",
     "backTo": "返回 {name}",
     "emptyFolder": "空資料夾",
-    "emptyBar": "尚無書籤。點擊右鍵即可新增。"
+    "emptyBar": "尚無書籤。點擊右鍵即可新增。",
+    "namePlaceholder": "例如 GitHub"
   },
   "contextMenu": {
     "cut": "剪下",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "重新載入頁面",
       "reloadAria": "重新載入頁面",
       "goHomeTooltip": "前往首頁",
-      "goHomeAria": "前往首頁"
+      "goHomeAria": "前往首頁",
+      "stop": "停止"
     },
     "volume": {
       "ariaMuted": "音量控制（已靜音）",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "下載完成",
       "downloadInProgress": "下載進行中",
       "updateInformation": "更新資訊"
+    },
+    "support": {
+      "title": "喜歡 LynxHub 嗎？",
+      "body": "LynxHub 免費且開源。如果它對您的工作有所幫助，歡迎在 GitHub 上為儲存庫加上星號，或在 Patreon 上支持持續開發。",
+      "patreonTitle": "在 Patreon 上支持",
+      "patreonNote": "協助保持 LynxHub 免費、活躍且獨立。",
+      "becomePatron": "支持",
+      "dontShowAgain": "不再顯示"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "正在終端機中執行",
     "openedFiles": "已開啟檔案",
     "openedFilesCount": "已在新分頁中開啟 {count} 個檔案"
+  },
+  "extensions": {
+    "updating": "正在更新擴充功能"
   }
 }

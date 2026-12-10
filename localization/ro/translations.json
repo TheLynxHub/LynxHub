@@ -88,7 +88,13 @@
     "failedToCopy": "Copierea în clipboard a eșuat!",
     "restartToApplyChanges": "Pentru a aplica modificările, reporniți aplicația.",
     "copiedToClipboard": "Copiat în clipboard",
-    "copyFail": "Copierea a eșuat. Încercați din nou."
+    "copyFail": "Copierea a eșuat. Încercați din nou.",
+    "add": "Adaugă",
+    "browser": "Browser",
+    "default": "Implicit",
+    "terminal": "Terminal",
+    "updateAvailable": "Actualizare disponibilă",
+    "url": "URL"
   },
   "nav": {
     "home": "Acasă",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "Despre"
+    "about": "Despre",
+    "joinDiscord": "Alătură-te Discord",
+    "supportPatreon": "Susține pe Patreon"
   },
   "titleBar": {
     "closeTab": "Închide fila",
@@ -454,7 +462,9 @@
             "label": "Selectare",
             "desc": "Selectați dintr-o listă predefinită de valori"
           }
-        }
+        },
+        "emptyNoRecognized": "Nu au putut fi recunoscute argumente din textul furnizat.",
+        "emptyPasteConfig": "Lipiți textul de configurare mai sus pentru a vedea argumentele analizate."
       },
       "previewCopyTooltip": "Copiază previzualizarea în clipboard",
       "noPreviewAvailable": "Nicio previzualizare disponibilă pentru afișare",
@@ -1490,7 +1500,8 @@
     "folder": "Dosar",
     "backTo": "Înapoi la {name}",
     "emptyFolder": "Dosar gol",
-    "emptyBar": "Niciun marcaj încă. Faceți clic dreapta pentru a adăuga."
+    "emptyBar": "Niciun marcaj încă. Faceți clic dreapta pentru a adăuga.",
+    "namePlaceholder": "de ex. GitHub"
   },
   "contextMenu": {
     "cut": "Decupează",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "Reîncarcă pagina",
       "reloadAria": "Reîncarcă pagina",
       "goHomeTooltip": "Mergi la pagina principală",
-      "goHomeAria": "Mergi acasă"
+      "goHomeAria": "Mergi acasă",
+      "stop": "Oprește"
     },
     "volume": {
       "ariaMuted": "Control volum (fără sunet)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "Descărcare completă",
       "downloadInProgress": "Descărcare în curs",
       "updateInformation": "Informații despre actualizare"
+    },
+    "support": {
+      "title": "Vă place LynxHub?",
+      "body": "LynxHub este gratuit și open-source. Dacă vă ajută în fluxul de lucru, luați în considerare să acordați o stea depozitului pe GitHub sau să susțineți dezvoltarea continuă pe Patreon.",
+      "patreonTitle": "Susține pe Patreon",
+      "patreonNote": "Ajutați la menținerea LynxHub gratuit, activ și independent.",
+      "becomePatron": "Susține",
+      "dontShowAgain": "Nu mai arăta"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "Rulează în terminal",
     "openedFiles": "Fișiere deschise",
     "openedFilesCount": "{count} fișiere deschise în file"
+  },
+  "extensions": {
+    "updating": "Se actualizează extensiile"
   }
 }

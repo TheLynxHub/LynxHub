@@ -88,7 +88,13 @@
     "failedToCopy": "Kunde inte kopiera till urklipp!",
     "restartToApplyChanges": "Starta om appen för att verkställa ändringarna.",
     "copiedToClipboard": "Kopierat till urklipp",
-    "copyFail": "Kunde inte kopiera. Försök igen."
+    "copyFail": "Kunde inte kopiera. Försök igen.",
+    "add": "Lägg till",
+    "browser": "Webbläsare",
+    "default": "Standard",
+    "terminal": "Terminal",
+    "updateAvailable": "Uppdatering tillgänglig",
+    "url": "URL"
   },
   "nav": {
     "home": "Hem",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "Om"
+    "about": "Om",
+    "joinDiscord": "Gå med i Discord",
+    "supportPatreon": "Stöd på Patreon"
   },
   "titleBar": {
     "closeTab": "Stäng flik",
@@ -454,7 +462,9 @@
             "label": "Urval",
             "desc": "Välj från en fördefinierad lista med värden"
           }
-        }
+        },
+        "emptyNoRecognized": "Inga argument kunde identifieras från den angivna texten.",
+        "emptyPasteConfig": "Klistra in konfigurationstext ovan för att se tolkade argument."
       },
       "previewCopyTooltip": "Kopiera förhandsgranskning till urklipp",
       "noPreviewAvailable": "Ingen förhandsgranskning tillgänglig att visa",
@@ -1490,7 +1500,8 @@
     "folder": "Mapp",
     "backTo": "Tillbaka till {name}",
     "emptyFolder": "Tom mapp",
-    "emptyBar": "Inga bokmärken ännu. Högerklicka för att lägga till."
+    "emptyBar": "Inga bokmärken ännu. Högerklicka för att lägga till.",
+    "namePlaceholder": "t.ex. GitHub"
   },
   "contextMenu": {
     "cut": "Klipp ut",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "Läs in sidan igen",
       "reloadAria": "Läs in sidan igen",
       "goHomeTooltip": "Gå till startsidan",
-      "goHomeAria": "Gå till startsidan"
+      "goHomeAria": "Gå till startsidan",
+      "stop": "Stoppa"
     },
     "volume": {
       "ariaMuted": "Volymkontroll (ljud av)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "Nerladdningen är klar",
       "downloadInProgress": "Nerladdning pågår",
       "updateInformation": "Uppdateringsinformation"
+    },
+    "support": {
+      "title": "Gillar du LynxHub?",
+      "body": "LynxHub är gratis och öppen källkod. Om det hjälper ditt arbetsflöde kan du överväga att stjärnmärka arkivet på GitHub eller stödja den fortsatta utvecklingen på Patreon.",
+      "patreonTitle": "Stöd på Patreon",
+      "patreonNote": "Hjälp till att hålla LynxHub gratis, aktivt och oberoende.",
+      "becomePatron": "Stöd",
+      "dontShowAgain": "Visa inte igen"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "Körs i terminal",
     "openedFiles": "Filer öppnade",
     "openedFilesCount": "{count} filer öppnade i flikar"
+  },
+  "extensions": {
+    "updating": "Uppdaterar tillägg"
   }
 }

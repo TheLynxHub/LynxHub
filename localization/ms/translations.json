@@ -88,7 +88,13 @@
     "failedToCopy": "Gagal menyalin ke papan keratan!",
     "restartToApplyChanges": "Untuk menggunakan perubahan, sila mulakan semula aplikasi.",
     "copiedToClipboard": "Disalin ke papan keratan",
-    "copyFail": "Gagal menyalin. Sila cuba lagi."
+    "copyFail": "Gagal menyalin. Sila cuba lagi.",
+    "add": "Tambah",
+    "browser": "Pelayar",
+    "default": "Lalai",
+    "terminal": "Terminal",
+    "updateAvailable": "Kemas kini tersedia",
+    "url": "URL"
   },
   "nav": {
     "home": "Laman Utama",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "Perihal"
+    "about": "Perihal",
+    "joinDiscord": "Sertai Discord",
+    "supportPatreon": "Sokong di Patreon"
   },
   "titleBar": {
     "closeTab": "Tutup tab",
@@ -454,7 +462,9 @@
             "label": "Pilihan",
             "desc": "Pilih daripada senarai nilai yang telah ditetapkan"
           }
-        }
+        },
+        "emptyNoRecognized": "Tiada argumen dapat dikenal pasti daripada teks yang diberikan.",
+        "emptyPasteConfig": "Tampal teks konfigurasi di atas untuk melihat argumen yang dihuraikan."
       },
       "previewCopyTooltip": "Salin Pratonton ke Papan Keratan",
       "noPreviewAvailable": "Tiada pratonton tersedia untuk dipaparkan",
@@ -1490,7 +1500,8 @@
     "folder": "Folder",
     "backTo": "Kembali ke {name}",
     "emptyFolder": "Folder kosong",
-    "emptyBar": "Belum ada penanda buku. Klik kanan untuk menambah."
+    "emptyBar": "Belum ada penanda buku. Klik kanan untuk menambah.",
+    "namePlaceholder": "cth. GitHub"
   },
   "contextMenu": {
     "cut": "Potong",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "Muat semula halaman",
       "reloadAria": "Muat Semula Halaman",
       "goHomeTooltip": "Pergi ke Laman Utama",
-      "goHomeAria": "Pergi ke Laman Utama"
+      "goHomeAria": "Pergi ke Laman Utama",
+      "stop": "Henti"
     },
     "volume": {
       "ariaMuted": "Kawalan kelantangan (diredamkan)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "Muat Turun Selesai",
       "downloadInProgress": "Muat Turun Sedang Berjalan",
       "updateInformation": "Maklumat Kemas Kini"
+    },
+    "support": {
+      "title": "Menikmati LynxHub?",
+      "body": "LynxHub adalah percuma dan sumber terbuka. Jika ia membantu aliran kerja anda, pertimbangkan untuk memberi bintang pada repositori di GitHub atau menyokong pembangunan berterusan di Patreon.",
+      "patreonTitle": "Sokong di Patreon",
+      "patreonNote": "Bantu kekalkan LynxHub percuma, aktif dan bebas.",
+      "becomePatron": "Sokong",
+      "dontShowAgain": "Jangan tunjukkan lagi"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "Sedang Berjalan dalam Terminal",
     "openedFiles": "Fail Dibuka",
     "openedFilesCount": "{count} fail dibuka dalam tab"
+  },
+  "extensions": {
+    "updating": "Mengemas kini Sambungan"
   }
 }

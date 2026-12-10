@@ -88,7 +88,13 @@
     "failedToCopy": "Nabigong kopyahin sa clipboard!",
     "restartToApplyChanges": "Upang mailapat ang mga pagbabago, mangyaring i-restart ang app.",
     "copiedToClipboard": "Nakopya sa clipboard",
-    "copyFail": "Nabigong kopyahin. Pakisubukang muli."
+    "copyFail": "Nabigong kopyahin. Pakisubukang muli.",
+    "add": "Idagdag",
+    "browser": "Browser",
+    "default": "Default",
+    "terminal": "Terminal",
+    "updateAvailable": "May available na update",
+    "url": "URL"
   },
   "nav": {
     "home": "Home",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "Tungkol sa"
+    "about": "Tungkol sa",
+    "joinDiscord": "Sumali sa Discord",
+    "supportPatreon": "Suportahan sa Patreon"
   },
   "titleBar": {
     "closeTab": "Isara ang tab",
@@ -454,7 +462,9 @@
             "label": "Pumili",
             "desc": "Pumili mula sa isang paunang natukoy na listahan ng mga halaga"
           }
-        }
+        },
+        "emptyNoRecognized": "Walang mga argumento ang nakilala mula sa ibinigay na teksto.",
+        "emptyPasteConfig": "I-paste ang teksto ng configuration sa itaas upang makita ang mga na-parse na argumento."
       },
       "previewCopyTooltip": "Kopyahin ang Preview sa Clipboard",
       "noPreviewAvailable": "Walang available na preview na maipapakita",
@@ -1490,7 +1500,8 @@
     "folder": "Folder",
     "backTo": "Bumalik sa {name}",
     "emptyFolder": "Walang lamang folder",
-    "emptyBar": "Wala pang bookmark. Mag-right click upang magdagdag."
+    "emptyBar": "Wala pang bookmark. Mag-right click upang magdagdag.",
+    "namePlaceholder": "hal. GitHub"
   },
   "contextMenu": {
     "cut": "I-cut",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "I-reload ang pahina",
       "reloadAria": "I-reload ang Pahina",
       "goHomeTooltip": "Pumunta sa Home",
-      "goHomeAria": "Pumunta sa Home"
+      "goHomeAria": "Pumunta sa Home",
+      "stop": "Ihinto"
     },
     "volume": {
       "ariaMuted": "Kontrol sa volume (naka-mute)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "Kumpleto Na ang Pag-download",
       "downloadInProgress": "Kasalukuyang Nagda-download",
       "updateInformation": "Impormasyon sa Update"
+    },
+    "support": {
+      "title": "Nagugustuhan mo ba ang LynxHub?",
+      "body": "Ang LynxHub ay libre at open-source. Kung nakakatulong ito sa iyong workflow, isaalang-alang ang pag-star sa repository sa GitHub o pagsuporta sa patuloy na pag-develop sa Patreon.",
+      "patreonTitle": "Suportahan sa Patreon",
+      "patreonNote": "Tumulong na panatilihing libre, aktibo, at malaya ang LynxHub.",
+      "becomePatron": "Suportahan",
+      "dontShowAgain": "Huwag nang ipakita muli"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "Tumatakbo sa Terminal",
     "openedFiles": "Nabuksan ang mga File",
     "openedFilesCount": "{count} na file ang binuksan sa mga tab"
+  },
+  "extensions": {
+    "updating": "Ina-update ang mga Extension"
   }
 }

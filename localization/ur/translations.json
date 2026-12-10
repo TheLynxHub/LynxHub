@@ -88,7 +88,13 @@
     "failedToCopy": "کلپ بورڈ پر کاپی کرنے میں ناکامی!",
     "restartToApplyChanges": "تبدیلیاں لاگو کرنے کے لیے، براہ کرم ایپ کو دوبارہ چلائیں۔",
     "copiedToClipboard": "کلپ بورڈ پر کاپی ہو گیا",
-    "copyFail": "کاپی کرنے میں ناکامی۔ براہ کرم دوبارہ کوشش کریں۔"
+    "copyFail": "کاپی کرنے میں ناکامی۔ براہ کرم دوبارہ کوشش کریں۔",
+    "add": "شامل کریں",
+    "browser": "براؤزر",
+    "default": "ڈیفالٹ",
+    "terminal": "ٹرمینل",
+    "updateAvailable": "اپ ڈیٹ دستیاب ہے",
+    "url": "URL"
   },
   "nav": {
     "home": "ہوم",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "تعارف"
+    "about": "تعارف",
+    "joinDiscord": "Discord میں شامل ہوں",
+    "supportPatreon": "Patreon پر حمایت کریں"
   },
   "titleBar": {
     "closeTab": "ٹیب بند کریں",
@@ -454,7 +462,9 @@
             "label": "منتخب کریں",
             "desc": "قدروں کی پہلے سے طے شدہ فہرست میں سے منتخب کریں"
           }
-        }
+        },
+        "emptyNoRecognized": "فراہم کردہ متن سے کوئی آرگومنٹس شناخت نہیں ہو سکے۔",
+        "emptyPasteConfig": "تجزیہ شدہ آرگومنٹس دیکھنے کے لیے اوپر کنفیگریشن متن پیسٹ کریں۔"
       },
       "previewCopyTooltip": "پیش نظارہ کلپ بورڈ پر کاپی کریں",
       "noPreviewAvailable": "دکھانے کے لیے کوئی پیش نظارہ دستیاب نہیں ہے",
@@ -1490,7 +1500,8 @@
     "folder": "فولڈر",
     "backTo": "{name} پر واپس جائیں",
     "emptyFolder": "خالی فولڈر",
-    "emptyBar": "ابھی تک کوئی بک مارکس نہیں ہیں۔ شامل کرنے کے لیے رائٹ کلک کریں۔"
+    "emptyBar": "ابھی تک کوئی بک مارکس نہیں ہیں۔ شامل کرنے کے لیے رائٹ کلک کریں۔",
+    "namePlaceholder": "مثلاً GitHub"
   },
   "contextMenu": {
     "cut": "کٹ کریں",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "صفحہ دوبارہ لوڈ کریں",
       "reloadAria": "صفحہ دوبارہ لوڈ کریں",
       "goHomeTooltip": "ہوم پر جائیں",
-      "goHomeAria": "ہوم پر جائیں"
+      "goHomeAria": "ہوم پر جائیں",
+      "stop": "روکیں"
     },
     "volume": {
       "ariaMuted": "والیوم کنٹرول (میوٹ ہے)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "ڈاؤن لوڈ مکمل ہو گیا",
       "downloadInProgress": "ڈاؤن لوڈ جاری ہے",
       "updateInformation": "اپ ڈیٹ کی معلومات"
+    },
+    "support": {
+      "title": "کیا آپ LynxHub سے لطف اندوز ہو رہے ہیں؟",
+      "body": "LynxHub مفت اور اوپن سورس ہے۔ اگر یہ آپ کے کام میں مدد کرتا ہے، تو GitHub پر ریپوزٹری کو اسٹار دینے یا Patreon پر مسلسل ترقی کی حمایت کرنے پر غور کریں۔",
+      "patreonTitle": "Patreon پر حمایت کریں",
+      "patreonNote": "LynxHub کو مفت، فعال اور آزاد رکھنے میں مدد کریں۔",
+      "becomePatron": "حمایت کریں",
+      "dontShowAgain": "دوبارہ نہ دکھائیں"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "ٹرمینل میں چل رہا ہے",
     "openedFiles": "فائلیں کھل گئیں",
     "openedFilesCount": "{count} فائلیں ٹیبز میں کھولی گئیں"
+  },
+  "extensions": {
+    "updating": "ایکسٹینشنز اپ ڈیٹ ہو رہی ہیں"
   }
 }

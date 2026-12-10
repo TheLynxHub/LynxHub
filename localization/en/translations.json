@@ -88,7 +88,13 @@
     "failedToCopy": "Failed to copy to clipboard!",
     "restartToApplyChanges": "To apply the changes, please restart the app.",
     "copiedToClipboard": "Copied to clipboard",
-    "copyFail": "Failed to copy. Please try again."
+    "copyFail": "Failed to copy. Please try again.",
+    "add": "Add",
+    "browser": "Browser",
+    "default": "Default",
+    "terminal": "Terminal",
+    "updateAvailable": "Update available",
+    "url": "URL"
   },
   "nav": {
     "home": "Home",
@@ -456,7 +462,9 @@
             "label": "Select",
             "desc": "Select from a predefined list of values"
           }
-        }
+        },
+        "emptyNoRecognized": "No arguments could be recognized from the provided text.",
+        "emptyPasteConfig": "Paste configuration text above to see parsed arguments."
       },
       "previewCopyTooltip": "Copy Preview to Clipboard",
       "noPreviewAvailable": "No preview available to display",
@@ -1492,7 +1500,8 @@
     "folder": "Folder",
     "backTo": "Back to {name}",
     "emptyFolder": "Empty folder",
-    "emptyBar": "No bookmarks yet. Right click to add."
+    "emptyBar": "No bookmarks yet. Right click to add.",
+    "namePlaceholder": "e.g. GitHub"
   },
   "contextMenu": {
     "cut": "Cut",
@@ -1867,7 +1876,8 @@
       "reloadTooltip": "Reload page",
       "reloadAria": "Reload Page",
       "goHomeTooltip": "Go to Home",
-      "goHomeAria": "Go Home"
+      "goHomeAria": "Go Home",
+      "stop": "Stop"
     },
     "volume": {
       "ariaMuted": "Volume control (muted)",
@@ -2021,5 +2031,8 @@
     "runningInTerminal": "Running in Terminal",
     "openedFiles": "Files Opened",
     "openedFilesCount": "{count} files opened in tabs"
+  },
+  "extensions": {
+    "updating": "Updating Extensions"
   }
 }

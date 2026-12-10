@@ -88,7 +88,13 @@
     "failedToCopy": "Kopiëren naar klembord mislukt!",
     "restartToApplyChanges": "Herstart de app om de wijzigingen toe te passen.",
     "copiedToClipboard": "Gekopieerd naar klembord",
-    "copyFail": "Kopiëren mislukt. Probeer het opnieuw."
+    "copyFail": "Kopiëren mislukt. Probeer het opnieuw.",
+    "add": "Toevoegen",
+    "browser": "Browser",
+    "default": "Standaard",
+    "terminal": "Terminal",
+    "updateAvailable": "Update beschikbaar",
+    "url": "URL"
   },
   "nav": {
     "home": "Start",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "Over"
+    "about": "Over",
+    "joinDiscord": "Word lid van Discord",
+    "supportPatreon": "Steun op Patreon"
   },
   "titleBar": {
     "closeTab": "Tabblad sluiten",
@@ -454,7 +462,9 @@
             "label": "Selectie",
             "desc": "Selecteer uit een vooraf gedefinieerde lijst met waarden"
           }
-        }
+        },
+        "emptyNoRecognized": "Er konden geen argumenten worden herkend uit de opgegeven tekst.",
+        "emptyPasteConfig": "Plak hierboven de configuratietekst om geparseerde argumenten te bekijken."
       },
       "previewCopyTooltip": "Voorbeeld kopiëren naar klembord",
       "noPreviewAvailable": "Geen voorbeeld beschikbaar om weer te geven",
@@ -1490,7 +1500,8 @@
     "folder": "Map",
     "backTo": "Terug naar {name}",
     "emptyFolder": "Lege map",
-    "emptyBar": "Nog geen bladwijzers. Klik met de rechtermuisknop om toe te voegen."
+    "emptyBar": "Nog geen bladwijzers. Klik met de rechtermuisknop om toe te voegen.",
+    "namePlaceholder": "bijv. GitHub"
   },
   "contextMenu": {
     "cut": "Knippen",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "Pagina herladen",
       "reloadAria": "Pagina herladen",
       "goHomeTooltip": "Ga naar Startpagina",
-      "goHomeAria": "Ga naar Startpagina"
+      "goHomeAria": "Ga naar Startpagina",
+      "stop": "Stoppen"
     },
     "volume": {
       "ariaMuted": "Volumeregeling (gedempt)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "Download voltooid",
       "downloadInProgress": "Downloaden bezig",
       "updateInformation": "Update-informatie"
+    },
+    "support": {
+      "title": "Bevalt LynxHub?",
+      "body": "LynxHub is gratis en open-source. Als het je workflow helpt, overweeg dan een ster te geven op GitHub of de doorlopende ontwikkeling te steunen op Patreon.",
+      "patreonTitle": "Steun op Patreon",
+      "patreonNote": "Help LynxHub gratis, actief en onafhankelijk te houden.",
+      "becomePatron": "Steunen",
+      "dontShowAgain": "Niet meer tonen"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "Draait in terminal",
     "openedFiles": "Bestanden geopend",
     "openedFilesCount": "{count} bestanden geopend in tabbladen"
+  },
+  "extensions": {
+    "updating": "Extensies bijwerken"
   }
 }

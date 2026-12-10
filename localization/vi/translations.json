@@ -88,7 +88,13 @@
     "failedToCopy": "Không thể sao chép vào bộ nhớ tạm!",
     "restartToApplyChanges": "Để áp dụng các thay đổi, vui lòng khởi động lại ứng dụng.",
     "copiedToClipboard": "Đã sao chép vào bộ nhớ tạm",
-    "copyFail": "Sao chép thất bại. Vui lòng thử lại."
+    "copyFail": "Sao chép thất bại. Vui lòng thử lại.",
+    "add": "Thêm",
+    "browser": "Trình duyệt",
+    "default": "Mặc định",
+    "terminal": "Terminal",
+    "updateAvailable": "Có bản cập nhật",
+    "url": "URL"
   },
   "nav": {
     "home": "Trang chủ",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "Giới thiệu"
+    "about": "Giới thiệu",
+    "joinDiscord": "Tham gia Discord",
+    "supportPatreon": "Ủng hộ trên Patreon"
   },
   "titleBar": {
     "closeTab": "Đóng tab",
@@ -454,7 +462,9 @@
             "label": "Lựa chọn",
             "desc": "Chọn từ danh sách các giá trị được xác định trước"
           }
-        }
+        },
+        "emptyNoRecognized": "Không thể nhận diện đối số nào từ văn bản đã cung cấp.",
+        "emptyPasteConfig": "Dán văn bản cấu hình ở trên để xem các đối số đã phân tích."
       },
       "previewCopyTooltip": "Sao chép bản xem trước vào bộ nhớ tạm",
       "noPreviewAvailable": "Không có bản xem trước nào để hiển thị",
@@ -1490,7 +1500,8 @@
     "folder": "Thư mục",
     "backTo": "Quay lại {name}",
     "emptyFolder": "Thư mục trống",
-    "emptyBar": "Chưa có dấu trang nào. Nhấp chuột phải để thêm."
+    "emptyBar": "Chưa có dấu trang nào. Nhấp chuột phải để thêm.",
+    "namePlaceholder": "vd. GitHub"
   },
   "contextMenu": {
     "cut": "Cắt",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "Tải lại trang",
       "reloadAria": "Tải lại trang",
       "goHomeTooltip": "Về Trang chủ",
-      "goHomeAria": "Về Trang chủ"
+      "goHomeAria": "Về Trang chủ",
+      "stop": "Dừng"
     },
     "volume": {
       "ariaMuted": "Điều khiển âm lượng (đã tắt tiếng)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "Tải xuống hoàn tất",
       "downloadInProgress": "Đang trong quá trình tải xuống",
       "updateInformation": "Thông tin cập nhật"
+    },
+    "support": {
+      "title": "Bạn thích LynxHub chứ?",
+      "body": "LynxHub miễn phí và mã nguồn mở. Nếu nó giúp ích cho công việc của bạn, hãy cân nhắc gắn sao kho lưu trữ trên GitHub hoặc ủng hộ quá trình phát triển liên tục trên Patreon.",
+      "patreonTitle": "Ủng hộ trên Patreon",
+      "patreonNote": "Giúp giữ LynxHub miễn phí, năng động và độc lập.",
+      "becomePatron": "Ủng hộ",
+      "dontShowAgain": "Không hiển thị lại"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "Đang chạy trong Terminal",
     "openedFiles": "Đã mở các tệp",
     "openedFilesCount": "Đã mở {count} tệp trong các tab"
+  },
+  "extensions": {
+    "updating": "Đang cập nhật tiện ích mở rộng"
   }
 }

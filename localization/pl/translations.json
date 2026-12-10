@@ -88,7 +88,13 @@
     "failedToCopy": "Nie udało się skopiować do schowka!",
     "restartToApplyChanges": "Aby zastosować zmiany, uruchom aplikację ponownie.",
     "copiedToClipboard": "Skopiowano do schowka",
-    "copyFail": "Nie udało się skopiować. Spróbuj ponownie."
+    "copyFail": "Nie udało się skopiować. Spróbuj ponownie.",
+    "add": "Dodaj",
+    "browser": "Przeglądarka",
+    "default": "Domyślny",
+    "terminal": "Terminal",
+    "updateAvailable": "Dostępna aktualizacja",
+    "url": "URL"
   },
   "nav": {
     "home": "Strona główna",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "O programie"
+    "about": "O programie",
+    "joinDiscord": "Dołącz do Discorda",
+    "supportPatreon": "Wesprzyj na Patreonie"
   },
   "titleBar": {
     "closeTab": "Zamknij kartę",
@@ -454,7 +462,9 @@
             "label": "Lista wyboru",
             "desc": "Wybierz z predefiniowanej listy wartości"
           }
-        }
+        },
+        "emptyNoRecognized": "Nie udało się rozpoznać argumentów z podanego tekstu.",
+        "emptyPasteConfig": "Wklej tekst konfiguracji powyżej, aby zobaczyć przeanalizowane argumenty."
       },
       "previewCopyTooltip": "Kopiuj podgląd do schowka",
       "noPreviewAvailable": "Brak podglądu do wyświetlenia",
@@ -1490,7 +1500,8 @@
     "folder": "Folder",
     "backTo": "Powrót do {name}",
     "emptyFolder": "Pusty folder",
-    "emptyBar": "Brak zakładek. Kliknij prawym przyciskiem myszy, aby dodać."
+    "emptyBar": "Brak zakładek. Kliknij prawym przyciskiem myszy, aby dodać.",
+    "namePlaceholder": "np. GitHub"
   },
   "contextMenu": {
     "cut": "Wytnij",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "Odśwież stronę",
       "reloadAria": "Odśwież stronę",
       "goHomeTooltip": "Przejdź do strony głównej",
-      "goHomeAria": "Strona główna"
+      "goHomeAria": "Strona główna",
+      "stop": "Zatrzymaj"
     },
     "volume": {
       "ariaMuted": "Regulacja głośności (wyciszono)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "Pobieranie zakończone",
       "downloadInProgress": "Pobieranie w toku",
       "updateInformation": "Informacje o aktualizacji"
+    },
+    "support": {
+      "title": "Podoba Ci się LynxHub?",
+      "body": "LynxHub jest darmowy i open-source. Jeśli ułatwia Ci pracę, rozważ dodanie gwiazdki repozytorium na GitHubie lub wsparcie dalszego rozwoju na Patreonie.",
+      "patreonTitle": "Wesprzyj na Patreonie",
+      "patreonNote": "Pomóż utrzymać LynxHub darmowym, aktywnym i niezależnym.",
+      "becomePatron": "Wesprzyj",
+      "dontShowAgain": "Nie pokazuj ponownie"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "Uruchomiono w terminalu",
     "openedFiles": "Pliki otwarte",
     "openedFilesCount": "Otwarto {count} plików w kartach"
+  },
+  "extensions": {
+    "updating": "Aktualizowanie rozszerzeń"
   }
 }

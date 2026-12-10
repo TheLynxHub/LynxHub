@@ -88,7 +88,13 @@
     "failedToCopy": "क्लिपबोर्ड पर कॉपी करने में विफल!",
     "restartToApplyChanges": "बदलाव लागू करने के लिए, कृपया ऐप को रीस्टार्ट करें।",
     "copiedToClipboard": "क्लिपबोर्ड पर कॉपी किया गया",
-    "copyFail": "कॉपी करने में विफल। कृपया पुनः प्रयास करें।"
+    "copyFail": "कॉपी करने में विफल। कृपया पुनः प्रयास करें।",
+    "add": "जोड़ें",
+    "browser": "ब्राउज़र",
+    "default": "डिफ़ॉल्ट",
+    "terminal": "टर्मिनल",
+    "updateAvailable": "अपडेट उपलब्ध है",
+    "url": "URL"
   },
   "nav": {
     "home": "होम",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "परिचय"
+    "about": "परिचय",
+    "joinDiscord": "Discord से जुड़ें",
+    "supportPatreon": "Patreon पर समर्थन करें"
   },
   "titleBar": {
     "closeTab": "टैब बंद करें",
@@ -454,7 +462,9 @@
             "label": "चुनें",
             "desc": "मानों की पूर्वनिर्धारित सूची से चुनें"
           }
-        }
+        },
+        "emptyNoRecognized": "दिए गए टेक्स्ट से कोई तर्क पहचाना नहीं जा सका।",
+        "emptyPasteConfig": "पार्स किए गए तर्क देखने के लिए ऊपर कॉन्फ़िगरेशन टेक्स्ट पेस्ट करें।"
       },
       "previewCopyTooltip": "प्रीव्यू क्लिपबोर्ड पर कॉपी करें",
       "noPreviewAvailable": "दिखाने के लिए कोई प्रीव्यू उपलब्ध नहीं है",
@@ -1490,7 +1500,8 @@
     "folder": "फ़ोल्डर",
     "backTo": "{name} पर वापस जाएं",
     "emptyFolder": "खाली फ़ोल्डर",
-    "emptyBar": "अभी तक कोई बुकमार्क नहीं है। जोड़ने के लिए राइट क्लिक करें।"
+    "emptyBar": "अभी तक कोई बुकमार्क नहीं है। जोड़ने के लिए राइट क्लिक करें।",
+    "namePlaceholder": "उदा. GitHub"
   },
   "contextMenu": {
     "cut": "कट करें",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "पेज रीलोड करें",
       "reloadAria": "पेज रीलोड करें",
       "goHomeTooltip": "होम पर जाएं",
-      "goHomeAria": "होम पर जाएं"
+      "goHomeAria": "होम पर जाएं",
+      "stop": "रोकें"
     },
     "volume": {
       "ariaMuted": "वॉल्यूम नियंत्रण (म्यूट किया गया)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "डाउनलोड पूर्ण",
       "downloadInProgress": "डाउनलोड प्रगति पर है",
       "updateInformation": "अपडेट जानकारी"
+    },
+    "support": {
+      "title": "क्या आपको LynxHub पसंद आ रहा है?",
+      "body": "LynxHub मुफ़्त और ओपन-सोर्स है। यदि यह आपके काम में मदद करता है, तो GitHub पर रिपॉज़िटरी को स्टार देने या Patreon पर निरंतर विकास का समर्थन करने पर विचार करें।",
+      "patreonTitle": "Patreon पर समर्थन करें",
+      "patreonNote": "LynxHub को मुफ़्त, सक्रिय और स्वतंत्र बनाए रखने में मदद करें।",
+      "becomePatron": "समर्थन करें",
+      "dontShowAgain": "फिर न दिखाएं"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "टर्मिनल में चल रहा है",
     "openedFiles": "फ़ाइलें खोली गईं",
     "openedFilesCount": "टैब में {count} फ़ाइलें खोली गईं"
+  },
+  "extensions": {
+    "updating": "एक्सटेंशन अपडेट हो रहे हैं"
   }
 }

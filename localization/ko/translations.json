@@ -88,7 +88,13 @@
     "failedToCopy": "클립보드에 복사하지 못했습니다!",
     "restartToApplyChanges": "변경 사항을 적용하려면 앱을 다시 시작해 주세요.",
     "copiedToClipboard": "클립보드에 복사됨",
-    "copyFail": "복사에 실패했습니다. 다시 시도해 주세요."
+    "copyFail": "복사에 실패했습니다. 다시 시도해 주세요.",
+    "add": "추가",
+    "browser": "브라우저",
+    "default": "기본값",
+    "terminal": "터미널",
+    "updateAvailable": "업데이트 사용 가능",
+    "url": "URL"
   },
   "nav": {
     "home": "홈",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "정보"
+    "about": "정보",
+    "joinDiscord": "Discord 참여",
+    "supportPatreon": "Patreon에서 후원"
   },
   "titleBar": {
     "closeTab": "탭 닫기",
@@ -454,7 +462,9 @@
             "label": "선택 (Select)",
             "desc": "사전 정의된 값 목록에서 선택합니다"
           }
-        }
+        },
+        "emptyNoRecognized": "제공된 텍스트에서 인수를 인식할 수 없습니다.",
+        "emptyPasteConfig": "분석된 인수를 보려면 위에 구성 텍스트를 붙여넣으세요."
       },
       "previewCopyTooltip": "미리보기를 클립보드에 복사",
       "noPreviewAvailable": "표시할 미리보기가 없습니다",
@@ -1490,7 +1500,8 @@
     "folder": "폴더",
     "backTo": "{name}(으)로 돌아가기",
     "emptyFolder": "빈 폴더",
-    "emptyBar": "아직 북마크가 없습니다. 마우스 오른쪽 버튼을 클릭하여 추가하세요."
+    "emptyBar": "아직 북마크가 없습니다. 마우스 오른쪽 버튼을 클릭하여 추가하세요.",
+    "namePlaceholder": "예: GitHub"
   },
   "contextMenu": {
     "cut": "잘라내기",
@@ -1747,16 +1758,16 @@
     "getPwsh7": "PowerShell 7 다운로드",
     "pwshDetected": "PowerShell 7이 성공적으로 감지되었습니다.",
     "waitingPwsh": "PowerShell 7 설치 대기 중...",
-    "finishRestart": "설치가 완료되면 이 앱을 다시 시작하여 환경 변수를 새로고침하세요.",
+    "finishRestart": "완료 및 {appName} 다시 시작",
     "awaitingReq": "요구 사항 충족 대기 중...",
     "allStarterInstalled": "모든 스타터 확장 기능이 이미 설치되었습니다.",
     "noOptionalExts": "사용 가능한 선택적 확장 기능이 없습니다.",
-    "selectedExtsReady": "선택한 {count}개의 확장 기능이 설치 준비 완료되었습니다.",
+    "selectedExtsReady": "선택한 확장 기능이 이미 설정되어 사용할 준비가 되었습니다.",
     "discoverMoreMarketplace": "설정 완료 후 확장 기능 마켓플레이스에서 언제든지 더 많은 기능을 추가할 수 있습니다.",
     "starterExtensions": "스타터 확장 기능",
     "enhanceWorkspace": "초기 AI 작업 공간을 확장할 권장 확장 기능을 선택하세요.",
     "countAvailable": "{count}개 사용 가능",
-    "installingExtensionsCount": "{count}개 확장 기능 설치 중...",
+    "installingExtensionsCount": "확장 기능 설치 중...",
     "completeReqsToInstall": "확장 기능을 사전 설치하려면 먼저 핵심 요구 사항을 충족해야 합니다.",
     "selectExtsToInstall": "사전 설치할 확장 기능을 하나 이상 선택하거나 건너뛰세요.",
     "installSelected": "{count}개 설치 및 계속",
@@ -1779,99 +1790,100 @@
     "mainAiModule": "기본 AI 모듈",
     "localAiRuntime": "로컬 AI 런타임 환경",
     "status": {
-      "ready": "Ready",
-      "missing": "Missing",
-      "checking": "Checking...",
-      "installing": "Installing...",
-      "skipped": "Skipped",
-      "pending": "Pending"
+      "ready": "준비됨",
+      "missing": "누락됨",
+      "checking": "확인 중...",
+      "installing": "설치 중...",
+      "skipped": "건너뜀",
+      "pending": "대기 중"
     },
     "completed": {
-      "title": "You're All Set!",
-      "description": "{appName} is fully configured. A quick restart will initialize your workspace with all verified tools and extensions.",
-      "configSummary": "Configuration Summary",
-      "readyToLaunch": "Ready to Launch",
-      "coreTools": "Core Tools",
+      "title": "모든 준비가 완료되었습니다!",
+      "description": "{appName} 구성이 완료되었습니다. 빠르게 다시 시작하면 확인된 모든 도구와 확장 기능으로 작업 공간이 초기화됩니다.",
+      "configSummary": "구성 요약",
+      "readyToLaunch": "실행 준비 완료",
+      "coreTools": "핵심 도구",
       "git": "Git:",
-      "verified": "Verified",
+      "verified": "확인됨",
       "powershell": "PowerShell:",
-      "mainAiEngine": "Main AI Engine:",
-      "installed": "Installed",
-      "installedExtensions": "Installed Extensions",
-      "standardCore": "Standard Core (No extra extensions)",
-      "finishRestart": "Finish & Restart {appName}"
+      "mainAiEngine": "기본 AI 엔진:",
+      "installed": "설치됨",
+      "installedExtensions": "설치된 확장 기능",
+      "standardCore": "표준 코어(추가 확장 기능 없음)",
+      "finishRestart": "완료 및 {appName} 다시 시작"
     },
     "wizard": {
-      "stepWelcome": "Welcome",
-      "stepSystemExtensions": "System & Extensions",
-      "stepReady": "Ready",
-      "appLogoAlt": "App Logo",
-      "setupAssistant": "First-Time Setup Assistant",
-      "progressAria": "Onboarding Progress"
+      "stepWelcome": "환영합니다",
+      "stepSystemExtensions": "시스템 및 확장 기능",
+      "stepReady": "준비 완료",
+      "appLogoAlt": "앱 로고",
+      "setupAssistant": "초기 설정 도우미",
+      "progressAria": "초기 설정 진행률"
     },
     "hero": {
-      "aiTerminal": "AI & Terminal",
-      "modularPlugins": "Modular Plugins",
-      "nativeSpeed": "Native Speed",
-      "logoAlt": "{appName} Core"
+      "aiTerminal": "AI 및 터미널",
+      "modularPlugins": "모듈형 플러그인",
+      "nativeSpeed": "네이티브 속도",
+      "logoAlt": "{appName} 코어"
     },
     "plugins": {
-      "iconAlt": "{name} icon",
-      "installSuccess": "{name} extension installed successfully.",
-      "installFailed": "Failed to install {name} extension."
+      "iconAlt": "{name} 아이콘",
+      "installSuccess": "{name} 확장 기능이 성공적으로 설치되었습니다.",
+      "installFailed": "{name} 확장 기능 설치에 실패했습니다."
     }
   },
   "topBar": {
     "cdTo": {
-      "tooltip": "Change terminal directory (cd)",
-      "aria": "Change Directory",
-      "header": "Change Directory",
-      "chooseFolder": "Choose folder…",
-      "noRecent": "No recent directories",
-      "noDirSelected": "No directory selected",
-      "errorOpening": "Error opening directory",
+      "tooltip": "터미널 디렉터리 변경 (cd)",
+      "aria": "디렉터리 변경",
+      "header": "디렉터리 변경",
+      "chooseFolder": "폴더 선택…",
+      "noRecent": "최근 디렉터리가 없습니다",
+      "noDirSelected": "선택된 디렉터리가 없습니다",
+      "errorOpening": "디렉터리를 여는 중 오류 발생",
       "current": "현재"
     },
     "searchText": {
-      "tooltip": "Search for text",
+      "tooltip": "텍스트 검색",
       "header": "Search",
-      "placeholder": "Search for...",
-      "noMatches": "No matches found",
+      "placeholder": "검색...",
+      "noMatches": "일치하는 항목이 없습니다",
       "next": "Next",
       "previous": "Previous",
-      "clearAria": "Clear search (Escape)",
+      "clearAria": "검색 지우기 (Escape)",
       "regex": "Regex",
       "matchCase": "Match Case",
-      "matchWord": "Match Whole Word"
+      "matchWord": "단어 단위로 일치"
     },
     "scroll": {
-      "toTop": "Scroll to top",
-      "toBottom": "Scroll to bottom",
+      "toTop": "맨 위로 스크롤",
+      "toBottom": "맨 아래로 스크롤",
       "prevCommand": "이전 명령어",
       "nextCommand": "다음 명령어",
       "selectCommandOutput": "명령어 출력 선택"
     },
     "viewSwitch": {
-      "switchToTerminal": "Switch to Terminal",
-      "switchToBrowser": "Switch to Browser"
+      "switchToTerminal": "터미널로 전환",
+      "switchToBrowser": "브라우저로 전환"
     },
     "browserAction": {
-      "goBackTooltip": "Click to go back",
+      "goBackTooltip": "뒤로 가기",
       "goBackAria": "Go Back",
-      "goForwardTooltip": "Click to go forward",
+      "goForwardTooltip": "앞으로 가기",
       "goForwardAria": "Go Forward",
       "stopLoadingTooltip": "Stop loading",
       "stopLoadingAria": "Stop Loading",
       "reloadTooltip": "Reload page",
       "reloadAria": "Reload Page",
       "goHomeTooltip": "Go to Home",
-      "goHomeAria": "Go Home"
+      "goHomeAria": "Go Home",
+      "stop": "중지"
     },
     "volume": {
-      "ariaMuted": "Volume control (muted)",
-      "ariaPlaying": "Volume control (playing)",
-      "ariaDefault": "Volume control",
-      "tooltip": "Click to adjust volume"
+      "ariaMuted": "볼륨 조절 (음소거됨)",
+      "ariaPlaying": "볼륨 조절 (재생 중)",
+      "ariaDefault": "볼륨 조절",
+      "tooltip": "클릭하여 볼륨 조절"
     }
   },
   "session": {
@@ -1885,51 +1897,59 @@
   },
   "app": {
     "error": {
-      "title": "Oops! Something went wrong.",
-      "copyError": "Copy full error message",
+      "title": "이런! 문제가 발생했습니다.",
+      "copyError": "전체 오류 메시지 복사",
       "retry": "Retry",
       "reload": "Reload",
       "restart": "Restart",
       "exit": "Exit",
-      "reportNotice": "If the issue persists, please consider reporting it on GitHub issues.",
-      "githubIssues": "GitHub Issues"
+      "reportNotice": "문제가 계속되면 GitHub 이슈에 보고해 주세요.",
+      "githubIssues": "GitHub 이슈"
     },
     "star": {
-      "title": "Support LynxHub on GitHub",
-      "body": "I hope you are enjoying your experience with LynxHub! If you do, please consider starring LynxHub official repository on GitHub. It helps increase project visibility and supports my ongoing development.",
-      "freeNote": "Starring is completely free and takes just a second.",
+      "title": "GitHub에서 LynxHub 지원하기",
+      "body": "LynxHub를 즐겁게 사용하고 계시길 바랍니다! 마음에 드신다면 GitHub의 공식 LynxHub 저장소에 스타를 눌러 프로젝트의 인지도를 높이고 지속적인 개발을 응원해 주세요.",
+      "freeNote": "스타를 누르는 것은 완전히 무료이며 1초밖에 걸리지 않습니다.",
       "maybeLater": "Maybe Later",
-      "starOnGitHub": "Star on GitHub",
-      "starManually": "star it manually in the browser",
-      "thankYou": "Thank you for supporting LynxHub!",
-      "starFailed": "Failed to star repository.",
-      "starManuallyPrompt": "You can also {link}.",
-      "starSuccessMessage": "Repository starred successfully! Thank you so much for your support! ❤️"
+      "starOnGitHub": "GitHub에서 스타 누르기",
+      "starManually": "브라우저에서 직접 스타 누르기",
+      "thankYou": "LynxHub를 후원해 주셔서 감사합니다!",
+      "starFailed": "저장소에 스타를 누르지 못했습니다.",
+      "starManuallyPrompt": "{link}할 수도 있습니다.",
+      "starSuccessMessage": "저장소에 스타를 눌렀습니다! 소중한 후원에 진심으로 감사드립니다! ❤️"
     },
     "update": {
-      "retrievingReleaseNotes": "Retrieving release notes...",
-      "downloadPage": "Download Page",
+      "retrievingReleaseNotes": "릴리스 노트를 불러오는 중...",
+      "downloadPage": "다운로드 페이지",
       "download": "Download",
-      "downloadProgressAria": "Downloading update",
+      "downloadProgressAria": "업데이트 다운로드 중",
       "percentage": "Percentage",
       "size": "Size",
       "speed": "Speed",
-      "downloadSuccessTitle": "Update Successfully Downloaded",
-      "downloadSuccessDesc": "The update will be installed when you restart the application.",
-      "downloadFailedTitle": "Download Failed",
+      "downloadSuccessTitle": "업데이트가 성공적으로 다운로드되었습니다",
+      "downloadSuccessDesc": "애플리케이션을 다시 시작하면 업데이트가 설치됩니다.",
+      "downloadFailedTitle": "다운로드 실패",
       "tryAgain": "Try Again",
-      "updateWhenClosed": "App will be updated when closed.",
+      "updateWhenClosed": "앱을 닫으면 업데이트됩니다.",
       "buildNumber": "Build Number",
       "releaseDate": "Release Date",
-      "releaseNotes": "Release Notes",
-      "releasesPage": "Releases Page",
-      "failedFetchNotes": "Failed to fetch release notes",
-      "versionNote": "Version {version}",
-      "newUpdateAvailable": "New Update Available!",
-      "downloadUnsuccessful": "Download Unsuccessful",
-      "downloadComplete": "Download Complete",
-      "downloadInProgress": "Download in Progress",
-      "updateInformation": "Update Information"
+      "releaseNotes": "릴리스 노트",
+      "releasesPage": "릴리스 페이지",
+      "failedFetchNotes": "릴리스 노트를 가져오지 못했습니다",
+      "versionNote": "버전 {version}",
+      "newUpdateAvailable": "새로운 업데이트가 있습니다!",
+      "downloadUnsuccessful": "다운로드 실패",
+      "downloadComplete": "다운로드 완료",
+      "downloadInProgress": "다운로드 진행 중",
+      "updateInformation": "업데이트 정보"
+    },
+    "support": {
+      "title": "LynxHub가 마음에 드시나요?",
+      "body": "LynxHub는 무료 오픈 소스입니다. 작업에 도움이 된다면 GitHub 저장소에 스타를 누르거나 Patreon에서 지속적인 개발을 후원해 주세요.",
+      "patreonTitle": "Patreon에서 후원하기",
+      "patreonNote": "LynxHub를 무료이고 활발하며 독립적으로 유지할 수 있도록 도와주세요.",
+      "becomePatron": "후원하기",
+      "dontShowAgain": "다시 보지 않기"
     }
   },
   "toast": {
@@ -1938,49 +1958,49 @@
     "exitApp": "LynxHub 종료"
   },
   "credits": {
-    "backerCommunity": "Backer Community",
-    "supportingDev": "Supporting Open Development",
-    "supportingDevDesc": "I'm a solo developer working on this app, its extensions, and modules full-time. Your support helps keep this project going and allows me to focus on releasing regular updates and improvements.",
-    "joinPatrons": "Join the Patrons",
-    "profileBadge": "Profile Badge",
+    "backerCommunity": "후원자 커뮤니티",
+    "supportingDev": "오픈 개발 지원",
+    "supportingDevDesc": "저는 이 앱과 확장 기능, 모듈을 전업으로 개발하고 있는 1인 개발자입니다. 여러분의 후원은 프로젝트를 유지하고 정기적인 업데이트와 개선 사항을 제공하는 데 큰 힘이 됩니다.",
+    "joinPatrons": "후원자에 참여하기",
+    "profileBadge": "프로필 배지",
     "discordRole": "Discord Role",
-    "membersActive": "{count} active",
-    "joinThisTier": "Join this tier",
-    "beTheFirst": "Be the first {tier}",
-    "claimSlot": "Claim this card slot",
+    "membersActive": "{count}명 활동 중",
+    "joinThisTier": "이 등급에 참여하기",
+    "beTheFirst": "첫 번째 {tier}가 되어 보세요",
+    "claimSlot": "이 카드 슬롯 차지하기",
     "memberSince": "Since {date}"
   },
   "pages": {
     "agents": {
-      "subtitle": "Work smarter with specialized AI agents."
+      "subtitle": "전문화된 AI 에이전트로 더 스마트하게 작업하세요."
     },
     "audio": {
-      "subtitle": "Compose and Manipulate Audio Effortlessly with AI"
+      "subtitle": "AI로 손쉽게 오디오를 작곡하고 편집하세요"
     },
     "games": {
-      "subtitle": "Enjoy Games, Hobbies, and Fun AI Tools"
+      "subtitle": "게임, 취미 및 재미있는 AI 도구를 즐겨보세요"
     },
     "image": {
-      "subtitle": "Create Stunning Visuals with AI-Powered Tools"
+      "subtitle": "AI 기반 도구로 멋진 비주얼을 제작하세요"
     },
     "others": {
-      "subtitle": "Explore miscellaneous tools and other AI features."
+      "subtitle": "다양한 도구와 기타 AI 기능을 살펴보세요."
     },
     "text": {
-      "subtitle": "Unleash Your Creativity with AI-Assisted Writing"
+      "subtitle": "AI 지원 글쓰기로 창의력을 발휘하세요"
     },
     "tools": {
-      "subtitle": "Essential AI Utilities for Your Daily Tasks"
+      "subtitle": "일상 작업을 위한 필수 AI 유틸리티"
     }
   },
   "notification": {
     "title": "알림 센터",
     "empty": "새로운 알림이 없습니다",
-    "imageAlt": "Notification visual"
+    "imageAlt": "알림 이미지"
   },
   "markdown": {
-    "contentNotAccessible": "Content is not accessible.",
-    "readmeNotAccessible": "README is not accessible.",
+    "contentNotAccessible": "콘텐츠에 접근할 수 없습니다.",
+    "readmeNotAccessible": "README에 접근할 수 없습니다.",
     "unableToConnect": "연결할 수 없습니다. 인터넷 상태를 확인해 주세요.",
     "fetchFailed": "콘텐츠를 가져오지 못했습니다.",
     "jumpToFootnote": "각주로 이동"
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "터미널에서 실행 중",
     "openedFiles": "파일 열림",
     "openedFilesCount": "{count}개 파일이 탭에서 열렸습니다"
+  },
+  "extensions": {
+    "updating": "확장 기능 업데이트 중"
   }
 }

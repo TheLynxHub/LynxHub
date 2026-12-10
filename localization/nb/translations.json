@@ -88,7 +88,13 @@
     "failedToCopy": "Kunne ikke kopiere til utklippstavlen!",
     "restartToApplyChanges": "Start appen på nytt for å ta i bruk endringene.",
     "copiedToClipboard": "Kopiert til utklippstavle",
-    "copyFail": "Kunne ikke kopiere. Vennligst prøv igjen."
+    "copyFail": "Kunne ikke kopiere. Vennligst prøv igjen.",
+    "add": "Legg til",
+    "browser": "Nettleser",
+    "default": "Standard",
+    "terminal": "Terminal",
+    "updateAvailable": "Oppdatering tilgjengelig",
+    "url": "URL"
   },
   "nav": {
     "home": "Hjem",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "Om"
+    "about": "Om",
+    "joinDiscord": "Bli med på Discord",
+    "supportPatreon": "Støtt på Patreon"
   },
   "titleBar": {
     "closeTab": "Lukk fane",
@@ -454,7 +462,9 @@
             "label": "Nedtrekksliste",
             "desc": "Velg fra en forhåndsdefinert liste over verdier"
           }
-        }
+        },
+        "emptyNoRecognized": "Ingen argumenter kunne gjenkjennes fra den oppgitte teksten.",
+        "emptyPasteConfig": "Lim inn konfigurasjonstekst ovenfor for å se tolkede argumenter."
       },
       "previewCopyTooltip": "Kopier forhåndsvisning til utklippstavle",
       "noPreviewAvailable": "Ingen forhåndsvisning tilgjengelig",
@@ -1490,7 +1500,8 @@
     "folder": "Mappe",
     "backTo": "Tilbake til {name}",
     "emptyFolder": "Tom mappe",
-    "emptyBar": "Ingen bokmerker ennå. Høyreklikk for å legge til."
+    "emptyBar": "Ingen bokmerker ennå. Høyreklikk for å legge til.",
+    "namePlaceholder": "f.eks. GitHub"
   },
   "contextMenu": {
     "cut": "Klipp ut",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "Last inn siden på nytt",
       "reloadAria": "Last inn siden på nytt",
       "goHomeTooltip": "Gå til Hjem",
-      "goHomeAria": "Gå til Hjem"
+      "goHomeAria": "Gå til Hjem",
+      "stop": "Stopp"
     },
     "volume": {
       "ariaMuted": "Volumkontroll (dempet)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "Nedlasting fullført",
       "downloadInProgress": "Nedlasting pågår",
       "updateInformation": "Oppdateringsinformasjon"
+    },
+    "support": {
+      "title": "Liker du LynxHub?",
+      "body": "LynxHub er gratis og åpen kildekode. Hvis det hjelper arbeidsflyten din, vurder å gi arkivet en stjerne på GitHub eller støtte videre utvikling på Patreon.",
+      "patreonTitle": "Støtt på Patreon",
+      "patreonNote": "Hjelp til å holde LynxHub gratis, aktiv og uavhengig.",
+      "becomePatron": "Støtt",
+      "dontShowAgain": "Ikke vis igjen"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "Kjører i terminal",
     "openedFiles": "Filer åpnet",
     "openedFilesCount": "{count} filer åpnet i faner"
+  },
+  "extensions": {
+    "updating": "Oppdaterer utvidelser"
   }
 }

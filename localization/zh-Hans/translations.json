@@ -88,7 +88,13 @@
     "failedToCopy": "复制到剪贴板失败！",
     "restartToApplyChanges": "若要应用更改，请重启应用程序。",
     "copiedToClipboard": "已复制到剪贴板",
-    "copyFail": "复制失败，请重试。"
+    "copyFail": "复制失败，请重试。",
+    "add": "添加",
+    "browser": "浏览器",
+    "default": "默认",
+    "terminal": "终端",
+    "updateAvailable": "有可用更新",
+    "url": "URL"
   },
   "nav": {
     "home": "首页",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "关于"
+    "about": "关于",
+    "joinDiscord": "加入 Discord",
+    "supportPatreon": "在 Patreon 上支持"
   },
   "titleBar": {
     "closeTab": "关闭标签页",
@@ -454,7 +462,9 @@
             "label": "下拉选择",
             "desc": "从预定义的值列表中进行选择"
           }
-        }
+        },
+        "emptyNoRecognized": "无法从提供的文本中识别任何参数。",
+        "emptyPasteConfig": "在上方粘贴配置文本以查看解析后的参数。"
       },
       "previewCopyTooltip": "复制预览内容到剪贴板",
       "noPreviewAvailable": "暂无可显示的预览内容",
@@ -1490,7 +1500,8 @@
     "folder": "文件夹",
     "backTo": "返回到 {name}",
     "emptyFolder": "空文件夹",
-    "emptyBar": "暂无书签，右键点击此处添加。"
+    "emptyBar": "暂无书签，右键点击此处添加。",
+    "namePlaceholder": "例如 GitHub"
   },
   "contextMenu": {
     "cut": "剪切",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "重新加载页面",
       "reloadAria": "重新加载页面",
       "goHomeTooltip": "前往首页",
-      "goHomeAria": "前往首页"
+      "goHomeAria": "前往首页",
+      "stop": "停止"
     },
     "volume": {
       "ariaMuted": "音量控制（已静音）",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "下载完成",
       "downloadInProgress": "正在下载",
       "updateInformation": "更新信息"
+    },
+    "support": {
+      "title": "喜欢 LynxHub 吗？",
+      "body": "LynxHub 免费且开源。如果它对您的工作有所帮助，欢迎在 GitHub 上为仓库点星，或在 Patreon 上支持持续开发。",
+      "patreonTitle": "在 Patreon 上支持",
+      "patreonNote": "帮助保持 LynxHub 免费、活跃和独立。",
+      "becomePatron": "支持",
+      "dontShowAgain": "不再显示"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "正在终端中运行",
     "openedFiles": "已打开文件",
     "openedFilesCount": "已在标签页中打开 {count} 个文件"
+  },
+  "extensions": {
+    "updating": "正在更新扩展"
   }
 }

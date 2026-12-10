@@ -88,7 +88,13 @@
     "failedToCopy": "فشل النسخ إلى الحافظة!",
     "restartToApplyChanges": "لتطبيق التغييرات، يرجى إعادة تشغيل التطبيق.",
     "copiedToClipboard": "تم النسخ إلى الحافظة",
-    "copyFail": "فشل النسخ. يرجى المحاولة مرة أخرى."
+    "copyFail": "فشل النسخ. يرجى المحاولة مرة أخرى.",
+    "add": "إضافة",
+    "browser": "المتصفح",
+    "default": "افتراضي",
+    "terminal": "الطرفية",
+    "updateAvailable": "يتوفر تحديث",
+    "url": "الرابط"
   },
   "nav": {
     "home": "الرئيسية",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "حول"
+    "about": "حول",
+    "joinDiscord": "انضم إلى Discord",
+    "supportPatreon": "الدعم على Patreon"
   },
   "titleBar": {
     "closeTab": "إغلاق علامة التبويب",
@@ -454,7 +462,9 @@
             "label": "قائمة منسدلة",
             "desc": "الاختيار من قائمة قيم محددة مسبقاً"
           }
-        }
+        },
+        "emptyNoRecognized": "تعذر التعرف على أي معاملات من النص المقدم.",
+        "emptyPasteConfig": "الصق نص الإعدادات أعلاه لرؤية المعاملات المحللة."
       },
       "previewCopyTooltip": "نسخ المعاينة إلى الحافظة",
       "noPreviewAvailable": "لا توجد معاينة متاحة للعرض",
@@ -1490,7 +1500,8 @@
     "folder": "مجلد",
     "backTo": "العودة إلى {name}",
     "emptyFolder": "مجلد فارغ",
-    "emptyBar": "لا توجد إشارات مرجعية بعد. انقر بزر الماوس الأيمن للإضافة."
+    "emptyBar": "لا توجد إشارات مرجعية بعد. انقر بزر الماوس الأيمن للإضافة.",
+    "namePlaceholder": "مثال: GitHub"
   },
   "contextMenu": {
     "cut": "قص",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "إعادة تحميل الصفحة",
       "reloadAria": "إعادة تحميل الصفحة",
       "goHomeTooltip": "الانتقال إلى الصفحة الرئيسية",
-      "goHomeAria": "الصفحة الرئيسية"
+      "goHomeAria": "الصفحة الرئيسية",
+      "stop": "إيقاف"
     },
     "volume": {
       "ariaMuted": "التحكم في الصوت (مكتوم)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "اكتمل التنزيل",
       "downloadInProgress": "التنزيل قيد التقدم",
       "updateInformation": "معلومات التحديث"
+    },
+    "support": {
+      "title": "هل تستمتع بـ LynxHub؟",
+      "body": "LynxHub مجاني ومفتوح المصدر. إذا كان يساعدك في عملك، فكّر في تمييز المستودع بنجمة على GitHub أو دعم التطوير المستمر على Patreon.",
+      "patreonTitle": "الدعم على Patreon",
+      "patreonNote": "ساعد في إبقاء LynxHub مجانياً ونشطاً ومستقلاً.",
+      "becomePatron": "دعم",
+      "dontShowAgain": "عدم الإظهار مجدداً"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "قيد التشغيل في الطرفية",
     "openedFiles": "تم فتح الملفات",
     "openedFilesCount": "تم فتح {count} ملفات في علامات تبويب"
+  },
+  "extensions": {
+    "updating": "جارٍ تحديث الإضافات"
   }
 }

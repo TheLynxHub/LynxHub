@@ -88,7 +88,13 @@
     "failedToCopy": "Kopiointi leikepöydälle epäonnistui!",
     "restartToApplyChanges": "Käynnistä sovellus uudelleen ottaaksesi muutokset käyttöön.",
     "copiedToClipboard": "Kopioitu leikepöydälle",
-    "copyFail": "Kopiointi epäonnistui. Yritä uudelleen."
+    "copyFail": "Kopiointi epäonnistui. Yritä uudelleen.",
+    "add": "Lisää",
+    "browser": "Selain",
+    "default": "Oletus",
+    "terminal": "Pääte",
+    "updateAvailable": "Päivitys saatavilla",
+    "url": "URL"
   },
   "nav": {
     "home": "Koti",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "Tietoja"
+    "about": "Tietoja",
+    "joinDiscord": "Liity Discordiin",
+    "supportPatreon": "Tue Patreonissa"
   },
   "titleBar": {
     "closeTab": "Sulje välilehti",
@@ -454,7 +462,9 @@
             "label": "Valinta",
             "desc": "Valitse ennalta määritetystä arvolistasta"
           }
-        }
+        },
+        "emptyNoRecognized": "Annetusta tekstistä ei voitu tunnistaa argumentteja.",
+        "emptyPasteConfig": "Liitä määritysteksti ylle nähdäksesi jäsennetyt argumentit."
       },
       "previewCopyTooltip": "Kopioi esikatselu leikepöydälle",
       "noPreviewAvailable": "Ei näytettävää esikatselua",
@@ -1490,7 +1500,8 @@
     "folder": "Kansio",
     "backTo": "Takaisin kohteeseen {name}",
     "emptyFolder": "Tyhjä kansio",
-    "emptyBar": "Ei vielä kirjanmerkkejä. Lisää napsauttamalla hiiren kakkospainikkeella."
+    "emptyBar": "Ei vielä kirjanmerkkejä. Lisää napsauttamalla hiiren kakkospainikkeella.",
+    "namePlaceholder": "esim. GitHub"
   },
   "contextMenu": {
     "cut": "Leikkaa",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "Lataa sivu uudelleen",
       "reloadAria": "Lataa sivu uudelleen",
       "goHomeTooltip": "Siirry kotisivulle",
-      "goHomeAria": "Siirry kotisivulle"
+      "goHomeAria": "Siirry kotisivulle",
+      "stop": "Pysäytä"
     },
     "volume": {
       "ariaMuted": "Äänenvoimakkuuden säätö (mykistetty)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "Lataus valmis",
       "downloadInProgress": "Lataus käynnissä",
       "updateInformation": "Päivityksen tiedot"
+    },
+    "support": {
+      "title": "Pidätkö LynxHubista?",
+      "body": "LynxHub on ilmainen ja avoimen lähdekoodin sovellus. Jos se auttaa työnkulussasi, harkitse tähden antamista GitHub-arkistolle tai jatkuvan kehityksen tukemista Patreonissa.",
+      "patreonTitle": "Tue Patreonissa",
+      "patreonNote": "Auta pitämään LynxHub ilmaisena, aktiivisena ja itsenäisenä.",
+      "becomePatron": "Tue",
+      "dontShowAgain": "Älä näytä uudelleen"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "Suoritetaan päätteessä",
     "openedFiles": "Tiedostot avattu",
     "openedFilesCount": "{count} tiedostoa avattu välilehdille"
+  },
+  "extensions": {
+    "updating": "Päivitetään laajennuksia"
   }
 }

@@ -88,7 +88,13 @@
     "failedToCopy": "Impossibile copiare negli appunti!",
     "restartToApplyChanges": "Per applicare le modifiche, riavvia l'applicazione.",
     "copiedToClipboard": "Copiato negli appunti",
-    "copyFail": "Copia non riuscita. Riprova."
+    "copyFail": "Copia non riuscita. Riprova.",
+    "add": "Aggiungi",
+    "browser": "Browser",
+    "default": "Predefinito",
+    "terminal": "Terminale",
+    "updateAvailable": "Aggiornamento disponibile",
+    "url": "URL"
   },
   "nav": {
     "home": "Home",
@@ -107,7 +113,9 @@
     "discord": "Discord",
     "patreon": "Patreon",
     "twitter": "X (Twitter)",
-    "about": "Informazioni"
+    "about": "Informazioni",
+    "joinDiscord": "Unisciti a Discord",
+    "supportPatreon": "Supporta su Patreon"
   },
   "titleBar": {
     "closeTab": "Chiudi scheda",
@@ -454,7 +462,9 @@
             "label": "Selezione",
             "desc": "Seleziona da un elenco predefinito di valori"
           }
-        }
+        },
+        "emptyNoRecognized": "Nessun argomento riconosciuto dal testo fornito.",
+        "emptyPasteConfig": "Incolla il testo di configurazione sopra per vedere gli argomenti analizzati."
       },
       "previewCopyTooltip": "Copia anteprima negli appunti",
       "noPreviewAvailable": "Nessuna anteprima disponibile da visualizzare",
@@ -1490,7 +1500,8 @@
     "folder": "Cartella",
     "backTo": "Torna a {name}",
     "emptyFolder": "Cartella vuota",
-    "emptyBar": "Ancora nessun segnalibro. Fai clic con il tasto destro per aggiungerne uno."
+    "emptyBar": "Ancora nessun segnalibro. Fai clic con il tasto destro per aggiungerne uno.",
+    "namePlaceholder": "es. GitHub"
   },
   "contextMenu": {
     "cut": "Taglia",
@@ -1865,7 +1876,8 @@
       "reloadTooltip": "Ricarica pagina",
       "reloadAria": "Ricarica pagina",
       "goHomeTooltip": "Vai alla Home",
-      "goHomeAria": "Vai alla Home"
+      "goHomeAria": "Vai alla Home",
+      "stop": "Ferma"
     },
     "volume": {
       "ariaMuted": "Controllo volume (audio disattivato)",
@@ -1930,6 +1942,14 @@
       "downloadComplete": "Download completato",
       "downloadInProgress": "Download in corso",
       "updateInformation": "Informazioni sull'aggiornamento"
+    },
+    "support": {
+      "title": "Ti piace LynxHub?",
+      "body": "LynxHub è gratuito e open-source. Se ti aiuta nel tuo flusso di lavoro, considera di mettere una stella al repository su GitHub o supportare lo sviluppo continuo su Patreon.",
+      "patreonTitle": "Supporta su Patreon",
+      "patreonNote": "Aiuta a mantenere LynxHub gratuito, attivo e indipendente.",
+      "becomePatron": "Supporta",
+      "dontShowAgain": "Non mostrare più"
     }
   },
   "toast": {
@@ -2011,5 +2031,8 @@
     "runningInTerminal": "In esecuzione nel terminale",
     "openedFiles": "File aperti",
     "openedFilesCount": "{count} file aperti nelle schede"
+  },
+  "extensions": {
+    "updating": "Aggiornamento estensioni"
   }
 }
