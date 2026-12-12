@@ -92,8 +92,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: V${{ steps.package_version.outputs.version }}
-          name: V${{ steps.package_version.outputs.version }}
-          body: V${{ steps.package_version.outputs.version }}
+          name: v${{ steps.package_version.outputs.version }}
           draft: true
           prerelease: false
           repository: ${{ env.REPO_OWNER }}/${{ env.PUBLIC_REPO_NAME }}
@@ -175,8 +174,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: V${{ steps.package_version.outputs.version }}
-          name: V${{ steps.package_version.outputs.version }}
-          body: V${{ steps.package_version.outputs.version }}
+          name: v${{ steps.package_version.outputs.version }}
           draft: true
           prerelease: false
           repository: ${{ env.REPO_OWNER }}/${{ env.PUBLIC_REPO_NAME }}
@@ -250,8 +248,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: V${{ steps.package_version.outputs.version }}
-          name: V${{ steps.package_version.outputs.version }}
-          body: V${{ steps.package_version.outputs.version }}
+          name: v${{ steps.package_version.outputs.version }}
           draft: true
           prerelease: false
           repository: ${{ env.REPO_OWNER }}/${{ env.PUBLIC_REPO_NAME }}
@@ -324,8 +321,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: V${{ steps.package_version.outputs.version }}
-          name: V${{ steps.package_version.outputs.version }}
-          body: V${{ steps.package_version.outputs.version }}
+          name: v${{ steps.package_version.outputs.version }}
           draft: true
           prerelease: false
           repository: ${{ env.REPO_OWNER }}/${{ env.PUBLIC_REPO_NAME }}
@@ -398,8 +394,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: V${{ steps.package_version.outputs.version }}
-          name: V${{ steps.package_version.outputs.version }}
-          body: V${{ steps.package_version.outputs.version }}
+          name: v${{ steps.package_version.outputs.version }}
           draft: true
           prerelease: false
           repository: ${{ env.REPO_OWNER }}/${{ env.PUBLIC_REPO_NAME }}
@@ -472,8 +467,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: V${{ steps.package_version.outputs.version }}
-          name: V${{ steps.package_version.outputs.version }}
-          body: V${{ steps.package_version.outputs.version }}
+          name: v${{ steps.package_version.outputs.version }}
           draft: true
           prerelease: false
           repository: ${{ env.REPO_OWNER }}/${{ env.PUBLIC_REPO_NAME }}
@@ -512,8 +506,60 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: V${{ needs.build-linux-x64.outputs.version }}
-          name: V${{ needs.build-linux-x64.outputs.version }}
-          body: V${{ needs.build-linux-x64.outputs.version }}
+          name: v${{ needs.build-linux-x64.outputs.version }}
+          body: |
+            <div align="center">
+
+            [![${{ needs.build-linux-x64.outputs.version }}](https://assets.lynxhub.app/statics/release-banner_${{ needs.build-linux-x64.outputs.version }}.svg)](https://github.com/TheLynxHub/LynxHub)
+
+            </div>
+
+            __Description__
+
+            <img width="800" height="6" alt="separator" src="https://assets.lynxhub.app/statics/separator.svg" />
+
+            __Changelogs___
+
+            <img width="800" height="6" alt="separator" src="https://assets.lynxhub.app/statics/separator.svg" />
+
+            ## 📥 Download LynxHub V${{ needs.build-linux-x64.outputs.version }}
+
+            ### 🪟 Windows (10 / 11)
+
+            | Type | x64 *(Most PCs)* | ARM64 |
+            | :--- | :--- | :--- |
+            | **Installer** ⭐ *Recommended* | [⬇️ Download Setup (`.exe`)](https://github.com/KindaBrazy/LynxHub/releases/download/V${{ needs.build-linux-x64.outputs.version }}/LynxHub-V${{ needs.build-linux-x64.outputs.version }}-win_x64-Setup.exe) | [⬇️ Download Setup (`.exe`)](https://github.com/KindaBrazy/LynxHub/releases/download/V${{ needs.build-linux-x64.outputs.version }}/LynxHub-V${{ needs.build-linux-x64.outputs.version }}-win_arm64-Setup.exe) |
+            | **Portable** *(No install)* | [⬇️ Download Portable (`.exe`)](https://github.com/KindaBrazy/LynxHub/releases/download/V${{ needs.build-linux-x64.outputs.version }}/LynxHub-V${{ needs.build-linux-x64.outputs.version }}-win-Portable_x64.exe) | [⬇️ Download Portable (`.exe`)](https://github.com/KindaBrazy/LynxHub/releases/download/V${{ needs.build-linux-x64.outputs.version }}/LynxHub-V${{ needs.build-linux-x64.outputs.version }}-win-Portable_arm64.exe) |
+
+            ### 🐧 Linux
+
+            | Format / Distro | x64 (`amd64` / `x86_64`) | ARM64 (`arm64` / `aarch64`) |
+            | :--- | :--- | :--- |
+            | **Debian / Ubuntu** | [⬇️ Download `.deb`](https://github.com/KindaBrazy/LynxHub/releases/download/V${{ needs.build-linux-x64.outputs.version }}/LynxHub-V${{ needs.build-linux-x64.outputs.version }}-linux_amd64.deb) | [⬇️ Download `.deb`](https://github.com/KindaBrazy/LynxHub/releases/download/V${{ needs.build-linux-x64.outputs.version }}/LynxHub-V${{ needs.build-linux-x64.outputs.version }}-linux_arm64.deb) |
+            | **Fedora / RHEL** | [⬇️ Download `.rpm`](https://github.com/KindaBrazy/LynxHub/releases/download/V${{ needs.build-linux-x64.outputs.version }}/LynxHub-V${{ needs.build-linux-x64.outputs.version }}-linux_x86_64.rpm) | [⬇️ Download `.rpm`](https://github.com/KindaBrazy/LynxHub/releases/download/V${{ needs.build-linux-x64.outputs.version }}/LynxHub-V${{ needs.build-linux-x64.outputs.version }}-linux_aarch64.rpm) |
+            | **Universal Portable** ⭐ | [⬇️ Download `.AppImage`](https://github.com/KindaBrazy/LynxHub/releases/download/V${{ needs.build-linux-x64.outputs.version }}/LynxHub-V${{ needs.build-linux-x64.outputs.version }}-linux-Portable_x86_64.AppImage) | [⬇️ Download `.AppImage`](https://github.com/KindaBrazy/LynxHub/releases/download/V${{ needs.build-linux-x64.outputs.version }}/LynxHub-V${{ needs.build-linux-x64.outputs.version }}-linux-Portable_arm64.AppImage) |
+            | **Archive** | [⬇️ Download `.tar.gz`](https://github.com/KindaBrazy/LynxHub/releases/download/V${{ needs.build-linux-x64.outputs.version }}/LynxHub-V${{ needs.build-linux-x64.outputs.version }}-linux_x64.tar.gz) | [⬇️ Download `.tar.gz`](https://github.com/KindaBrazy/LynxHub/releases/download/V${{ needs.build-linux-x64.outputs.version }}/LynxHub-V${{ needs.build-linux-x64.outputs.version }}-linux_arm64.tar.gz) |
+
+            ### 🍎 macOS *(Beta)*
+
+            | Type | Apple Silicon *(M1–M4 / arm64)* | Intel *(x64)* |
+            | :--- | :--- | :--- |
+            | **Installer** ⭐ *Recommended* | [⬇️ Download `.dmg`](https://github.com/KindaBrazy/LynxHub/releases/download/V${{ needs.build-linux-x64.outputs.version }}/LynxHub-V${{ needs.build-linux-x64.outputs.version }}-mac_arm64.dmg) | [⬇️ Download `.dmg`](https://github.com/KindaBrazy/LynxHub/releases/download/V${{ needs.build-linux-x64.outputs.version }}/LynxHub-V${{ needs.build-linux-x64.outputs.version }}-mac_x64.dmg) |
+            | **Archive** | [⬇️ Download `.zip`](https://github.com/KindaBrazy/LynxHub/releases/download/V${{ needs.build-linux-x64.outputs.version }}/LynxHub-V${{ needs.build-linux-x64.outputs.version }}-mac_arm64.zip) | [⬇️ Download `.zip`](https://github.com/KindaBrazy/LynxHub/releases/download/V${{ needs.build-linux-x64.outputs.version }}/LynxHub-V${{ needs.build-linux-x64.outputs.version }}-mac_x64.zip) |
+
+            > [!NOTE]
+            > LynxHub is not code-signed with an Apple Developer certificate, so macOS will show a security warning on first launch. The app is safe to use; you only need to bypass this once:
+            >
+            > 1. **Right-click** (or Control-click) on the app and select **Open**.
+            > 2. Click **Open** in the dialog that appears.
+            > 3. *Alternative:* Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
+
+            <img width="800" height="6" alt="separator" src="https://assets.lynxhub.app/statics/separator.svg" />
+
+            ### 🌱 Source
+
+            - Full Changes: [`??? -> V${{ needs.build-linux-x64.outputs.version }}`](https://github.com/KindaBrazy/LynxHub/compare/???...???)
+            - Source Point: [`???`](https://github.com/KindaBrazy/LynxHub/tree/???)
           draft: true
           prerelease: false
           repository: ${{ env.REPO_OWNER }}/${{ env.PUBLIC_REPO_NAME }}
