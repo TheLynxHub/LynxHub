@@ -2,46 +2,41 @@
 
 ## Primary Files
 
-- Schema definitions: `src/common/types/storage.ts`
-- SQLite Drizzle schemas: `src/main/storage/schema/`
-- Base SQLite manager + DDL + default data: `src/main/storage/index.ts` (`BaseSqliteStorage`)
-- High-level SQLite storage operations: `src/main/storage/storageOperations.ts` (`SqliteStorageManager`)
-- Database initialization & legacy LowDB config cleanup: `src/main/storage/db.ts`, `src/main/storage/db.dev.ts`, `src/main/storage/db.prod.ts`
-- Channel constants: `src/common/consts/ipcChannels/storage.ts`
-- Main IPC bindings: `src/main/ipc/storage.ts`
-- Renderer IPC wrappers: `src/renderer/shared/ipc/storage.ts`
-- Renderer startup storage cache: `src/renderer/mainWindow/redux/storageInit.ts`
-- Redux preloaded mapping: `src/renderer/mainWindow/redux/store.ts`
+- Schema types: `src/common/types/storage.ts` (`AppStorageData`), `src/common/types/session.ts`, `src/common/types/bookmarks.ts`
+- Drizzle tables: `src/main/storage/schema/index.ts` (19 tables)
+- Base SQLite + DDL + defaults: `src/main/storage/index.ts` (`BaseSqliteStorage`, `DEFAULT_DATA`)
+- Operations & encrypted cache: `src/main/storage/storageOperations.ts` (`SqliteStorageManager`)
+- Database connections: `src/main/storage/db.ts` (`openSqliteDatabase`, `cleanupLegacyLowdbConfigs`), `db.dev.ts` (`LynxHub-Dev.db`), `db.prod.ts` (`LynxHub.db`)
+- Migrations: `src/main/storage/migrations.ts` (`SqliteStorageMigrationManager`)
+- IPC & startup hydration: `src/common/consts/ipcChannels/storage.ts`, `src/main/ipc/storage.ts`, `src/renderer/shared/ipc/storage.ts`, `src/renderer/mainWindow/redux/storageInit.ts`, `src/renderer/mainWindow/redux/store.ts`
 
-## Runtime Flow
+## Database Location & Pragmas
 
-1. Main process constructs `StorageManager` (`SqliteStorageManager`) in `src/main/managers/classHolder.ts`.
-2. `BaseSqliteStorage` (`src/main/storage/index.ts`) initializes SQLite database in WAL mode using `better-sqlite3` and `drizzle-orm`.
-3. `BaseSqliteStorage.ensureTablesExist()` ensures required tables exist (`meta_storage`, `app_settings`, `cards_settings`, `cards_config`, `terminal_settings`, `browser_settings`, `browser_history`, `browser_favorites`, `browser_fav_icons`, `notification_settings`, `plugin_settings`, `performance_settings`, `custom_storage`, `extension_storage`, `module_storage`, `statics_storage`, `quick_web_settings`, `session_storage`).
-4. On opening the database, `cleanupLegacyLowdbConfigs()` removes any legacy LowDB `.config` files so users upgrading from old LowDB versions get a clean SQLite start. `SqliteStorageMigrationManager` runs incremental SQLite schema migrations.
-5. `SqliteStorageManager` (`src/main/storage/storageOperations.ts`) exposes domain methods for cards, browser, notifications, plugins, performance, and custom key-value storage.
-6. `listenStorage()` and `listenStorageUtils()` in `src/main/ipc/storage.ts` bind IPC channels to storage manager methods.
-7. Renderer uses `src/renderer/shared/ipc/storage.ts` wrappers to get/update storage and to listen for storage utility events.
-8. Main window renderer initializes once via `initializeStorage()` (`storageIpc.getAll()`), then builds Redux preloaded state from cached storage.
+- **Non-portable**: `app.getPath('userData')` (`LynxHub.db` in prod, `LynxHub-Dev.db` in dev).
+- **Portable**: `<exe>/<APP_NAME>_Data/`.
+- **Pragmas (`db.ts`)**: `journal_mode = WAL`, `synchronous = NORMAL`, `temp_store = MEMORY`, `mmap_size = 268435456`, `cache_size = -32000`, `busy_timeout = 5000`.
+- **Legacy cleanup**: `cleanupLegacyLowdbConfigs()` removes leftover `.config` files from older pre-SQLite installs on startup.
 
-## Stored Data Location
+## SQLite Tables (`src/main/storage/schema/index.ts`)
 
-- SQLite database file: `lynxhub.db` (or `lynxhub-dev.db` in dev mode).
-- Non-portable mode: app data under `app.getPath('userData')`.
-- Portable mode: data under `<exe>/<APP_NAME>_Data/`.
+| Category | Tables | Notes |
+| --- | --- | --- |
+| Settings JSON blobs | `app_settings`, `cards_settings`, `cards_config`, `terminal_settings`, `browser_settings`, `notification_settings`, `plugin_settings`, `performance_settings`, `quick_web_settings` | Keyed by `id`, JSON column `data` + `updated_at` |
+| Metadata & KV | `meta_storage`, `custom_storage` | `meta_storage` holds `storage.version` and `session_clean_exit`; `custom_storage` holds general KV |
+| Plugin KV | `extension_storage`, `module_storage` | Scoped by `(extension_name, key)` or `(module_name, key)` with unique index |
+| Statics metadata | `statics_storage` | Active statics release tag, broken versions, `last_checked_at` |
+| Browser encrypted | `browser_history`, `browser_favorites`, `browser_fav_icons` | Encrypted strings via Electron `safeStorage` |
+| Bookmarks | `browser_bookmarks` | Tree items (`id`, `parent_id`, `type`, `title`, `url`, `fav_icon`, `show_icon_only`, `order`) |
+| Session & crash recovery | `session_storage` | Keys: `'current'`, `'last_closed'`, `'crashed'` (`SessionSnapshot` JSON) |
 
-## Encrypted Browser Data
+## Startup & Hydration Flow
 
-- Browser tables (`browser_history`, `browser_favorites`) store encrypted payload fields.
-- `SqliteStorageManager.decryptBrowserData()` builds in-memory decrypted cache upon app startup.
-- `SqliteStorageManager.getBrowserDataSecurely()` reads decrypted cache.
-- `SqliteStorageManager.updateBrowserDataSecurely()` updates decrypted cache, encrypts fields, then persists to SQLite tables.
-- Do not write these browser fields directly with plain `updateData('browser', ...)` unless values are already encrypted.
+1. `classHolder` constructs `StorageManager` (`SqliteStorageManager`) eagerly -> opens SQLite -> `ensureTablesExist()` -> `initializeDefaults()` -> `migrateLegacyBrowserDataToRowTables()` -> `runStorageMigrations()`.
+2. `initializeLynxHub()` calls `await storageManager.decryptBrowserData()` and checks `storageManager.isCleanExit()` (copying `'current'` -> `'crashed'` on crash), then marks `markCleanExit(false)`.
+3. Renderer calls `initializeStorage()` (`storageIpc.getAll()` + `isDarkMode()`) once before creating the Redux store, mapping values in `buildPreloadedState()`.
 
-## Versioning and Migrations
+## Encrypted Browser Data & DPAPI Caveat
 
-- Schema version lives at `storage.version` in `DEFAULT_DATA`.
-- Tables are defined and initialized in `src/main/storage/index.ts` and `src/main/storage/schema/`.
-- Incremental schema migrations are handled by `SqliteStorageMigrationManager` in `src/main/storage/migrations.ts`.
-
-
+- `browser_history`, `browser_favorites`, and `browser_fav_icons` store `safeStorage`-encrypted values.
+- On startup `decryptBrowserData()` populates `decryptedBrowserData` in memory and tracks `favIconEncUrlMap` (mapping decrypted URL -> exact stored ciphertext key because Windows DPAPI ciphertexts are non-deterministic, so re-encrypting the same URL produces different bytes that wouldn't match `WHERE url = ?`).
+- Always use `SqliteStorageManager` methods (`getBrowserDataSecurely`, `addBrowserHistory`, `addBrowserFavorite`, `updateBrowserFavIconTitle`, `removeBrowserFavIcon`, etc.) when reading or mutating these tables.

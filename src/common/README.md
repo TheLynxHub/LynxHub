@@ -1,117 +1,50 @@
 # LynxHub Shared Contracts (`src/common`)
 
-`src/common` is the contract layer shared by:
+Cross-runtime contracts shared between `src/main`, `src/renderer`, `src/preload`, and external plugin modules/extensions. If a channel, type, or pure helper crosses process boundaries, define it here first.
 
-- main process code (`src/main`)
-- renderer code (`src/renderer`)
-- preload code (`src/preload`)
-- plugin/module API surfaces consumed by external packages
+## Directory Map
 
-If something crosses process/runtime boundaries, it should usually be defined here first.
+| Path | Purpose |
+| --- | --- |
+| `consts/index.ts` | App metadata (`APP_NAME`, `APP_VERSION`, `APP_BUILD_NUMBER`), API versions (`MODULE_API_VERSION`, `EXTENSION_API_VERSION`), folder names, `PageID`, `PageTitles`, URLs |
+| `consts/hotkeys.ts` | `Get_Default_Hotkeys()` defaults and metadata |
+| `consts/ipcChannels/*.ts` | Canonical IPC channel string constants grouped by domain (23 domain files) |
+| `types/index.ts` | Core models (`TabInfo`, `TabContextMenuPayload`, `ToastWindowMessageType`, `DiscordData`, etc.) |
+| `types/ipc.ts` | Cross-process IPC payload/response types (`MainHT<T>`, `FavIcons`, `ProcessMetricsReport`, `ExtensionsData`, etc.) |
+| `types/storage.ts` | Source of truth for persisted storage shape (`AppStorageData` + section types) |
+| `types/session.ts` | `SessionSnapshot`, `SavedTab`, `SavedRunningCard`, `SessionRestoreConfig`, `SessionCrashStatus` |
+| `types/bookmarks.ts` | `BookmarkNode`, `BookmarkItem`, `BookmarkFolder`, `CreateBookmarkInput`, `UpdateBookmarkInput` |
+| `types/cli.ts` | `AppCliOptions` (`unloadPlugins`, `logMetrics`, `rawArgs`) |
+| `types/localization.ts` | `LanguageManifest`, `LanguagePack`, `TranslationDictionary`, `LanguageDirection` |
+| `types/git.ts`, `fileSystem.ts`, `downloadManager.ts`, `shareScreen.ts`, `ipcEvents.ts` | Domain-specific shared interfaces |
+| `types/plugins/` | External plugin contracts (`index.ts` for metadata/versioning/sync; `modules.ts` for `CardData`, `CardRendererMethods`, `MainModules`, `InstallationStepper`, `MainModuleUtils`) |
+| `utils/` | Runtime-safe helpers (`arrays.ts`, `env.ts`, `fileUtils.ts`, `formatting.ts`, `platform.ts`, `plugins.ts`, `strings.ts`, `time.ts`, `toast.ts`, `urlUtils.ts`) |
 
-## Why this folder exists
+## IPC Channel Domains (`consts/ipcChannels/`)
 
-This folder keeps cross-process behavior stable by centralizing:
+`actions`, `application`, `bookmarks`, `bookmarkTooltip`, `browser`, `contextMenu`, `dialogsWindow`, `downloadManager`, `files`, `git`, `localization`, `module`, `plugins`, `pty`, `quickWeb`, `session`, `shareScreen`, `statics`, `storage`, `toastWindow`, `user`, `userImages`, `utils`.
 
-- IPC channel names
-- shared TypeScript models
-- utility functions safe to reuse in multiple runtimes
-- app-level constants sourced from `package.json`
+When adding an IPC method:
+1. Add the channel key in `consts/ipcChannels/<domain>.ts`.
+2. Add/update payload types in `types/ipc.ts` or the domain type file.
+3. Implement main listener in `src/main/ipc/<domain>.ts` and register in `src/main/ipc/index.ts`.
+4. Add renderer wrapper in `src/renderer/shared/ipc/<domain>.ts`.
 
-Without this layer, main and renderer can drift and break each other silently.
+## Plugin API Surface (`types/plugins/` & `consts/index.ts`)
 
-## Directory map
+`MODULE_API_VERSION` and `EXTENSION_API_VERSION` read directly from `package.json` `appDetails`.
+- Prefer additive, backward-compatible contract changes (optional fields/methods).
+- For breaking changes, bump the corresponding API version in `package.json` and update both main and renderer loaders together.
 
-| Path                      | Purpose                                                                             | Notes                                                        |
-| ------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `consts/index.ts`         | App-level constants (name, version, links, page IDs, folder names).                 | Pulls from `package.json` and is consumed by both processes. |
-| `consts/hotkeys.ts`       | Default hotkey definitions and metadata.                                            | Used by storage defaults and UI settings.                    |
-| `consts/ipcChannels/*.ts` | Canonical IPC channel names grouped by domain.                                      | Must stay in sync with main handlers and renderer wrappers.  |
-| `types/index.ts`          | Core shared types (`RepositoryInfo`, updates, notifications, tab data, etc.).       | General contracts across app features.                       |
-| `types/ipc.ts`            | IPC payload/event types.                                                            | Keep channel payload types here, not inside handlers.        |
-| `types/storage.ts`        | Full persistent storage schema (`AppStorageData`).                                  | Source of truth for storage structure.                       |
-| `types/plugins/*`         | Module/extension API contracts.                                                     | Breaking changes here can break external plugins.            |
-| `utils/*.ts`              | Runtime-safe helpers (formatting, URL, file name sanitizing, time, plugin helpers). | Avoid direct Electron dependencies here.                     |
+## Runtime Boundary Rules
 
-## IPC contract model
+Code in `src/common` is bundled into Node (Electron main), Preload, and Browser (Vite renderer) targets:
+- Do NOT import `electron` runtime APIs (only `type` imports if strictly necessary).
+- Do NOT use Node-only modules (`node:fs`, `node:path`) or assume `window`/`document` globals exist unguarded.
+- Keep exports pure and serializable; avoid module-level side effects.
 
-Channel names are declared in `consts/ipcChannels/*` and then used in:
-
-- main listeners and handlers in `src/main/ipc/*`
-- renderer wrappers in `src/renderer/shared/ipc/*`
-
-Current domain files:
-
-- `application.ts`
-- `browser.ts`
-- `contextMenu.ts`
-- `dialogsWindow.ts`
-- `downloadManager.ts`
-- `files.ts`
-- `git.ts`
-- `module.ts`
-- `plugins.ts`
-- `pty.ts`
-- `shareScreen.ts`
-- `statics.ts`
-- `storage.ts`
-- `toastWindow.ts`
-- `user.ts`
-- `utils.ts`
-
-### Adding a new IPC method
-
-1. Add/extend a channel in `src/common/consts/ipcChannels/<domain>.ts`.
-2. Define or update payload/result types in `src/common/types/ipc.ts` (or another relevant shared type file).
-3. Implement main-side listener/handler in `src/main/ipc`.
-4. Expose renderer-side wrapper in `src/renderer/shared/ipc`.
-5. Use the wrapper from UI code instead of raw `window.electron.ipcRenderer`.
-
-## Shared plugin API surface
-
-The plugin contract lives in `src/common/types/plugins`:
-
-- `modules.ts` defines module card APIs (install flow, methods, renderer/main contracts)
-- `extensions/*` defines extension renderer APIs, events, and injection points
-- `index.ts` defines metadata/versioning compatibility models
-
-If you change these files, treat it as public API work.
-
-Recommended when changing plugin contracts:
-
-1. Keep changes backward compatible when possible.
-2. If breaking, bump API version fields in `package.json` (`moduleApiVersion`, `extensionApiVersion`).
-3. Update both main and renderer implementations in the same PR.
-
-## Runtime boundary rules
-
-Code in `src/common` is imported by both Node/Electron and browser contexts.
-
-Keep these rules:
-
-- Do not depend on Electron modules here.
-- Avoid Node-only APIs unless usage is guarded and safe for renderer bundles.
-- Avoid direct DOM globals unless guarded.
-- Prefer pure functions and serializable types.
-- Keep side effects out of shared type/const modules.
-
-## Contributor checklist
-
-Before opening a PR that touches `src/common`:
-
-1. Confirm the change is truly cross-process/shared.
-2. Verify main and renderer compile against the updated contracts.
-3. Run:
+## Validate Cross-Process Changes
 
 ```bash
-npm run typecheck
+npm run validate    # Prettier + ESLint + tsc across both node and web
 ```
-
-4. If IPC-related, manually test the full request/response flow.
-5. If plugin contract-related, validate module/extension loading paths.
-
-## Related docs
-
-- main process guide: `src/main/README.md`
-- renderer guide: `src/renderer/README.md`
-- root project guide: `README.md`

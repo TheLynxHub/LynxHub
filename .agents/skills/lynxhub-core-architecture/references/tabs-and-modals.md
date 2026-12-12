@@ -1,97 +1,46 @@
-# Tabs And Modals
-
-## Scope
-
-Use this reference when changing tab creation/switch/removal behavior, how tab contents render, or how tab-scoped modals open/close/hide per active tab.
+# Tabs, Tab-Scoped Modals & Session Restore
 
 ## Code Map
 
-- Tab state and actions: `src/renderer/mainWindow/redux/reducers/tabs.ts`
-- Tab list UI: `src/renderer/mainWindow/layouts/tabs/index.tsx`
-- Single tab item: `src/renderer/mainWindow/layouts/tabs/Item.tsx`
-- Tab removal and modal helpers: `src/renderer/mainWindow/layouts/tabs/utils.tsx`
-- Content routing per tab: `src/renderer/mainWindow/layouts/AppPages.tsx`
-- Default tab data: `src/renderer/mainWindow/utils/constants.tsx`
-- Modal state and actions: `src/renderer/mainWindow/redux/reducers/modals.ts`
-- Tab modal registry and lifecycle hook:
-`src/renderer/mainWindow/components/modals/tabModalRegistry.ts`,
-`src/renderer/mainWindow/components/modals/useTabModalManager.ts`
+- Tab slice & selectors: `src/renderer/mainWindow/redux/reducers/tabs.ts` (`useTabsState`, `useTabCwd`)
+- Tab context: `src/renderer/mainWindow/layouts/tabs/TabContext.tsx` (`TabContext`, `useCurrentTabId`)
+- Tab container wrapper: `src/renderer/mainWindow/layouts/TabWrapper.tsx` (`#${tabID}_wrapper`)
+- Tab strip & reorder UI: `src/renderer/mainWindow/layouts/tabs/index.tsx`, `Item.tsx`, `New.tsx`
+- Canonical close teardown: `src/renderer/mainWindow/layouts/tabs/utils.tsx` (`useRemoveTab`)
+- Content router: `src/renderer/mainWindow/layouts/AppPages.tsx`
+- Main layout shell: `src/renderer/mainWindow/layouts/MainContents.tsx`
+- Tab-scoped modal primitives: `src/renderer/mainWindow/components/TabModal.tsx`, `src/renderer/mainWindow/components/TabAlertDialog.tsx`
+- Global modals container: `src/renderer/mainWindow/components/modals/index.tsx`, `redux/reducers/modals.ts`
+- Session restore & crash recovery: `redux/reducers/session.ts`, `hooks/useSessionRestore.ts`, `hooks/useSessionSnapshotTracker.ts`, `utils/sessionRestoreHelper.ts`, `components/session/CrashRestoreBanner.tsx`
 
-## Tabs: Runtime Model
+## Tabs Runtime Model
 
-- `tabs` slice stores:
-`tabs[]`, `activeTab`, `activePage`, `prevTab`.
-- Tab IDs must be unique. `addTab` uses suffixing (`base`, `base_1`, ...).
-- Active page is derived from active tab's `pageID`.
-- If active tab is removed:
-select neighbor tab by index, or fallback to `defaultTabItem`.
-- If list is emptied, reducer re-inserts `defaultTabItem`.
+- `tabs` slice holds `tabs[]`, `activeTab`, `activePage`, `prevTab`.
+- `addTab` ensures unique IDs (`base`, `base_1`, ...). `removeTab` selects neighbor tab or falls back to `defaultTabItem` so `tabs` is never empty.
+- `MainContents` maps every open tab inside `<TabWrapper tabID={tab.id} isActive={isActive}>`, toggling `flex flex-row` vs `hidden` on `<div id="${tabID}_wrapper">` while preserving mounted child state and terminal/browser sessions.
+- Inside `<TabWrapper>`, `<AppPages>` renders:
+  1. `<RunningView>` (`extensionsData.runningAI.container ?? SessionView`) if `cards.runningCard` has an entry matching `tabID`.
+  2. Otherwise `<BookmarksBar />` (when `visibility === 'always'`) plus the matching page from `extensionsData.router.pages`, `extensionsData.router.replace`, or `PageComponents`.
 
-## Tabs: Render Flow
+## Canonical Tab Removal (`useRemoveTab`)
 
-- `AppPages` maps all tabs and decides what to render per tab ID.
-- If tab has a running card (`cards.runningCard` matched by `tabId`):
-render session view (`SessionView` or extension replacement container).
-- Else render a static page from `PageComponents` by `tab.pageID`.
-- Running views use `block/hidden` by active tab.
-- Static pages use the `Page` wrapper (`show` prop) with fade transition and delayed `hidden`.
+Always use `useRemoveTab()` when closing a tab:
+1. Stops PTY via `ptyIpc.stop(running.id)` if `running.type !== 'browser'`.
+2. Clears window progress bar (`applicationIpc.send.setProgressBar(-1)`) if the active tab had progress.
+3. Pushes entry to `sessionActions.pushClosedTab` (so `Reopen Closed Tab` works).
+4. Dispatches `tabsActions.removeTab(tId)`, `cardsActions.stopRunningCard({tabId: tId})`, `volumeActions.removeTab(tId)`, and `browserIpc.send.removeBrowser(tId)`.
 
-## Tab Removal Side Effects (Critical)
+## Tab-Scoped Modals (`TabModal` & `TabAlertDialog`)
 
-`useRemoveTab` in `layouts/tabs/utils.tsx` is the canonical teardown path.
-When removing tab `tId`:
+LynxHub uses HeroUI v3 portals scoped to the owning tab rather than global modal overlays:
+- Both `TabModal` and `TabAlertDialog` resolve the target container via:
+  `explicitTabId ?? useCurrentTabId() ?? anchorRef.closest('[id$="_wrapper"]') ?? document.body`.
+- They wrap HeroUI `<Modal.Backdrop>` / `<AlertDialog.Backdrop>` in `<UNSAFE_PortalProvider getContainer={getContainer}>`, then wrap `{children}` inside the dialog in `<UNSAFE_PortalProvider getContainer={() => document.body}>` so nested dropdowns/tooltips escape `overflow-hidden`.
+- When rendered outside a `TabWrapper` (e.g. `StarRepoModal`, `RestartModal` inside `components/modals/index.tsx`), `getContainer` cleanly falls back to `document.body`.
+- Global `modals` Redux slice only tracks `updateApp` and `restartModal`. Card-level modals store open/close state in per-card Zustand `useCardStore` (`overlayStates`).
 
-1. Stop PTY if running card exists and `type !== browser`.
-2. If removed active tab has progress, clear taskbar progress (`setProgressBar(-1)`).
-3. Dispatch:
-- `tabsActions.removeTab(tId)`
-- `modalActions.removeAllModalsForTabId({tabId: tId})`
-- `cardsActions.stopRunningCard({tabId: tId})` (also removes browser view)
-- `volumeActions.removeTab(tId)`
+## Session Restore & Crash Recovery
 
-Do not bypass this path when implementing new close behaviors.
-
-## Modal Architecture
-
-### State Shape
-
-- Most card modals are arrays keyed by `tabID`, not single objects.
-- Open actions append `{...payload, isOpen: true}`.
-- Close actions set `isOpen=false` for the tab.
-- Remove actions physically remove by `tabID`.
-
-### Lifecycle Hooks
-
-- Open helpers: `useTabModalOpen` and `useTabModalManager.openModal(key, payload, scope)`.
-- Close helpers: `useTabModalClose`.
-- Visibility helpers: `useTabModalLifecycle` uses `useTabVisibility(tabID)` and passes `show` class (`flex` or `hidden`) into modal wrapper/backdrop classNames.
-
-Result:
-
-- Modal state can exist for many tabs.
-- Only active tab's modal is visually shown.
-- Switching tabs hides non-active modal without losing data.
-
-### Registry Contract
-
-To add a new tab-scoped modal:
-
-1. Add reducer state + `openX/closeX/removeX`.
-2. Register in `tabModalRegistry`.
-3. Use `useTabModalLifecycle('key', tabID)` in modal component.
-4. Ensure tab close cleanup includes your modal (either explicit list or reuse `removeAllModalsForTabId` pattern).
-
-## High-Risk Areas
-
-- `tabsActions.removeTab` behavior when list size is 1.
-- `AppPages` logic deciding running view vs static page.
-- `removeAllModalsForTabId` maintenance when adding new tab-scoped modal arrays.
-- Any direct call to `tabsActions.removeTab` from outside `useRemoveTab`.
-
-## Safe Change Checklist
-
-- Create tab: verify ID uniqueness and correct `activePage`.
-- Switch tab: verify `prevTab` and title/terminal flags update.
-- Remove tab: verify PTY stopped, browser removed, modal state removed, volume state removed.
-- Modal close animation: verify close then delayed remove still runs.
-- Tab switch with open modal: verify modal hides/shows with active tab changes.
+- Main process (`src/main/index.ts`) checks `storageManager.isCleanExit()` on boot; if false, copies `'current'` snapshot to `'crashed'` in SQLite `session_storage`, then calls `markCleanExit(false)`. Clean quit marks `markCleanExit(true)` and saves `'last_closed'`.
+- `useSessionSnapshotTracker` saves debounced (500 ms) `'current'` snapshots via `sessionIpc.saveSnapshot`.
+- `useSessionRestore` runs once on renderer boot: checks `sessionIpc.getCrashStatus()`, handles `restoreOnCrash` (`'always' | 'ask' | 'never'`, showing `CrashRestoreBanner` on `'ask'`), or applies `startupBehavior` (`'home' | 'last_page' | 'restore_session'`).

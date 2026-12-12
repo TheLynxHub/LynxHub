@@ -1,43 +1,59 @@
 ---
 name: app-localization
-description: Guide and invariants for implementing, extending, and debugging localization (i18n), RTL layout behavior, translation keys, and dynamic language switching across LynxHub main process, renderer windows, child windows, modules, and extensions.
+description: Implement, extend, and debug localization (i18n), RTL/LTR layout behavior, translation keys, companion fonts, and dynamic language switching across LynxHub main process, main window, child windows, modules, and extensions. Use when adding user-facing text, updating `localization/**` or `src/renderer/shared/locales/**`, changing `scripts/localization.js`, or fixing RTL/font issues.
 ---
 
-# App Localization Architecture & Guidelines
-
-Use this skill when adding or updating translations, handling RTL/LTR layout transitions, adding locale files, exposing i18n APIs to plugins (modules/extensions), or debugging language switching.
+# App Localization (i18n & RTL)
 
 ## Architecture Overview
 
-1. **Storage & State**:
-   - `general_settings.language` in SQLite storage (`src/main/storage/`, schema in `src/common/types/storage.ts`).
-   - Default language is `'fa'` (Persian). Supported built-ins: `'fa'`, `'en'`.
-   - External packs can be placed in `localization/<langCode>/manifest.json` + `translations.json`.
+1. **Default & Built-In Packs**:
+   - Default language is `'en'` (`DEFAULT_DATA.app.language` in `src/main/storage/index.ts`).
+   - 36+ built-in language packs live under `localization/<lang>/{manifest.json,translations.json}`, re-exported via `src/renderer/shared/locales/<lang>.ts` and `src/renderer/shared/locales/index.ts` (`BUILTIN_LANGUAGES`, `BUILTIN_TRANSLATIONS`), and also imported in `src/main/managers/localization.ts` (`BUILT_IN_LANGUAGES`).
+   - Runtime priority (`LocalizationManager` in `src/main/managers/localization.ts`): user-installed packs in `<AppData>/Localizations/` > workspace `localization/` (in dev) > built-in packs.
+2. **Renderer Core (`src/renderer/shared/localization/index.ts`)**:
+   - `initLocalization(initialLocale?, initialCustomFont?)`: activates built-in dict synchronously, sets `<html lang dir>` and `--font-sans-stack` via `applyLanguageToDOM`, registers `localizationIpc.onChanged` multi-window sync, and fetches external packs from main process.
+   - `t(key, arg1?, arg2?)`: supports both `t(key, 'Fallback', {count})` and `t(key, {count}, 'Fallback')`. Lookup chain: active dict -> English dict -> fallback arg -> `key`.
+   - `useTranslation()`: React hook (`useSyncExternalStore`) returning `{t, locale, direction, isRTL, manifest, availableLanguages, customFont, setLocale}`.
+   - `i18n`: imperative singleton (`{t, setLocale, getLocale, getDirection, isRTL, getManifest, getAvailableLanguages}`), also attached to `window.__LYNX_I18N__`.
+3. **IPC & Multi-Window Sync**:
+   - Channels: `src/common/consts/ipcChannels/localization.ts`.
+   - Main: `src/main/ipc/localization.ts` + `LocalizationManager.broadcastLanguageChange(locale, customFont)` pushes `localization:changed` to `mainWindow`, `childWindowManager` (`contextMenu.html`), `quickWindowManager`, and `toastWindow`.
+   - Child windows (`childWindows/contextMenu/index.tsx`, `childWindows/quickWeb/index.tsx`) must call `storageIpc.get('app').then(app => initLocalization(app?.language, app?.customFont))` on boot.
+4. **Plugins**:
+   - Extensions receive `i18n` on `ExtensionRendererApi`.
+   - Card titles/descriptions resolve localized keys (`modules.<id>.description` etc.) with fallback to card metadata.
 
-2. **IPC Flow**:
-   - Channels defined in `src/common/consts/ipcChannels/localization.ts`.
-   - Main process manager in `src/main/managers/localization.ts` and IPC in `src/main/ipc/localization.ts`.
-   - Renderer IPC client in `src/renderer/shared/ipc/localization.ts`.
-   - Broadcast channel `LOCALIZATION_LANGUAGE_CHANGED` notifies all windows (main & child) to reload active translations synchronously.
+## Playbooks
 
-3. **Renderer Layer**:
-   - Central reactive store in `src/renderer/shared/localization/index.ts`:
-     - `t(key, fallback?, params?)`: Main lookup function with nested dot-notation (`'settings.general.title'`) and template parameter replacement (`{name}`).
-     - `getLanguage()` / `setLanguage(lang)`: State accessors.
-     - `getDirection()`: Returns `'rtl'` for Persian (`'fa'`), `'ltr'` for English (`'en'`).
-     - `useTranslation()`: React hook subscribing to language changes to force re-renders.
-     - Document layout handling: `updateDocumentDirection(lang)` sets `document.documentElement.dir` (`rtl` | `ltr`) and `document.documentElement.lang`.
+### Add a New User-Facing String
+1. Use `const {t} = useTranslation();` (or `i18n.t` outside React) with a clear dot-nested key: `t('settings.general.myOption', 'My Option')`.
+2. Add the key + value to:
+   - `localization/template/translations.json`
+   - `localization/en/translations.json`
+   - `localization/fa/translations.json` (and any other updated packs)
+3. Check or fill remaining language packs with `scripts/localization.js`:
+   ```bash
+   npm run i18n:check          # Audit missing keys across all 36+ languages
+   npm run i18n:fill           # Optional: populate missing keys with English fallback
+   ```
 
-4. **Child Windows**:
-   - Independent renderer entries (`src/renderer/childWindows/**`) must call `initializeLocalization()` upon startup and listen for language changes so dialogs and context menus match the application locale.
+### Add a New Built-In Language
+1. Scaffold files: `npm run i18n:create -- <langCode>` (creates `localization/<code>/{manifest.json,translations.json}` and `src/renderer/shared/locales/<code>.ts`).
+2. Import and register the manifest & translations in BOTH:
+   - `src/renderer/shared/locales/index.ts` (`BUILTIN_LANGUAGES`, `BUILTIN_TRANSLATIONS`)
+   - `src/main/managers/localization.ts` (`BUILT_IN_LANGUAGES`)
+3. Translate `localization/<code>/translations.json` (or run `npm run i18n:missing` -> translate -> `npm run i18n:apply -- localization/missing/<code>.txt`).
 
-5. **Plugins (Modules & Extensions)**:
-   - **Extensions**: `loader.ts` exposes `i18n: { t, getLanguage, getDirection, useTranslation }` on `ExtensionRendererApi`. Extensions can translate UI components seamlessly.
-   - **Modules**: Module cards receive card titles and descriptions via translation keys or localized structures, falling back gracefully if unlocalized.
+## RTL & Font Invariants
 
-## Key Rules & Invariants
+- Wrap root `<App />` and portal/toast trees with React Aria `<I18nProvider locale={locale}>` and pass `dir={direction}` to `<ListBox>` / directional menus where needed.
+- Always use logical Tailwind classes (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`, `text-end`) instead of physical `ml-*`, `mr-*`, `pl-*`, `pr-*`, `left-*`, `right-*` on directional UI.
+- Companion fonts (`Vazirmatn`, `Rubik`, `Prompt`, `Baloo 2`, `MPLUSRounded1c`, `NotoSansKR`, `NotoSansSC`, `NotoSansTC`) are configured in `src/renderer/shared/assets/fonts/fonts.css`. Keep monospace text on `font-JetBrainsMono`.
 
-- **Always include English (`en`) and Persian (`fa`)** when adding any new translation key in `src/renderer/shared/locales/`.
-- **RTL vs LTR Styling**: Avoid hardcoded physical left/right paddings/margins where directional flipping is required; prefer logical classes or directional checks when necessary.
-- **Font Rendering**: Persian uses Nunito / Vazirmatn / system fallbacks; monospace must always preserve `font-JetBrainsMono`.
-- **Validation**: After modifying localization files, always run `npm run validate` (or `npm run validate:web`).
+## Validate
+
+```bash
+npm run i18n:check
+npm run validate:web    # or npm run validate if main localization.ts changed
+```

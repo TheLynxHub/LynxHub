@@ -1,146 +1,37 @@
-# Cards And Plugin Runtime
+# Cards & Runtime Plugin Composition
 
-## Scope
+## What a Card Is
 
-Use this reference when changing what cards are, how cards render/run, or how plugin modules/extensions load and expose capabilities.
+A module card combines metadata, renderer methods, and main-process methods defined in `src/common/types/plugins/modules.ts` (`CardData`, `CardRendererMethods`, `MainModules`).
 
-## What A "Card" Is
+- Identity & UI: `id`, `title`, `repoUrl`, `description`, `bgUrl`, `type` (`'image' | 'text' | 'audio' | 'tools' | 'games' | 'agents' | 'others'`), `actions` (`CardModuleActions`)
+- Lifecycle: `installationType`, `uninstallType`, `extensionsDir`, `arguments`
+- Hooks: `manager` (install/update stepper), `cardInfo`, `readMe`, URL-catching, argument serialization
 
-A card is module-provided metadata + renderer methods + main methods.
+## Loading Pipeline (Modules & Extensions)
 
-Primary contract:
+- **Main (`src/main/plugins/`)**:
+  - `PluginManager` validates folders in `<AppData>/Plugins/<id>/v<version>/` and collects `lynxplugin://<id>` addresses.
+  - `ModuleManager` imports `module/src/main` (dev if present) or `scripts/main.mjs` (prod), filters `plugin.disabledCards`, and calls `mainIpc()` during `listenForChannels()`.
+  - `ExtensionManager` imports `extension/src/main/lynxExtension` (dev if present) or `scripts/main/mainEntry.cjs` (prod) and runs `onAppReady`, `listenForChannels`, `onReadyToShow`, `trayMenu_AddItem`.
+- **Renderer (`src/renderer/mainWindow/plugins/`)**:
+  - `modules/index.ts`: imports `@lynx_module/renderer` (dev if present) or `lynxplugin://<id>/scripts/renderer.mjs` (prod); filters `disabledCards`; replays `cards.duplicated` (`duplicateCard`, `removeDuplicatedCard`); stores parallel indexes (`allModules`, `allCards`, `allCardDataWithPath`, `allCardArguments`, `allCardMethods`, Fuse `cardSearchIndex`) exposed via `useSyncExternalStore`.
+  - `extensions/index.ts` & `loader.ts`: imports `@lynx_extension/renderer/Extension` (dev if present) or Module Federation remotes (`<address>/scripts/renderer/rendererEntry.mjs`); populates `extensionsData` and `extensionRendererApi` (including `events`, `ipcEvents`, `toast`, `i18n`, `cards.registerToolsCard`).
+  - `modules/toolsRegistry.ts`: `toolsCardRegistry` lets extensions register custom cards on the Tools page via `useSyncExternalStore`.
 
-- `src/common/types/plugins/modules.ts` (`CardData`, `CardRendererMethods`, `MainModules`)
+*(Both main and renderer skip missing dev `module/` or `extension/` repos cleanly via `optionalDevPlugins` in `electron.vite.config.ts` and `try/catch` guards. `--unload-plugins` disables loading all plugins on boot.)*
 
-Card fields include:
+## Card Rendering & Actions
 
-- Identity: `id`, `title`, `repoUrl`, `description`
-- Behavior: `installationType`, `uninstallType`, `type`
-- Optional configs: `arguments`, `extensionsDir`
-- Renderer methods: URL catching, install/update flows, card info, arg parsing
-
-## Card Loading Pipeline
-
-### Renderer Side
-
-- Loader: `src/renderer/mainWindow/plugins/modules/index.ts`
-- Source:
-- Dev: `@lynx_module/renderer`
-- Prod: plugin addresses -> `${address}/scripts/renderer.mjs`
-- Disabled cards (`plugin.disabledCards`) are filtered out before registration.
-- Loaded state is maintained in module-level arrays (`allModules`, `allCardDataWithPath`, etc.) and exposed with `useSyncExternalStore`.
-
-### Main Side
-
-- Loader: `src/main/plugins/modules/index.ts` (`ModuleManager`)
-- Source:
-- Dev: `module/src/main`
-- Prod: `${pluginFolder}/scripts/main.mjs`
-- Main methods are filtered by disabled cards.
-- Main methods are later used for run commands, update checks, and uninstall behavior.
-
-## Card Rendering Runtime
-
-- Home/page card list:
-`components/card/RenderList.tsx` + `components/card/index.tsx`
-- Per-card store: Zustand per instance (`components/card/store.ts`).
-- Card UI:
-`components/card/Card.tsx`, footer/menu items under `components/card/menu/*`.
-- Running card state tracked in Redux `cards.runningCard`.
-
-## Card Actions And Running Behavior
-
-Primary action hook:
-
-- `components/card/useCardActions.ts`
-
-Flow highlights:
-
-- `startAi()`:
-1. emit extension event `before_card_start`
-2. optional extension auto-update path
-3. else `ptyIpc.process(id, id)` + `cardsActions.addRunningCard({tabId, id})`
-- `install()`:
-opens install UI modal when module manager method exists.
-
-Running card creation side-effects:
-
-- `cards.addRunningCard` creates browser instance (via IPC) and defaults currentView to terminal.
-- `cards.addRunningEmpty` can create browser-only, terminal-only, or both.
-- `cards.stopRunningCard` removes browser view and clears dom-ready state for that running ID.
-
-## Duplicate Cards
-
-Implemented in renderer module loader:
-
-- `duplicateCard`, `removeDuplicatedCard` in `plugins/modules/index.ts`
-- Persisted in storage `cards.duplicated`, replayed on module load (`commitModuleState`).
-
-## Plugin System: Modules + Extensions
-
-### Plugin Manager
-
-- Entry: `src/main/plugins/index.ts` (`PluginManager`)
-- Validates folder structure using `pluginFolders` in `src/main/plugins/constants.ts`.
-- Required files:
-- Module: `scripts/main.mjs` and `scripts/renderer.mjs`
-- Extension: `scripts/main/mainEntry.cjs` and `scripts/renderer/rendererEntry.mjs`
-
-### Extension Loading
-
-Renderer:
-
-- `src/renderer/mainWindow/plugins/extensions/index.ts`
-- Dev: `@lynx_extension/renderer/Extension`
-- Prod: Module Federation remotes from `${address}/scripts/renderer/rendererEntry.mjs`
-- Initializes extension via `InitialExtensions(...)` and mutates `extensionsData`.
-
-Main:
-
-- `src/main/plugins/extensions/index.ts`
-- Dev: `extension/src/main/lynxExtension`
-- Prod: `${folder}/scripts/main/mainEntry.cjs`
-- Lifecycle callbacks (`listenForChannels`, `onAppReady`, `onReadyToShow`, tray items) managed by `src/main/plugins/extensions/api.ts`.
-
-## What Extensions Can Do
-
-Renderer API capabilities are broad and centralized in:
-
-- `src/renderer/mainWindow/plugins/extensions/loader.ts`
-- `src/common/types/plugins/extensions/api.ts`
-
-Extensions can:
-
-- Add/replace titlebar/statusbar/nav/router/page components
-- Replace/add modals and markdown viewer
-- Add custom hooks and reducers
-- Replace/customize card rendering and menus
-- Listen/emit extension events
-- Configure per-card terminal pre-commands
-
-Main extension API capabilities:
-
-- Register lifecycle callbacks
-- Add tray menu items
-- Access managers through extension utils (storage/app/module)
-- Use `node-pty` from extension utils
+- List & instance creation: `components/card/RenderList.tsx` + `Wrapper.tsx` (creates per-card Zustand store via `createCardStore`, accessed via `useCardStore`).
+- Card UI: `Card.tsx`, `Header.tsx`, `Footer.tsx`, `menu/Installed.tsx`, `menu/Uninstalled.tsx`, `menu/moduleActions/` (`ModuleActionsMenu.tsx`, `useModuleActions.ts`, `actionExecutor.ts`).
+- Actions (`components/card/useCardActions.ts`):
+  - `startAi()`: emits `before_card_start`, runs extension auto-update if enabled, otherwise calls `ptyIpc.process(id, id)`, updates recently-used cards, and dispatches `cardsActions.addRunningCard({tabId, id})`.
+  - `Ctrl+Click` on installed card (`openSession()`): opens a `type: 'both'` empty session (`addRunningEmpty`) in the card's `dir`.
+  - `install()`: emits `before_card_install` and opens `InstallModal` when `getCardMethod(allMethods, id, 'manager')` exists.
+- `useCardOverlayState` manages per-card dialog open states inside Zustand (`overlayStates`).
 
 ## Compatibility Rules
 
-- Shared plugin contracts in `src/common/types/plugins/**` are the source of truth.
-- If module/extension API changes:
-1. update shared types
-2. update renderer loaders/call sites
-3. update main loaders/call sites
-- Plugin install/uninstall/sync changes do not hot-reload runtime cards/extensions automatically; preserve restart expectations unless explicitly redesigning.
-
-## Safe Change Checklist
-
-- Added renderer card method:
-update `CardRendererMethods` and call sites using `getCardMethod`.
-- Added main method:
-update `MainModules` types and `ModuleManager` usage.
-- Changed plugin entry path:
-update `pluginFolders` and all build/runtime references.
-- Changed extension API:
-update type definitions and `extensionRendererApi` implementation together.
+- Keep shared types in `src/common/types/plugins/*` as the source of truth.
+- Keep `getCardMethod` and `MainModules` method lookups defensive (optional methods) so existing modules never break on new optional hooks.

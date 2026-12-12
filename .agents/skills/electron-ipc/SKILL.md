@@ -5,42 +5,37 @@ description: Implement and maintain IPC flows in LynxHub Electron across shared 
 
 # Electron IPC
 
-## Follow This Workflow
+## 5-Step Workflow
 
-1. Define or update channels in `src/common/consts/ipcChannels/<domain>.ts`.
-2. Add main-process listeners/handlers in `src/main/ipc/<domain>.ts` using `src/main/ipc/ipcWrapper.ts`.
-3. Register the main listener in `src/main/ipc/index.ts`.
-4. Expose matching renderer calls in `src/renderer/shared/ipc/<domain>.ts`.
-5. Add or update shared payload types in `src/common/types/ipc.ts` when payloads are non-trivial.
-6. In React, always clean up listeners returned by `lynxIpc.on(...)`.
+1. Define channels in `src/common/consts/ipcChannels/<domain>.ts` (`as const`).
+2. Add payload/return types in `src/common/types/ipc.ts` (use `MainHT<T>` = `Promise<T> | T` for `handle` callbacks) or domain types in `src/common/types/*`.
+3. Implement main listeners/handlers in `src/main/ipc/<domain>.ts` using `lynxIpc` (`src/main/ipc/ipcWrapper.ts`) and senders (`src/main/ipc/sender.ts`).
+4. Register `listen<Domain>()` inside `listenToIpcChannels()` in `src/main/ipc/index.ts`.
+5. Expose typed wrappers in `src/renderer/shared/ipc/<domain>.ts` using `lynxIpc` (`src/renderer/shared/ipc/lynxIpc.ts`). Never use raw `window.electron.ipcRenderer` in components.
 
-## Use The Correct Direction
+## Direction Cheat Sheet
 
-- Renderer -> Main command (no response):
-  - Renderer: `lynxIpc.send(...)`
-  - Main: `lynxIpc.on(...)`
-- Renderer -> Main request (response):
-  - Renderer: `lynxIpc.invoke<T>(...)`
-  - Main: `lynxIpc.handle(...)`
-- Main -> Renderer event:
-  - Main: `sendToMain(...)`, `sendToContextMenu(...)`, or `sendToLinkPreview(...)`
-  - Renderer: `lynxIpc.on(...)`
+| Flow | Renderer (`@lynx_shared/ipc/lynxIpc`) | Main (`@lynx_main/ipc/ipcWrapper` / `sender`) |
+| --- | --- | --- |
+| Renderer -> Main (fire-and-forget) | `lynxIpc.send(ch, ...args)` | `lynxIpc.on(ch, (...args) => ...)` |
+| Renderer -> Main (request/response) | `lynxIpc.invoke<T>(ch, ...args)` | `lynxIpc.handle(ch, (...args) => T \| Promise<T>)` |
+| Renderer -> Main (sync dialog only) | `lynxIpc.sendSync<T>(ch, ...args)` | `lynxIpc.onEvent(ch, (event, ...args) => { event.returnValue = ... })` |
+| Main -> Window (push event) | `lynxIpc.on(ch, cb)` or `lynxIpc.once(ch, cb)` | `sendToMain(ch, ...args)` / `sendToContextMenu` / `sendToLinkPreview` / `sendToBookmarkTooltip` / `sendToQuickWeb` / `sendToShareScreen` |
 
-## Respect LynxHub File Structure
+## Built-In Behaviors & Gotchas
 
-- Main wrappers:
-  - `src/main/ipc/ipcWrapper.ts`
-  - `src/main/ipc/sender.ts`
-- Renderer wrapper:
-  - `src/renderer/shared/ipc/lynxIpc.ts`
-- Common naming mismatch to remember:
-  - `src/main/ipc/filesIpc.ts` pairs with `src/renderer/shared/ipc/files.ts`
-  - `src/main/ipc/gitIpc.ts` pairs with `src/renderer/shared/ipc/git.ts`
+- **Automatic Extension Hooks**: Both `src/main/ipc/ipcWrapper.ts` and `src/renderer/shared/ipc/lynxIpc.ts` emit `before`/`after` events via `ipcEvents.ts` so extensions can observe IPC traffic (`ipcEvents.on` / `onChannel`) without monkey-patching. Always use `lynxIpc` instead of `ipcMain` / `window.electron.ipcRenderer` directly.
+- **`handle` Auto-Replacement**: `lynxIpc.handle` calls `ipcMain.removeHandler(channel)` before registering, making re-registration safe across window reloads or macOS `activate`.
+- **`createSender` Lazy Wait**: All `sendTo*` helpers in `src/main/ipc/sender.ts` call `classHolder.waitForClass(managerKey)` if a target manager isn't ready yet.
+- **File Naming Mismatches**:
+  - `src/main/ipc/filesIpc.ts` <-> `src/renderer/shared/ipc/files.ts`
+  - `src/main/ipc/gitIpc.ts` <-> `src/renderer/shared/ipc/git.ts`
+- **PTY Shared Channel**: `ptyChannels.customProcess` and `ptyChannels.emptyProcess` intentionally share `'pty-custom-process'`.
 
 ## Minimal Template
 
 ```typescript
-// src/common/consts/ipcChannels/myFeature.ts
+// 1. src/common/consts/ipcChannels/myFeature.ts
 export const myFeatureChannels = {
   runTask: 'myFeature:runTask',
   getTask: 'myFeature:getTask',
@@ -49,42 +44,39 @@ export const myFeatureChannels = {
 ```
 
 ```typescript
-// src/main/ipc/myFeature.ts
+// 2. src/main/ipc/myFeature.ts
 import {myFeatureChannels} from '@lynx_common/consts/ipcChannels/myFeature';
 import {MainHT} from '@lynx_common/types/ipc';
 
 import lynxIpc from './ipcWrapper';
 import {sendToMain} from './sender';
 
-type RunTaskInput = {id: string};
-type Task = {id: string; status: string};
-type TaskUpdate = {id: string; progress: number};
-
 export default function listenMyFeature() {
   myFeatureIpc.on.runTask(input => runTask(input));
   myFeatureIpc.handle.getTask(id => getTask(id));
 }
 
-const myFeatureIpc = {
+export const myFeatureIpc = {
   send: {
-    onTaskUpdate: (payload: TaskUpdate) => sendToMain(myFeatureChannels.onTaskUpdate, payload),
+    onTaskUpdate: (payload: {id: string; progress: number}) => sendToMain(myFeatureChannels.onTaskUpdate, payload),
   },
   on: {
-    runTask: (callback: (input: RunTaskInput) => void) => lynxIpc.on(myFeatureChannels.runTask, callback),
+    runTask: (callback: (input: {id: string}) => void) => lynxIpc.on(myFeatureChannels.runTask, callback),
   },
   handle: {
-    getTask: (callback: (id: string) => MainHT<Task>) => lynxIpc.handle(myFeatureChannels.getTask, callback),
+    getTask: (callback: (id: string) => MainHT<{id: string; status: string}>) =>
+      lynxIpc.handle(myFeatureChannels.getTask, callback),
   },
 };
 
-function runTask(_: RunTaskInput): void {}
-function getTask(id: string): Task {
+function runTask(_: {id: string}): void {}
+function getTask(id: string) {
   return {id, status: 'queued'};
 }
 ```
 
 ```typescript
-// src/renderer/shared/ipc/myFeature.ts
+// 3. src/renderer/shared/ipc/myFeature.ts
 import {myFeatureChannels} from '@lynx_common/consts/ipcChannels/myFeature';
 
 import lynxIpc from './lynxIpc';
@@ -99,21 +91,14 @@ const myFeatureIpc = {
 export default myFeatureIpc;
 ```
 
-## Register Main Listener
+## Error, Cleanup & Debug Rules
 
-Add `listenMyFeature()` to `src/main/ipc/index.ts` inside `listenToIpcChannels()`.
-
-## Error And Lifecycle Rules
-
-- Throw from main `handle` callbacks; catch at renderer call sites.
-- Avoid long synchronous work inside main IPC callbacks.
-- Always call unsubscribe functions returned by renderer `on` listeners.
-- Keep channel names and payload contracts backward-compatible.
-
-## Debug Checklist
-
-1. Confirm channel constant exists in `src/common/consts/ipcChannels`.
-2. Confirm main listener is wired and registered in `src/main/ipc/index.ts`.
-3. Confirm renderer uses `send` vs `invoke` correctly.
-4. Confirm events are sent to the correct target (`sendToMain`, `sendToContextMenu`, `sendToLinkPreview`).
-5. Confirm React listener cleanup runs on unmount.
+- Throw/reject from main `handle` callbacks; handle errors at renderer call sites.
+- Never block main IPC listeners with heavy synchronous work.
+- Always return the unsubscribe callback from `lynxIpc.on(...)` inside React `useEffect` cleanup.
+- **Debug checklist**:
+  1. Channel exists in `src/common/consts/ipcChannels/*`.
+  2. `listen<Domain>()` is invoked in `src/main/ipc/index.ts`.
+  3. `send`/`on` vs `invoke`/`handle` match on both sides.
+  4. Push target matches window (`sendToMain`, `sendToContextMenu`, `sendToQuickWeb`, etc.).
+  5. Run `npm run validate` after cross-process IPC edits and restart Electron before testing main changes.

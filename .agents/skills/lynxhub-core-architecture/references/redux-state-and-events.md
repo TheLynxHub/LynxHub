@@ -1,106 +1,57 @@
-# Redux State And Events
-
-## Scope
-
-Use this reference when changing state shape, reducer behavior, startup hydration, or IPC-driven event synchronization.
+# Redux State, Store Hydration & Event Hooks
 
 ## Code Map
 
-- Store setup: `src/renderer/mainWindow/redux/store.ts`
-- Storage preload cache: `src/renderer/mainWindow/redux/storageInit.ts`
-- Reducers: `src/renderer/mainWindow/redux/reducers/*.ts`
-- App hook entry: `src/renderer/mainWindow/hooks/index.tsx`
-- Event orchestration:
-`src/renderer/mainWindow/hooks/useEvents.ts`
-`src/renderer/mainWindow/hooks/events/*.ts`
+- Startup cache: `src/renderer/mainWindow/redux/storageInit.ts` (`initializeStorage`, `getStorageData`, `getIsDarkMode`)
+- Store & preloader: `src/renderer/mainWindow/redux/store.ts` (`createStore`, `getStore`, `buildPreloadedState`)
+- Slices: `src/renderer/mainWindow/redux/reducers/*.ts`
+- Middleware: `src/renderer/mainWindow/redux/middleware/actionLogger.ts`
+- Hook orchestrator: `src/renderer/mainWindow/hooks/index.tsx` (`AppHooks`)
+- Event hooks: `src/renderer/mainWindow/hooks/useEvents.ts` + `hooks/events/*.ts`
 
-## Store Initialization Model
+## Startup Hydration Model
 
-Startup order in `src/renderer/mainWindow/index.tsx`:
+In `src/renderer/mainWindow/index.tsx`:
+1. `await initializeStorage()` performs one parallel fetch (`storageIpc.getAll()` + `applicationIpc.invoke.isDarkMode()`).
+2. `await initLocalization(...)` configures language, `dir`, and fonts.
+3. `loadModules()` and `loadExtensions()` execute before store creation so extension reducers exist.
+4. `createStore(collectErrors)` combines the 12 static reducers with `extensionsData.addReducer` and hydrates via `buildPreloadedState()`.
 
-1. `initializeStorage()` does a single IPC fetch of all storage + system dark mode.
-2. Modules and extensions load (`loadModules`, `loadExtensions`).
-3. `createStore(collectErrors)` builds Redux with static reducers plus extension reducers.
+Important: Slice `initialState` values are fallbacks only — persisted startup values live in `buildPreloadedState()`.
 
-## Preloaded State Rules
+## Static Slices (`redux/reducers/`)
 
-- Most initial reducer data comes from `buildPreloadedState()` in `redux/store.ts`, not reducer defaults.
-- Reducer defaults are fallback values only.
-- Dark mode, initializer wizard flags, card lists, terminal settings, hotkeys, and volume all come from preloaded state.
+| Slice | Purpose |
+| --- | --- |
+| `app` | `darkMode`, `fullscreen`, `maximized`, `onFocus`, `isOnline`, `navBar`, `appTitle`, `initializer` (`showWizard`, `isUpgradeFlow`), `showStarPromo` |
+| `tabs` | `tabs[]`, `activeTab`, `activePage`, `prevTab` |
+| `cards` | `installedCards`, `autoUpdate`, `pinnedCards`, `recentlyUsedCards`, `runningCard[]`, `updateAvailable`, `updatingCards`, `duplicates`, `browserDomReadyIds` |
+| `modals` | Global modals only (`updateApp`, `restartModal`) |
+| `terminal` | Persisted terminal preferences & `quickCommands` |
+| `volume` | `tabVolumes`, `tabMuted`, `tabAudioPlaying`, `globalMuted` |
+| `hotkeys` | Active modifier/key capture state + `hotkeys[]` bindings |
+| `settings` | Persisted app behavior flags, `searchValue`, `searchWords`, `selectedSection`, update flags |
+| `plugins` | Available/installed/sync plugin lists, `selectedPlugin`, install progress/queues |
+| `bookmarks` | `tree`, `all`, `visibility`, `newTabBehavior` |
+| `session` | `recentlyClosedTabs[]`, `crashedSession`, `showCrashBanner`, `config` (`SessionRestoreConfig`) |
+| `user` | Website account profile (`userData`) |
+| `triggers` | Ephemeral UI trigger flags (e.g. `reloadBrowserHomePage`) |
 
-## Reducer Patterns In This Codebase
+## State Ownership Rules
 
-This app intentionally mixes pure and side-effecting reducers.
-Do not "purify" slices without coordinating behavior changes.
+- **Redux**: Cross-tab state, IPC-synchronized state, or persisted app preferences. Note: `cards`, `terminal`, and `session` slices intentionally execute IPC calls (`ptyIpc`, `browserIpc`, `storageIpc`, `sessionIpc`) directly inside reducers — preserve this convention unless migrating intentionally.
+- **`useSyncExternalStore`**: Module registry (`plugins/modules/index.ts`), `toolsCardRegistry`, localization (`shared/localization/index.ts`), and `SettingsSearchRegistry`.
+- **Per-Card Zustand (`components/card/store.ts`)**: Card-local menu/update/title/overlay states.
+- **Local `useState`**: Transient UI state (popovers, form inputs, spinners).
 
-Examples of in-reducer side effects:
+## `AppHooks` & IPC Event Subscriptions
 
-- `terminal.setTerminalState` writes to storage via IPC.
-- `cards.addRunningCard/addRunningEmpty/stopRunningCard` send browser and PTY IPC commands.
+`AppHooks` (`hooks/index.tsx`) mounts globally once and wires:
+- `useHtmlAttributes` (dark class, font variables)
+- `useRegisterHotkeys`
+- `useAppEvents` (`hooks/useEvents.ts`, composing `useSystemEvents`, `useBrowserEvents`, `useContextEvents`, `useCardsEvents`, `useBookmarksEvents`, `usePluginsEvents`, etc.)
+- `useFilterPinnedCards`, `useMigrateCardTitles`, `useClearOldFaviconCache`
+- `useVolumeSync`, `useCheckPluginLoadFailures`, `useUsageTracker`
+- `useSessionSnapshotTracker`, `useSessionRestore`, `usePtyExitListener`
 
-This is a project-level convention, not accidental.
-
-## State Ownership Guidelines
-
-Use Redux when:
-
-- Data must be shared across tabs/components.
-- UI state must react to IPC events.
-- Value needs persistence sync with storage.
-
-Use local component state when:
-
-- UI-only temporary state (input focus, popover open, local fetch spinner).
-
-Use module-level stores when:
-
-- Plugin module registry data that must live outside React render cycles
-(`plugins/modules/index.ts` with `useSyncExternalStore`).
-
-Use per-card Zustand store when:
-
-- Isolated card instance state used only by that rendered card
-(`components/card/store.ts`).
-
-## IPC -> Redux Event Flow
-
-Primary binding hub:
-
-- `useIpcEvents` in `hooks/events/useSystemEvents.ts`
-
-Other key event hooks:
-
-- `useBrowserEvents` updates tab title/loading/favicon/url state.
-- `useContextEvents` handles stop/relaunch process actions.
-- `useCheckCardsUpdate`, `useCheckPluginsUpdate` sync update status.
-- `useVolumeSync` maps browser audio/volume events into volume slice.
-
-## Slice-Specific Notes
-
-- `tabs`: source of UI navigation truth for page and active tab.
-- `cards`: runtime ownership for running sessions and browser instances.
-- `modals`: tab-scoped modal arrays plus global modal flags.
-- `terminal`: persisted terminal preferences and quick commands.
-- `volume`: per-tab and global browser audio state.
-- `plugins`: installation/update/sync queues and selected plugin.
-- `settings`: app configuration and settings-search state.
-
-## High-Risk Changes
-
-- Renaming reducer keys without updating selectors/hooks.
-- Moving storage writes out of reducers without replacing side effects elsewhere.
-- Adding new IPC events without cleanup in `useEffect` return functions.
-- Forgetting to update `PreloadState` type and preloaded builder when adding persisted fields.
-
-## Safe Change Checklist
-
-- Added state field:
-1. Type in reducer state + `types/reducers.ts` if needed
-2. Preload in `buildPreloadedState()` if persisted
-3. Selector/hook usage update
-- Added IPC-driven state:
-1. Add event listener in correct event hook
-2. Dispatch reducer action
-3. Cleanup listener in return
-- Added extension reducer:
-verify it is exposed through `extensionsData.addReducer` before `createStore`.
+Always return the unsubscribe function from `useEffect` whenever calling `*.on*(...)` IPC listeners.

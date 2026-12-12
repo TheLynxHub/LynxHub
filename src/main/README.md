@@ -1,207 +1,76 @@
 # LynxHub Main Process (`src/main`)
 
-This folder is the Electron backend runtime for LynxHub. It owns:
+The Electron backend runtime for LynxHub. It owns application lifecycle, OS integrations, `BrowserWindow`/`WebContentsView` orchestration, SQLite storage, plugin loading, PTY terminals, embedded browser views, custom protocols, and IPC servers.
 
-- application lifecycle
-- OS/native integrations
-- window and child-window orchestration
-- storage and migrations
-- plugin/module/extension loading
-- IPC handlers for renderer and preload calls
+## Folder Map
 
-If a feature needs Electron APIs, Node-only APIs, or file-system control, it usually belongs here.
+| Path | Ownership |
+| --- | --- |
+| `index.ts` | Process env sanitization, dev CDP port (`9333`), single-instance lock & `lynxhub://` deep links, startup orchestration, `before-quit` cleanup |
+| `appLifecycle.ts` | Pre-ready switches (`hardwareAcceleration`, performance flags, privileged schemes), Sentry init, custom protocol handlers, `handleAppReadyToShow`, tray/login-item setup |
+| `cli/` | CLI flag parser (`--unload-plugins`, `--log-metrics`) |
+| `mainWindow/` | Main `BrowserWindow` creation, bounds/state persistence, session snapshot save on close, hotkeys |
+| `childWindows/` | Unified overlay host (`childWindowManager.ts` + `contextMenu.ts`, `bookmarkTooltip.ts`, `linkPreview.ts`, `shareScreen.ts`), standalone windows (`loading.ts`, `toast.ts`, `quickWeb.ts`), `browserDownloadManager.ts` |
+| `managers/` | Central DI container (`classHolder.ts`) plus core service managers |
+| `ipc/` | `ipcWrapper.ts`, `ipcEvents.ts` (extension hooks), `sender.ts`, `methods/` (`pty`, `volume`, `repository`, `windowUtils`, `downloader`, `cardExtensions`, `platform`), and domain listeners |
+| `storage/` | `better-sqlite3` + Drizzle ORM (`db.ts`, `db.dev.ts`, `db.prod.ts`, `schema/`, `index.ts`, `migrations.ts`, `storageOperations.ts`) |
+| `plugins/` | `PluginManager` (`index.ts`), `ModuleManager` (`modules/`), `ExtensionManager` (`extensions/`), `cardsValidator.ts`, `sentry.ts` |
+| `git/` | `simple-git` operations and progress/listener forwarding |
+| `monitoring/` | Website OAuth/deep-link token auth (`auth.ts`, `token.ts` via `safeStorage`), Sentry error forwarding (`sentry.ts`) |
+| `terminal/scripts/` | Shell integration scripts (`shellIntegration.ps1`, `shellIntegration.zsh`, `shellIntegration-bash.sh`) |
+| `setup/` | Legacy plugin directory migration UI (`migration.ts`) |
+| `utils/` | Filesystem helpers, folder size calculation, action breadcrumbs logger (`actionLogger.ts`), `processMetrics.ts` |
 
-## Responsibilities at a glance
+## Startup Flow (`src/main/index.ts`)
 
-| Area          | Main process ownership                                                     |
-| ------------- | -------------------------------------------------------------------------- |
-| App lifecycle | startup, activation, shutdown, relaunch                                    |
-| Windows       | main window + loading + context menu + toast + share screen + link preview |
-| IPC server    | all `ipcMain` listeners/handlers and event fan-out                         |
-| Storage       | SQLite persistence (Drizzle ORM), migrations, secure browser-data handling |
-| Plugins       | validate, install, sync, import module/extension runtimes                  |
-| Native ops    | PTY, filesystem, shell, tray, updater, desktop capture                     |
-| Protocols     | `lynxplugin://` and image-cache custom schemes                             |
+1. Sanitize `process.env` null bytes and in dev append `--remote-debugging-port=9333`.
+2. Acquire single-instance lock (`lynxhub://` deep links route to `handleDeepLink`) and parse CLI flags (`parseCliArgs()`).
+3. Run `configureAppBeforeReady()`:
+   - Disable hardware acceleration if disabled in storage; apply `performance` Chromium/V8 switches.
+   - Register privileged schemes: `lynxplugin://`, `lynxcache://`, `lynxlocal://`.
+   - Initialize Sentry in production when `collectErrors` is enabled.
+4. Create `LoadingWindow` immediately; on `app.whenReady()`, run `PluginMigrate` if `plugin.migrated` is false, otherwise start `LoadingWindow` and run `initializeLynxHub()`:
+   - Fix PATH (`fix-path`), verify app directories (`checkAppDirectories`), clean leftover temp folders.
+   - Decrypt browser history/favorites/favicons (`storageManager.decryptBrowserData()`) and init action logger (`initSession()`).
+   - Detect unclean exit (`!isCleanExit()`) -> copy `'current'` snapshot to `'crashed'`, then `markCleanExit(false)`.
+   - `classHolder.initializeManagers()` -> `checkStaticsRequirements()` -> `registerCustomProtocols()`.
+   - Load plugins (`pluginManager.initPlugins()`) and trigger `extensionManager.onAppReady()`.
+   - Register IPC (`listenToIpcChannels()`), `Auth()`, `appManager.startApp()`, and `checkForUpdate()`.
+   - On `ready-to-show`: close `LoadingWindow` and run `handleAppReadyToShow()` (`extensionManager.onReadyToShow()`, taskbar/tray, startup window state, `cardsValidator.checkAndWatch()`, `ShareScreenManager`).
 
-## Startup flow (actual runtime sequence)
+## `ClassHolder` & Core Managers (`managers/`)
 
-Main entry is `src/main/index.ts`.
+`classHolder` (`managers/classHolder.ts`) holds eager services (`storageManager`, `cliArgs`, online polling) and initialized managers (`appManager`, `moduleManager`, `extensionManager`, `pluginManager`, `staticManager`, `trayManager`, `cardsValidator`, `childWindowManager`, `contextMenuManager`, `linkPreviewManager`, `bookmarkTooltipManager`, `quickWindowManager`, `localizationManager`, plus runtime-attached `browserManager`, `browserDownloadManager`, `shareScreenManager`, `toastWindow`).
 
-1. `configureAppBeforeReady()` runs before `app.whenReady()`:
-   - applies performance command-line switches from storage
-   - optionally disables hardware acceleration
-   - initializes Sentry when enabled
-   - registers privileged schemes (`lynxplugin`, image cache)
-2. Loading window class is created.
-3. On `app.whenReady()`:
-   - checks plugin migration flag from storage
-   - if migration needed, runs `PluginMigrate` flow
-   - otherwise starts loading window and continues initialization
-4. `initializeLynxHub()`:
-   - fixes environment path (`fix-path`)
-   - ensures app data folders exist
-   - decrypts browser data cache
-   - initializes managers via `classHolder.initializeManagers()`
-   - checks statics requirements
-   - registers custom protocols
-   - initializes plugins/extensions (`pluginManager.initPlugins()`, `extensionManager.onAppReady()`)
-   - registers all IPC listeners (`listenToIpcChannels()`)
-   - starts main window
-   - starts updater checks
-5. On main window ready:
-   - loading window closes
-   - post-show setup applies taskbar/tray behavior and startup window state
-   - share-screen manager is started
+Use `await classHolder.waitForClass('<name>')` whenever initialization order is not guaranteed.
 
-## Core architecture
+## Child Windows & Overlays (`childWindows/`)
 
-### `managers/classHolder.ts` is the central runtime container
+- **`ChildWindowManager`** (`childWindowManager.ts`): Preloads a single offscreen `WebContentsView` (`contextMenu.html`) on `mainWindow` and unloads its React layout on hide. Serves `contextMenu`, `bookmarkTooltip`, `linkPreview`, and non-Linux `shareScreen`.
+- **`QuickWindowManager`** (`quickWeb.ts`): Standalone floating `BrowserWindow` (`quickWeb.html`) with global hotkey toggle, view pooling (`viewsPool`), preload support, and `default` or `isolated` session partition.
+- **`LoadingWindow`** (`loading.ts`) & **`ShowToastWindow`** (`toast.ts`): Standalone `BrowserWindow`s (`loading.html`, `toast.html`).
+- **`BrowserDownloadManager`** (`browserDownloadManager.ts`): Tracks `will-download` items and feeds the downloads layout inside the unified overlay.
 
-`ClassHolder` is a singleton dependency container with:
+## IPC Pattern (`ipc/`)
 
-- eager services: `storageManager`, online status checker
-- initialized services: `moduleManager`, `extensionManager`, `pluginManager`, `appManager`, `trayManager`, etc.
-- readiness utility: `waitForClass()` for async-safe manager access
+All channels come from `src/common/consts/ipcChannels/<domain>.ts` and must be registered in `src/main/ipc/index.ts` inside `listenToIpcChannels()`.
 
-Use `waitForClass()` whenever initialization order is uncertain.
+- Use `lynxIpc` (`ipc/ipcWrapper.ts`) for `on`, `once`, `onEvent`, `handle`, `removeHandler` — it automatically emits `before`/`after` events to `ipcEvents.ts` for extensions.
+- Use `sendToMain`, `sendToContextMenu`, `sendToLinkPreview`, `sendToBookmarkTooltip`, `sendToQuickWeb`, or `sendToShareScreen` from `ipc/sender.ts` to push events to windows.
 
-### Manager responsibilities
+## Storage & Plugins
 
-| Path                     | Role                                                                               |
-| ------------------------ | ---------------------------------------------------------------------------------- |
-| `mainWindow/index.ts`    | Main `BrowserWindow` creation, event wiring, URL loading, hotkey registration.     |
-| `managers/dataFolder.ts` | App data path strategy (portable vs installed), folder checks, data-dir switching. |
-| `managers/updater.ts`    | `electron-updater` integration and update event relay.                             |
-| `managers/statics.ts`    | Clones/pulls static metadata repository and serves typed content.                  |
-| `managers/tray.ts`       | Tray creation/update and taskbar/tray mode integration.                            |
-| `managers/hotkeys.ts`    | WebContents input listener and hotkey IPC events.                                  |
-| `managers/imageCache.ts` | Custom image cache scheme lifecycle.                                               |
+- **Storage (`storage/`)**: SQLite (`LynxHub.db` / `LynxHub-Dev.db` in WAL mode) via `better-sqlite3` and Drizzle ORM (`storage/schema/index.ts`, 19 tables). `SqliteStorageManager` handles encrypted browser rows, bookmarks, session snapshots, and per-plugin key-value storage (`extension_storage`, `module_storage`).
+- **Plugins (`plugins/`)**: Downloads 7z plugin archives and `Statics` releases with 2-version rotation (`v1`, `v2`). Compatibility checks `platforms` and semver `engines` (`MODULE_API_VERSION`, `EXTENSION_API_VERSION`). Dev mode loads local `module/` and `extension/` when present and skips gracefully when absent.
 
-### Plugin stack
+## Common Workflows & Validation
 
-Plugin loading and lifecycle lives under `plugins/`:
-
-- `plugins/index.ts` (`PluginManager`) validates folder structure, installs/uninstalls/syncs plugins
-- `plugins/modules/index.ts` (`ModuleManager`) imports module main scripts and exposes module methods
-- `plugins/extensions/index.ts` (`ExtensionManager`) imports extension main entry points and lifecycle callbacks
-- plugin metadata/version compatibility is resolved via statics data
-
-Migration path from older plugin layout is in `setup/migration.ts`.
-
-### Storage stack
-
-- `storage/index.ts` is SQLite persistence (`better-sqlite3` + Drizzle ORM) + schema defaults
-- `storage/migrations.ts` handles incremental SQLite schema migrations
-- `storage/storageOperations.ts` provides high-level domain operations and IPC notifications
-- storage schema lives in `src/common/types/storage.ts`
-
-### Child windows
-
-`childWindows/` manages specialized windows:
-
-- `loading.ts`
-- `contextMenu.ts`
-- `toast.ts`
-- `shareScreen.ts`
-- `linkPreview.ts`
-- `browserDownloadManager.ts`
-
-These windows are intentionally isolated and communicate through IPC channels.
-
-## IPC architecture
-
-Main-side IPC entrypoint: `ipc/index.ts`
-
-This bootstraps domain listeners in order:
-
-- storage and storage utilities
-- application
-- files
-- git
-- misc utilities
-- PTY
-- module APIs
-- plugin APIs
-- context menu/statics domains
-- manager-owned channel listeners
-
-Implementation pattern:
-
-- channel constants: `src/common/consts/ipcChannels/*`
-- main listener/handler: `src/main/ipc/*`
-- renderer wrapper: `src/renderer/shared/ipc/*`
-
-Do not invent ad-hoc string channels inside feature files.
-
-## Folder map
-
-| Folder          | Purpose                                                              |
-| --------------- | -------------------------------------------------------------------- |
-| `childWindows/` | Child-window classes and controllers.                                |
-| `git/`          | Git manager and listener integration.                                |
-| `ipc/`          | Main IPC listeners, wrappers, handlers, and domain methods.          |
-| `mainWindow/`   | Main app window manager.                                             |
-| `managers/`     | Core service managers and runtime orchestration.                     |
-| `monitoring/`   | Sentry, Patreon auth, token helpers.                                 |
-| `plugins/`      | Plugin/module/extension lifecycle and compatibility logic.           |
-| `setup/`        | One-time migration flows.                                            |
-| `storage/`      | SQLite persistence, schema defaults, migrations, domain storage ops. |
-| `utils/`        | Main-process utility helpers.                                        |
-
-## Contributor workflows
-
-### Add a new IPC feature
-
-1. Add channel constant in `src/common/consts/ipcChannels/<domain>.ts`.
-2. Add/update payload types in `src/common/types`.
-3. Add main listener/handler in `src/main/ipc`.
-4. Add renderer wrapper in `src/renderer/shared/ipc`.
-5. Use wrapper from renderer UI code.
-
-### Add a new manager
-
-1. Create manager class under `src/main/managers`.
-2. Add property + getter/setter to `ClassHolder`.
-3. Initialize in `ClassHolder.initializeManagers()`.
-4. If startup-critical, integrate in `src/main/index.ts` flow.
-
-### Add a new child window
-
-1. Create class under `src/main/childWindows`.
-2. Load `*.html` via dev/prod URL pattern.
-3. Wire lifecycle from main window or app lifecycle.
-4. Add matching renderer entry in `src/renderer/childWindows`.
-5. Register HTML input in `electron.vite.config.ts`.
-
-## Operational notes and pitfalls
-
-- Avoid assuming main window exists; use `classHolder.waitForClass('appManager')` when needed.
-- Main process can restart window lifecycle on macOS activate; keep handlers idempotent.
-- Plugin and statics operations must tolerate offline mode and missing Git.
-- For portable mode, prefer helpers in `managers/dataFolder.ts` and `utils` for path conversion.
-- Do not block startup with long synchronous operations in listeners.
-
-## Validate changes
+- **Add IPC feature**: Add constant in `src/common/consts/ipcChannels/` -> types in `src/common/types/` -> main handler in `src/main/ipc/` + register in `src/main/ipc/index.ts` -> wrapper in `src/renderer/shared/ipc/`.
+- **Add manager**: Create under `src/main/managers/` -> add property/getter/setter + `initializeManagers()` entry in `classHolder.ts`.
+- **Add standalone child window**: Create controller under `src/main/childWindows/` -> add HTML + renderer entry under `src/renderer/` -> register Rollup input in `electron.vite.config.ts` -> include in `notifyAllWindowsDarkMode` (`ipc/application.ts`) and `broadcastLanguageChange` (`managers/localization.ts`).
 
 ```bash
-npm run typecheck
+npm run validate:node   # Prettier + ESLint + TypeScript check for main/node
 ```
 
-Recommended for main-heavy changes:
-
-```bash
-npm run dev
-```
-
-Then validate:
-
-- app boot and shutdown
-- IPC round-trips for modified domains
-- plugin/module loading
-- child window behavior impacted by your change
-
-## Related docs
-
-- shared contracts: `src/common/README.md`
-- renderer architecture: `src/renderer/README.md`
-- project overview: `README.md`
+> Changes under `src/main/**` or `src/preload/**` require restarting Electron before testing.

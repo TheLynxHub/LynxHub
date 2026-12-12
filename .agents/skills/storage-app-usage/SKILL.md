@@ -1,57 +1,36 @@
 ---
 name: storage-app-usage
-description: Implement and maintain LynxHub persistent storage and how that data is consumed in the app, including schema updates, default values, SQLite migrations, encrypted browser history handling, storage IPC channels/handlers/wrappers, and renderer storage initialization. Use when adding, renaming, or removing storage fields, changing persistence behavior in `src/main/storage/**`, or wiring storage data through `src/main/ipc/storage.ts`, `src/common/consts/ipcChannels/storage.ts`, and `src/renderer/**`.
+description: Implement and maintain LynxHub persistent SQLite storage (better-sqlite3 + Drizzle ORM) and how data hydrates into Redux and UI. Use when adding, renaming, or removing storage fields/tables, writing SQLite migrations, touching encrypted browser history/favorites/favicons, bookmarks, session snapshots, or storage IPC (`src/main/storage/**`, `src/common/types/storage.ts`, `src/main/ipc/storage.ts`, `src/renderer/shared/ipc/storage.ts`, `src/renderer/mainWindow/redux/storageInit.ts`).
 ---
 
-# Storage App Usage
+# Storage & App Persistence
 
-Use this skill before changing storage shape, storage behavior, or how persisted values are loaded and used by renderer state. Primary storage is backed by **SQLite** (`better-sqlite3`) and **Drizzle ORM** located in `src/main/storage/`.
+LynxHub uses **SQLite** (`better-sqlite3` in WAL mode) + **Drizzle ORM** under `src/main/storage/`.
 
-## Workflow
+## Workflow (Add or Change Persisted State)
 
-1. Start with schema and defaults:
-   - Update `src/common/types/storage.ts` first.
-   - Update SQLite Drizzle schemas under `src/main/storage/schema/` (or table DDL in `ensureTablesExist()`).
-   - Update `DEFAULT_DATA` defaults in `src/main/storage/index.ts`.
-   - If backward compatibility is needed, add migration logic in `src/main/storage/migrations.ts` (`SqliteStorageMigrationManager`).
-2. Trace and update storage runtime:
-   - Main storage operations: `src/main/storage/storageOperations.ts` (`SqliteStorageManager`).
-   - Base SQLite manager: `src/main/storage/index.ts` (`BaseSqliteStorage`).
-   - Storage manager lifecycle: `src/main/managers/classHolder.ts`, `src/main/index.ts`.
-   - Encrypted browser data flow: `decryptBrowserData()` and `updateBrowserDataSecurely()` in `src/main/storage/storageOperations.ts`.
-3. Keep IPC layers aligned:
-   - Channel constants: `src/common/consts/ipcChannels/storage.ts`.
-   - Main listener bindings: `src/main/ipc/storage.ts`.
-   - Renderer wrappers: `src/renderer/shared/ipc/storage.ts`.
-4. Verify renderer consumption:
-   - Startup cache and single-call bootstrap: `src/renderer/mainWindow/redux/storageInit.ts`.
-   - Preloaded Redux mapping: `src/renderer/mainWindow/redux/store.ts`.
-   - Any feature component reading or writing storage.
-5. Validate:
-   - `npm run typecheck`
-   - Smoke test changed flows in app (settings save/reload, startup behavior, card config behavior, browser history/favorites if touched).
+1. **Contracts & Schema**:
+   - Update `src/common/types/storage.ts` (`AppStorageData` and section types).
+   - Update Drizzle table definitions in `src/main/storage/schema/index.ts` and DDL in `BaseSqliteStorage.ensureTablesExist()` (`src/main/storage/index.ts`).
+   - Update `DEFAULT_DATA` in `src/main/storage/index.ts`.
+2. **Migrations** (for existing user databases):
+   - Bump `DEFAULT_DATA.storage.version` and register a versioned step in `SqliteStorageMigrationManager` (`src/main/storage/migrations.ts`).
+3. **Operations & IPC**:
+   - Add domain methods in `SqliteStorageManager` (`src/main/storage/storageOperations.ts`).
+   - Wire IPC channels across `src/common/consts/ipcChannels/storage.ts`, `src/main/ipc/storage.ts` (`listenStorage` / `listenStorageUtils`), and `src/renderer/shared/ipc/storage.ts`.
+4. **Renderer Hydration & Sync**:
+   - Map persisted startup values in `buildPreloadedState()` (`src/renderer/mainWindow/redux/store.ts`), fed by `initializeStorage()` (`src/renderer/mainWindow/redux/storageInit.ts`).
+   - If card or reactive fields change at runtime, keep `storageUtilsIpc.send.on*` events and `useIpcEvents` (`hooks/events/useSystemEvents.ts`) aligned.
+5. **Validate**:
+   - Run `npm run validate` (since `src/common`, `src/main`, and `src/renderer` are involved), restart Electron, and verify values persist across restarts.
 
-## Core Invariants
+## Non-Negotiable Invariants
 
-- `src/common/types/storage.ts` is the source of truth for storage shape.
-- SQLite tables and Drizzle ORM schema definitions live in `src/main/storage/schema/`.
-- `DEFAULT_DATA.storage.version` and `DEFAULT_DATA` in `src/main/storage/index.ts` must stay synchronized.
-- Storage channel changes must be mirrored across constants, main listeners, and renderer wrappers.
-- Browser history/favorites/favIcons are stored encrypted in SQLite tables (`browser_history`, `browser_favorites`) and must be accessed via `SqliteStorageManager`.
-- Renderer prefers single startup fetch (`storageIpc.getAll`) and maps cached storage to Redux preloaded state.
-
-## Do Not Skip
-
-- If adding a new persisted field or domain table:
-  1. Add type in `src/common/types/storage.ts`.
-  2. Update table creation / schema in `src/main/storage/schema/` and `src/main/storage/index.ts`.
-  3. Add default value in `DEFAULT_DATA` inside `src/main/storage/index.ts`.
-  4. Wire IPC and renderer usage if user-facing.
-- If editing browser storage behavior, preserve encryption/decryption path and decrypted cache updates in `SqliteStorageManager`.
-- If changing card-related storage operations, keep corresponding `storageUtilsIpc.send.on*` update events intact so renderer remains synchronized.
+- `src/common/types/storage.ts` is the TypeScript source of truth for `AppStorageData`.
+- Never write unencrypted browser history/favorites/favicons via raw `updateData('browser', ...)` — always go through `SqliteStorageManager` secure helpers (`getBrowserDataSecurely`, `updateBrowserDataSecurely`, `addBrowser*`, `removeBrowser*`, `favIconEncUrlMap`).
+- Keep portable path conversion intact (`isPortable()` -> `getRelativePath` / `getAbsolutePath`) when persisting card/preOpen paths.
 
 ## References
 
-- Storage architecture and data flow: `references/storage-architecture.md`
-- Change checklists and common patterns: `references/change-playbook.md`
-
+- Database architecture, all 19 SQLite tables, encryption & paths: [references/storage-architecture.md](references/storage-architecture.md)
+- Step-by-step change playbooks & verification: [references/change-playbook.md](references/change-playbook.md)

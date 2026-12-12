@@ -114,8 +114,9 @@ LynxHub is built on a modern desktop stack using **Electron, React, TypeScript, 
 
 ### Architecture Brief
 
-- **[`src/main`](./src/main/README.md):** Electron backend. Handles OS native integrations, PTY terminals, Git ops, secure local storage (`better-sqlite3` & Drizzle ORM), IPC routing, and plugin lifecycle orchestration.
-- **[`src/renderer`](./src/renderer/README.md):** React frontend. Uses Module Federation for dynamic runtime injection of extensions (UI elements, reducers) and modules. Employs independent child windows for lightweight auxiliary tasks (toasts, link previews).
+- **[`src/main`](./src/main/README.md):** Electron backend. Handles OS native integrations, PTY terminals, Git ops, SQLite persistence (`better-sqlite3` & Drizzle ORM), IPC routing, and plugin lifecycle orchestration.
+- **[`src/renderer`](./src/renderer/README.md):** React frontend. Uses Module Federation for dynamic runtime injection of extensions (UI elements, reducers) and modules. Uses a unified preloaded overlay view for context menus, tooltips, link previews, and screen sharing, alongside standalone windows for loading, toasts, and QuickWeb.
+- **[`src/common`](./src/common/README.md):** Shared TypeScript contracts, IPC channel constants, storage/plugin schemas, and cross-runtime utilities.
 
 ### Quick Start
 
@@ -126,11 +127,12 @@ Ensure you have [Node.js LTS](https://nodejs.org/en/download) and [Git](https://
 git clone https://github.com/TheLynxHub/LynxHub && cd LynxHub
 
 # Install dependencies and start in dev mode
-npm i --legacy-peer-deps
+npm i
 npm run dev
 ```
 
 - **Hotkeys:** `F12` for DevTools, `Ctrl+R` to refresh the renderer.
+- **Validation:** `npm run validate` (runs Prettier, ESLint, and TypeScript checks).
 
 ### Build
 

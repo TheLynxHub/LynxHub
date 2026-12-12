@@ -1,141 +1,58 @@
 # Plugin Runtime Architecture
 
-Use this file when you need exact behavior for plugin loading, validation, lifecycle timing, and restart expectations.
-
-## 1. Startup Order (Main Process)
+## 1. Startup Sequence (Main Process)
 
 Source: `src/main/index.ts`, `src/main/appLifecycle.ts`, `src/main/ipc/index.ts`.
 
-1. App boot initializes managers via `classHolder.initializeManagers()`.
-2. `pluginManager.initPlugins()` runs before IPC listeners start.
-3. `extensionManager.onAppReady()` runs immediately after plugin import phase.
-4. IPC listeners are registered (`listenToIpcChannels()`), then:
-   - `moduleManager.listenForChannels()`
-   - `extensionManager.listenForChannels()`
-5. On main window `ready-to-show`:
-   - `extensionManager.onReadyToShow()`
-   - `cardsValidator.checkAndWatch()`
+1. `classHolder.initializeManagers()` creates `ModuleManager`, `ExtensionManager`, `PluginManager`, `StaticsManager`.
+2. `classHolder.checkStaticsRequirements()` ensures `StaticsManager` has an active extracted statics version (and pulls latest GitHub Release `.7z` when online, refreshing every 10 minutes).
+3. `registerCustomProtocols()` registers `lynxplugin://<id>/<path>` -> `<AppData>/Plugins/<id>/v<activeVersion>/<path>`.
+4. `pluginManager.initPlugins()` validates folders, prunes old versions (keeps 2), cleans legacy non-7z files, populates `addresses`, and imports modules + extensions (skipped if `--unload-plugins`).
+5. `extensionManager.onAppReady()` runs sequential async extension boot hooks.
+6. `listenToIpcChannels()` registers core IPC, then calls `moduleManager.listenForChannels()` and `extensionManager.listenForChannels()`.
+7. On main window `ready-to-show`: `extensionManager.onReadyToShow()` and `cardsValidator.checkAndWatch()`.
 
-Implication: extension callbacks can be split across three lifecycle phases (`onAppReady`, `listenForChannels`, `onReadyToShow`). Pick the right phase for the action.
+## 2. Plugin Validation & Versioning (`Plugins/` + `Statics/`)
 
-## 2. Plugin Folder Validation Rules
+Source: `src/main/plugins/index.ts`, `src/main/plugins/constants.ts`, `src/main/plugins/utils.ts`, `src/main/managers/statics.ts`.
 
-Source: `src/main/plugins/index.ts`, `src/main/plugins/constants.ts`.
+- **Statics Metadata**: `StaticsManager` serves `plugins/plugins_url.json`, `plugins/<id>/metadata.json`, and `plugins/<id>/versioning.json` from the highest non-broken `Statics/v<N>/` folder (retaining 2 latest versions).
+- **Plugin Version Resolution**: `PluginManager.resolveActiveVersion(id)` prefers `storage.plugin.activeVersions[id]` (unless in `brokenVersions[id]`), falling back to highest local `v<semver>` folder; `pruneOldVersions()` keeps up to 2 highest versions.
+- **Validation Gates**: Folder name must not start with `.` or contain `_old_`, static metadata must exist, `scripts/` must exist, and required files from `pluginFolders` must exist:
+  - Module: `scripts/main.mjs`, `scripts/renderer.mjs`
+  - Extension: `scripts/main/mainEntry.cjs`, `scripts/renderer/rendererEntry.mjs`
+- **Compatibility Check**: `isVersionCompatible(version, type)` checks `platforms.includes(platform())` and `semver.satisfies(currentApiVersion, requiredRange)` against `MODULE_API_VERSION` / `EXTENSION_API_VERSION`.
 
-Validation gates for each folder in app `Plugins` directory:
+## 3. Module Loading (Dev vs Prod)
 
-1. Folder name must not start with `.`.
-2. Static metadata must exist for folder id (`staticManager.getPluginMetadataById(folder)`).
-3. `scripts` directory must exist.
-4. Required entry files must exist based on metadata type:
-   - Module:
-     - `scripts/main.mjs`
-     - `scripts/renderer.mjs`
-   - Extension:
-     - `scripts/main/mainEntry.cjs`
-     - `scripts/renderer/rendererEntry.mjs`
+- **Main (`src/main/plugins/modules/index.ts`)**:
+  - Dev: imports `../../../../module/src/main` (caught & skipped cleanly if `module/` is absent).
+  - Prod: imports `file://<activeDir>/scripts/main.mjs`.
+  - Contract: default export `(utils: MainModuleUtils) => Promise<MainModules[]>`. Filters `plugin.disabledCards` and executes `mainIpc()` once main `webContents` is ready.
+- **Renderer (`src/renderer/mainWindow/plugins/modules/index.ts`)**:
+  - Dev: imports `@lynx_module/renderer` (`optionalDevPlugins` handles missing folder).
+  - Prod: imports `lynxplugin://<id>/scripts/renderer.mjs`.
+  - Filters `disabledCards`, replays `cards.duplicated`, and exposes `useAllModules`, `useAllCardDataWithPath`, `useAllCardArguments`, `useAllCardMethods`, `useSearchCards`, `getCardMethod` via `useSyncExternalStore`.
 
-If any check fails, plugin is added to unloaded list with reason.
+## 4. Extension Loading & Isolation
 
-## 3. Metadata and Compatibility Source
+- **Main (`src/main/plugins/extensions/`)**:
+  - Dev: imports `../../../../extension/src/main/lynxExtension` (skipped if absent).
+  - Prod: imports `file://<activeDir>/scripts/main/mainEntry.cjs`.
+  - Contract: `initialExtension(lynxApi: ExtensionMainApi, utils: MainExtensionUtils)`.
+  - `ExtensionMainApi` provides `listenForChannels`, `onAppReady`, `onReadyToShow`, `trayMenu_AddItem`, `ipcEvents` (`mainIpcEventsApi`), `initNodeSentry`.
+  - `ExtensionUtils.setStorageManager()` wraps `StorageManager` in a `Proxy` redirecting `getCustomData`/`setCustomData` to SQLite `extension_storage` scoped by `extensionName`.
+- **Renderer (`src/renderer/mainWindow/plugins/extensions/`)**:
+  - Dev: imports `@lynx_extension/renderer/Extension`.
+  - Prod: loads Module Federation remotes from `lynxplugin://<id>/scripts/renderer/rendererEntry.mjs` (`@originjs/vite-plugin-federation`, shared React/Redux/HeroUI).
+  - Contract: `InitialExtensions(lynxAPI: ExtensionRendererApi, extensionId: string)`.
+  - Populates `extensionsData` (`titleBar`, `statusBar`, `runningAI`, `router`, `navBar`, `replaceModals`, `addModal`, `customizePages`, `cards`, `addReducer`, `addCustomHook`, `replaceBackground`, `replaceMarkdownViewer`) and exposes `events`, `ipcEvents`, `toast`, `i18n`, `modulesData`, `cards.registerToolsCard` (`toolsRegistry.ts`).
 
-Source: `src/main/managers/statics.ts`, `src/main/plugins/utils.ts`, `src/common/consts/index.ts`.
+## 5. Local Dev Plugin Switcher (`scripts/switchPlugin.ts`)
 
-- Plugin id/url/version mapping comes from statics release assets downloaded via `StaticsManager`:
-  - `plugins/plugins_url.json`
-  - `plugins/<id>/metadata.json`
-  - `plugins/<id>/versioning.json`
-- Install/sync resolve target 7z archive download URL from versioning + user stage (`getValidatedUserStage`).
-- StaticsManager manages 2-version rotation folders (`v1`, `v2`, etc.) and prunes old versions on app boot.
-- Compatibility checks include:
-  - Token-validated subscription stage (`public`, `early_access`, `insider`) via `getValidatedUserStage`
-  - Platform
-  - API range (`moduleApi` or `extensionApi`) against app constants:
-    - `MODULE_API_VERSION`
-    - `EXTENSION_API_VERSION`
-
-## 4. Install/Uninstall/Sync Behavior
-
-Source: `src/main/plugins/index.ts`, `src/main/managers/statics.ts`, plugin UI in `src/renderer/mainWindow/pages/plugins/*`.
-
-- Install:
-  - Resolve plugin id by repository URL / metadata from `StaticsManager`.
-  - Download 7z release asset package using `@lynxhub/7zip`.
-  - Extract archive into plugin destination folder.
-  - Add to installed list.
-- Uninstall:
-  - Remove plugin directory.
-  - Remove sync entry.
-  - Remove from installed list.
-- Sync:
-  - Download latest compatible 7z release package for selected version/stage.
-  - Extract into active plugin version directory.
-  - Sync list pushed to renderer via IPC (`plugins:on-sync-available`).
-
-Behavior expectation: install/uninstall/sync updates disk and state, but runtime import graph is not hot-reloaded. UI intentionally asks user to restart.
-
-## 5. Module Loading Details
-
-Main process source: `src/main/plugins/modules/index.ts`.
-
-- Dev mode import: `../../../../module/src/main`.
-- Production import: `file://<pluginDir>/scripts/main.mjs`.
-- Imported default signature: `(utils: MainModuleUtils) => Promise<MainModules[]>`.
-- Disabled cards are filtered in main using storage `plugin.disabledCards`.
-- IPC hooks from each module are executed later via `methods().mainIpc?.()` in `listenForChannels()`, with retry until app webContents is ready.
-
-Renderer source: `src/renderer/mainWindow/plugins/modules/index.ts`.
-
-- Dev mode import: `@lynx_module/renderer`.
-- Production import: `lynxplugin://<id>/scripts/renderer.mjs`.
-- Disabled cards are also filtered in renderer using same storage field.
-- Renderer keeps multiple parallel indexes (`allCardDataWithPath`, `allCardArguments`, `allCardMethods`, search tokens) that must stay aligned whenever card list logic changes.
-
-## 6. Extension Loading Details
-
-Main process source: `src/main/plugins/extensions/index.ts`, `api.ts`, `types.ts`.
-
-- Dev mode import: `../../../../extension/src/main/lynxExtension`.
-- Production import: `file://<pluginDir>/scripts/main/mainEntry.cjs`.
-- Required export contract: `initialExtension(lynxApi, utils)`.
-- Main extension API is callback-registration based:
-  - `listenForChannels`
-  - `onAppReady`
-  - `onReadyToShow`
-  - `trayMenu_AddItem`
-
-Renderer source: `src/renderer/mainWindow/plugins/extensions/index.ts`, `loader.ts`.
-
-- Dev mode import: `@lynx_extension/renderer/Extension`.
-- Production import:
-  - Build remote URL from plugin address: `<address>/scripts/renderer/rendererEntry.mjs`.
-  - Register remote with Module Federation.
-  - Load exposed `Extension`.
-- Required export contract: `InitialExtensions(lynxAPI, extensionId)`.
-- Extension contributions are stored in shared mutable `extensionsData` registry and consumed by core UI.
-
-## 7. Plugin Protocol
-
-Source: `src/main/appLifecycle.ts`.
-
-- Protocol: `lynxplugin://`
-- Hostname maps to plugin id directory.
-- Path maps to file under `<AppData>/Plugins/<id>/<path>`.
-- Used by renderer to import module scripts in production.
-
-## 8. Migration Behavior
-
-Source: `src/main/setup/migration.ts`, `src/main/managers/statics.ts`.
-
-- StaticsManager automatically cleans up legacy git-cloned files (`.git` folders, deprecated git cloned assets).
-- Old `Modules` and `Extensions` folders are migrated into the unified 7z-extracted `Plugins` structure.
-
-## 9. Restart-Sensitive Changes
-
-Treat these as restart-required unless you explicitly implement reloader logic:
-
-- plugin install/uninstall/sync
-- disabled card toggles
-- any change to plugin import path or exported entrypoint
-- extension API shape changes that loaded plugins must re-evaluate at bootstrap
-
+```bash
+npx tsx scripts/switchPlugin.ts --list                    # List built-in plugin repos
+npx tsx scripts/switchPlugin.ts --extension -i 1          # Clone Hardware-Monitor into ./extension
+npx tsx scripts/switchPlugin.ts --module -i 0             # Clone Local-AI-Collection into ./module
+npx tsx scripts/switchPlugin.ts -e https://github.com/... # Clone custom URL into ./extension
+```

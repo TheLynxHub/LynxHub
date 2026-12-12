@@ -1,24 +1,23 @@
 # LynxHub Localization System
 
-Welcome to the **LynxHub Localization System**. LynxHub is designed to be fully modular and community-driven, allowing anyone to translate the entire app, customize fonts, and publish language packages.
+LynxHub ships with 36+ built-in language packs and supports community/custom language packs loaded at runtime from `%APPDATA%/LynxHub/Localizations/` (or `<exe>/LynxHub_Data/Localizations/` in portable mode).
 
----
+## Directory Structure
 
-## 📁 Language Package Structure
-
-Each language package resides in its own folder (e.g. `localization/fa` or `localization/es`) or can be distributed as a standalone `.json` package.
-
-A complete language package consists of:
-
-```
-my-language/
-├── manifest.json       # Metadata, direction (LTR/RTL), and custom font configuration
-└── translations.json   # Full translation key-value mappings
+```text
+localization/
+├── template/           # Master template (manifest.json + translations.json)
+├── en/                 # Default language (English)
+├── fa/                 # Persian (RTL, Vazirmatn)
+├── ar/, de/, es/, fr/, ja/, ko/, zh-Hans/, zh-Hant/, ...
+└── README.md
 ```
 
----
+Each language pack contains:
+- `manifest.json`: metadata, layout direction (`ltr` | `rtl`), and optional font stack.
+- `translations.json`: nested JSON key-value map (`{varName}` placeholders preserved).
 
-## ⚙️ `manifest.json` Specification
+## `manifest.json` Spec
 
 ```json
 {
@@ -35,73 +34,31 @@ my-language/
 }
 ```
 
-### Manifest Fields:
+| Field | Required | Notes |
+| --- | --- | --- |
+| `id` | Yes | BCP 47 code (`en`, `fa`, `es-419`, `zh-Hans`, `pt-BR`, etc.) |
+| `name` | Yes | Language name in English |
+| `nativeName` | Yes | Language name in native script |
+| `direction` | Yes | `'ltr'` or `'rtl'` |
+| `author`, `version` | No | Optional pack metadata |
+| `font.family`, `font.sansStack`, `font.customFontUrl` | No | Overrides `--font-sans-stack` on `document.documentElement` |
 
-| Field | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `id` | `string` | **Yes** | Standard BCP 47 language code (e.g. `en`, `fa`, `zh-CN`, `es`, `de`). |
-| `name` | `string` | **Yes** | Language name in English (e.g. `Persian`, `Spanish`). |
-| `nativeName` | `string` | **Yes** | Language name in its native script (e.g. `فارسی`, `Español`). |
-| `direction` | `'ltr' \| 'rtl'` | **Yes** | Layout direction. Set to `rtl` for Persian, Arabic, Hebrew, Urdu, etc. |
-| `author` | `string` | No | Translator name, handle, or organization. |
-| `version` | `string` | No | Semantic version of this language pack (e.g. `1.0.0`). |
-| `font` | `object` | No | Custom font settings. |
-| `font.family` | `string` | No | Name of the primary UI font (e.g. `Vazirmatn`, `Rubik`, `Baloo 2`). |
-| `font.sansStack` | `string` | No | Complete CSS font-family stack. LynxHub applies this to `--font-sans-stack`. |
-| `font.customFontUrl` | `string` | No | Relative path or URL to a `.ttf` / `.woff2` font file included in the package. |
+Companion fonts bundled in `src/renderer/shared/assets/fonts/fonts.css`: `Nunito` (Latin/Cyrillic/Greek default), `Vazirmatn` (Persian/Arabic/Urdu), `Rubik` (Hebrew), `Prompt` (Thai), `Baloo 2` (Hindi/Bengali), `MPLUSRounded1c` (Japanese), `NotoSansKR` (Korean), `NotoSansSC` / `NotoSansTC` (Chinese).
 
----
+## Maintainer & Developer CLI (`scripts/localization.js`)
 
-## 🔤 Custom Fonts
+```bash
+npm run i18n:check                # Audit missing keys across all language folders
+npm run i18n:missing              # Generate localization/missing/{all_missing.txt,<lang>.txt,json/<lang>.json}
+npm run i18n:fill                 # Fill missing keys with English fallback text
+npm run i18n:apply -- <path>      # Merge a translated .txt or .json file back into translations.json
+npm run i18n:create -- <codes>    # Scaffold localization/<code>/* and src/renderer/shared/locales/<code>.ts
+```
 
-LynxHub includes high-quality bundled companion fonts:
-- **English / Latin / Cyrillic**: `Nunito`
-- **Persian / Arabic**: `Vazirmatn`
-- **Hebrew**: `Rubik`
-- **Thai**: `Prompt`
-- **Hindi / Devanagari**: `Baloo 2`
-- **Japanese**: `MPLUSRounded1c`
-- **Korean**: `NotoSansKR`
-- **Chinese Simplified**: `NotoSansSC`
-- **Chinese Traditional**: `NotoSansTC`
+Note for developers adding a **built-in** language: after `npm run i18n:create -- <code>`, register the new pack in both `src/renderer/shared/locales/index.ts` and `BUILT_IN_LANGUAGES` in `src/main/managers/localization.ts`.
 
-If your language looks best with a companion font, specify it in `font.sansStack`. You can also include custom font files inside your language folder and reference them via `font.customFontUrl`.
+## Testing Custom Language Packs in LynxHub
 
----
-
-## 🗂️ Translation Namespaces
-
-`translations.json` is organized into modular namespaces:
-
-- `common`: Global buttons, statuses, common actions (Save, Cancel, Close, Search...)
-- `nav`: Sidebar & dock navigation buttons and tooltips
-- `home`: Search bar, category filters, and empty state cards
-- `titleBar`: Window controls and top bar items
-- `statusBar`: Status indicators for AI workloads, terminal, browser
-- `card`: Card headers, footers, action buttons, and card menus (Installed, Uninstalled, Options, Danger Zone, Updates)
-- `settings`: All settings pages, sections, toggles, dropdowns, and descriptions
-- `modals`: Confirmation dialogs, update app prompt, restart warnings
-- `modules`: Titles, descriptions, and category names for all AI modules (ComfyUI, Automatic1111, SillyTavern, etc.)
-- `extensions`: Text for LynxHub extensions (Python Toolkit, package management, virtual environments)
-
----
-
-## 🚀 How to Create and Test a New Language
-
-1. Copy the `localization/template` folder:
-   ```powershell
-   Copy-Item -Recurse localization/template localization/my-lang
-   ```
-2. Edit `localization/my-lang/manifest.json` with your language details.
-3. Translate the strings in `localization/my-lang/translations.json`.
-4. Run LynxHub (`npm run dev:win32`).
-5. Go to **Settings > General > Language** and select your language from the dropdown.
-6. Verify texts, layout direction, and fonts live in the application!
-
----
-
-## 📦 How to Publish Your Language
-
-Anyone can share their translations:
-1. **GitHub Repository**: Create a public repo with your `manifest.json` and `translations.json`.
-2. **LynxHub Import**: In LynxHub, open **Settings > General > Language** and click **Import Language Pack** or **Open Localizations Folder** to install language packs directly into `%APPDATA%/LynxHub/Localizations/`.
+1. Run LynxHub (`npm run dev`).
+2. Open **Settings → General → Language & Font**.
+3. Click **Open Localizations Folder** or **Import Language Pack** (supports a folder, `.json`, `.zip`, `.7z`, `.tar.gz`), then pick the language from the dropdown to verify layout direction (`RTL`/`LTR`) and font rendering live.
