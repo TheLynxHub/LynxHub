@@ -7,7 +7,7 @@ on:
         description: 'Select NodeJS version'
         required: true
         type: string
-        default: '24.16.0'
+        default: '24.23.0'
       python_version:
         description: 'Select Python version'
         required: true
@@ -34,13 +34,13 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ github.event.inputs.node_version }}
           cache: 'npm'
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ github.event.inputs.python_version }}
 
@@ -113,13 +113,13 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ github.event.inputs.node_version }}
           cache: 'npm'
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ github.event.inputs.python_version }}
 
@@ -192,13 +192,13 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ github.event.inputs.node_version }}
           cache: 'npm'
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ github.event.inputs.python_version }}
 
@@ -265,13 +265,13 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ github.event.inputs.node_version }}
           cache: 'npm'
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ github.event.inputs.python_version }}
 
@@ -338,13 +338,13 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ github.event.inputs.node_version }}
           cache: 'npm'
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ github.event.inputs.python_version }}
 
@@ -411,13 +411,13 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ github.event.inputs.node_version }}
           cache: 'npm'
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ github.event.inputs.python_version }}
 
@@ -485,7 +485,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ github.event.inputs.python_version }}
 
