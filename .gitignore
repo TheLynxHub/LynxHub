@@ -11,7 +11,6 @@ module_out
 .idea
 .codegraph
 __pycache__/
-package-lock.json
 
 module
 extension
