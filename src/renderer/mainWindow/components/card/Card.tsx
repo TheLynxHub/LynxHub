@@ -70,7 +70,7 @@ const LynxCard = memo(() => {
     <>
       <MotionCard
         className={
-          'relative h-46 w-75 border border-surface/50 transition-all duration-200 overflow-hidden ' +
+          'relative h-46 w-75 border border-surface/50 shadow-none transition-all duration-200 overflow-hidden ' +
           `group hover:scale-[1.02] hover:shadow-lg ${isPressable && 'cursor-pointer'}`
         }
         onClick={e => {

@@ -43,7 +43,7 @@ export function ToolsCard({
   return (
     <Card
       className={
-        `w-75 h-46 relative group transform border border-surface ` +
+        `w-75 h-46 relative group transform border border-surface shadow-none ` +
         ' hover:shadow-lg hover:scale-[1.02] transition-all duration-200 cursor-pointer'
       }
       onClick={() => {
