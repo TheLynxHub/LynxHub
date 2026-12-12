@@ -177,6 +177,9 @@ export function getSystemDarkMode(): 'dark' | 'light' {
 export function isDark(): boolean {
   const {storageManager} = classHolder;
   const darkMode = storageManager.getData('app').darkMode;
+  if (nativeTheme.themeSource !== darkMode) {
+    nativeTheme.themeSource = darkMode;
+  }
   switch (darkMode) {
     case 'dark':
       return true;
@@ -203,6 +206,9 @@ export function getWebContentsIfAvailable(window: BrowserWindow | undefined): El
  * @param darkMode - The new dark mode setting.
  */
 export function noticeAllWindowsDarkMode(darkMode: DarkModeTypes): void {
+  if (nativeTheme.themeSource !== darkMode) {
+    nativeTheme.themeSource = darkMode;
+  }
   const value = darkMode === 'system' ? getSystemDarkMode() : darkMode;
   const isDark = value === 'dark';
 

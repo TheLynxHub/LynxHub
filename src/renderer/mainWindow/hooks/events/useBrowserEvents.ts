@@ -36,7 +36,7 @@ export const useBrowserEvents = () => {
 
     const offFavIconChange = browserIpc.on.favIconChanged((id, url) => {
       const tabID = runningCards.find(card => card.id === id)?.tabId;
-      if (tabID) dispatch(tabsActions.setTabFavIcon({tabID, show: true, url}));
+      if (tabID) dispatch(tabsActions.setTabFavIcon({tabID, show: Boolean(url), url}));
     });
 
     const offUrlChange = browserIpc.on.urlChanged((id, url) => {

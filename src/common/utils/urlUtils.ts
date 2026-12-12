@@ -329,5 +329,6 @@ export function getSearchUrl(text: string, site: SearchQuerySites): string {
  */
 export function getCacheUrl(url: string | undefined): string | undefined {
   if (!url) return undefined;
+  if (url.startsWith('data:') || url.startsWith('lynxcache://')) return url;
   return `lynxcache://fetch/${encodeURIComponent(url)}`;
 }

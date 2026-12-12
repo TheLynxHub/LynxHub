@@ -256,6 +256,9 @@ export default class BrowserManager {
       if (e.isMainFrame) {
         browserIpc.send.onUrlChange(id, e.url);
         browserIpc.send.onClearFailed(id);
+        if (e.url === 'about:blank') {
+          browserIpc.send.onFavIconChange(id, '');
+        }
       }
     });
   }
@@ -291,18 +294,37 @@ export default class BrowserManager {
   }
 
   private listenForFavIcon(id: string, webContents: WebContents) {
-    webContents.on('page-favicon-updated', (_, favicons) => {
+    webContents.on('page-favicon-updated', async (_, favicons) => {
       const viewWc = this.getWebContents(id);
       if (!viewWc) return;
 
       const {storageManager} = classHolder;
 
+      let candidates = favicons;
+      if (favicons.length > 1) {
+        try {
+          const matchedIcons: string[] = await viewWc.executeJavaScript(
+            `Array.from(document.querySelectorAll('link[rel*="icon"]'))
+              .filter(el => !el.media || window.matchMedia(el.media).matches)
+              .map(el => el.href)
+              .filter(Boolean)`,
+          );
+          if (matchedIcons.length > 0) {
+            const matchedSet = new Set(matchedIcons);
+            const filtered = favicons.filter(icon => matchedSet.has(icon));
+            if (filtered.length > 0) candidates = filtered;
+          }
+        } catch {
+          // Ignore execution errors on restricted or unloaded pages
+        }
+      }
+
       // Prefer higher quality formats: SVG > PNG > other > ICO
       const url =
-        favicons.find(icon => icon.includes('.svg')) ||
-        favicons.find(icon => icon.includes('.png')) ||
-        favicons.find(icon => !icon.includes('.ico')) ||
-        favicons[0] ||
+        candidates.find(icon => icon.includes('.svg')) ||
+        candidates.find(icon => icon.includes('.png')) ||
+        candidates.find(icon => !icon.includes('.ico')) ||
+        candidates[0] ||
         '';
 
       browserIpc.send.onFavIconChange(id, url);

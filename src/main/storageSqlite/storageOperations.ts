@@ -88,6 +88,9 @@ export class SqliteStorageManager {
   private clearFavoritesStmt?: Statement;
   private trimFavoritesStmt?: Statement;
 
+  // Maps decrypted favIcon URL to its exact encrypted SQLite key (DPAPI ciphertexts are non-deterministic)
+  private favIconEncUrlMap = new Map<string, string>();
+
   constructor(baseStorage?: BaseSqliteStorage) {
     this.baseStorage = baseStorage ?? BaseSqliteStorage.getInstance();
   }
@@ -730,7 +733,7 @@ export class SqliteStorageManager {
       title: string | null;
     }[];
 
-    const [decryptedRecent, decryptedFavorites, decryptedHistory, decryptedFavIcons] = await Promise.all([
+    const [decryptedRecent, decryptedFavorites, decryptedHistory, rawDecryptedFavIcons] = await Promise.all([
       decryptStrings(trimmedRecent),
       Promise.all(favoriteRows.map(r => decryptString(r.url))),
       Promise.all(historyRows.map(r => decryptString(r.url))),
@@ -739,9 +742,28 @@ export class SqliteStorageManager {
           url: await decryptString(item.url),
           favIcon: await decryptString(item.icon_data),
           title: item.title ? await decryptString(item.title) : undefined,
+          encUrl: item.url,
         })),
       ),
     ]);
+
+    this.favIconEncUrlMap.clear();
+    const decryptedFavIcons: FavIcons[] = [];
+    for (const item of rawDecryptedFavIcons) {
+      let isDuplicate = false;
+      for (const existing of decryptedFavIcons) {
+        if (isValidURL([existing.url, item.url]) && (await compareUrls(existing.url, item.url))) {
+          isDuplicate = true;
+          break;
+        }
+      }
+      if (isDuplicate) {
+        this.deleteFavIconStatement.run(item.encUrl);
+      } else {
+        this.favIconEncUrlMap.set(item.url, item.encUrl);
+        decryptedFavIcons.push({url: item.url, favIcon: item.favIcon, title: item.title});
+      }
+    }
 
     this.decryptedBrowserData = {
       recentAddress: decryptedRecent,
@@ -948,10 +970,13 @@ export class SqliteStorageManager {
     if (foundIndex !== -1) {
       favIcons[foundIndex].favIcon = icon;
       if (title) favIcons[foundIndex].title = title;
-      const targetEncUrl = await encryptString(favIcons[foundIndex].url);
+      const existingUrl = favIcons[foundIndex].url;
+      const targetEncUrl = this.favIconEncUrlMap.get(existingUrl) ?? (await encryptString(existingUrl));
+      this.favIconEncUrlMap.set(existingUrl, targetEncUrl);
       this.upsertFavIconStatement.run(targetEncUrl, encIcon, encTitle, now);
     } else {
       favIcons.push({url, favIcon: icon, title});
+      this.favIconEncUrlMap.set(url, encUrl);
       this.upsertFavIconStatement.run(encUrl, encIcon, encTitle, now);
     }
 
@@ -969,7 +994,8 @@ export class SqliteStorageManager {
       if (!isValidURL([favIcon.url, url])) continue;
       if (await compareUrls(favIcon.url, url)) {
         favIcon.title = title;
-        const [encUrl, encTitle] = await Promise.all([encryptString(favIcon.url), encryptString(title)]);
+        const encUrl = this.favIconEncUrlMap.get(favIcon.url) ?? (await encryptString(favIcon.url));
+        const encTitle = await encryptString(title);
         const now = new Date().toISOString();
         this.updateFavIconTitleStatement.run(encTitle, now, encUrl);
         break;
@@ -981,7 +1007,8 @@ export class SqliteStorageManager {
     const favIcons = this.getBrowserDataSecurely().favIcons;
     this.decryptedBrowserData.favIcons = favIcons.filter(item => item.url !== url);
 
-    const encUrl = await encryptString(url);
+    const encUrl = this.favIconEncUrlMap.get(url) ?? (await encryptString(url));
+    this.favIconEncUrlMap.delete(url);
     this.deleteFavIconStatement.run(encUrl);
   }
 
