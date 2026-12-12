@@ -4,29 +4,43 @@ import {join} from 'node:path';
 import {is} from '@electron-toolkit/utils';
 import {APP_NAME} from '@lynx_common/consts';
 import {Get_Default_Hotkeys} from '@lynx_common/consts/hotkeys';
-import AppStorageData, {BrowserStorage} from '@lynx_common/types/storage';
-import {applicationIpc} from '@lynx_main/ipc/application';
-import {changeWindowState} from '@lynx_main/ipc/methods/windowUtils';
-import classHolder from '@lynx_main/managers/classHolder';
-import {getAbsolutePath, getExePath, getUserAgent, isPortable} from '@lynx_main/utils';
+import AppStorageData from '@lynx_common/types/storage';
+import {getUserAgent, isPortable} from '@lynx_main/utils';
+import type {Database as SqliteDatabase} from 'better-sqlite3';
+import type {BetterSQLite3Database} from 'drizzle-orm/better-sqlite3';
 import {app} from 'electron';
-import fs from 'graceful-fs';
-import {cloneDeep} from 'lodash-es';
-import {LowSync} from 'lowdb';
-import {JSONFileSyncPreset} from 'lowdb/node';
 
-import {StorageMigrationManager} from './migrations';
+import {createDevDatabase} from './db.dev';
+import {createProdDatabase} from './db.prod';
+import {SqliteStorageMigrationManager} from './migrations';
+import * as schema from './schema';
+import {SqliteStorageManager} from './storageOperations';
 
 /**
- * Base storage class handling low-level storage operations, migrations, and data persistence.
- * Uses `lowdb` for JSON file storage.
+ * Base SQLite Storage class handling database initialization, table setup,
+ * and high-level CRUD operations using Drizzle ORM and better-sqlite3.
  */
-class BaseStorage {
-  private readonly storage: LowSync<AppStorageData>;
-  private readonly browserStorage: LowSync<BrowserStorage>;
-  private readonly migrationManager: StorageMigrationManager;
+export class BaseSqliteStorage {
+  private static instance?: BaseSqliteStorage;
 
-  private readonly DEFAULT_DATA: AppStorageData = {
+  public readonly sqlite!: SqliteDatabase;
+  public readonly db!: BetterSQLite3Database<typeof schema>;
+  public readonly dbPath!: string;
+
+  public static readonly cardToModuleMap = new Map<string, string>();
+
+  public static getInstance(): BaseSqliteStorage {
+    if (!BaseSqliteStorage.instance) {
+      BaseSqliteStorage.instance = new BaseSqliteStorage();
+    }
+    return BaseSqliteStorage.instance;
+  }
+
+  public write(): void {
+    // SQLite operates with WAL mode; statements are committed immediately.
+  }
+
+  public readonly DEFAULT_DATA: AppStorageData = {
     storage: {version: 2.4},
     cards: {
       installedCards: [],
@@ -97,6 +111,8 @@ class BaseStorage {
       lastPromoShownActiveDaysCount: undefined,
       imageCacheIntervalDays: 30,
       imageCacheMaxSize: 536870912,
+      language: 'en',
+      customFont: '',
     },
     terminal: {
       outputColor: false,
@@ -134,12 +150,12 @@ class BaseStorage {
       favoriteAddress: [],
       historyAddress: [],
       favIcons: [],
-      bookmarksBarVisibility: 'always',
-      bookmarkNewTabBehavior: 'browser',
-      loadingSkeleton: true,
       downloadLocation: join(app.getPath('downloads'), APP_NAME),
       downloadBehavior: 'default',
       clearedDownloads: [],
+      bookmarksBarVisibility: 'always',
+      bookmarkNewTabBehavior: 'browser',
+      loadingSkeleton: true,
       volumeSettings: {
         globalMuted: false,
         tabVolumes: {},
@@ -173,7 +189,7 @@ class BaseStorage {
       enableSkiaGraphite: false,
     },
     quickWeb: {
-      enabled: true,
+      enabled: false,
       items: [],
       activeItemId: undefined,
       globalHotkey: {
@@ -194,450 +210,452 @@ class BaseStorage {
   };
 
   constructor() {
-    // Determine storage file names based on environment
-    const storageFile = is.dev ? `${APP_NAME}-Dev.config` : `${APP_NAME}.config`;
-    const browserStorageFile = is.dev ? `${APP_NAME}-Browser-Dev.config` : `${APP_NAME}-Browser.config`;
-    let storagePath = join(app.getPath('userData'), storageFile);
-    let browserStoragePath = join(app.getPath('userData'), browserStorageFile);
-
-    // Handle portable mode: store data next to executable
-    if (isPortable()) {
-      storagePath = join(getExePath(), `${APP_NAME}_Data`, storageFile);
-      browserStoragePath = join(getExePath(), `${APP_NAME}_Data`, browserStorageFile);
-      const dataFolderPath = join(getExePath(), `${APP_NAME}_Data`);
-
-      // Ensure data folder exists
-      if (!fs.existsSync(dataFolderPath)) {
-        try {
-          fs.mkdirSync(dataFolderPath, {recursive: true});
-          console.log(`Created data folder: ${dataFolderPath}`);
-        } catch (error) {
-          console.error(`Error creating data folder: ${dataFolderPath}`, error);
-          throw error;
-        }
-      } else {
-        console.log(`Data folder already exists: ${dataFolderPath}`);
-      }
+    if (BaseSqliteStorage.instance) {
+      return BaseSqliteStorage.instance;
     }
 
-    // Initialize main storage without writing browser key on default creation
-    const mainDefaultData = cloneDeep(this.DEFAULT_DATA);
-    delete (mainDefaultData as any).browser;
+    const connection = is.dev ? createDevDatabase() : createProdDatabase();
+    this.sqlite = connection.sqlite;
+    this.db = connection.db;
+    this.dbPath = connection.dbPath;
 
-    this.storage = JSONFileSyncPreset<AppStorageData>(storagePath, mainDefaultData);
-    this.storage.read();
+    BaseSqliteStorage.instance = this;
 
-    // Initialize browser storage
-    this.browserStorage = JSONFileSyncPreset<BrowserStorage>(browserStoragePath, this.DEFAULT_DATA.browser);
-    this.browserStorage.read();
+    this.ensureTablesExist();
+    this.cleanupLegacyMetaKeys();
+    this.initializeDefaults();
+    this.migrateLegacyBrowserDataToRowTables();
+    this.runStorageMigrations();
+  }
 
-    // Migrate existing browser data from main configuration file to browser configuration file
-    if (this.storage.data && 'browser' in this.storage.data && (this.storage.data as any).browser) {
-      console.log('Migrating browser data to separate configuration file...');
-      this.browserStorage.data = {
-        ...this.browserStorage.data,
-        ...(this.storage.data as any).browser,
-      };
-      this.writeBrowser();
-      delete (this.storage.data as any).browser;
-      this.storage.write();
-      console.log('Browser data migrated and removed from main config file.');
-    }
-
-    // Define interceptor on this.storage.data to virtualize the 'browser' key
-    let currentData = this.storage.data;
-    const defineBrowserProperty = (obj: any) => {
-      if (obj && !Object.prototype.hasOwnProperty.call(obj, 'browser')) {
-        Object.defineProperty(obj, 'browser', {
-          get: () => this.browserStorage.data,
-          set: value => {
-            this.browserStorage.data = value;
-            this.writeBrowser();
-          },
-          configurable: true,
-          enumerable: false,
-        });
-      }
-    };
-
-    defineBrowserProperty(currentData);
-
-    Object.defineProperty(this.storage, 'data', {
-      get: () => currentData,
-      set: value => {
-        currentData = value;
-        defineBrowserProperty(currentData);
-      },
-      configurable: true,
-      enumerable: true,
-    });
-
-    this.migrationManager = new StorageMigrationManager(this.storage, this.DEFAULT_DATA, () => this.write());
-    this.migrationManager.runStorageMigrations(this.DEFAULT_DATA.storage.version);
-
-    // Initialize anonymousId if empty
-    if (!this.storage.data.app.anonymousId) {
-      this.storage.data.app.anonymousId = randomUUID();
-      this.write();
+  /**
+   * Removes obsolete LowDB migration markers from meta_storage if present.
+   */
+  private cleanupLegacyMetaKeys(): void {
+    try {
+      this.sqlite.prepare("DELETE FROM meta_storage WHERE key IN ('lowdb_migrated', 'lowdb_migration_version')").run();
+    } catch (error) {
+      console.warn('[SQLite Storage] Failed to clean up legacy meta keys:', error);
     }
   }
 
   /**
-   * Performs deferred migrations that require the app to be fully ready.
-   * Example: Encryption which depends on safeStorage availability.
+   * Executes DDL to create tables if they do not already exist.
    */
-  public completeDeferredMigrations(): void {
-    this.migrationManager.completeDeferredMigrations();
+  private ensureTablesExist(): void {
+    this.sqlite.exec(`
+      CREATE TABLE IF NOT EXISTS meta_storage (
+        key TEXT PRIMARY KEY,
+        value TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS app_settings (
+        id TEXT PRIMARY KEY,
+        data TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS cards_settings (
+        id TEXT PRIMARY KEY,
+        data TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS cards_config (
+        id TEXT PRIMARY KEY,
+        data TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS terminal_settings (
+        id TEXT PRIMARY KEY,
+        data TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS browser_settings (
+        id TEXT PRIMARY KEY,
+        data TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS browser_history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        url TEXT NOT NULL,
+        title TEXT,
+        encrypted_data TEXT,
+        visited_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS browser_favorites (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        url TEXT NOT NULL,
+        title TEXT,
+        encrypted_data TEXT,
+        added_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS browser_bookmarks (
+        id TEXT PRIMARY KEY,
+        parent_id TEXT,
+        type TEXT NOT NULL,
+        title TEXT NOT NULL,
+        url TEXT,
+        fav_icon TEXT,
+        show_icon_only INTEGER DEFAULT 0,
+        \`order\` INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS browser_fav_icons (
+        url TEXT PRIMARY KEY,
+        icon_data TEXT NOT NULL,
+        title TEXT,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_browser_history_visited ON browser_history(visited_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_browser_favorites_added ON browser_favorites(added_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_browser_bookmarks_parent ON browser_bookmarks(parent_id, \`order\` ASC);
+
+      CREATE TABLE IF NOT EXISTS notification_settings (
+        id TEXT PRIMARY KEY,
+        data TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS plugin_settings (
+        id TEXT PRIMARY KEY,
+        data TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS performance_settings (
+        id TEXT PRIMARY KEY,
+        data TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS custom_storage (
+        key TEXT PRIMARY KEY,
+        value TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS extension_storage (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        extension_name TEXT NOT NULL,
+        key TEXT NOT NULL,
+        value TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        UNIQUE(extension_name, key)
+      );
+
+      CREATE TABLE IF NOT EXISTS module_storage (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        module_name TEXT NOT NULL,
+        key TEXT NOT NULL,
+        value TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        UNIQUE(module_name, key)
+      );
+
+      CREATE UNIQUE INDEX IF NOT EXISTS idx_extension_storage_key ON extension_storage(extension_name, key);
+      CREATE UNIQUE INDEX IF NOT EXISTS idx_module_storage_key ON module_storage(module_name, key);
+
+      CREATE TABLE IF NOT EXISTS statics_storage (
+        id TEXT PRIMARY KEY,
+        active_version TEXT,
+        broken_versions TEXT,
+        last_checked_at TEXT,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS quick_web_settings (
+        id TEXT PRIMARY KEY,
+        data TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS session_storage (
+        id TEXT PRIMARY KEY,
+        data TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+    `);
+
+    try {
+      this.sqlite.exec('ALTER TABLE browser_fav_icons ADD COLUMN title TEXT;');
+    } catch {
+      // Column already exists
+    }
+
+    try {
+      this.sqlite.exec('ALTER TABLE browser_bookmarks ADD COLUMN show_icon_only INTEGER DEFAULT 0;');
+    } catch {
+      // Column already exists
+    }
   }
 
   /**
-   * Retrieves data from storage by key.
-   * @param key - The key of the data to retrieve
+   * Initializes default domain records if tables are empty.
    */
-  public getData<K extends keyof AppStorageData>(key: K): AppStorageData[K] {
-    return this.storage.data[key];
-  }
+  private initializeDefaults(): void {
+    const now = new Date().toISOString();
 
-  public static readonly extensionStorages = new Map<string, any>();
-  public static readonly keyToExtensionMap = new Map<string, string>();
-  public static readonly moduleStorages = new Map<string, any>();
-  public static readonly cardToModuleMap = new Map<string, string>();
-
-  private getModuleStorage(moduleName: string): any {
-    let db = BaseStorage.moduleStorages.get(moduleName);
-    if (!db) {
-      const isDevMode = is.dev;
-      const moduleStorageFile = isDevMode ? `${moduleName}-Dev.config` : `${moduleName}.config`;
-      const moduleStoragePath = isPortable()
-        ? join(getExePath(), `${APP_NAME}_Data`, moduleStorageFile)
-        : join(app.getPath('userData'), moduleStorageFile);
-
-      db = JSONFileSyncPreset<Record<string, any>>(moduleStoragePath, {});
-      db.read();
-      BaseStorage.moduleStorages.set(moduleName, db);
+    // Storage version
+    const existingVersion = this.sqlite.prepare('SELECT value FROM meta_storage WHERE key = ?').get('version');
+    if (!existingVersion) {
+      this.sqlite
+        .prepare('INSERT INTO meta_storage (key, value) VALUES (?, ?)')
+        .run('version', String(this.DEFAULT_DATA.storage.version));
     }
-    return db;
-  }
 
-  private getModuleNameForKey(id: string): string | undefined {
-    const normId = id.toLowerCase();
-    for (const [cardId, moduleName] of BaseStorage.cardToModuleMap.entries()) {
-      const normCardId = cardId.toLowerCase();
-      const baseCardId = normCardId.replace(/_(tg|sd|ag|id)$/, '');
-
-      if (
-        normId === normCardId ||
-        normId === baseCardId ||
-        normId.startsWith(`${normCardId}_`) ||
-        normId.startsWith(`${normCardId}-`) ||
-        normId.startsWith(`${baseCardId}_`) ||
-        normId.startsWith(`${baseCardId}-`) ||
-        normId.endsWith(`_${normCardId}`) ||
-        normId.endsWith(`-${normCardId}`) ||
-        normId.endsWith(`_${baseCardId}`) ||
-        normId.endsWith(`-${baseCardId}`)
-      ) {
-        return moduleName;
+    // App settings
+    const existingApp = this.sqlite.prepare('SELECT id, data FROM app_settings WHERE id = ?').get('main') as
+      {id: string; data: string} | undefined;
+    if (!existingApp) {
+      const appData = {...this.DEFAULT_DATA.app};
+      if (!appData.anonymousId) {
+        appData.anonymousId = randomUUID();
       }
-
-      if (baseCardId.length >= 3) {
-        const parts = normId.split(/[-_]/);
-        const lastPart = parts[parts.length - 1];
-        const firstPart = parts[0];
-        if (
-          (lastPart && lastPart.length >= 3 && (baseCardId.startsWith(lastPart) || lastPart.startsWith(baseCardId))) ||
-          (firstPart && firstPart.length >= 3 && (baseCardId.startsWith(firstPart) || firstPart.startsWith(baseCardId)))
-        ) {
-          return moduleName;
-        }
-      }
-    }
-    return undefined;
-  }
-
-  /**
-   * Retrieves custom data by ID.
-   * @param id - The ID of the custom data
-   */
-  public getCustomData(id: string): any {
-    if (id.includes('::')) {
-      const parts = id.split('::');
-      let moduleName = parts[0];
-      const actualId = parts[1];
-      const mappedModuleName = BaseStorage.cardToModuleMap.get(moduleName);
-      if (mappedModuleName) {
-        moduleName = mappedModuleName;
-      }
-      const db = this.getModuleStorage(moduleName);
-      if (db.data[actualId] === undefined) {
-        // Migrate from main storage
-        const mainData = this.storage.data[actualId];
-        if (mainData !== undefined) {
-          console.log(
-            `Migrating module data for key '${actualId}' of module ` + `'${moduleName}' to dedicated config file...`,
-          );
-          db.data[actualId] = mainData;
-          db.write();
-          delete this.storage.data[actualId];
-          this.write();
-        }
-      }
-      return db.data[actualId];
-    }
-
-    const foundModuleName = this.getModuleNameForKey(id);
-    if (foundModuleName) {
-      const db = this.getModuleStorage(foundModuleName);
-      if (db.data[id] === undefined) {
-        // Migrate from main storage
-        const mainData = this.storage.data[id];
-        if (mainData !== undefined) {
-          console.log(
-            `Migrating module data for key '${id}' of module ` + `'${foundModuleName}' to dedicated config file...`,
-          );
-          db.data[id] = mainData;
-          db.write();
-          delete this.storage.data[id];
-          this.write();
-        }
-      }
-      return db.data[id];
-    }
-
-    const extensionName = BaseStorage.keyToExtensionMap.get(id);
-    if (extensionName) {
-      const extStorage = BaseStorage.extensionStorages.get(extensionName);
-      if (extStorage) {
-        return extStorage.data[id];
-      }
-    }
-    for (const [extName, extStorage] of BaseStorage.extensionStorages.entries()) {
-      if (extStorage.data && id in extStorage.data) {
-        BaseStorage.keyToExtensionMap.set(id, extName);
-        return extStorage.data[id];
-      }
-    }
-    for (const modStorage of BaseStorage.moduleStorages.values()) {
-      if (modStorage.data && id in modStorage.data) {
-        return modStorage.data[id];
-      }
-    }
-    return this.storage.data[id];
-  }
-
-  /**
-   * Sets custom data by ID and persists to disk.
-   * @param id - The ID of the custom data
-   * @param data - The data to store
-   */
-  public setCustomData(id: string, data: any): void {
-    if (id.includes('::')) {
-      const parts = id.split('::');
-      let moduleName = parts[0];
-      const actualId = parts[1];
-      const mappedModuleName = BaseStorage.cardToModuleMap.get(moduleName);
-      if (mappedModuleName) {
-        moduleName = mappedModuleName;
-      }
-      const db = this.getModuleStorage(moduleName);
-
-      // Clean from main storage if exists
-      if (this.storage.data && actualId in this.storage.data) {
-        delete this.storage.data[actualId];
-        this.write();
-      }
-
-      db.data[actualId] = data;
-      db.write();
-      return;
-    }
-
-    const foundModuleName = this.getModuleNameForKey(id);
-    if (foundModuleName) {
-      const db = this.getModuleStorage(foundModuleName);
-      // Clean from main storage if exists
-      if (this.storage.data && id in this.storage.data) {
-        delete this.storage.data[id];
-        this.write();
-      }
-      db.data[id] = data;
-      db.write();
-      return;
-    }
-
-    const extensionName = BaseStorage.keyToExtensionMap.get(id);
-    if (extensionName) {
-      const extStorage = BaseStorage.extensionStorages.get(extensionName);
-      if (extStorage) {
-        extStorage.data[id] = data;
-        extStorage.write();
-        return;
-      }
-    }
-    for (const [extName, extStorage] of BaseStorage.extensionStorages.entries()) {
-      if (extStorage.data && id in extStorage.data) {
-        BaseStorage.keyToExtensionMap.set(id, extName);
-        extStorage.data[id] = data;
-        extStorage.write();
-        return;
-      }
-    }
-    for (const modStorage of BaseStorage.moduleStorages.values()) {
-      if (modStorage.data && id in modStorage.data) {
-        if (this.storage.data && id in this.storage.data) {
-          delete this.storage.data[id];
-          this.write();
-        }
-        modStorage.data[id] = data;
-        modStorage.write();
-        return;
-      }
-    }
-    this.storage.data[id] = data;
-    this.write();
-  }
-
-  /**
-   * Returns a deep clone of all storage data.
-   * Converts relative paths to absolute paths in portable mode.
-   */
-  public getAll(): AppStorageData {
-    const data = this.storage.data;
-    const result = cloneDeep(data);
-    result.browser = cloneDeep(this.browserStorage.data);
-
-    // Convert relative paths to absolute paths in portable mode
-    if (isPortable()) {
-      result.cards.installedCards = result.cards.installedCards.map(card => {
-        return {id: card.id, dir: getAbsolutePath(getExePath(), card.dir || '')};
-      });
-    }
-
-    return result;
-  }
-
-  /**
-   * Helper to recursively sanitize sensitive keys and truncate long strings before logging storage updates.
-   */
-  private sanitizeStoragePayload(payload: any): any {
-    if (payload === null || payload === undefined) return payload;
-    if (typeof payload !== 'object') {
-      if (typeof payload === 'string' && payload.length > 200) {
-        return `${payload.slice(0, 50)}... [TRUNCATED ${payload.length} chars]`;
-      }
-      return payload;
-    }
-
-    if (Array.isArray(payload)) {
-      return payload.map(item => this.sanitizeStoragePayload(item));
-    }
-
-    const sanitized = {...payload};
-    const sensitiveKeys = [
-      'dsn',
-      'password',
-      'token',
-      'key',
-      'secret',
-      'auth',
-      'address',
-      'url',
-      'path',
-      'dir',
-      'location',
-      'name',
-      'user',
-      'email',
-      'avatar',
-      'anonymousid',
-      'sentrydsn',
-      'appdatadir',
-    ];
-
-    for (const k of Object.keys(sanitized)) {
-      const lowerKey = k.toLowerCase();
-      if (sensitiveKeys.some(sk => lowerKey.includes(sk))) {
-        sanitized[k] = '[REDACTED]';
-      } else if (lowerKey.includes('favicon') || lowerKey.includes('icon')) {
-        sanitized[k] = '[ICON DATA REDACTED]';
-      } else if (typeof sanitized[k] === 'object') {
-        sanitized[k] = this.sanitizeStoragePayload(sanitized[k]);
-      } else if (typeof sanitized[k] === 'string' && sanitized[k].length > 200) {
-        sanitized[k] = `${sanitized[k].slice(0, 50)}... [TRUNCATED ${sanitized[k].length} chars]`;
-      }
-    }
-    return sanitized;
-  }
-
-  /**
-   * Updates data for a specific key and persists to disk.
-   * @param key - The key of the data to update
-   * @param updateData - The partial data to merge
-   */
-  public updateData<K extends keyof AppStorageData>(key: K, updateData: Partial<AppStorageData[K]>): void {
-    this.storage.data[key] = {...this.storage.data[key], ...updateData};
-    this.write();
-  }
-
-  /**
-   * Clears all storage data and restarts the app.
-   * On Linux portable mode, closes window instead of restarting.
-   */
-  public clearStorage(): void {
-    const {appManager} = classHolder;
-    this.storage.data = {...this.DEFAULT_DATA};
-    if (this.storage.data) {
-      Object.defineProperty(this.storage.data, 'browser', {
-        get: () => this.browserStorage.data,
-        set: value => {
-          this.browserStorage.data = value;
-          this.writeBrowser();
-        },
-        configurable: true,
-        enumerable: false,
-      });
-    }
-    this.browserStorage.data = cloneDeep(this.DEFAULT_DATA.browser);
-    this.write();
-    this.writeBrowser();
-    if (isPortable() === 'linux') {
-      changeWindowState('close');
+      this.sqlite
+        .prepare('INSERT INTO app_settings (id, data, updated_at) VALUES (?, ?, ?)')
+        .run('main', JSON.stringify(appData), now);
     } else {
-      appManager?.restart();
-    }
-  }
-
-  /**
-   * Writes storage data to disk and adds breadcrumb for tracking.
-   * Handles Out of Memory errors gracefully.
-   */
-  public write(): void {
-    try {
-      this.storage.write();
-    } catch (e) {
-      console.error('Storage write failed:', e);
-      const errorMessage = e instanceof Error ? e.message : String(e);
-      // Check for OOM-related errors
-      if (errorMessage.includes('memory') || errorMessage.includes('heap') || errorMessage.includes('allocation')) {
-        applicationIpc.send.showToast('Failed to save configs: Out of memory. Try restarting the app.', 'danger');
-      } else {
-        applicationIpc.send.showToast(`Failed to save app configs: ${errorMessage}`, 'danger');
+      try {
+        const appData = typeof existingApp.data === 'string' ? JSON.parse(existingApp.data) : existingApp.data;
+        let updated = false;
+        if (!Array.isArray(appData.hotkeys) || appData.hotkeys.length === 0) {
+          appData.hotkeys = this.DEFAULT_DATA.app.hotkeys;
+          updated = true;
+        }
+        if (!appData.appDataDir) {
+          appData.appDataDir = this.DEFAULT_DATA.app.appDataDir;
+          updated = true;
+        }
+        if (!appData.anonymousId) {
+          appData.anonymousId = randomUUID();
+          updated = true;
+        }
+        if (updated) {
+          this.sqlite
+            .prepare('UPDATE app_settings SET data = ?, updated_at = ? WHERE id = ?')
+            .run(JSON.stringify(appData), now, 'main');
+        }
+      } catch (e) {
+        console.warn('[SQLite Storage] Failed to verify app defaults in initializeDefaults:', e);
       }
     }
+
+    // Cards settings
+    const existingCards = this.sqlite.prepare('SELECT id FROM cards_settings WHERE id = ?').get('main');
+    if (!existingCards) {
+      this.sqlite
+        .prepare('INSERT INTO cards_settings (id, data, updated_at) VALUES (?, ?, ?)')
+        .run('main', JSON.stringify(this.DEFAULT_DATA.cards), now);
+    }
+
+    // Cards config
+    const existingCardsConfig = this.sqlite.prepare('SELECT id FROM cards_config WHERE id = ?').get('main');
+    if (!existingCardsConfig) {
+      this.sqlite
+        .prepare('INSERT INTO cards_config (id, data, updated_at) VALUES (?, ?, ?)')
+        .run('main', JSON.stringify(this.DEFAULT_DATA.cardsConfig), now);
+    }
+
+    // Terminal settings
+    const existingTerminal = this.sqlite.prepare('SELECT id FROM terminal_settings WHERE id = ?').get('main');
+    if (!existingTerminal) {
+      this.sqlite
+        .prepare('INSERT INTO terminal_settings (id, data, updated_at) VALUES (?, ?, ?)')
+        .run('main', JSON.stringify(this.DEFAULT_DATA.terminal), now);
+    }
+
+    // Browser settings
+    const existingBrowser = this.sqlite.prepare('SELECT id, data FROM browser_settings WHERE id = ?').get('main') as
+      {id: string; data: string} | undefined;
+    if (!existingBrowser) {
+      this.sqlite
+        .prepare('INSERT INTO browser_settings (id, data, updated_at) VALUES (?, ?, ?)')
+        .run('main', JSON.stringify(this.DEFAULT_DATA.browser), now);
+    } else {
+      try {
+        const browserData =
+          typeof existingBrowser.data === 'string' ? JSON.parse(existingBrowser.data) : existingBrowser.data;
+        if (!browserData.downloadLocation) {
+          browserData.downloadLocation = this.DEFAULT_DATA.browser.downloadLocation;
+          this.sqlite
+            .prepare('UPDATE browser_settings SET data = ?, updated_at = ? WHERE id = ?')
+            .run(JSON.stringify(browserData), now, 'main');
+        }
+      } catch (e) {
+        console.warn('[SQLite Storage] Failed to verify browser defaults in initializeDefaults:', e);
+      }
+    }
+
+    // Notification settings
+    const existingNotification = this.sqlite.prepare('SELECT id FROM notification_settings WHERE id = ?').get('main');
+    if (!existingNotification) {
+      this.sqlite
+        .prepare('INSERT INTO notification_settings (id, data, updated_at) VALUES (?, ?, ?)')
+        .run('main', JSON.stringify(this.DEFAULT_DATA.notification), now);
+    }
+
+    // Plugin settings
+    const existingPlugin = this.sqlite.prepare('SELECT id FROM plugin_settings WHERE id = ?').get('main');
+    if (!existingPlugin) {
+      this.sqlite
+        .prepare('INSERT INTO plugin_settings (id, data, updated_at) VALUES (?, ?, ?)')
+        .run('main', JSON.stringify(this.DEFAULT_DATA.plugin), now);
+    }
+
+    // Performance settings
+    const existingPerf = this.sqlite.prepare('SELECT id FROM performance_settings WHERE id = ?').get('main');
+    if (!existingPerf) {
+      this.sqlite
+        .prepare('INSERT INTO performance_settings (id, data, updated_at) VALUES (?, ?, ?)')
+        .run('main', JSON.stringify(this.DEFAULT_DATA.performance), now);
+    }
+
+    // Quick Web settings
+    const existingQuickWeb = this.sqlite.prepare('SELECT id FROM quick_web_settings WHERE id = ?').get('main');
+    if (!existingQuickWeb) {
+      this.sqlite
+        .prepare('INSERT INTO quick_web_settings (id, data, updated_at) VALUES (?, ?, ?)')
+        .run('main', JSON.stringify(this.DEFAULT_DATA.quickWeb), now);
+    }
   }
 
   /**
-   * Writes browser storage data to disk.
+   * Migrates any legacy browser data (favIcons, historyAddress, favoriteAddress)
+   * stored inside browser_settings.data into dedicated row tables.
    */
-  public writeBrowser(): void {
+  public migrateLegacyBrowserDataToRowTables(): void {
     try {
-      this.browserStorage.write();
-    } catch (e) {
-      console.error('Browser storage write failed:', e);
-      const errorMessage = e instanceof Error ? e.message : String(e);
-      applicationIpc.send.showToast(`Failed to save browser configs: ${errorMessage}`, 'danger');
+      const rawBrowser = this.sqlite.prepare('SELECT data FROM browser_settings WHERE id = ?').get('main') as
+        {data: string} | undefined;
+
+      if (!rawBrowser?.data) return;
+
+      const browserObj = JSON.parse(rawBrowser.data);
+      let modified = false;
+      const now = new Date().toISOString();
+
+      if (Array.isArray(browserObj.favIcons) && browserObj.favIcons.length > 0) {
+        const upsertFavIcon = this.sqlite.prepare(
+          `INSERT INTO browser_fav_icons (url, icon_data, title, updated_at)
+          VALUES (?, ?, ?, ?)
+          ON CONFLICT(url) DO UPDATE SET
+            icon_data = excluded.icon_data,
+            title = COALESCE(excluded.title, browser_fav_icons.title),
+            updated_at = excluded.updated_at`,
+        );
+
+        this.sqlite.transaction(() => {
+          for (const item of browserObj.favIcons) {
+            if (item && item.url && item.favIcon) {
+              upsertFavIcon.run(item.url, item.favIcon, item.title ?? null, now);
+            }
+          }
+        })();
+
+        browserObj.favIcons = [];
+        modified = true;
+      }
+
+      if (Array.isArray(browserObj.historyAddress) && browserObj.historyAddress.length > 0) {
+        const insertHistory = this.sqlite.prepare(
+          'INSERT INTO browser_history (url, title, encrypted_data, visited_at) VALUES (?, ?, ?, ?)',
+        );
+
+        this.sqlite.transaction(() => {
+          for (const url of browserObj.historyAddress) {
+            if (url) {
+              insertHistory.run(url, null, null, now);
+            }
+          }
+        })();
+
+        browserObj.historyAddress = [];
+        modified = true;
+      }
+
+      if (Array.isArray(browserObj.favoriteAddress) && browserObj.favoriteAddress.length > 0) {
+        const insertFavorite = this.sqlite.prepare(
+          'INSERT INTO browser_favorites (url, title, encrypted_data, added_at) VALUES (?, ?, ?, ?)',
+        );
+
+        this.sqlite.transaction(() => {
+          for (const url of browserObj.favoriteAddress) {
+            if (url) {
+              insertFavorite.run(url, null, null, now);
+            }
+          }
+        })();
+
+        browserObj.favoriteAddress = [];
+        modified = true;
+      }
+
+      // Auto-migrate legacy browser_favorites to browser_bookmarks
+      const bookmarkCountRow = this.sqlite.prepare('SELECT COUNT(*) as count FROM browser_bookmarks').get() as
+        {count: number} | undefined;
+      if (!bookmarkCountRow || bookmarkCountRow.count === 0) {
+        const favorites = this.sqlite
+          .prepare('SELECT url, title, added_at FROM browser_favorites ORDER BY id ASC')
+          .all() as {url: string; title: string | null; added_at: string}[];
+        if (favorites.length > 0) {
+          const insertBookmark = this.sqlite.prepare(
+            'INSERT INTO browser_bookmarks (id, parent_id, type, title, url, fav_icon,' +
+              ' `order`, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+          );
+          this.sqlite.transaction(() => {
+            favorites.forEach((fav, index) => {
+              const id = randomUUID();
+              const url = fav.url;
+              const title = fav.title || url;
+              insertBookmark.run(id, 'bookmarks_bar', 'bookmark', title, url, null, index, fav.added_at || now, now);
+            });
+          })();
+          console.log('[SQLite Storage] Migrated legacy favorites to browser_bookmarks.');
+        }
+      }
+
+      if (modified) {
+        this.sqlite
+          .prepare('UPDATE browser_settings SET data = ?, updated_at = ? WHERE id = ?')
+          .run(JSON.stringify(browserObj), now, 'main');
+        console.log('[SQLite Storage] Successfully migrated legacy browser data to dedicated row tables.');
+      }
+    } catch (err) {
+      console.warn('[SQLite Storage] Legacy browser data migration warning:', err);
+    }
+  }
+
+  /**
+   * Executes pending SQLite storage migrations.
+   */
+  public runStorageMigrations(): void {
+    const manager = new SqliteStorageManager(this);
+    const migrationManager = new SqliteStorageMigrationManager(manager);
+    migrationManager.runStorageMigrations(this.DEFAULT_DATA.storage.version);
+  }
+
+  public close(): void {
+    this.sqlite.close();
+    if (BaseSqliteStorage.instance === this) {
+      BaseSqliteStorage.instance = undefined;
     }
   }
 }
 
-export default BaseStorage;
+export * from './db';
+export * from './db.dev';
+export * from './db.prod';
+export * from './migrations';
+export * from './schema';
+export * from './storageOperations';
+
+export default BaseSqliteStorage;

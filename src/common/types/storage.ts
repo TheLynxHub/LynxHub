@@ -246,7 +246,7 @@ export type QuickWebStorage = {
 
 /**
  * Main storage data structure for the application.
- * Used by LowDB for persistence.
+ * Persisted in SQLite via BaseSqliteStorage / SqliteStorageManager.
  */
 type AppStorageData = {
   storage: {

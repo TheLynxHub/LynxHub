@@ -10,7 +10,7 @@ Use this skill when adding or updating translations, handling RTL/LTR layout tra
 ## Architecture Overview
 
 1. **Storage & State**:
-   - `general_settings.language` in SQLite storage (`src/main/storageSqlite/`, schema in `src/common/types/storage.ts`).
+   - `general_settings.language` in SQLite storage (`src/main/storage/`, schema in `src/common/types/storage.ts`).
    - Default language is `'fa'` (Persian). Supported built-ins: `'fa'`, `'en'`.
    - External packs can be placed in `localization/<langCode>/manifest.json` + `translations.json`.
 

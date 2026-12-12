@@ -174,7 +174,6 @@ async function initializeLynxHub(): Promise<void> {
   // Initialize and hold classes
   const {storageManager} = classHolder;
 
-  await storageManager.completeDeferredMigrations();
   await storageManager.decryptBrowserData();
   initSession();
 

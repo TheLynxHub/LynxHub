@@ -82,7 +82,6 @@
     "drizzle-orm": "^0.45.4",
     "fix-path": "^5.0.0",
     "graceful-fs": "^4.2.12",
-    "lowdb": "^7.0.1",
     "node-pty": "^1.2.0-beta.15",
     "semver": "^7.8.6",
     "tree-kill": "^1.2.2"

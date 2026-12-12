@@ -114,7 +114,7 @@ LynxHub is built on a modern desktop stack using **Electron, React, TypeScript, 
 
 ### Architecture Brief
 
-- **[`src/main`](./src/main/README.md):** Electron backend. Handles OS native integrations, PTY terminals, Git ops, secure local storage (`lowdb`), IPC routing, and plugin lifecycle orchestration.
+- **[`src/main`](./src/main/README.md):** Electron backend. Handles OS native integrations, PTY terminals, Git ops, secure local storage (`better-sqlite3` & Drizzle ORM), IPC routing, and plugin lifecycle orchestration.
 - **[`src/renderer`](./src/renderer/README.md):** React frontend. Uses Module Federation for dynamic runtime injection of extensions (UI elements, reducers) and modules. Employs independent child windows for lightweight auxiliary tasks (toasts, link previews).
 
 ### Quick Start

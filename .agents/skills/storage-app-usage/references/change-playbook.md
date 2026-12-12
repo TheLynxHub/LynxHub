@@ -3,8 +3,8 @@
 ## Add New Persisted Field
 
 1. Update type in `src/common/types/storage.ts`.
-2. Update table creation DDL or schema in `src/main/storageSqlite/index.ts` and `src/main/storageSqlite/schema/`.
-3. Add default in `DEFAULT_DATA` in `src/main/storageSqlite/index.ts`.
+2. Update table creation DDL or schema in `src/main/storage/index.ts` and `src/main/storage/schema/`.
+3. Add default in `DEFAULT_DATA` in `src/main/storage/index.ts`.
 4. If field is renderer-facing:
    - Add usage in renderer via `storageIpc.get/update` or `storageUtilsIpc`.
    - Update Redux preloaded mapping in `src/renderer/mainWindow/redux/store.ts` when needed.
@@ -14,14 +14,14 @@
 1. Add channel in `src/common/consts/ipcChannels/storage.ts`.
 2. Add main-side binding in `src/main/ipc/storage.ts` (on/handle/send path).
 3. Add renderer wrapper in `src/renderer/shared/ipc/storage.ts`.
-4. Add or reuse storage manager method in `src/main/storageSqlite/storageOperations.ts` (`SqliteStorageManager`).
+4. Add or reuse storage manager method in `src/main/storage/storageOperations.ts` (`SqliteStorageManager`).
 5. Keep update event emission (`storageUtilsIpc.send.on*`) when renderer depends on reactive updates.
 
 ## Change Existing Field Name
 
 1. Rename type in `src/common/types/storage.ts`.
-2. Update all reads/writes in `src/main/storageSqlite/**`, `src/main/ipc/storage.ts`, and `src/renderer/**`.
-3. Update table schema or columns in `src/main/storageSqlite/index.ts` and `src/main/storageSqlite/schema/`.
+2. Update all reads/writes in `src/main/storage/**`, `src/main/ipc/storage.ts`, and `src/renderer/**`.
+3. Update table schema or columns in `src/main/storage/index.ts` and `src/main/storage/schema/`.
 4. Verify startup preload still maps field correctly in `src/renderer/mainWindow/redux/store.ts`.
 
 ## Browser History/Favorites Changes

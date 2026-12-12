@@ -18,7 +18,7 @@ If a feature needs Electron APIs, Node-only APIs, or file-system control, it usu
 | App lifecycle | startup, activation, shutdown, relaunch                                    |
 | Windows       | main window + loading + context menu + toast + share screen + link preview |
 | IPC server    | all `ipcMain` listeners/handlers and event fan-out                         |
-| Storage       | lowdb persistence, migrations, secure browser-data handling                |
+| Storage       | SQLite persistence (Drizzle ORM), migrations, secure browser-data handling |
 | Plugins       | validate, install, sync, import module/extension runtimes                  |
 | Native ops    | PTY, filesystem, shell, tray, updater, desktop capture                     |
 | Protocols     | `lynxplugin://` and image-cache custom schemes                             |
@@ -40,7 +40,7 @@ Main entry is `src/main/index.ts`.
 4. `initializeLynxHub()`:
    - fixes environment path (`fix-path`)
    - ensures app data folders exist
-   - completes deferred storage migrations and decrypt cache data
+   - decrypts browser data cache
    - initializes managers via `classHolder.initializeManagers()`
    - checks statics requirements
    - registers custom protocols
@@ -90,7 +90,8 @@ Migration path from older plugin layout is in `setup/migration.ts`.
 
 ### Storage stack
 
-- `storage/index.ts` is low-level lowdb persistence + schema migrations
+- `storage/index.ts` is SQLite persistence (`better-sqlite3` + Drizzle ORM) + schema defaults
+- `storage/migrations.ts` handles incremental SQLite schema migrations
 - `storage/storageOperations.ts` provides high-level domain operations and IPC notifications
 - storage schema lives in `src/common/types/storage.ts`
 
@@ -134,18 +135,18 @@ Do not invent ad-hoc string channels inside feature files.
 
 ## Folder map
 
-| Folder          | Purpose                                                                |
-| --------------- | ---------------------------------------------------------------------- |
-| `childWindows/` | Child-window classes and controllers.                                  |
-| `git/`          | Git manager and listener integration.                                  |
-| `ipc/`          | Main IPC listeners, wrappers, handlers, and domain methods.            |
-| `mainWindow/`   | Main app window manager.                                               |
-| `managers/`     | Core service managers and runtime orchestration.                       |
-| `monitoring/`   | Sentry, Patreon auth, token helpers.                                   |
-| `plugins/`      | Plugin/module/extension lifecycle and compatibility logic.             |
-| `setup/`        | One-time migration flows.                                              |
-| `storage/`      | Persistence, schema defaults, migration functions, domain storage ops. |
-| `utils/`        | Main-process utility helpers.                                          |
+| Folder          | Purpose                                                              |
+| --------------- | -------------------------------------------------------------------- |
+| `childWindows/` | Child-window classes and controllers.                                |
+| `git/`          | Git manager and listener integration.                                |
+| `ipc/`          | Main IPC listeners, wrappers, handlers, and domain methods.          |
+| `mainWindow/`   | Main app window manager.                                             |
+| `managers/`     | Core service managers and runtime orchestration.                     |
+| `monitoring/`   | Sentry, Patreon auth, token helpers.                                 |
+| `plugins/`      | Plugin/module/extension lifecycle and compatibility logic.           |
+| `setup/`        | One-time migration flows.                                            |
+| `storage/`      | SQLite persistence, schema defaults, migrations, domain storage ops. |
+| `utils/`        | Main-process utility helpers.                                        |
 
 ## Contributor workflows
 

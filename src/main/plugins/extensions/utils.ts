@@ -1,5 +1,5 @@
 import MainWindowManager from '@lynx_main/mainWindow';
-import StorageManager from '@lynx_main/storageSqlite/storageOperations';
+import StorageManager from '@lynx_main/storage/storageOperations';
 import * as pty from 'node-pty';
 
 import ModuleManager from '../modules';
