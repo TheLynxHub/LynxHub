@@ -33,15 +33,6 @@ type Props = {
  */
 const TabItem = memo(({tab, isOrdering, dragControls}: Props) => {
   const {t, locale} = useTranslation();
-  const displayTitle = useMemo(() => {
-    if (tab.pageID && tab.pageID in PageTitleByPageId) {
-      const pageKey = Object.entries(PageID).find(([_, id]) => id === tab.pageID)?.[0];
-      if (pageKey) {
-        return t(`nav.${pageKey}`, PageTitleByPageId[tab.pageID as keyof typeof PageTitleByPageId]);
-      }
-    }
-    return tab.title;
-  }, [tab.pageID, tab.title, t, locale]);
   const isCtrlPressed = useHotkeysState('isCtrlPressed');
   const isActiveTab = useIsActiveTab(tab.id);
   const runningCards = useCardsState('runningCard');
@@ -75,6 +66,16 @@ const TabItem = memo(({tab, isOrdering, dragControls}: Props) => {
   );
 
   const runningCard = useMemo(() => runningCards.find(card => card.tabId === tab.id), [runningCards, tab.id]);
+
+  const displayTitle = useMemo(() => {
+    if (!runningCard && tab.pageID && tab.pageID in PageTitleByPageId) {
+      const pageKey = Object.entries(PageID).find(([_, id]) => id === tab.pageID)?.[0];
+      if (pageKey) {
+        return t(`nav.${pageKey}`, PageTitleByPageId[tab.pageID as keyof typeof PageTitleByPageId]);
+      }
+    }
+    return tab.title;
+  }, [runningCard, tab.pageID, tab.title, t, locale]);
 
   const handleRemove = useCallback(
     (isHotkey: boolean) => {
