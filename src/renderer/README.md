@@ -4,15 +4,15 @@ React 19 + TypeScript + HeroUI v3 + Tailwind CSS v4 frontend for the main deskto
 
 ## Directory Map
 
-| Path | Ownership |
-| --- | --- |
-| `mainWindow/` | Primary app UI, Redux store, tabs, pages, session terminal/browser, bookmarks, cards, modals |
+| Path                        | Ownership                                                                                                                                                                                                                           |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mainWindow/`               | Primary app UI, Redux store, tabs, pages, session terminal/browser, bookmarks, cards, modals                                                                                                                                        |
 | `childWindows/contextMenu/` | Unified overlay app (`contextMenu.html`): right-click, `window_dialogs`, `FindInPage`, `BrowserScale`, `Volume`, `downloads`, `LinkPreview`, `BookmarkTooltip`, `ShareScreen`, `QuickWebSwitcher`, `TabContextMenu`, `confirm_warn` |
-| `childWindows/quickWeb/` | Standalone QuickWeb floating browser shell (`quickWeb.html`) |
-| `childWindows/loading/` | Startup splash window with 20+ WebGL/Canvas animations (`loading.html`) |
-| `childWindows/toast/` | Standalone notification/error dialog window (`toast.html`) |
-| `shared/` | Cross-window utilities: `ipc/`, `localization/`, `locales/`, `HeroUIProvider.tsx`, `styles.css`, `sentry/`, `assets/` |
-| `*.html` | Multi-entry HTML files registered in `electron.vite.config.ts` (`index`, `loading`, `contextMenu`, `toast`, `quickWeb`) |
+| `childWindows/quickWeb/`    | Standalone QuickWeb floating browser shell (`quickWeb.html`)                                                                                                                                                                        |
+| `childWindows/loading/`     | Startup splash window with 20+ WebGL/Canvas animations (`loading.html`)                                                                                                                                                             |
+| `childWindows/toast/`       | Standalone notification/error dialog window (`toast.html`)                                                                                                                                                                          |
+| `shared/`                   | Cross-window utilities: `ipc/`, `localization/`, `locales/`, `HeroUIProvider.tsx`, `styles.css`, `sentry/`, `assets/`                                                                                                               |
+| `*.html`                    | Multi-entry HTML files registered in `electron.vite.config.ts` (`index`, `loading`, `contextMenu`, `toast`, `quickWeb`)                                                                                                             |
 
 ## Boot Sequence (`mainWindow/index.tsx`)
 
