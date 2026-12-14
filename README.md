@@ -72,6 +72,8 @@ Press `Alt+W` (customizable in Settings) from anywhere on your system to toggle 
 
 AI WebUIs, coding agents, and utilities live across categorized library pages (`Home`, `Image Generation`, `Text Generation`, `Audio Generation`, `Agents`, `Tools`, `Games`, and `Others`) with fuzzy search, pinned cards, recently used history, and card duplication when a single installation needs separate launch profiles.
 
+![LynxHub AI Tools and Launch Control](readme/lynxhub_launch_control.png)
+
 ### Installation & Git Management
 
 Guided installers let you choose an install path, target branch, single-branch mode, and shallow clone depth while showing progress on the taskbar, or link an existing local directory without re-downloading. From any installed card, the Git manager handles repository info, branch switching, the last 50 commits with links, unshallowing clones, stash drops, hard resets, rendered `README` previews, and disk usage details.
