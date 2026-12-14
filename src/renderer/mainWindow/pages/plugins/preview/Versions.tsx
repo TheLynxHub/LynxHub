@@ -57,15 +57,15 @@ export default function PluginVersionSelector({currentVersion}: PluginVersionSel
 
   return (
     <Select
-      className="w-fit"
-      variant="primary"
+      variant="secondary"
       value={activeVersion}
+      className="w-fit shrink-0"
       onChange={handleSelectionChange}
       disabledKeys={disabledVersionKeys}
       aria-label={t('plugins.selectTargetVersion', 'Select target version')}>
-      <Select.Trigger>
+      <Select.Trigger className="h-8 min-h-8 py-1 text-xs whitespace-nowrap">
         <Select.Value>
-          <span className="flex items-center gap-x-1.5 font-medium">
+          <span className="flex items-center gap-x-1.5 font-medium whitespace-nowrap">
             <BoxMinimalisticIcon className="size-3.5 shrink-0" />
             {t('plugins.targetVersion', {version: activeVersion}, `Target v${activeVersion}`)}
           </span>
@@ -79,7 +79,7 @@ export default function PluginVersionSelector({currentVersion}: PluginVersionSel
               id={version.version}
               key={version.version}
               textValue={version.version}
-              className="flex flex-col gap-y-1 pr-8">
+              className="flex flex-col gap-y-1 pe-8">
               <ListBox.ItemIndicator />
               <Label
                 className={`justify-between w-full flex ${

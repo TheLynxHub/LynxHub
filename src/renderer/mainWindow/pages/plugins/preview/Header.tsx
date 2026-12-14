@@ -1,4 +1,4 @@
-import {Avatar, Button, Chip, Description, Label} from '@heroui/react';
+import {Avatar, Button, Label} from '@heroui/react';
 import {usePluginsState} from '@lynx/redux/reducers/plugins';
 import {formatNumber} from '@lynx/utils';
 import {PluginInstalledItem} from '@lynx_common/types/plugins';
@@ -63,81 +63,77 @@ export default function PluginPreviewHeader({installedPlugin}: PluginPreviewHead
   return (
     <div
       className={
-        `w-full flex flex-col sm:gap-y-2 shrink-0 ` + `${isInstalled ? 'min-[77rem]:flex-row' : 'min-[53rem]:flex-row'}`
+        'w-full flex flex-col gap-3 shrink-0 justify-between ' +
+        (isInstalled
+          ? 'min-[77rem]:flex-row min-[77rem]:items-center'
+          : 'min-[53rem]:flex-row min-[53rem]:items-center')
       }>
-      <div className="w-full flex flex-col">
-        <div className="inline-flex items-center gap-2">
-          <Avatar className="rounded-lg">
-            <Avatar.Image src={pluginIconUrl} alt={selectedPlugin?.metadata.title} />
-            {selectedPlugin && (
-              <Avatar.Fallback>{getFallbackString(selectedPlugin?.metadata.title || '')}</Avatar.Fallback>
-            )}
-          </Avatar>
-          <div className="flex flex-col">
-            <Label className="text-lg">{selectedPlugin?.metadata.title}</Label>
-            <Description>
-              <div className="flex flex-row gap-x-2 items-center">
-                {/* Version chip with optional upgrade/downgrade arrow indicator */}
-                <Chip size="sm" variant="tertiary" className="text-muted tracking-tight">
-                  <BoxMinimalisticIcon className="size-3.5" />
-                  <span>{resolvedVersion}</span>
-                  {targetVersion && (
-                    <>
-                      <ArrowRightIcon className="size-2.5" />
-                      <span className={isUpgradeAvailable ? 'text-success' : 'text-warning'}>{targetVersion}</span>
-                    </>
-                  )}
-                </Chip>
+      <div className="flex items-start gap-3 min-w-0">
+        <Avatar className="size-11 rounded-xl shrink-0">
+          <Avatar.Image src={pluginIconUrl} alt={selectedPlugin?.metadata.title} />
+          {selectedPlugin && (
+            <Avatar.Fallback>{getFallbackString(selectedPlugin?.metadata.title || '')}</Avatar.Fallback>
+          )}
+        </Avatar>
 
-                {/* Release date chip */}
-                <Chip size="sm" variant="tertiary" className="text-muted">
-                  <CalendarMinimalisticIcon className="size-3.5" />
-                  {releaseDate}
-                </Chip>
-
-                {/* Downloads count chip */}
-                {selectedPlugin?.downloadsCount !== undefined && (
-                  <Chip size="sm" variant="tertiary" className="text-muted font-JetBrainsMono">
-                    <DownloadMinimalisticIcon className="size-3.5" />
-                    <span>{formatNumber(selectedPlugin.downloadsCount).toLowerCase()}</span>
-                  </Chip>
-                )}
-
-                {/* Plugin type indicator (extension vs module) */}
-                <div
-                  className={`flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-md ${
-                    pluginType === 'extension'
-                      ? 'bg-blue-500/10 text-blue-500 dark:bg-blue-500/20 dark:text-blue-400'
-                      : 'bg-purple-500/10 text-purple-500 dark:bg-purple-500/20 dark:text-purple-400'
-                  }`}>
-                  <WidgetAddIcon className="size-3.5" />
-                  <span className="capitalize">
-                    {pluginType === 'module'
-                      ? t('plugins.pluginTypeModule', 'Module')
-                      : t('plugins.pluginTypeExtension', 'Extension')}
-                  </span>
-                </div>
-              </div>
-            </Description>
+        <div className="flex flex-col min-w-0 gap-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <Label className="text-lg font-semibold leading-tight truncate">{selectedPlugin?.metadata.title}</Label>
+            <div
+              className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-md shrink-0 ${
+                pluginType === 'extension'
+                  ? 'bg-blue-500/10 text-blue-500 dark:bg-blue-500/20 dark:text-blue-400'
+                  : 'bg-purple-500/10 text-purple-500 dark:bg-purple-500/20 dark:text-purple-400'
+              }`}>
+              <WidgetAddIcon className="size-3.5" />
+              <span className="capitalize">
+                {pluginType === 'module'
+                  ? t('plugins.pluginTypeModule', 'Module')
+                  : t('plugins.pluginTypeExtension', 'Extension')}
+              </span>
+            </div>
           </div>
-        </div>
 
-        {/* Owner & homepage link row */}
-        <div className="flex flex-row items-center ml-12">
-          <Chip variant="tertiary">
-            <UserIcon className="size-3.5" />
-            {pluginOwner}
-          </Chip>
-          <Button
-            size="sm"
-            variant="ghost"
-            className="text-xs"
-            onPress={handleOpenHomePage}
-            aria-label={t('plugins.openHomePage', 'Open plugin home page')}>
-            <HomeAngle2Icon className="size-3.5" />
-            {t('plugins.homePage', 'Home Page')}
-            <SquareTopDownIcon className="size-2.5" />
-          </Button>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+            <span className="inline-flex items-center gap-1 tracking-tight">
+              <BoxMinimalisticIcon className="size-3.5 shrink-0" />
+              <span>{resolvedVersion}</span>
+              {targetVersion && (
+                <>
+                  <ArrowRightIcon className="size-2.5" />
+                  <span className={isUpgradeAvailable ? 'text-success' : 'text-warning'}>{targetVersion}</span>
+                </>
+              )}
+            </span>
+
+            <span className="inline-flex items-center gap-1">
+              <CalendarMinimalisticIcon className="size-3.5 shrink-0" />
+              {releaseDate}
+            </span>
+
+            {selectedPlugin?.downloadsCount !== undefined && (
+              <span className="inline-flex items-center gap-1 font-JetBrainsMono">
+                <DownloadMinimalisticIcon className="size-3.5 shrink-0" />
+                <span>{formatNumber(selectedPlugin.downloadsCount).toLowerCase()}</span>
+              </span>
+            )}
+
+            <span className="inline-flex items-center gap-1">
+              <UserIcon className="size-3.5 shrink-0" />
+              {pluginOwner}
+            </span>
+
+            <Button
+              size="sm"
+              variant="ghost"
+              onPress={handleOpenHomePage}
+              aria-label={t('plugins.openHomePage', 'Open plugin home page')}
+              className="h-6 px-1.5 text-xs text-muted hover:text-foreground gap-x-1">
+              <HomeAngle2Icon className="size-3.5" />
+              {t('plugins.homePage', 'Home Page')}
+              <SquareTopDownIcon className="size-2.5" />
+            </Button>
+          </div>
         </div>
       </div>
 
