@@ -66,6 +66,8 @@ Terminal output is scanned automatically for local WebUI addresses so you can ju
 
 Press `Alt+W` (customizable in Settings) from anywhere on your system to toggle a standalone floating browser window. QuickWeb supports Always on Top, auto-hide when focus leaves, keeping preloaded views warm in memory for instant reopening, importing URLs from bookmarks or history, and running on either your shared browser session or an isolated sandbox profile.
 
+![LynxHub QuickWeb Floating Window](readme/lynxhub_quickweb.png)
+
 ---
 
 ## AI Tools and Launch Control
@@ -89,6 +91,8 @@ Guided installers let you choose an install path, target branch, single-branch m
 ## Extensions and Modules
 
 LynxHub separates tool definitions from core desktop extensions. Both install from `.7z` release assets with automatic 2-version rollback rotation, check OS compatibility and API semver compatibility before loading, support local dev overrides, and can be bypassed with `--unload-plugins` when troubleshooting.
+
+![LynxHub Extensions and Modules](readme/lynxhub_plugins.png)
 
 | Layer          | Purpose                                                                                                                                                       | API Version |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
