@@ -47,6 +47,7 @@ export default defineConfig(({mode}) => {
           org: 'lynxhub',
           project: 'lynxhub',
           disable: isDev,
+          injectModuleVersions: false,
           sourcemaps: {
             disable: disableSentrySourceUpload,
             filesToDeleteAfterUpload: '**/*.map',
@@ -94,6 +95,7 @@ export default defineConfig(({mode}) => {
           org: 'lynxhub',
           project: 'lynxhub',
           disable: isDev,
+          injectModuleVersions: false,
           sourcemaps: {
             disable: disableSentrySourceUpload,
             filesToDeleteAfterUpload: '**/*.map',
