@@ -47,43 +47,49 @@ export default function PluginPreviewBody({isInstalled}: PluginPreviewBodyProps)
   }, [selectedPlugin?.url]);
 
   return (
-    <div className="w-full flex flex-col overflow-hidden">
-      <Tabs className="w-full" selectedKey={currentTabKey} onSelectionChange={setCurrentTabKey}>
-        <Tabs.ListContainer>
-          <Tabs.List aria-label={t('common.options', 'Options')}>
-            <Tabs.Tab id="readme" className="gap-x-1">
-              <HomeAngle2Icon className="size-4" />
-              {t('plugins.readme', 'Readme')}
+    <div className="w-full flex-1 min-h-0 flex flex-col overflow-hidden">
+      <Tabs
+        variant="secondary"
+        className="w-full shrink-0"
+        selectedKey={currentTabKey}
+        onSelectionChange={setCurrentTabKey}>
+        <Tabs.ListContainer className="border-b border-border">
+          <Tabs.List className="w-fit min-w-0! gap-x-1" aria-label={t('common.options', 'Options')}>
+            <Tabs.Tab id="readme" className="w-auto px-3 h-9 gap-x-1.5 text-sm">
+              <HomeAngle2Icon className="size-4 shrink-0" />
+              <span>{t('plugins.readme', 'Readme')}</span>
               <Tabs.Indicator />
             </Tabs.Tab>
-            <Tabs.Tab id="changelog" className="gap-x-1">
-              <HistoryIcon className="size-4" />
-              {t('plugins.changelog', 'Changelog')}
+            <Tabs.Tab id="changelog" className="w-auto px-3 h-9 gap-x-1.5 text-sm">
+              <HistoryIcon className="size-4 shrink-0" />
+              <span>{t('plugins.changelog', 'Changelog')}</span>
               <Tabs.Indicator />
             </Tabs.Tab>
           </Tabs.List>
         </Tabs.ListContainer>
       </Tabs>
 
-      <AnimatePresence mode="wait">
-        {currentTabKey === 'readme' && (
-          <motion.div
-            key="readme"
-            exit={{opacity: 0, y: -20}}
-            animate={{opacity: 1, y: 0}}
-            transition={{duration: 0.3}}
-            initial={{opacity: 0, y: 20}}
-            className="size-full overflow-hidden">
-            {isNil(ReplacementMarkdownViewer) ? (
-              <MarkdownViewer urlType="raw" url={readmeUrl} />
-            ) : (
-              <ReplacementMarkdownViewer repoPath={selectedPlugin?.url || ''} />
-            )}
-          </motion.div>
-        )}
+      <div className="flex-1 min-h-0 overflow-hidden">
+        <AnimatePresence mode="wait">
+          {currentTabKey === 'readme' && (
+            <motion.div
+              key="readme"
+              exit={{opacity: 0, y: -12}}
+              animate={{opacity: 1, y: 0}}
+              transition={{duration: 0.2}}
+              initial={{opacity: 0, y: 12}}
+              className="size-full overflow-hidden">
+              {isNil(ReplacementMarkdownViewer) ? (
+                <MarkdownViewer urlType="raw" url={readmeUrl} />
+              ) : (
+                <ReplacementMarkdownViewer repoPath={selectedPlugin?.url || ''} />
+              )}
+            </motion.div>
+          )}
 
-        {currentTabKey === 'changelog' && <ChangelogList />}
-      </AnimatePresence>
+          {currentTabKey === 'changelog' && <ChangelogList />}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

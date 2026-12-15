@@ -1,48 +1,21 @@
-import {Avatar, Button, Card, Chip, Description, Link, Spinner, Tooltip} from '@heroui/react';
+import {Avatar, Card, Spinner} from '@heroui/react';
 import {formatNumber} from '@lynx/utils';
-import {Linux_Icon, MacOS_Icon, Windows_Icon} from '@lynx_assets/icons';
-import {PluginItem} from '@lynx_common/types/plugins';
 import {extractGitUrl, getCacheUrl, getFallbackString} from '@lynx_common/utils';
 import {getPluginIconUrl} from '@lynx_common/utils/plugins';
 import {useTranslation} from '@lynx_shared/localization';
-import {QuestionCircleIcon} from '@solar-icons/react/bold';
-import {
-  DownloadMinimalisticIcon,
-  SettingsMinimalisticIcon,
-  ShieldWarningIcon,
-  TrashBin2Icon,
-} from '@solar-icons/react/bold-duotone';
-import {ArrowRightIcon, CheckReadIcon} from '@solar-icons/react/line-duotone';
-import {MouseEvent} from 'react';
+import {DownloadMinimalisticIcon} from '@solar-icons/react/bold-duotone';
+import {CheckReadIcon} from '@solar-icons/react/line-duotone';
 
 import {UpdateButton} from '../Elements';
-import ModuleConfigModal from '../ModuleConfigModal';
 import InstallProgress from './InstallProgress';
-
-interface PluginListItemDefaultProps {
-  item: PluginItem;
-  isSelected: boolean;
-  isExtension: boolean;
-  isCompatible: boolean;
-  foundInstalled: any;
-  foundUnloaded: any;
-  linux: boolean;
-  win32: boolean;
-  darwin: boolean;
-  currentVersion: string;
-  targetUpdate: any;
-  isUpgrade: boolean;
-  targetVersion?: string;
-  isInstalling: boolean;
-  isUnInstalling: boolean;
-  configModal: {
-    isOpen: boolean;
-    open: () => void;
-    close: () => void;
-  };
-  handleUninstall: (e?: MouseEvent) => void;
-  handleSelect: () => void;
-}
+import {
+  IncompatibleStatus,
+  ModuleConfigButton,
+  PlatformIcons,
+  PluginItemViewProps,
+  UnloadedBadge,
+  VersionBadge,
+} from './ItemParts';
 
 export function PluginListItemDefault({
   item,
@@ -63,161 +36,119 @@ export function PluginListItemDefault({
   configModal,
   handleUninstall,
   handleSelect,
-}: PluginListItemDefaultProps) {
+}: PluginItemViewProps) {
   const {t} = useTranslation();
+  const owner = extractGitUrl(item.url).owner;
+
   return (
     <Card
       className={
-        `relative border transition-all! duration-300!` +
-        ` ${
-          isCompatible
-            ? 'border-surface/50 hover:bg-surface/70 dark:hover:bg-black/70 cursor-pointer'
-            : 'border-surface/30 bg-surface/30 opacity-75'
-        }` +
-        ` ${isSelected && (isExtension ? 'border-accent!' : 'border-LynxPurple!')}`
+        'relative border p-3.5 gap-2.5 transition-colors duration-200 ' +
+        (isCompatible
+          ? 'bg-surface/60 border-border/60 hover:bg-surface hover:border-border cursor-pointer'
+          : 'bg-surface/30 border-border/40 opacity-75') +
+        (isSelected
+          ? isExtension
+            ? ' bg-surface border-accent/70 ring-1 ring-accent/25'
+            : ' bg-surface border-LynxPurple/70 ring-1 ring-LynxPurple/25'
+          : '')
       }
       key={`${item.metadata.id}_plugin_list_item`}
       onClick={isCompatible ? handleSelect : undefined}>
-      <Card.Header>
-        <div className="inline-flex items-center gap-2">
-          <Avatar className="size-10 shrink-0 bg-transparent rounded-none">
-            <Avatar.Image alt={item.metadata.title} src={getCacheUrl(getPluginIconUrl(item.url))} />
-            <Avatar.Fallback>{getFallbackString(item.metadata.title)}</Avatar.Fallback>
-          </Avatar>
-          <div className="flex flex-col">
-            <Link
-              onPress={() => window.open(item.url)}
-              className={`no-underline hover:underline ${isExtension ? 'text-accent' : 'text-LynxPurple'}`}>
-              {item.metadata.title}
-            </Link>
-            <Description>
-              {t('plugins.by', 'By')} <span className="font-bold text-muted">{extractGitUrl(item.url).owner}</span>
-            </Description>
-            <div className="flex flex-wrap gap-x-1.5 items-center">
-              {currentVersion !== 'N/A' && (
-                <Description>
-                  <span className="flex flex-row items-center justify-center gap-x-0.5 w-fit mt-0.5 tracking-tight">
-                    <span>{currentVersion}</span>
-                    {targetUpdate && (
-                      <>
-                        <ArrowRightIcon className="size-2.5" />
-                        <span className={`${isUpgrade ? 'text-success' : 'text-warning'}`}>{targetVersion}</span>
-                      </>
-                    )}
-                  </span>
-                </Description>
-              )}
-              {foundUnloaded && (
-                <Tooltip delay={300}>
-                  <Tooltip.Trigger>
-                    <Chip size="sm" variant="soft" color="warning" className="px-1.5">
-                      <ShieldWarningIcon />
-                      {t('plugins.unloaded', 'Unloaded')}
-                    </Chip>
-                  </Tooltip.Trigger>
-                  <Tooltip.Content showArrow>
-                    <Tooltip.Arrow />
-                    <p>{foundUnloaded.message}</p>
-                  </Tooltip.Content>
-                </Tooltip>
+      {/* Header: Avatar, Title + Installed check, Author */}
+      <div className="flex items-start gap-3 min-w-0">
+        <Avatar className="size-10 rounded-xl shrink-0 bg-surface-secondary/60">
+          <Avatar.Image alt={item.metadata.title} src={getCacheUrl(getPluginIconUrl(item.url))} />
+          <Avatar.Fallback className="text-xs font-semibold">{getFallbackString(item.metadata.title)}</Avatar.Fallback>
+        </Avatar>
+
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span
+                aria-hidden="true"
+                className={`size-1.5 rounded-full shrink-0 ${isExtension ? 'bg-accent' : 'bg-LynxPurple'}`}
+              />
+              <span className="text-sm font-semibold text-foreground truncate">{item.metadata.title}</span>
+            </div>
+
+            <div className="flex items-center gap-1.5 shrink-0">
+              {foundUnloaded && <UnloadedBadge message={foundUnloaded.message} iconOnly />}
+              {foundInstalled && (
+                <span
+                  title={t('plugins.installed', 'Installed')}
+                  className="inline-flex items-center justify-center size-5 rounded-full bg-success/15 text-success">
+                  <CheckReadIcon className="size-3.5" />
+                </span>
               )}
             </div>
           </div>
+
+          <div className="flex items-center gap-1.5 mt-0.5 text-xs text-muted min-w-0">
+            <span className="truncate">
+              {t('plugins.by', 'By')} <span className="font-medium text-foreground/80">{owner}</span>
+            </span>
+            {item.downloadsCount !== undefined && (
+              <>
+                <span className="text-border">•</span>
+                <span
+                  title={t('plugins.totalDownloads', 'Total downloads')}
+                  className="inline-flex items-center gap-0.5 font-JetBrainsMono text-[11px] shrink-0">
+                  <DownloadMinimalisticIcon className="size-3 text-muted/75" />
+                  <span>{formatNumber(item.downloadsCount).toLowerCase()}</span>
+                </span>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Description */}
+      <p className="text-xs text-muted leading-relaxed line-clamp-2">{item.metadata.description}</p>
+
+      {/* Footer: Version, Platforms, Actions */}
+      <div className="flex items-center justify-between gap-2 pt-2 border-t border-border/50">
+        <div className="flex items-center gap-2 min-w-0">
+          <VersionBadge
+            isUpgrade={isUpgrade}
+            hasUpdate={!!targetUpdate}
+            targetVersion={targetVersion}
+            currentVersion={currentVersion}
+          />
+          <PlatformIcons linux={linux} win32={win32} darwin={darwin} />
         </div>
 
-        {foundInstalled && <CheckReadIcon className="text-success size-5 absolute top-3 right-3" />}
-      </Card.Header>
-
-      <Card.Content>
-        <Description className="line-clamp-3 max-[63rem]:line-clamp-2">{item.metadata.description}</Description>
-      </Card.Content>
-
-      <Card.Footer className="flex flex-row max-[63rem]:flex-col items-center justify-between gap-x-2">
-        <div className="flex flex-row items-center gap-x-1">
-          {linux && <Linux_Icon className="size-4 text-surface-foreground/70" />}
-          {win32 && <Windows_Icon className="size-4 text-surface-foreground/70" />}
-          {darwin && <MacOS_Icon className="size-4 text-surface-foreground/70" />}
-
-          {item.downloadsCount !== undefined && (
-            <div
-              title={t('plugins.totalDownloads', 'Total downloads')}
-              className="flex flex-row items-center gap-x-0.5 text-[10px] text-muted ml-2 font-JetBrainsMono">
-              <DownloadMinimalisticIcon className="size-3.5 text-muted/70" />
-              <span>{formatNumber(item.downloadsCount).toLowerCase()}</span>
-            </div>
-          )}
-
-          {isCompatible && foundInstalled && (
+        <div className="flex items-center gap-1.5 shrink-0">
+          {!isCompatible ? (
+            <IncompatibleStatus
+              onUninstall={handleUninstall}
+              reason={item.incompatibleReason}
+              foundInstalled={!!foundInstalled}
+            />
+          ) : (
             <>
-              {!isExtension && (
-                <>
-                  <ModuleConfigModal isOpen={configModal.isOpen} onClose={configModal.close} />
-                  <Tooltip delay={500}>
-                    <Tooltip.Trigger>
-                      <Button size="sm" variant="secondary" className="ml-1 px-2" onPress={configModal.open} isIconOnly>
-                        <SettingsMinimalisticIcon className="size-4" />
-                      </Button>
-                    </Tooltip.Trigger>
-                    <Tooltip.Content showArrow>
-                      <Tooltip.Arrow />
-                      <p>{t('plugins.configureTools', 'Configure Tools')}</p>
-                    </Tooltip.Content>
-                  </Tooltip>
-                </>
+              {foundInstalled && !isExtension && <ModuleConfigButton configModal={configModal} />}
+              <UpdateButton item={item} isIconOnly />
+
+              {isInstalling && (
+                <div className="flex items-center gap-1 text-xs text-muted">
+                  <Spinner size="sm" />
+                  <span>{t('plugins.installing', 'Installing...')}</span>
+                </div>
+              )}
+
+              {isUnInstalling && (
+                <div className="flex items-center gap-1 text-xs text-warning">
+                  <Spinner size="sm" color="warning" />
+                  <span>{t('plugins.uninstalling', 'Uninstalling...')}</span>
+                </div>
               )}
             </>
           )}
         </div>
+      </div>
 
-        {!isCompatible && (
-          <Tooltip delay={300}>
-            <Tooltip.Trigger>
-              <Chip variant="soft" color="danger" className="px-1.5 h-5 text-[10px] gap-1 cursor-help">
-                <QuestionCircleIcon className="size-3.5 text-danger/80" />
-                {t('plugins.incompatible', 'Incompatible')}
-              </Chip>
-            </Tooltip.Trigger>
-            <Tooltip.Content className="whitespace-pre" showArrow>
-              <Tooltip.Arrow />
-              <p className="text-wrap max-w-sm">{item.incompatibleReason}</p>
-            </Tooltip.Content>
-          </Tooltip>
-        )}
-
-        {!isCompatible ? (
-          foundInstalled && (
-            <Button
-              size="sm"
-              isIconOnly={false}
-              variant="danger-soft"
-              onClick={handleUninstall}
-              className="px-2.5 h-7 text-xs font-semibold flex items-center">
-              <TrashBin2Icon className="size-3.5" />
-              {t('plugins.uninstall', 'Uninstall')}
-            </Button>
-          )
-        ) : (
-          <>
-            <UpdateButton item={item} isIconOnly />
-
-            {isInstalling && (
-              <div className="flex items-center gap-x-1">
-                <Spinner size="sm" />
-                <span className="text-sm">{t('plugins.installing', 'Installing...')}</span>
-              </div>
-            )}
-
-            {isUnInstalling && (
-              <div className="flex items-center gap-x-1">
-                <Spinner size="sm" color="warning" />
-                <span className="text-sm">{t('plugins.uninstalling', 'Uninstalling...')}</span>
-              </div>
-            )}
-          </>
-        )}
-
-        <InstallProgress pluginUrl={item.url} isInstalling={isInstalling} />
-      </Card.Footer>
+      <InstallProgress pluginUrl={item.url} isInstalling={isInstalling} />
     </Card>
   );
 }
