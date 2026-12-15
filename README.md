@@ -193,9 +193,6 @@ Licensed under the [AGPL-3.0 License](./LICENSE).
 
 <div align="center">
 
-[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:kindofbrazy@gmail.com)
-[![X](https://img.shields.io/badge/X-%23000000.svg?style=for-the-badge&logo=X&logoColor=white)](https://x.com/LynxHubAI)
-
 **© 2026 LynxHub.**
 
 </div>
