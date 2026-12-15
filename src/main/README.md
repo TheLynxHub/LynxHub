@@ -4,22 +4,22 @@ The Electron backend runtime for LynxHub. It owns application lifecycle, OS inte
 
 ## Folder Map
 
-| Path | Ownership |
-| --- | --- |
-| `index.ts` | Process env sanitization, dev CDP port (`9333`), single-instance lock & `lynxhub://` deep links, startup orchestration, `before-quit` cleanup |
-| `appLifecycle.ts` | Pre-ready switches (`hardwareAcceleration`, performance flags, privileged schemes), Sentry init, custom protocol handlers, `handleAppReadyToShow`, tray/login-item setup |
-| `cli/` | CLI flag parser (`--unload-plugins`, `--log-metrics`) |
-| `mainWindow/` | Main `BrowserWindow` creation, bounds/state persistence, session snapshot save on close, hotkeys |
-| `childWindows/` | Unified overlay host (`childWindowManager.ts` + `contextMenu.ts`, `bookmarkTooltip.ts`, `linkPreview.ts`, `shareScreen.ts`), standalone windows (`loading.ts`, `toast.ts`, `quickWeb.ts`), `browserDownloadManager.ts` |
-| `managers/` | Central DI container (`classHolder.ts`) plus core service managers |
-| `ipc/` | `ipcWrapper.ts`, `ipcEvents.ts` (extension hooks), `sender.ts`, `methods/` (`pty`, `volume`, `repository`, `windowUtils`, `downloader`, `cardExtensions`, `platform`), and domain listeners |
-| `storage/` | `better-sqlite3` + Drizzle ORM (`db.ts`, `db.dev.ts`, `db.prod.ts`, `schema/`, `index.ts`, `migrations.ts`, `storageOperations.ts`) |
-| `plugins/` | `PluginManager` (`index.ts`), `ModuleManager` (`modules/`), `ExtensionManager` (`extensions/`), `cardsValidator.ts`, `sentry.ts` |
-| `git/` | `simple-git` operations and progress/listener forwarding |
-| `monitoring/` | Website OAuth/deep-link token auth (`auth.ts`, `token.ts` via `safeStorage`), Sentry error forwarding (`sentry.ts`) |
-| `terminal/scripts/` | Shell integration scripts (`shellIntegration.ps1`, `shellIntegration.zsh`, `shellIntegration-bash.sh`) |
-| `setup/` | Legacy plugin directory migration UI (`migration.ts`) |
-| `utils/` | Filesystem helpers, folder size calculation, action breadcrumbs logger (`actionLogger.ts`), `processMetrics.ts` |
+| Path                | Ownership                                                                                                                                                                                                              |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.ts`          | Process env sanitization, dev CDP port (`9333`), single-instance lock & `lynxhub://` deep links, startup orchestration, `before-quit` cleanup                                                                          |
+| `appLifecycle.ts`   | Pre-ready switches (`hardwareAcceleration`, performance flags, privileged schemes), Sentry init, custom protocol handlers, `handleAppReadyToShow`, tray/login-item setup                                               |
+| `cli/`              | CLI flag parser (`--unload-plugins`, `--log-metrics`)                                                                                                                                                                  |
+| `mainWindow/`       | Main `BrowserWindow` creation, bounds/state persistence, session snapshot save on close, hotkeys                                                                                                                       |
+| `childWindows/`     | Unified overlay host (`childWindowManager.ts` + `contextMenu.ts`, `bookmarkTooltip.ts`, `linkPreview.ts`, `shareScreen.ts`), standalone windows (`loading.ts`, `toast.ts`, `quickWeb.ts`), `browserDownloadManager.ts` |
+| `managers/`         | Central DI container (`classHolder.ts`) plus core service managers                                                                                                                                                     |
+| `ipc/`              | `ipcWrapper.ts`, `ipcEvents.ts` (extension hooks), `sender.ts`, `methods/` (`pty`, `volume`, `repository`, `windowUtils`, `downloader`, `cardExtensions`, `platform`), and domain listeners                            |
+| `storage/`          | `better-sqlite3` + Drizzle ORM (`db.ts`, `db.dev.ts`, `db.prod.ts`, `schema/`, `index.ts`, `migrations.ts`, `storageOperations.ts`)                                                                                    |
+| `plugins/`          | `PluginManager` (`index.ts`), `ModuleManager` (`modules/`), `ExtensionManager` (`extensions/`), `cardsValidator.ts`, `sentry.ts`                                                                                       |
+| `git/`              | `simple-git` operations and progress/listener forwarding                                                                                                                                                               |
+| `monitoring/`       | Website OAuth/deep-link token auth (`auth.ts`, `token.ts` via `safeStorage`), Sentry error forwarding (`sentry.ts`)                                                                                                    |
+| `terminal/scripts/` | Shell integration scripts (`shellIntegration.ps1`, `shellIntegration.zsh`, `shellIntegration-bash.sh`)                                                                                                                 |
+| `setup/`            | Legacy plugin directory migration UI (`migration.ts`)                                                                                                                                                                  |
+| `utils/`            | Filesystem helpers, folder size calculation, action breadcrumbs logger (`actionLogger.ts`), `processMetrics.ts`                                                                                                        |
 
 ## Startup Flow (`src/main/index.ts`)
 
