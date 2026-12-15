@@ -65,6 +65,7 @@ jobs:
         env:
           PUBLISH_ARGS: ${{ github.event.inputs.enable_publish_never == 'true' && '-- --publish never' || '' }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         run: |
           npm run build:linux_portable_x64 ${{ env.PUBLISH_ARGS }}
           npm run build:linux_x64 ${{ env.PUBLISH_ARGS }}
@@ -144,6 +145,7 @@ jobs:
         env:
           PUBLISH_ARGS: ${{ github.event.inputs.enable_publish_never == 'true' && '-- --publish never' || '' }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         run: |
           npm run build:linux_portable_arm ${{ env.PUBLISH_ARGS }}
           npm run build:linux_arm ${{ env.PUBLISH_ARGS }}
@@ -223,6 +225,7 @@ jobs:
         env:
           PUBLISH_ARGS: ${{ github.event.inputs.enable_publish_never == 'true' && '-- --publish never' || '' }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         run: |
           npm run build:win_portable_x64 ${{ env.PUBLISH_ARGS }}
           npm run build:win_x64 ${{ env.PUBLISH_ARGS }}
@@ -296,6 +299,7 @@ jobs:
         env:
           PUBLISH_ARGS: ${{ github.event.inputs.enable_publish_never == 'true' && '-- --publish never' || '' }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         run: |
           npm run build:win_portable_arm ${{ env.PUBLISH_ARGS }}
           npm run build:win_arm ${{ env.PUBLISH_ARGS }}
@@ -369,6 +373,7 @@ jobs:
         env:
           PUBLISH_ARGS: ${{ github.event.inputs.enable_publish_never == 'true' && '-- --publish never' || '' }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         run: npm run build:mac_x64 ${{ env.PUBLISH_ARGS }}
 
       - name: Rename yml files with arch suffix
@@ -442,6 +447,7 @@ jobs:
         env:
           PUBLISH_ARGS: ${{ github.event.inputs.enable_publish_never == 'true' && '-- --publish never' || '' }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         run: npm run build:mac_arm ${{ env.PUBLISH_ARGS }}
 
       - name: Rename yml files with arch suffix
