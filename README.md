@@ -25,7 +25,7 @@ Running local AI tools usually means juggling separate terminal windows, browser
 
 **Jump to:** [Terminal](#terminal) · [Browser & QuickWeb](#browser-and-quickweb) · [AI Tools & Launch Control](#ai-tools-and-launch-control) · [Extensions & Modules](#extensions-and-modules) · [Workspace, Localization & Performance](#workspace-localization-and-performance) · [Installation](#installation) · [Development](#development-and-architecture)
 
----
+![Separator](https://assets.lynxhub.app/statics/separator.svg)
 
 ## Terminal
 
@@ -46,7 +46,7 @@ LynxHub runs `node-pty` and `xterm.js` with shell integration across PowerShell,
 - Search scrollback with overview-ruler markers, send selected text straight to Google, DuckDuckGo, Reddit, ChatGPT, Perplexity, or Claude, bind up to 6 quick-command toolbar macros to custom hotkeys, switch folders from persistent `cd` history, and export output to `.txt`.
 - Render through WebGL (with Canvas fallback), `JetBrainsMono` ligatures, Unicode 11 support, optional error/warning output colorizing, 16 ms IPC output batching with flow control, configurable Windows ConPTY (`auto`, `on`, `off`), and automated `Ctrl+C` / `Y` exit handling.
 
----
+![Separator](https://assets.lynxhub.app/statics/separator.svg)
 
 ## Browser and QuickWeb
 
@@ -68,7 +68,7 @@ Press `Alt+W` (customizable in Settings) from anywhere on your system to toggle 
 
 ![LynxHub QuickWeb Floating Window](readme/lynxhub_quickweb.png)
 
----
+![Separator](https://assets.lynxhub.app/statics/separator.svg)
 
 ## AI Tools and Launch Control
 
@@ -86,7 +86,7 @@ Guided installers let you choose an install path, target branch, single-branch m
 - Override default launch commands, attach terminal scripts to run beforehand, and open selected folders or configuration files automatically on start.
 - Clone tool extensions from URL or clipboard into an interface's extension directory, toggle individual extensions on or off, run scheduled update checks, batch-update extensions, and send unused ones to trash or permanent deletion.
 
----
+![Separator](https://assets.lynxhub.app/statics/separator.svg)
 
 ## Extensions and Modules
 
@@ -113,7 +113,7 @@ LynxHub separates tool definitions from core desktop extensions. Both install fr
 
 Plugin authoring guides are available at [docs.lynxhub.app](https://docs.lynxhub.app).
 
----
+![Separator](https://assets.lynxhub.app/statics/separator.svg)
 
 ## Workspace, Localization, and Performance
 
@@ -125,7 +125,7 @@ Plugin authoring guides are available at [docs.lynxhub.app](https://docs.lynxhub
 | **Performance & GPU Flags**   | Hardware acceleration, dedicated GPU selection, Skia Graphite, zero-copy buffers, GPU rasterization, hardware video decoding, WASM SIMD, parallel downloads, V8 heap limits, disk cache caps, and image cache cleanup.                                          |
 | **Portability & Privacy**     | Windows and Linux portable builds store all databases, plugins, and config inside `LynxHub_Data/` beside the executable. Optional Sentry error reporting and breadcrumbs can be turned off in Settings.                                                         |
 
----
+![Separator](https://assets.lynxhub.app/statics/separator.svg)
 
 ## Installation
 
@@ -140,7 +140,7 @@ Download the build for your platform from [GitHub Releases](https://github.com/T
 > [!NOTE]
 > LynxHub is currently an unsigned macOS application. On first launch, right-click (or Control-click) `LynxHub.app`, choose **Open**, and confirm **Open** in the prompt (or allow it under System Settings -> Privacy & Security -> Open Anyway).
 
----
+![Separator](https://assets.lynxhub.app/statics/separator.svg)
 
 ## Development and Architecture
 
@@ -173,7 +173,7 @@ Useful dev commands and shortcuts:
 
 Contributors and AI coding agents should read [AGENTS.md](./AGENTS.md) before modifying the codebase.
 
----
+![Separator](https://assets.lynxhub.app/statics/separator.svg)
 
 ## Contributing and License
 
@@ -189,7 +189,7 @@ Licensed under the [AGPL-3.0 License](./LICENSE).
 
 [![GitHub Metrics](https://assets.lynxhub.app/statics/sponsors.svg?v4)](https://github.com/TheLynxHub/LynxHub/releases)
 
----
+![Separator](https://assets.lynxhub.app/statics/separator.svg)
 
 <div align="center">
 
