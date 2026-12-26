@@ -118,7 +118,7 @@ export const pluginsIpc = {
     /** Syncs a single plugin to a version */
     sync: (callback: (id: string, version: string) => MainHT<boolean>) => lynxIpc.handle(pluginChannels.sync, callback),
     /** Syncs multiple plugins */
-    syncAll: (callback: (items: {id: string; version: string; commit?: string}[]) => MainHT<string[]>) =>
+    syncAll: (callback: (items: {id: string; version: string}[]) => MainHT<string[]>) =>
       lynxIpc.handle(pluginChannels.syncAll, callback),
     /** Checks for updates */
     checkForSync: (callback: () => MainHT<void>) => lynxIpc.handle(pluginChannels.checkForSync, callback),

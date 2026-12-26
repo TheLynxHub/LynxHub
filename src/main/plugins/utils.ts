@@ -1,6 +1,4 @@
-import {execSync} from 'node:child_process';
 import {platform} from 'node:os';
-import {resolve} from 'node:path';
 
 import {EXTENSION_API_VERSION, LYNXHUB_WEBSITE, MODULE_API_VERSION} from '@lynx_common/consts';
 import {
@@ -12,15 +10,9 @@ import {
   VersionItemValidated,
 } from '@lynx_common/types/plugins';
 import {getUpdateType} from '@lynx_common/utils/plugins';
-import GitManager from '@lynx_main/git';
 import classHolder from '@lynx_main/managers/classHolder';
-import {getAppDataPath, selectNewAppDataFolder} from '@lynx_main/managers/dataFolder';
-import {RelaunchApp} from '@lynx_main/utils';
 import axios from 'axios';
-import {promises} from 'graceful-fs';
 import {rcompare, satisfies, valid} from 'semver';
-
-import ShowToastWindow from '../childWindows/toast';
 
 /**
  * Finds the latest compatible version for the given plugin type.
@@ -36,19 +28,6 @@ export function getTargetVersion(versions: PluginVersions, type: 'module' | 'ext
     return rcompare(vA, vB);
   });
   return sorted.find(version => isVersionCompatible(version, type).compatible);
-}
-
-/**
- * Retrieves the version string associated with a specific commit hash.
- * @param id - The plugin ID.
- * @param commit - The commit hash.
- * @returns The version string or undefined.
- */
-export async function getVersionByCommit(id: string, commit: string) {
-  const {staticManager} = classHolder;
-  const versioning = await staticManager?.getPluginVersioningById(id);
-  if (!versioning) return undefined;
-  return versioning.versions.find(v => v.commit === commit)?.version;
 }
 
 /**
@@ -68,7 +47,7 @@ export async function isSyncRequired(id: string, currentVersion: string): Promis
 
   if (!targetVersion) return undefined;
 
-  const {version, commit} = targetVersion;
+  const {version} = targetVersion;
 
   const updateType = getUpdateType(versioning.versions, currentVersion, version);
 
@@ -78,7 +57,6 @@ export async function isSyncRequired(id: string, currentVersion: string): Promis
     id,
     type: updateType,
     version,
-    commit: commit || version,
   };
 }
 
@@ -87,7 +65,7 @@ export async function isSyncRequired(id: string, currentVersion: string): Promis
  * @param id - The plugin ID.
  * @returns The version string or undefined.
  */
-export async function getTargetVersionByAppStage(id: string) {
+export async function getLatestCompatibleVersion(id: string) {
   const {staticManager} = classHolder;
   const versioning = await staticManager!.getPluginVersioningById(id);
   const metadata = await staticManager!.getPluginMetadataById(id);
@@ -95,85 +73,6 @@ export async function getTargetVersionByAppStage(id: string) {
   if (!versioning || !metadata) return undefined;
 
   return getTargetVersion(versioning.versions, metadata.type)?.version;
-}
-
-/**
- * Gets the target commit/version hash for a plugin based on the current app stage.
- * @param id - The plugin ID.
- * @returns The version or commit hash or undefined.
- */
-export async function getCommitByAppStage(id: string) {
-  return getTargetVersionByAppStage(id);
-}
-
-/**
- * Shows a toast warning about dubious Git ownership.
- */
-export function showGitOwnershipToast() {
-  ShowToastWindow(
-    {
-      buttons: ['exit'],
-      customButtons: [
-        {id: 'add_safe', color: 'danger-soft', label: 'Add to Safe Directories'},
-        {id: 'change_data_dir', color: 'primary', label: 'Change Data Directory'},
-      ],
-      title: 'Git Ownership Warning',
-      message:
-        'Git has detected dubious ownership of the data directory. This can happen when the repository is owned by ' +
-        "a different user. You can either add data directory to Git's safe directories or choose a different " +
-        'location.',
-      type: 'warning',
-    },
-    (id, window) => {
-      if (id === 'add_safe') {
-        const DataDirectory = getAppDataPath();
-        execSync(`git config --global --add safe.directory '${DataDirectory}/*'`);
-      } else if (id === 'change_data_dir') {
-        selectNewAppDataFolder(window)
-          .then(() => RelaunchApp(false))
-          .catch(() => console.error('Error changing data directory'));
-      }
-    },
-  );
-}
-
-/**
- * Removes old installations from a folder and returns the list of remote URLs found.
- * @param folder - The folder to clean up.
- * @returns A list of remote URLs of the removed installations.
- */
-export async function removeOldInstallations(folder: string) {
-  const oldInstallations: string[] = [];
-
-  // Store already installed plugins
-  try {
-    const entries = await promises.readdir(folder, {withFileTypes: true});
-
-    for (const entry of entries) {
-      if (entry.isDirectory()) {
-        const subdirPath = resolve(folder, entry.name);
-        try {
-          const url = await GitManager.getRemoteUrlFromDirectory(subdirPath);
-          if (url) oldInstallations.push(url);
-        } catch (e) {
-          // Ignore subdirectories that are not Git repositories or where the remote cannot be determined
-          console.warn(`Could not determine remote URL for ${subdirPath}:`, e);
-        }
-      }
-    }
-  } catch (error) {
-    console.error(`Failed to read plugin directory ${folder}:`, error);
-  }
-
-  // Remove old installations
-  try {
-    await promises.rm(folder, {recursive: true, force: true});
-  } catch (error) {
-    console.error(`Failed to clean directory ${folder}:`, error);
-    throw error;
-  }
-
-  return oldInstallations;
 }
 
 /**

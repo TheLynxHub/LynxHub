@@ -7,7 +7,6 @@ import {DownloadMinimalisticIcon} from '@solar-icons/react/bold-duotone';
 import {CheckReadIcon} from '@solar-icons/react/line-duotone';
 
 import {UpdateButton} from '../Elements';
-import InstallProgress from './InstallProgress';
 import {
   IncompatibleStatus,
   ModuleConfigButton,
@@ -122,8 +121,6 @@ export function PluginListItemCompact({
           {isUnInstalling && <Spinner size="sm" color="warning" className="size-4 shrink-0" />}
         </div>
       )}
-
-      <InstallProgress pluginUrl={item.url} isInstalling={isInstalling} />
     </Card>
   );
 }

@@ -216,7 +216,7 @@ function SyncAllButton() {
     dispatch(pluginsActions.setUpdatingAll(true));
 
     pluginsIpc
-      .syncAll(syncList.map(item => ({id: item.id, version: item.version, commit: item.commit})))
+      .syncAll(syncList.map(item => ({id: item.id, version: item.version})))
       .then(synced => {
         if (!isEmpty(synced)) {
           topToast.success(

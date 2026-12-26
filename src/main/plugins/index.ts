@@ -25,7 +25,7 @@ import {getTokens} from '../monitoring/token';
 import {pluginFolders} from './constants';
 import ExtensionManager from './extensions';
 import ModuleManager from './modules';
-import {getTargetVersionByAppStage, isSyncRequired} from './utils';
+import {getLatestCompatibleVersion, isSyncRequired} from './utils';
 
 /**
  * Parses numerical version array from tag (e.g. "v0.4.2" -> [0, 4, 2]).
@@ -137,7 +137,7 @@ export class PluginManager {
         robustWipe(pluginDir);
 
         const repoUrl = urlMap[pluginId];
-        const targetVersion = await getTargetVersionByAppStage(pluginId);
+        const targetVersion = await getLatestCompatibleVersion(pluginId);
 
         if (repoUrl && targetVersion) {
           console.log(`PluginManager: Re-installing plugin ${pluginId} at v${targetVersion} via 7z archive...`);
@@ -413,7 +413,7 @@ export class PluginManager {
     const id = await staticManager?.getPluginIdByRepositoryUrl(url);
     if (!id) return false;
 
-    const versionToInstall = targetVersion || (await getTargetVersionByAppStage(id));
+    const versionToInstall = targetVersion || (await getLatestCompatibleVersion(id));
     if (!versionToInstall) return false;
 
     try {
@@ -563,16 +563,15 @@ export class PluginManager {
    * @param items - List of items to sync.
    * @returns List of synced IDs.
    */
-  public async syncAll(items: {id: string; version: string; commit?: string}[]): Promise<string[]> {
+  public async syncAll(items: {id: string; version: string}[]): Promise<string[]> {
     const synced: string[] = [];
 
     try {
       for (const item of items) {
-        const {id, version, commit} = item;
-        const targetVersion = version || commit || '';
-        if (!targetVersion) continue;
+        const {id, version} = item;
+        if (!version) continue;
 
-        const success = await this.syncItem(id, targetVersion);
+        const success = await this.syncItem(id, version);
         if (success) synced.push(id);
       }
       return synced;
@@ -706,7 +705,7 @@ export class PluginManager {
       const id = await staticManager?.getPluginIdByRepositoryUrl(url);
       if (!id) continue;
 
-      const targetVer = await getTargetVersionByAppStage(id);
+      const targetVer = await getLatestCompatibleVersion(id);
       if (targetVer) {
         await this.install(url, targetVer);
       }

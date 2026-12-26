@@ -43,8 +43,6 @@ export type PluginChanges = PluginChangelog[];
 export type VersionItem = {
   /** The version string (semver). */
   version: string;
-  /** The commit hash associated with this version. */
-  commit?: string;
   /** The engines required by this version. */
   engines: PluginEngines;
   /** The platforms supported by this version. */
@@ -121,8 +119,6 @@ export type PluginSyncItem = {
   type: 'downgrade' | 'upgrade';
   /** The target version. */
   version: string;
-  /** The target commit hash. */
-  commit?: string;
 };
 
 /**

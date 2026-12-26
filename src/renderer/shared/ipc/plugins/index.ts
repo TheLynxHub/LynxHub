@@ -35,8 +35,7 @@ const pluginsIpc = {
   updateSyncList: (id: string, version: string) => lynxIpc.invoke<void>(pluginChannels.updateSyncList, id, version),
 
   // Syncs multiple plugins to their versions
-  syncAll: (items: {id: string; version: string; commit?: string}[]) =>
-    lynxIpc.invoke<string[]>(pluginChannels.syncAll, items),
+  syncAll: (items: {id: string; version: string}[]) => lynxIpc.invoke<string[]>(pluginChannels.syncAll, items),
 
   // Checks for available sync updates
   checkForSync: () => lynxIpc.invoke<void>(pluginChannels.checkForSync),

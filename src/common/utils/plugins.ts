@@ -2,24 +2,20 @@ import {PluginVersions} from '../types/plugins';
 import {extractGitUrl} from './urlUtils';
 
 /**
- * Determines the update type (upgrade or downgrade) based on commit history.
+ * Determines the update type (upgrade or downgrade) based on version ordering.
  *
  * @param {PluginVersions} versions - List of plugin versions.
- * @param {string} currentCommit - The current commit hash.
- * @param {string} targetCommit - The target commit hash.
- * @returns {'upgrade' | 'downgrade' | undefined} The update type, or undefined if target commit not found.
+ * @param {string} currentVersion - The currently installed version.
+ * @param {string} targetVersion - The target version.
+ * @returns {'upgrade' | 'downgrade' | undefined} The update type, or undefined if target version not found.
  */
 export function getUpdateType(
   versions: PluginVersions,
-  currentVerOrCommit: string,
-  targetVerOrCommit: string,
+  currentVersion: string,
+  targetVersion: string,
 ): 'downgrade' | 'upgrade' | undefined {
-  const currentIndex = versions.findIndex(
-    v => v.version === currentVerOrCommit || (v.commit && v.commit === currentVerOrCommit),
-  );
-  const targetIndex = versions.findIndex(
-    v => v.version === targetVerOrCommit || (v.commit && v.commit === targetVerOrCommit),
-  );
+  const currentIndex = versions.findIndex(v => v.version === currentVersion);
+  const targetIndex = versions.findIndex(v => v.version === targetVersion);
 
   if (targetIndex === -1) {
     return undefined;

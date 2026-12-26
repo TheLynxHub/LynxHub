@@ -14,8 +14,8 @@ interface PluginVersionSelectorProps {
 }
 
 /**
- * Dropdown selector that allows users to choose a specific version/commit of a plugin to sync to.
- * Primarily used for upgrading, downgrading, or switching between release tracks.
+ * Dropdown selector that allows users to choose a specific version of a plugin to sync to.
+ * Primarily used for upgrading or downgrading between compatible releases.
  */
 export default function PluginVersionSelector({currentVersion}: PluginVersionSelectorProps) {
   const {t, direction} = useTranslation();
