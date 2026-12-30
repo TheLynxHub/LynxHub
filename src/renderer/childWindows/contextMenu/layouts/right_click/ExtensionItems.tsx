@@ -1,6 +1,7 @@
 import type {BrowserExtensionContextMenuItem} from '@lynx_common/types/browserExtensions';
 import browserExtensionsIpc from '@lynx_shared/ipc/browserExtensions';
-import {AltArrowDownIcon, AltArrowRightIcon, CheckIcon, PuzzleIcon} from '@solar-icons/react/bold-duotone';
+import {CheckIcon, PuzzleIcon} from '@solar-icons/react/bold-duotone';
+import {AltArrowDownIcon, AltArrowRightIcon} from '@solar-icons/react/linear';
 import type {ContextMenuParams} from 'electron';
 import {memo, useCallback, useMemo, useState} from 'react';
 

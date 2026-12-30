@@ -153,7 +153,12 @@ export default class ExtensionPopupManager {
     const wc = popupWin.webContents;
 
     // Route links opened from inside an extension popup into a new LynxHub browser tab
-    wc.setWindowOpenHandler(({url}) => {
+    wc.setWindowOpenHandler(({url, frameName}) => {
+      // uBlock Origin's vAPI.closePopup() calls window.open('', '_self').close()
+      if ((!url || url === 'about:blank') && frameName === '_self') {
+        setImmediate(() => this.close());
+        return {action: 'deny'};
+      }
       if (url && !url.startsWith('javascript:')) {
         applicationIpc.send.onNewTab(url, false);
         const mainWindow = classHolder.appManager?.getMainWindow();

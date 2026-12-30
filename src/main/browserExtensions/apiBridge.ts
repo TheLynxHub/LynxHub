@@ -15,6 +15,7 @@ import {
   BrowserWindow,
   type ContextMenuParams,
   type Cookie,
+  type DownloadItem,
   ipcMain,
   type IpcMainEvent,
   type IpcMainInvokeEvent,
@@ -26,7 +27,12 @@ import {
   type WebContents,
 } from 'electron';
 
+import ChromeDownloadsBridge, {
+  type WillDownloadInterceptOptions,
+  type WillDownloadInterceptResult,
+} from './downloadsBridge';
 import {type ParsedExtensionManifest, resolveSafeExtensionPath} from './manifestUtils';
+import NativeMessagingHostManager from './nativeMessaging';
 
 const EXT_INVOKE_CHANNEL = 'lynx-ext:invoke';
 const EXT_SUBSCRIBE_CHANNEL = 'lynx-ext:subscribe';
@@ -72,6 +78,8 @@ export interface TrackedBrowserTab {
 
 export interface ExtensionBridgeHostCallbacks {
   getExtensionMeta: (extensionId: string) => ExtensionBridgeMetadata | undefined;
+  getExtensionsRootDir: () => string;
+  getDefaultDownloadDir: () => string;
   openOptionsPage: (extensionId: string) => Promise<boolean>;
   openExtensionPage: (extensionId: string, relativePath: string) => Promise<boolean>;
   openPopupFromApi: (extensionId: string, windowId?: number) => Promise<boolean>;
@@ -292,6 +300,8 @@ function mapCookieCause(cause: string): string {
  */
 export default class ChromeExtensionApiBridge {
   private readonly callbacks: ExtensionBridgeHostCallbacks;
+  private readonly nativeMessaging = new NativeMessagingHostManager();
+  private readonly downloadsBridge: ChromeDownloadsBridge;
   private readonly attachedSessions = new Set<Session>();
   private readonly attachedWorkers = new WeakSet<ServiceWorkerMain>();
   private readonly observedWindows = new WeakSet<BrowserWindow>();
@@ -301,19 +311,33 @@ export default class ChromeExtensionApiBridge {
   private readonly activeWebContentsByWindow = new Map<number, number>();
   private readonly actionStateByExt = new Map<string, StoredActionState>();
   private readonly contextMenusByExt = new Map<string, Map<string, ContextMenuEntry>>();
+  private readonly persistedContextMenus = new Map<string, ContextMenuEntry[]>();
+  private readonly initializedMenuExtensions = new Map<string, string>();
   private readonly sidePanelByExt = new Map<string, SidePanelState>();
   private readonly notificationsByExt = new Map<string, Map<string, {notification: Notification; options: any}>>();
   private readonly subscribersByEvent = new Map<string, EventSubscriber[]>();
+  private readonly observedSubscriberWebContents = new WeakSet<WebContents>();
   private readonly insertedCssKeys = new Map<string, string[]>();
   private readonly pendingStorageRequests = new Map<string, StoragePendingRequest>();
   private readonly tabCreatedWaiters: Array<(tab: TrackedBrowserTab) => void> = [];
+  private readonly privacyValues = new Map<string, unknown>();
+  private readonly frameNativePorts = new WeakMap<WebContents, Set<string>>();
 
+  private contextMenuSaveTimer: NodeJS.Timeout | undefined;
   private activeBrowserId: string | null = null;
   private lastFocusedWindowId: number | null = null;
   private ipcRegistered = false;
 
   constructor(callbacks: ExtensionBridgeHostCallbacks) {
     this.callbacks = callbacks;
+    this.downloadsBridge = new ChromeDownloadsBridge({
+      hasDownloadListenersOrPermission: ses => this.hasDownloadListenersOrPermission(ses),
+      wakeDownloadExtensions: ses => this.wakeDownloadExtensions(ses),
+      getDeterminingFilenameSubscribers: ses => this.getDeterminingFilenameSubscribers(ses),
+      emitDownloadEvent: (eventName, ...args) => this.emitEvent(null, eventName, ...args),
+      getExtensionName: extId => this.callbacks.getExtensionMeta(extId)?.name,
+      getDefaultDownloadDir: () => this.callbacks.getDefaultDownloadDir(),
+    });
   }
 
   public initGlobalIpc(): void {
@@ -454,9 +478,12 @@ export default class ChromeExtensionApiBridge {
 
     if (sub.type === 'frame' && sub.webContents) {
       const wc = sub.webContents;
-      wc.once('destroyed', () => {
-        this.removeAllSubscribersForWebContents(wc);
-      });
+      if (!this.observedSubscriberWebContents.has(wc)) {
+        this.observedSubscriberWebContents.add(wc);
+        wc.once('destroyed', () => {
+          this.removeAllSubscribersForWebContents(wc);
+        });
+      }
     }
   }
 
@@ -489,10 +516,19 @@ export default class ChromeExtensionApiBridge {
     }
   }
 
-  public clearExtensionState(extensionId: string): void {
+  public clearExtensionState(extensionId: string, options?: {clearPersistedMenus?: boolean}): void {
     this.actionStateByExt.delete(extensionId);
-    this.contextMenusByExt.delete(extensionId);
     this.sidePanelByExt.delete(extensionId);
+    this.nativeMessaging.disconnectAllForExtension(extensionId);
+
+    if (options?.clearPersistedMenus) {
+      this.contextMenusByExt.delete(extensionId);
+      const removedMenus = this.persistedContextMenus.delete(extensionId);
+      const removedInit = this.initializedMenuExtensions.delete(extensionId);
+      if (removedMenus || removedInit) {
+        this.schedulePersistContextMenus();
+      }
+    }
 
     const notifs = this.notificationsByExt.get(extensionId);
     if (notifs) {
@@ -514,6 +550,302 @@ export default class ChromeExtensionApiBridge {
         this.subscribersByEvent.set(eventName, filtered);
       }
     }
+  }
+
+  public disconnectNativePorts(extensionId: string): void {
+    this.nativeMessaging.disconnectAllForExtension(extensionId);
+  }
+
+  public dispose(): void {
+    if (this.contextMenuSaveTimer) {
+      clearTimeout(this.contextMenuSaveTimer);
+      this.contextMenuSaveTimer = undefined;
+      this.flushPersistedContextMenusSync();
+    }
+    this.nativeMessaging.dispose();
+  }
+
+  private getContextMenusStorePath(): string {
+    return path.join(this.callbacks.getExtensionsRootDir(), '_context_menus.json');
+  }
+
+  private buildPersistedMenusPayload(): {
+    menus: Record<string, ContextMenuEntry[]>;
+    initialized: Record<string, string>;
+  } {
+    const menus: Record<string, ContextMenuEntry[]> = {};
+    for (const [extId, entries] of this.persistedContextMenus.entries()) {
+      if (entries.length > 0) {
+        menus[extId] = entries;
+      }
+    }
+    const initialized: Record<string, string> = {};
+    for (const [extId, version] of this.initializedMenuExtensions.entries()) {
+      initialized[extId] = version;
+    }
+    return {menus, initialized};
+  }
+
+  /**
+   * Loads persisted extension context menus so MV3 extensions that register menus only inside
+   * `chrome.runtime.onInstalled` retain their right-click menu items across app restarts.
+   */
+  public async loadPersistedContextMenus(): Promise<void> {
+    const filePath = this.getContextMenusStorePath();
+    try {
+      const raw = await fs.promises.readFile(filePath, 'utf8');
+      const parsed = JSON.parse(raw) as Record<string, any>;
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return;
+
+      this.persistedContextMenus.clear();
+      this.initializedMenuExtensions.clear();
+
+      const hasEnvelope = parsed.menus && typeof parsed.menus === 'object' && !Array.isArray(parsed.menus);
+      const rawMenus: Record<string, unknown> = hasEnvelope ? parsed.menus : parsed;
+
+      for (const [extId, entries] of Object.entries(rawMenus)) {
+        if (!Array.isArray(entries)) continue;
+        const valid = entries.filter((e): e is ContextMenuEntry =>
+          Boolean(e && typeof e === 'object' && typeof e.id === 'string' && Array.isArray(e.contexts)),
+        );
+        if (valid.length > 0) {
+          this.persistedContextMenus.set(extId, valid);
+        }
+      }
+
+      if (hasEnvelope && parsed.initialized && typeof parsed.initialized === 'object') {
+        for (const [extId, ver] of Object.entries(parsed.initialized)) {
+          if (typeof ver === 'string') {
+            this.initializedMenuExtensions.set(extId, ver);
+          }
+        }
+      }
+    } catch {
+      // Missing or invalid cache file is safe to ignore on first boot
+    }
+  }
+
+  public restoreContextMenusForExtension(extensionId: string): void {
+    const existing = this.contextMenusByExt.get(extensionId);
+    if (existing && existing.size > 0) return;
+
+    const saved = this.persistedContextMenus.get(extensionId);
+    if (!saved || saved.length === 0) return;
+
+    const restored = new Map<string, ContextMenuEntry>();
+    for (const entry of saved) {
+      restored.set(entry.id, {...entry, contexts: [...entry.contexts]});
+    }
+    this.contextMenusByExt.set(extensionId, restored);
+  }
+
+  /**
+   * Ensures extensions declaring `contextMenus` that register items only in `runtime.onInstalled`
+   * (e.g. MV3 extensions whose previous SW boot crashed before Chromium fired `onInstalled`, or
+   * subsequent `loadExtension()` boots) get a one-time bridged `onInstalled` recovery dispatch.
+   */
+  public async ensureContextMenusInitialized(
+    ses: Session,
+    extensionId: string,
+    manifest: ParsedExtensionManifest,
+  ): Promise<void> {
+    if (!manifest.permissions.includes('contextMenus')) return;
+
+    const existingMenus = this.contextMenusByExt.get(extensionId);
+    if (existingMenus && existingMenus.size > 0) {
+      if (this.initializedMenuExtensions.get(extensionId) !== manifest.version) {
+        this.initializedMenuExtensions.set(extensionId, manifest.version);
+        this.schedulePersistContextMenus();
+      }
+      return;
+    }
+
+    if (this.initializedMenuExtensions.get(extensionId) === manifest.version) {
+      return;
+    }
+
+    if (manifest.hasServiceWorker) {
+      await this.ensureServiceWorker(ses, extensionId);
+    }
+
+    // Wait up to 2s for either native startup to create menus or `runtime.onInstalled` to subscribe
+    const deadline = Date.now() + 2000;
+    while (Date.now() < deadline) {
+      if (!ses.extensions.getExtension(extensionId)) return;
+      if ((this.contextMenusByExt.get(extensionId)?.size ?? 0) > 0) {
+        this.initializedMenuExtensions.set(extensionId, manifest.version);
+        this.schedulePersistContextMenus();
+        return;
+      }
+      const hasListener = (this.subscribersByEvent.get('runtime.onInstalled') ?? []).some(
+        s => s.extensionId === extensionId && s.session === ses,
+      );
+      if (hasListener) break;
+      await new Promise(resolve => setTimeout(resolve, 50));
+    }
+
+    // Brief settle window so native Chromium onInstalled (if firing) runs first
+    await new Promise(resolve => setTimeout(resolve, 120));
+    if (!ses.extensions.getExtension(extensionId)) return;
+
+    if ((this.contextMenusByExt.get(extensionId)?.size ?? 0) > 0) {
+      this.initializedMenuExtensions.set(extensionId, manifest.version);
+      await this.flushPersistedContextMenus();
+      return;
+    }
+
+    const hasListener = (this.subscribersByEvent.get('runtime.onInstalled') ?? []).some(
+      s => s.extensionId === extensionId && s.session === ses,
+    );
+    if (!hasListener) return;
+
+    // Dispatch with reason='update' to trigger menu/rule setup without opening first-install onboarding tabs
+    this.emitEvent(extensionId, 'runtime.onInstalled', {
+      reason: 'update',
+      previousVersion: manifest.version,
+    });
+
+    const menuDeadline = Date.now() + 800;
+    while (Date.now() < menuDeadline) {
+      if ((this.contextMenusByExt.get(extensionId)?.size ?? 0) > 0) break;
+      await new Promise(resolve => setTimeout(resolve, 50));
+    }
+
+    this.initializedMenuExtensions.set(extensionId, manifest.version);
+    await this.flushPersistedContextMenus();
+  }
+
+  private syncPersistedMenusForExtension(extensionId: string): void {
+    const entries = this.contextMenusByExt.get(extensionId);
+    if (!entries || entries.size === 0) {
+      this.persistedContextMenus.delete(extensionId);
+    } else {
+      this.persistedContextMenus.set(
+        extensionId,
+        Array.from(entries.values()).map(e => ({...e, contexts: [...e.contexts]})),
+      );
+      const version = this.callbacks.getExtensionMeta(extensionId)?.manifest.version;
+      if (version) {
+        this.initializedMenuExtensions.set(extensionId, version);
+      }
+    }
+    this.schedulePersistContextMenus();
+  }
+
+  private schedulePersistContextMenus(): void {
+    if (this.contextMenuSaveTimer) clearTimeout(this.contextMenuSaveTimer);
+    this.contextMenuSaveTimer = setTimeout(() => {
+      this.contextMenuSaveTimer = undefined;
+      void this.flushPersistedContextMenus();
+    }, 100);
+  }
+
+  private flushPersistedContextMenusSync(): void {
+    const storePath = this.getContextMenusStorePath();
+    const tmpPath = `${storePath}.${randomUUID()}.tmp`;
+    const payload = this.buildPersistedMenusPayload();
+    try {
+      fs.mkdirSync(path.dirname(storePath), {recursive: true});
+      fs.writeFileSync(tmpPath, JSON.stringify(payload, null, 2), 'utf8');
+      fs.renameSync(tmpPath, storePath);
+    } catch {
+      try {
+        fs.unlinkSync(tmpPath);
+      } catch {
+        // Ignored
+      }
+    }
+  }
+
+  private async flushPersistedContextMenus(): Promise<void> {
+    const storePath = this.getContextMenusStorePath();
+    const tmpPath = `${storePath}.${randomUUID()}.tmp`;
+    const payload = this.buildPersistedMenusPayload();
+    try {
+      await fs.promises.mkdir(path.dirname(storePath), {recursive: true});
+      await fs.promises.writeFile(tmpPath, JSON.stringify(payload, null, 2), 'utf8');
+      await fs.promises.rename(tmpPath, storePath);
+    } catch {
+      await fs.promises.unlink(tmpPath).catch(() => {});
+    }
+  }
+
+  // ==================== Downloads & Navigation Target Hooks ====================
+
+  public handleWillDownload(
+    item: DownloadItem,
+    webContents: WebContents,
+    options: WillDownloadInterceptOptions,
+  ): WillDownloadInterceptResult {
+    return this.downloadsBridge.interceptWillDownload(item, webContents, options);
+  }
+
+  public setDownloadFinalSavePath(downloadId: number, finalPath: string): void {
+    this.downloadsBridge.setFinalSavePath(downloadId, finalPath);
+  }
+
+  public notifyCreatedNavigationTarget(details: {
+    sourceTabId: number;
+    sourceProcessId: number;
+    sourceFrameId: number;
+    url: string;
+    tabId: number;
+    timeStamp: number;
+  }): void {
+    this.emitEvent(null, 'webNavigation.onCreatedNavigationTarget', details);
+  }
+
+  private hasDownloadListenersOrPermission(ses: Session): boolean {
+    const detSubs = this.subscribersByEvent.get('downloads.onDeterminingFilename');
+    if (detSubs?.some(s => s.session === ses)) return true;
+
+    const createdSubs = this.subscribersByEvent.get('downloads.onCreated');
+    if (createdSubs?.some(s => s.session === ses)) return true;
+
+    for (const ext of ses.extensions.getAllExtensions()) {
+      const meta = this.callbacks.getExtensionMeta(ext.id);
+      if (meta?.manifest.permissions.includes('downloads')) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  private async wakeDownloadExtensions(ses: Session): Promise<void> {
+    const tasks: Promise<unknown>[] = [];
+    for (const ext of ses.extensions.getAllExtensions()) {
+      const meta = this.callbacks.getExtensionMeta(ext.id);
+      if (meta?.manifest.permissions.includes('downloads') && meta.manifest.hasServiceWorker) {
+        tasks.push(this.ensureServiceWorker(ses, ext.id));
+      }
+    }
+    if (tasks.length > 0) {
+      await Promise.allSettled(tasks);
+    }
+  }
+
+  private getDeterminingFilenameSubscribers(ses: Session): Array<{
+    key: string;
+    extensionId: string;
+    dispatch: (downloadItem: any, token: string) => void;
+  }> {
+    const subs = (this.subscribersByEvent.get('downloads.onDeterminingFilename') ?? []).filter(s => s.session === ses);
+    return subs.map((sub, idx) => ({
+      key: `${sub.extensionId}:${sub.type}:${idx}`,
+      extensionId: sub.extensionId,
+      dispatch: (downloadItem, token) => {
+        if (sub.type === 'frame') {
+          if (sub.webContents && !sub.webContents.isDestroyed()) {
+            sub.webContents.send(EXT_EVENT_CHANNEL, 'downloads.onDeterminingFilename', downloadItem, token);
+          }
+        } else {
+          void this.sendEventToServiceWorker(sub.session, sub.extensionId, 'downloads.onDeterminingFilename', [
+            downloadItem,
+            token,
+          ]);
+        }
+      },
+    }));
   }
 
   private findRunningWorker(ses: Session, extensionId: string): ServiceWorkerMain | undefined {
@@ -1097,6 +1429,7 @@ export default class ChromeExtensionApiBridge {
     const result: BrowserExtensionContextMenuItem[] = [];
 
     for (const [extensionId, entriesMap] of this.contextMenusByExt.entries()) {
+      if (!webContents.session.extensions.getExtension(extensionId)) continue;
       const meta = this.callbacks.getExtensionMeta(extensionId);
       if (!meta) continue;
 
@@ -1194,6 +1527,7 @@ export default class ChromeExtensionApiBridge {
       srcUrl: params?.srcURL || undefined,
       pageUrl: params?.pageURL || tab?.url || undefined,
       frameUrl: params?.frameURL || undefined,
+      frameId: 0,
       selectionText: params?.selectionText || undefined,
       editable: Boolean(params?.isEditable),
       wasChecked,
@@ -1296,7 +1630,7 @@ export default class ChromeExtensionApiBridge {
 
     switch (ns) {
       case 'runtime':
-        return this.handleRuntime(caller, fn);
+        return this.handleRuntime(caller, fn, args);
       case 'extension':
         return this.handleExtension(caller, fn);
       case 'action':
@@ -1319,17 +1653,91 @@ export default class ChromeExtensionApiBridge {
         return this.handlePermissions(caller, fn, args);
       case 'sidePanel':
         return this.handleSidePanel(caller, fn, args);
+      case 'privacy':
+        return this.handlePrivacy(caller, fn, args);
+      case 'browsingData':
+        return this.handleBrowsingData(caller, fn, args);
+      case 'downloads':
+        return this.downloadsBridge.handleApiCall(caller.extensionId, caller.session, fn, args);
       default:
         throw new Error(`Unsupported extension API method: ${method}`);
     }
   }
 
-  private async handleRuntime(caller: CallerContext, fn: string): Promise<any> {
-    if (fn === 'openOptionsPage') {
-      await this.callbacks.openOptionsPage(caller.extensionId);
-      return undefined;
+  private sendToCaller(caller: CallerContext, eventName: string, ...args: any[]): void {
+    if (caller.type === 'frame') {
+      if (caller.webContents && !caller.webContents.isDestroyed()) {
+        caller.webContents.send(EXT_EVENT_CHANNEL, eventName, ...args);
+      }
+      return;
     }
-    throw new Error(`Unsupported runtime.${fn}`);
+    void this.sendEventToServiceWorker(caller.session, caller.extensionId, eventName, args);
+  }
+
+  private async handleRuntime(caller: CallerContext, fn: string, args: any[]): Promise<any> {
+    switch (fn) {
+      case 'openOptionsPage':
+        await this.callbacks.openOptionsPage(caller.extensionId);
+        return undefined;
+      case 'sendNativeMessage': {
+        const hostName = String(args[0] ?? '');
+        const message = args[1];
+        return this.nativeMessaging.sendNativeMessage(caller.extensionId, hostName, message);
+      }
+      case 'connectNative': {
+        const portId = String(args[0] ?? '');
+        const hostName = String(args[1] ?? '');
+        if (!portId) throw new Error('Invalid native port ID');
+
+        if (caller.type === 'frame' && caller.webContents && !caller.webContents.isDestroyed()) {
+          const wc = caller.webContents;
+          let ports = this.frameNativePorts.get(wc);
+          if (!ports) {
+            ports = new Set<string>();
+            this.frameNativePorts.set(wc, ports);
+            wc.once('destroyed', () => {
+              const owned = this.frameNativePorts.get(wc);
+              if (owned) {
+                for (const id of owned) {
+                  this.nativeMessaging.disconnectPort(id);
+                }
+                owned.clear();
+              }
+            });
+          }
+          ports.add(portId);
+        }
+
+        this.nativeMessaging.connectNative(
+          portId,
+          caller.extensionId,
+          hostName,
+          msg => this.sendToCaller(caller, 'runtime.nativePortMessage', portId, msg),
+          errorMessage => {
+            if (caller.type === 'frame' && caller.webContents) {
+              this.frameNativePorts.get(caller.webContents)?.delete(portId);
+            }
+            this.sendToCaller(caller, 'runtime.nativePortDisconnect', portId, errorMessage);
+          },
+        );
+        return undefined;
+      }
+      case 'nativePortPostMessage': {
+        const portId = String(args[0] ?? '');
+        this.nativeMessaging.postMessage(portId, args[1]);
+        return undefined;
+      }
+      case 'nativePortDisconnect': {
+        const portId = String(args[0] ?? '');
+        if (caller.type === 'frame' && caller.webContents) {
+          this.frameNativePorts.get(caller.webContents)?.delete(portId);
+        }
+        this.nativeMessaging.disconnectPort(portId);
+        return undefined;
+      }
+      default:
+        throw new Error(`Unsupported runtime.${fn}`);
+    }
   }
 
   private handleExtension(caller: CallerContext, fn: string): boolean {
@@ -1473,6 +1881,7 @@ export default class ChromeExtensionApiBridge {
           documentUrlPatterns: Array.isArray(props.documentUrlPatterns) ? props.documentUrlPatterns : undefined,
           targetUrlPatterns: Array.isArray(props.targetUrlPatterns) ? props.targetUrlPatterns : undefined,
         });
+        this.syncPersistedMenusForExtension(extId);
         return id;
       }
       case 'update': {
@@ -1490,6 +1899,7 @@ export default class ChromeExtensionApiBridge {
         if (props.parentId !== undefined) entry.parentId = String(props.parentId);
         if (Array.isArray(props.documentUrlPatterns)) entry.documentUrlPatterns = props.documentUrlPatterns;
         if (Array.isArray(props.targetUrlPatterns)) entry.targetUrlPatterns = props.targetUrlPatterns;
+        this.syncPersistedMenusForExtension(extId);
         return undefined;
       }
       case 'remove': {
@@ -1501,11 +1911,13 @@ export default class ChromeExtensionApiBridge {
           for (const [childId, entry] of map.entries()) {
             if (entry.parentId === id) map.delete(childId);
           }
+          this.syncPersistedMenusForExtension(extId);
         }
         return undefined;
       }
       case 'removeAll': {
         this.contextMenusByExt.delete(extId);
+        this.syncPersistedMenusForExtension(extId);
         return undefined;
       }
       default:
@@ -1667,6 +2079,15 @@ export default class ChromeExtensionApiBridge {
 
         return this.buildTabObject(tracked);
       }
+      case 'move': {
+        const isArray = Array.isArray(args[0]);
+        const ids = isArray ? (args[0] as unknown[]).map(Number) : [Number(args[0])];
+        const moved = ids
+          .map(id => this.tabsByWebContentsId.get(id))
+          .filter((t): t is TrackedBrowserTab => Boolean(t && !t.webContents.isDestroyed()))
+          .map(t => this.buildTabObject(t));
+        return isArray ? moved : (moved[0] ?? null);
+      }
       case 'remove': {
         const ids = Array.isArray(args[0]) ? args[0].map(Number) : [Number(args[0])];
         for (const id of ids) {
@@ -1739,7 +2160,7 @@ export default class ChromeExtensionApiBridge {
       }
       case 'insertCSS': {
         let tabId: number | undefined;
-        let details: {code?: string; file?: string};
+        let details: {code?: string; file?: string; cssOrigin?: 'user' | 'author'};
         if (typeof args[0] === 'number') {
           tabId = args[0];
           details = args[1] || {};
@@ -1764,7 +2185,8 @@ export default class ChromeExtensionApiBridge {
           }
         }
         if (css) {
-          const key = await tracked.webContents.insertCSS(css);
+          const cssOrigin = details.cssOrigin === 'user' ? 'user' : 'author';
+          const key = await tracked.webContents.insertCSS(css, {cssOrigin});
           const mapKey = `${caller.extensionId}:${tracked.webContentsId}`;
           const list = this.insertedCssKeys.get(mapKey) ?? [];
           list.push(key);
@@ -2207,6 +2629,100 @@ export default class ChromeExtensionApiBridge {
       }
       default:
         throw new Error(`Unsupported sidePanel.${fn}`);
+    }
+  }
+
+  private handlePrivacy(caller: CallerContext, fn: string, args: any[]): any {
+    const category = String(args[0] ?? '');
+    const key = String(args[1] ?? '');
+    const mapKey = `${category}.${key}`;
+
+    switch (fn) {
+      case 'get': {
+        const defaultValue = args[2];
+        const hasOverride = this.privacyValues.has(mapKey);
+        return {
+          value: hasOverride ? this.privacyValues.get(mapKey) : defaultValue,
+          levelOfControl: hasOverride ? 'controlled_by_this_extension' : 'controllable_by_this_extension',
+        };
+      }
+      case 'set': {
+        const details = (args[2] || {}) as {value?: unknown};
+        this.privacyValues.set(mapKey, details.value);
+        this.emitEvent(caller.extensionId, `privacy.${category}.${key}.onChange`, {
+          value: details.value,
+          levelOfControl: 'controlled_by_this_extension',
+        });
+        return undefined;
+      }
+      case 'clear': {
+        const defaultValue = args[2];
+        this.privacyValues.delete(mapKey);
+        this.emitEvent(caller.extensionId, `privacy.${category}.${key}.onChange`, {
+          value: defaultValue,
+          levelOfControl: 'controllable_by_this_extension',
+        });
+        return undefined;
+      }
+      default:
+        throw new Error(`Unsupported privacy.${fn}`);
+    }
+  }
+
+  private async handleBrowsingData(caller: CallerContext, fn: string, args: any[]): Promise<any> {
+    const ses = caller.session;
+    switch (fn) {
+      case 'settings':
+        return {
+          options: {since: 0, originTypes: {unprotectedWeb: true}},
+          dataToRemove: {},
+          dataRemovalPermitted: {
+            cache: true,
+            cookies: true,
+            downloads: true,
+            history: true,
+            localStorage: true,
+          },
+        };
+      case 'removeCache':
+        await ses.clearCache();
+        return undefined;
+      case 'removeCookies':
+        await ses.clearData({dataTypes: ['cookies']});
+        return undefined;
+      case 'removeLocalStorage':
+        await ses.clearData({dataTypes: ['localStorage']});
+        return undefined;
+      case 'removeDownloads':
+      case 'removeHistory':
+        return undefined;
+      case 'remove': {
+        const dataToRemove = (args[1] || {}) as Record<string, boolean>;
+        const dataTypes: Array<
+          | 'backgroundFetch'
+          | 'cache'
+          | 'cookies'
+          | 'downloads'
+          | 'fileSystems'
+          | 'indexedDB'
+          | 'localStorage'
+          | 'serviceWorkers'
+          | 'webSQL'
+        > = [];
+        if (dataToRemove.cache || dataToRemove.cacheStorage) dataTypes.push('cache');
+        if (dataToRemove.cookies) dataTypes.push('cookies');
+        if (dataToRemove.localStorage) dataTypes.push('localStorage');
+        if (dataToRemove.indexedDB) dataTypes.push('indexedDB');
+        if (dataToRemove.serviceWorkers) dataTypes.push('serviceWorkers');
+        if (dataToRemove.fileSystems) dataTypes.push('fileSystems');
+        if (dataToRemove.webSQL) dataTypes.push('webSQL');
+        if (dataTypes.length > 0) {
+          await ses.clearData({dataTypes});
+        }
+        return undefined;
+      }
+      default:
+        throw new Error(`Unsupported browsingData.${fn}`);
     }
   }
 }

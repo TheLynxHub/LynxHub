@@ -1,5 +1,5 @@
-import {existsSync} from 'node:fs';
-import {basename, join, parse} from 'node:path';
+import {existsSync, promises as fsPromises} from 'node:fs';
+import {basename, dirname, join, parse, resolve} from 'node:path';
 
 import {sanitizeFilename} from '@lynx_common/utils/fileUtils';
 import listenDownloadManager, {downloadManagerIpc} from '@lynx_main/ipc/downloadManager';
@@ -18,6 +18,8 @@ export default class BrowserDownloadManager {
 
   // Map to track download identifiers (URL + filename) for persistence
   private downloadIdentifiers = new Map<string, string>();
+  // Effective final save path overrides when downloads finish in a holding path and are moved
+  private effectiveSavePaths = new Map<DownloadItem, string>();
 
   // Cache for filename existence checks to improve performance
   private fileExistsCache = new Map<string, boolean>();
@@ -37,8 +39,50 @@ export default class BrowserDownloadManager {
     });
   }
 
+  private getEffectiveSavePath(item: DownloadItem): string {
+    return this.effectiveSavePaths.get(item) || item.getSavePath();
+  }
+
+  private async moveFileSafely(sourcePath: string, targetPath: string): Promise<boolean> {
+    if (resolve(sourcePath) === resolve(targetPath)) return true;
+    try {
+      await fsPromises.mkdir(dirname(targetPath), {recursive: true});
+      try {
+        await fsPromises.rename(sourcePath, targetPath);
+      } catch (err: any) {
+        if (err?.code === 'EXDEV') {
+          await fsPromises.copyFile(sourcePath, targetPath);
+          await fsPromises.unlink(sourcePath).catch(() => {});
+        } else {
+          throw err;
+        }
+      }
+      return true;
+    } catch (error) {
+      console.error('Failed to finalize download move:', error);
+      return false;
+    }
+  }
+
+  private resolveSuggestedSavePath(
+    downloadDir: string,
+    suggestedFilename: string,
+    conflictAction?: 'uniquify' | 'overwrite' | 'prompt',
+  ): string {
+    const subDir = dirname(suggestedFilename);
+    const baseName = basename(suggestedFilename);
+    const targetDir = subDir && subDir !== '.' ? join(downloadDir, subDir) : downloadDir;
+    ensureDirectoryExists(targetDir);
+
+    if (conflictAction === 'overwrite') {
+      return join(targetDir, sanitizeFilename(baseName));
+    }
+    const unique = this.resolveUniqueFilename(targetDir, baseName);
+    return join(targetDir, unique);
+  }
+
   private setupDownloadListener(session: Session) {
-    session.on('will-download', (_, item) => {
+    session.on('will-download', (_, item, webContents) => {
       const url = item.getURL();
       const filename = item.getFilename();
       const identifier = this.generateDownloadIdentifier(url, filename);
@@ -49,6 +93,26 @@ export default class BrowserDownloadManager {
         this.unmarkDownloadAsCleared(identifier);
       }
 
+      // Let Chrome/Edge browser extensions (e.g. download managers) inspect/intercept first
+      const interception = classHolder.browserExtensionManager?.handleWillDownload(item, webContents, {
+        getDownloadLocation: () => this.getDownloadLocation(),
+        resolveUniqueFilename: (dir, name) => this.resolveUniqueFilename(dir, name),
+        behavior,
+      });
+
+      if (interception?.intercepted && interception.decision) {
+        void this.handleExtensionInterceptedDownload(
+          item,
+          url,
+          filename,
+          behavior,
+          interception.downloadId,
+          interception.holdingSavePath || item.getSavePath(),
+          interception.decision,
+        );
+        return;
+      }
+
       // Ask behavior: Let Electron show default save dialog, wait for user selection
       if (behavior === 'ask') {
         this.handleAskBehavior(item, url);
@@ -57,6 +121,94 @@ export default class BrowserDownloadManager {
         this.handleDefaultBehavior(item, url, filename);
       }
     });
+  }
+
+  private async handleExtensionInterceptedDownload(
+    item: DownloadItem,
+    url: string,
+    filename: string,
+    behavior: 'ask' | 'default',
+    downloadId: number | undefined,
+    holdingSavePath: string,
+    decisionPromise: Promise<{
+      cancelledByExtension: boolean;
+      suggestedFilename?: string;
+      conflictAction?: 'uniquify' | 'overwrite' | 'prompt';
+      holdingSavePath: string;
+    }>,
+  ) {
+    const decision = await decisionPromise;
+    if (decision.cancelledByExtension) {
+      return;
+    }
+
+    const downloadDir = this.getDownloadLocation();
+    let finalSavePath = holdingSavePath;
+
+    if (behavior === 'ask' || decision.conflictAction === 'prompt') {
+      const suggestedDefault = decision.suggestedFilename
+        ? join(downloadDir, decision.suggestedFilename)
+        : join(downloadDir, sanitizeFilename(filename));
+      const result = await dialog.showSaveDialog(this.mainWindow, {
+        defaultPath: suggestedDefault,
+      });
+
+      if (result.canceled || !result.filePath) {
+        try {
+          if (item.getState() === 'progressing') item.cancel();
+        } catch {
+          // Ignored
+        }
+        await fsPromises.unlink(holdingSavePath).catch(() => {});
+        return;
+      }
+      finalSavePath = result.filePath;
+    } else if (decision.suggestedFilename) {
+      finalSavePath = this.resolveSuggestedSavePath(downloadDir, decision.suggestedFilename, decision.conflictAction);
+    }
+
+    const needsMove = resolve(holdingSavePath) !== resolve(finalSavePath);
+    if (needsMove) {
+      this.effectiveSavePaths.set(item, finalSavePath);
+    }
+
+    if (downloadId !== undefined) {
+      classHolder.browserExtensionManager?.setDownloadFinalSavePath(downloadId, finalSavePath);
+    }
+
+    const actualFilename = basename(finalSavePath);
+    const actualIdentifier = this.generateDownloadIdentifier(url, actualFilename);
+    this.downloadingItems.push(item);
+    this.downloadIdentifiers.set(actualFilename, actualIdentifier);
+
+    const state = item.getState();
+    if (state === 'completed') {
+      if (needsMove) {
+        await this.moveFileSafely(holdingSavePath, finalSavePath);
+      }
+      downloadManagerIpc.send.onDlStart({
+        name: actualFilename,
+        startTime: item.getStartTime(),
+        url: item.getURL(),
+        totalBytes: item.getTotalBytes(),
+      });
+      downloadManagerIpc.send.dlCount(this.downloadingItems.length);
+      downloadManagerIpc.send.onDone({name: actualFilename, state: 'completed'});
+      this.clearFilenameCache();
+      return;
+    }
+
+    if (state === 'cancelled' || state === 'interrupted') {
+      this.downloadingItems = this.downloadingItems.filter(i => i !== item);
+      this.effectiveSavePaths.delete(item);
+      this.downloadIdentifiers.delete(actualFilename);
+      return;
+    }
+
+    this.notifyRenderer(item, needsMove ? {holdingSavePath, finalSavePath} : undefined);
+    if (item.isPaused() && item.canResume()) {
+      item.resume();
+    }
   }
 
   private handleAskBehavior(item: DownloadItem, url: string) {
@@ -232,6 +384,7 @@ export default class BrowserDownloadManager {
     });
     this.downloadingItems = [];
     this.downloadIdentifiers.clear();
+    this.effectiveSavePaths.clear();
     this.clearFilenameCache();
   }
 
@@ -240,11 +393,11 @@ export default class BrowserDownloadManager {
   }
 
   private getItemByName(name: string) {
-    return this.downloadingItems.find(item => basename(item.getSavePath()) === name);
+    return this.downloadingItems.find(item => basename(this.getEffectiveSavePath(item)) === name);
   }
 
-  private notifyRenderer(item: DownloadItem) {
-    const itemName = basename(item.getSavePath());
+  private notifyRenderer(item: DownloadItem, pendingMove?: {holdingSavePath: string; finalSavePath: string}) {
+    const itemName = basename(this.getEffectiveSavePath(item));
 
     downloadManagerIpc.send.onDlStart({
       name: itemName,
@@ -253,7 +406,12 @@ export default class BrowserDownloadManager {
       totalBytes: item.getTotalBytes(),
     });
 
-    item.on('done', (_, state) => {
+    item.on('done', async (_, state) => {
+      if (state === 'completed' && pendingMove) {
+        await this.moveFileSafely(pendingMove.holdingSavePath, pendingMove.finalSavePath);
+      } else if (state !== 'completed' && pendingMove) {
+        await fsPromises.unlink(pendingMove.holdingSavePath).catch(() => {});
+      }
       downloadManagerIpc.send.onDone({name: itemName, state});
       this.clearFilenameCache();
     });
@@ -409,7 +567,10 @@ export default class BrowserDownloadManager {
         this.downloadIdentifiers.delete(name);
       }
 
-      this.downloadingItems = this.downloadingItems.filter(item => basename(item.getSavePath()) !== name);
+      if (itemToRemove) {
+        this.effectiveSavePaths.delete(itemToRemove);
+      }
+      this.downloadingItems = this.downloadingItems.filter(item => basename(this.getEffectiveSavePath(item)) !== name);
       downloadManagerIpc.send.dlCount(this.downloadingItems.length);
 
       if (this.downloadingItems.length === 0) {
@@ -431,9 +592,9 @@ export default class BrowserDownloadManager {
     try {
       this.downloadingItems.forEach(item => {
         try {
-          this.cancelItem(basename(item.getSavePath()));
+          const name = basename(this.getEffectiveSavePath(item));
+          this.cancelItem(name);
           item.removeAllListeners();
-          const name = basename(item.getSavePath());
           const identifier = this.downloadIdentifiers.get(name);
           if (identifier) {
             this.markDownloadAsCleared(identifier);
@@ -446,6 +607,7 @@ export default class BrowserDownloadManager {
 
       this.downloadingItems = [];
       this.downloadIdentifiers.clear();
+      this.effectiveSavePaths.clear();
       downloadManagerIpc.send.dlCount(0);
       this.hideContextMenu();
     } catch (error: any) {
@@ -467,7 +629,8 @@ export default class BrowserDownloadManager {
 
   public openItem(name: string, action: 'open' | 'openFolder') {
     try {
-      const savePath = this.getItemByName(name)?.getSavePath();
+      const targetItem = this.getItemByName(name);
+      const savePath = targetItem ? this.getEffectiveSavePath(targetItem) : undefined;
       if (savePath) {
         if (action === 'open') {
           shell.openPath(savePath).catch((error: any) => {

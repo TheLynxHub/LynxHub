@@ -128,29 +128,42 @@ function patchMainWorldChromeApi(): void {
   });
 
   const chromeObj: Record<string, any> = g.chrome ?? (g.chrome = {});
+  const rawBrowser = g.browser;
+  const browserObj: Record<string, any> | undefined =
+    rawBrowser &&
+    typeof rawBrowser === 'object' &&
+    (typeof Element === 'undefined' || !(rawBrowser instanceof Element)) &&
+    rawBrowser !== chromeObj
+      ? rawBrowser
+      : undefined;
+
   const runtimeObj: Record<string, any> = chromeObj.runtime ?? (chromeObj.runtime = {});
+  const browserRuntimeObj: Record<string, any> | undefined =
+    browserObj && browserObj.runtime && browserObj.runtime !== runtimeObj ? browserObj.runtime : undefined;
   const manifest = typeof runtimeObj.getManifest === 'function' ? runtimeObj.getManifest() || {} : {};
   const manifestVersion: number = manifest.manifest_version ?? 3;
 
   let bridgedLastError: {message: string} | undefined;
-  const nativeLastErrorDesc = Object.getOwnPropertyDescriptor(runtimeObj, 'lastError');
-
-  // Preserve native runtime.lastError getter while allowing bridged callback errors to surface
-  if (!nativeLastErrorDesc || nativeLastErrorDesc.configurable) {
-    try {
-      Object.defineProperty(runtimeObj, 'lastError', {
-        enumerable: true,
-        configurable: true,
-        get() {
-          if (bridgedLastError) return bridgedLastError;
-          if (nativeLastErrorDesc?.get) return nativeLastErrorDesc.get.call(runtimeObj);
-          return nativeLastErrorDesc?.value;
-        },
-      });
-    } catch {
-      // Keep native descriptor if non-redefinable
+  const patchLastError = (targetRuntime: Record<string, any>) => {
+    const nativeLastErrorDesc = Object.getOwnPropertyDescriptor(targetRuntime, 'lastError');
+    if (!nativeLastErrorDesc || nativeLastErrorDesc.configurable) {
+      try {
+        Object.defineProperty(targetRuntime, 'lastError', {
+          enumerable: true,
+          configurable: true,
+          get() {
+            if (bridgedLastError) return bridgedLastError;
+            if (nativeLastErrorDesc?.get) return nativeLastErrorDesc.get.call(targetRuntime);
+            return nativeLastErrorDesc?.value;
+          },
+        });
+      } catch {
+        // Keep native descriptor if non-redefinable
+      }
     }
-  }
+  };
+  patchLastError(runtimeObj);
+  if (browserRuntimeObj) patchLastError(browserRuntimeObj);
 
   const runWithLastError = (callback: (...args: any[]) => void, errorMessage: string | undefined, args: any[]) => {
     const prev = bridgedLastError;
@@ -326,34 +339,257 @@ function patchMainWorldChromeApi(): void {
     return [copy, ...args.slice(1)];
   };
 
-  const defineNamespace = (name: string, value: Record<string, any>) => {
+  const definePropOn = (target: Record<string, any>, name: string, value: any) => {
     try {
-      Object.defineProperty(chromeObj, name, {
+      Object.defineProperty(target, name, {
         value,
         enumerable: true,
         configurable: true,
         writable: true,
       });
     } catch {
-      chromeObj[name] = value;
+      target[name] = value;
     }
   };
 
-  // --- chrome.runtime.openOptionsPage (preserving native chrome.runtime intact) ---
-  try {
-    Object.defineProperty(runtimeObj, 'openOptionsPage', {
-      value: makeMethod('runtime.openOptionsPage'),
-      enumerable: true,
-      configurable: true,
-      writable: true,
+  // Chromium 156 exposes globalThis.browser as a distinct object from globalThis.chrome;
+  // mirror every bridged namespace onto both so extensions using either global work identically.
+  const defineNamespace = (name: string, value: Record<string, any>) => {
+    definePropOn(chromeObj, name, value);
+    if (browserObj) {
+      definePropOn(browserObj, name, value);
+    }
+  };
+
+  const defineRuntimeProp = (name: string, value: any) => {
+    definePropOn(runtimeObj, name, value);
+    if (browserRuntimeObj) {
+      definePropOn(browserRuntimeObj, name, value);
+    }
+  };
+
+  // --- chrome.runtime extensions (openOptionsPage, sendNativeMessage, connectNative, onInstalled tap) ---
+  defineRuntimeProp('openOptionsPage', makeMethod('runtime.openOptionsPage'));
+  defineRuntimeProp(
+    'sendNativeMessage',
+    makeMethod('runtime.sendNativeMessage', args => [String(args[0] ?? ''), args[1]]),
+  );
+
+  // Tap runtime.onInstalled so main-process recovery can dispatch synthetic onInstalled when
+  // Chromium skips it on loadExtension() for already-registered extensions, while deduplicating
+  // if native runtime.onInstalled already fired in this boot.
+  const nativeOnInstalled = runtimeObj.onInstalled;
+  const onInstalledListeners = new Set<(...args: any[]) => void>();
+  const onInstalledNativeWrappers = new WeakMap<(...args: any[]) => void, (...args: any[]) => void>();
+  let nativeOnInstalledFired = false;
+
+  const bridgedOnInstalledDispatcher = (...args: any[]) => {
+    if (nativeOnInstalledFired) return;
+    for (const cb of Array.from(onInstalledListeners)) {
+      try {
+        cb(...args);
+      } catch (err) {
+        console.error('[LynxExt] Error in runtime.onInstalled listener:', err);
+      }
+    }
+  };
+
+  const bridgedOnInstalled = {
+    addListener(callback: (...args: any[]) => void): void {
+      if (typeof callback !== 'function' || onInstalledListeners.has(callback)) return;
+      const wasEmpty = onInstalledListeners.size === 0;
+      onInstalledListeners.add(callback);
+
+      if (nativeOnInstalled && typeof nativeOnInstalled.addListener === 'function') {
+        const wrapper = (...args: any[]) => {
+          nativeOnInstalledFired = true;
+          return callback(...args);
+        };
+        onInstalledNativeWrappers.set(callback, wrapper);
+        try {
+          nativeOnInstalled.addListener(wrapper);
+        } catch {
+          // Ignore if native event rejects registration
+        }
+      }
+
+      if (wasEmpty) {
+        let set = mainWorldListeners.get('runtime.onInstalled');
+        if (!set) {
+          set = new Set();
+          mainWorldListeners.set('runtime.onInstalled', set);
+        }
+        const needSub = set.size === 0;
+        set.add(bridgedOnInstalledDispatcher);
+        if (needSub) extBridge.subscribe('runtime.onInstalled');
+      }
+    },
+    removeListener(callback: (...args: any[]) => void): void {
+      if (!onInstalledListeners.has(callback)) return;
+      onInstalledListeners.delete(callback);
+
+      const wrapper = onInstalledNativeWrappers.get(callback);
+      if (wrapper && nativeOnInstalled && typeof nativeOnInstalled.removeListener === 'function') {
+        onInstalledNativeWrappers.delete(callback);
+        try {
+          nativeOnInstalled.removeListener(wrapper);
+        } catch {
+          // Ignored
+        }
+      }
+
+      if (onInstalledListeners.size === 0) {
+        const set = mainWorldListeners.get('runtime.onInstalled');
+        if (set) {
+          set.delete(bridgedOnInstalledDispatcher);
+          if (set.size === 0) {
+            mainWorldListeners.delete('runtime.onInstalled');
+            extBridge.unsubscribe('runtime.onInstalled');
+          }
+        }
+      }
+    },
+    hasListener(callback: (...args: any[]) => void): boolean {
+      return onInstalledListeners.has(callback);
+    },
+    hasListeners(): boolean {
+      return onInstalledListeners.size > 0;
+    },
+  };
+  defineRuntimeProp('onInstalled', bridgedOnInstalled);
+
+  let nativePortCounter = 0;
+  let nativePortEventsSubscribed = false;
+  const nativePorts = new Map<
+    string,
+    {
+      port: Record<string, any>;
+      messageListeners: Set<(msg: any, port: any) => void>;
+      disconnectListeners: Set<(port: any) => void>;
+      disconnected: boolean;
+    }
+  >();
+
+  const ensureNativePortEventListeners = () => {
+    if (nativePortEventsSubscribed) return;
+    nativePortEventsSubscribed = true;
+
+    let msgSet = mainWorldListeners.get('runtime.nativePortMessage');
+    if (!msgSet) {
+      msgSet = new Set();
+      mainWorldListeners.set('runtime.nativePortMessage', msgSet);
+      extBridge.subscribe('runtime.nativePortMessage');
+    }
+    msgSet.add((portId: string, msg: any) => {
+      const entry = nativePorts.get(portId);
+      if (!entry || entry.disconnected) return;
+      for (const listener of Array.from(entry.messageListeners)) {
+        try {
+          listener(msg, entry.port);
+        } catch (err) {
+          console.error('[LynxExt] Error in native port onMessage listener:', err);
+        }
+      }
     });
-  } catch {
-    runtimeObj.openOptionsPage = makeMethod('runtime.openOptionsPage');
-  }
+
+    let discSet = mainWorldListeners.get('runtime.nativePortDisconnect');
+    if (!discSet) {
+      discSet = new Set();
+      mainWorldListeners.set('runtime.nativePortDisconnect', discSet);
+      extBridge.subscribe('runtime.nativePortDisconnect');
+    }
+    discSet.add((portId: string, errorMessage?: string) => {
+      const entry = nativePorts.get(portId);
+      if (!entry || entry.disconnected) return;
+      entry.disconnected = true;
+      nativePorts.delete(portId);
+      if (errorMessage) {
+        entry.port.error = {message: errorMessage};
+      }
+      for (const listener of Array.from(entry.disconnectListeners)) {
+        try {
+          runWithLastError(listener, errorMessage, [entry.port]);
+        } catch (err) {
+          console.error('[LynxExt] Error in native port onDisconnect listener:', err);
+        }
+      }
+    });
+  };
+
+  const connectNativeImpl = (application: string) => {
+    ensureNativePortEventListeners();
+    const appName = String(application ?? '');
+    const portId = `np_${++nativePortCounter}_${Math.random().toString(36).slice(2, 10)}`;
+    const messageListeners = new Set<(msg: any, port: any) => void>();
+    const disconnectListeners = new Set<(port: any) => void>();
+
+    const makePortEvent = <T extends (...args: any[]) => void>(set: Set<T>) => ({
+      addListener(cb: T) {
+        if (typeof cb === 'function') set.add(cb);
+      },
+      removeListener(cb: T) {
+        set.delete(cb);
+      },
+      hasListener(cb: T) {
+        return set.has(cb);
+      },
+      hasListeners() {
+        return set.size > 0;
+      },
+    });
+
+    const entry = {
+      port: {} as Record<string, any>,
+      messageListeners,
+      disconnectListeners,
+      disconnected: false,
+    };
+
+    const port: Record<string, any> = {
+      name: appName,
+      sender: undefined,
+      error: undefined,
+      onMessage: makePortEvent(messageListeners),
+      onDisconnect: makePortEvent(disconnectListeners),
+      postMessage(message: any) {
+        if (entry.disconnected) {
+          throw new Error('Attempting to use a disconnected port object.');
+        }
+        void extBridge.invoke('runtime.nativePortPostMessage', [portId, message]).catch(() => {});
+      },
+      disconnect() {
+        if (entry.disconnected) return;
+        entry.disconnected = true;
+        nativePorts.delete(portId);
+        void extBridge.invoke('runtime.nativePortDisconnect', [portId]).catch(() => {});
+      },
+    };
+    entry.port = port;
+    nativePorts.set(portId, entry);
+
+    void extBridge.invoke('runtime.connectNative', [portId, appName]).catch(err => {
+      if (entry.disconnected) return;
+      entry.disconnected = true;
+      nativePorts.delete(portId);
+      const errMsg = err instanceof Error ? err.message : String(err);
+      port.error = {message: errMsg};
+      for (const listener of Array.from(disconnectListeners)) {
+        try {
+          runWithLastError(listener, errMsg, [port]);
+        } catch (cbErr) {
+          console.error('[LynxExt] Error in native port onDisconnect listener:', cbErr);
+        }
+      }
+    });
+
+    return port;
+  };
+  defineRuntimeProp('connectNative', connectNativeImpl);
 
   // --- chrome.extension (preserve native properties + add isAllowedFileSchemeAccess / isAllowedIncognitoAccess) ---
-  const patchExtensionNamespace = () => {
-    const nativeExt = chromeObj.extension && typeof chromeObj.extension === 'object' ? chromeObj.extension : undefined;
+  const patchExtensionOn = (targetRoot: Record<string, any>) => {
+    const nativeExt =
+      targetRoot.extension && typeof targetRoot.extension === 'object' ? targetRoot.extension : undefined;
     const extras: Record<string, any> = {
       isAllowedFileSchemeAccess: makeMethod('extension.isAllowedFileSchemeAccess'),
       isAllowedIncognitoAccess: makeMethod('extension.isAllowedIncognitoAccess'),
@@ -380,6 +616,7 @@ function patchMainWorldChromeApi(): void {
       // Fallback if native chrome.extension object is non-extensible: clone descriptors onto a fresh wrapper
       const wrapped: Record<string, any> = {};
       for (const key of Object.keys(nativeExt)) {
+        if (Object.prototype.hasOwnProperty.call(extras, key)) continue;
         const desc = Object.getOwnPropertyDescriptor(nativeExt, key);
         if (desc) {
           Object.defineProperty(wrapped, key, desc);
@@ -388,13 +625,16 @@ function patchMainWorldChromeApi(): void {
       for (const [key, value] of Object.entries(extras)) {
         Object.defineProperty(wrapped, key, {value, enumerable: true, configurable: true, writable: true});
       }
-      defineNamespace('extension', wrapped);
+      definePropOn(targetRoot, 'extension', wrapped);
       return;
     }
 
-    defineNamespace('extension', extras);
+    definePropOn(targetRoot, 'extension', extras);
   };
-  patchExtensionNamespace();
+  patchExtensionOn(chromeObj);
+  if (browserObj && browserObj.extension !== chromeObj.extension) {
+    patchExtensionOn(browserObj);
+  }
 
   // --- chrome.action / chrome.browserAction / chrome.pageAction ---
   const createActionApi = (namespace: 'action' | 'browserAction' | 'pageAction') => {
@@ -454,7 +694,7 @@ function patchMainWorldChromeApi(): void {
     }
   });
 
-  defineNamespace('contextMenus', {
+  const contextMenusApi = {
     ACTION_MENU_TOP_LEVEL_LIMIT: 6,
     create(createProperties: Record<string, any>, callback?: () => void): string | number {
       const props = {...createProperties};
@@ -495,7 +735,9 @@ function patchMainWorldChromeApi(): void {
       return callBridge('contextMenus.removeAll', callback ? [callback] : []);
     },
     onClicked: contextMenusOnClicked,
-  });
+  };
+  defineNamespace('contextMenus', contextMenusApi);
+  defineNamespace('menus', contextMenusApi);
 
   // --- chrome.tabs (preserve native messaging/executeScript/reload/zoom, upgrade & add full tab API) ---
   const nativeTabs = chromeObj.tabs || {};
@@ -507,6 +749,7 @@ function patchMainWorldChromeApi(): void {
     getCurrent: makeMethod('tabs.getCurrent'),
     create: makeMethod('tabs.create'),
     update: makeMethod('tabs.update'),
+    move: makeMethod('tabs.move'),
     remove: makeMethod('tabs.remove'),
     duplicate: makeMethod('tabs.duplicate'),
     goBack: makeMethod('tabs.goBack'),
@@ -613,6 +856,7 @@ function patchMainWorldChromeApi(): void {
     onCompleted: new ChromeEvent('webNavigation.onCompleted'),
     onErrorOccurred: new ChromeEvent('webNavigation.onErrorOccurred'),
     onHistoryStateUpdated: new ChromeEvent('webNavigation.onHistoryStateUpdated'),
+    onCreatedNavigationTarget: new ChromeEvent('webNavigation.onCreatedNavigationTarget'),
   });
 
   // --- chrome.cookies ---
@@ -660,6 +904,182 @@ function patchMainWorldChromeApi(): void {
     setPanelBehavior: makeMethod('sidePanel.setPanelBehavior'),
     getPanelBehavior: makeMethod('sidePanel.getPanelBehavior'),
     open: makeMethod('sidePanel.open'),
+  });
+
+  // --- chrome.privacy (ChromeSetting interface required by uBlock Origin & privacy extensions) ---
+  const createPrivacySetting = (category: string, key: string, defaultValue: any) => ({
+    get: makeMethod('privacy.get', args => [category, key, defaultValue, ...(args || [])]),
+    set: makeMethod('privacy.set', args => [category, key, ...(args || [])]),
+    clear: makeMethod('privacy.clear', args => [category, key, defaultValue, ...(args || [])]),
+    onChange: new ChromeEvent(`privacy.${category}.${key}.onChange`),
+  });
+
+  defineNamespace('privacy', {
+    IPHandlingPolicy: {
+      DEFAULT: 'default',
+      DEFAULT_PUBLIC_AND_PRIVATE_INTERFACES: 'default_public_and_private_interfaces',
+      DEFAULT_PUBLIC_INTERFACE_ONLY: 'default_public_interface_only',
+      DISABLE_NON_PROXIED_UDP: 'disable_non_proxied_udp',
+    },
+    network: {
+      networkPredictionEnabled: createPrivacySetting('network', 'networkPredictionEnabled', true),
+      webRTCIPHandlingPolicy: createPrivacySetting('network', 'webRTCIPHandlingPolicy', 'default'),
+    },
+    websites: {
+      hyperlinkAuditingEnabled: createPrivacySetting('websites', 'hyperlinkAuditingEnabled', true),
+      thirdPartyCookiesAllowed: createPrivacySetting('websites', 'thirdPartyCookiesAllowed', true),
+      referrersEnabled: createPrivacySetting('websites', 'referrersEnabled', true),
+      doNotTrackEnabled: createPrivacySetting('websites', 'doNotTrackEnabled', false),
+      protectedContentEnabled: createPrivacySetting('websites', 'protectedContentEnabled', true),
+      topicsEnabled: createPrivacySetting('websites', 'topicsEnabled', false),
+      fledgeEnabled: createPrivacySetting('websites', 'fledgeEnabled', false),
+      adMeasurementEnabled: createPrivacySetting('websites', 'adMeasurementEnabled', false),
+    },
+    services: {
+      autofillEnabled: createPrivacySetting('services', 'autofillEnabled', true),
+      passwordSavingEnabled: createPrivacySetting('services', 'passwordSavingEnabled', true),
+      safeBrowsingEnabled: createPrivacySetting('services', 'safeBrowsingEnabled', true),
+      searchSuggestEnabled: createPrivacySetting('services', 'searchSuggestEnabled', true),
+      spellingServiceEnabled: createPrivacySetting('services', 'spellingServiceEnabled', true),
+      translationServiceEnabled: createPrivacySetting('services', 'translationServiceEnabled', true),
+    },
+  });
+
+  // --- chrome.browsingData ---
+  defineNamespace('browsingData', {
+    settings: makeMethod('browsingData.settings'),
+    remove: makeMethod('browsingData.remove'),
+    removeCache: makeMethod('browsingData.removeCache'),
+    removeCookies: makeMethod('browsingData.removeCookies'),
+    removeDownloads: makeMethod('browsingData.removeDownloads'),
+    removeHistory: makeMethod('browsingData.removeHistory'),
+    removeLocalStorage: makeMethod('browsingData.removeLocalStorage'),
+  });
+
+  // --- chrome.downloads (with async onDeterminingFilename suggest() protocol) ---
+  class DeterminingFilenameEvent {
+    private readonly localListeners = new Set<(item: any, suggest: (suggestion?: any) => void) => any>();
+    private readonly dispatcher: (downloadItem: any, token: string) => void;
+
+    constructor() {
+      this.dispatcher = (downloadItem: any, token: string) => {
+        const listeners = Array.from(this.localListeners);
+        if (listeners.length === 0) {
+          void extBridge.invoke('downloads._suggest', [token, null]).catch(() => {});
+          return;
+        }
+
+        let remaining = listeners.length;
+        let chosen: any = null;
+        let replied = false;
+        const sendFinal = () => {
+          if (replied) return;
+          replied = true;
+          void extBridge.invoke('downloads._suggest', [token, chosen]).catch(() => {});
+        };
+
+        for (const listener of listeners) {
+          let settled = false;
+          const suggest = (suggestion?: any) => {
+            if (settled) return;
+            settled = true;
+            if (suggestion && typeof suggestion === 'object') {
+              chosen = suggestion;
+            }
+            remaining--;
+            if (remaining <= 0) sendFinal();
+          };
+
+          try {
+            const ret = listener(downloadItem, suggest);
+            if (ret !== true && !settled) {
+              suggest(null);
+            }
+          } catch (err) {
+            console.error('[LynxExt] Error in downloads.onDeterminingFilename listener:', err);
+            if (!settled) suggest(null);
+          }
+        }
+      };
+    }
+
+    addListener(callback: (item: any, suggest: (suggestion?: any) => void) => any): void {
+      if (typeof callback !== 'function' || this.localListeners.has(callback)) return;
+      const wasEmpty = this.localListeners.size === 0;
+      this.localListeners.add(callback);
+      if (wasEmpty) {
+        let set = mainWorldListeners.get('downloads.onDeterminingFilename');
+        if (!set) {
+          set = new Set();
+          mainWorldListeners.set('downloads.onDeterminingFilename', set);
+        }
+        const needSub = set.size === 0;
+        set.add(this.dispatcher);
+        if (needSub) extBridge.subscribe('downloads.onDeterminingFilename');
+      }
+    }
+
+    removeListener(callback: (item: any, suggest: (suggestion?: any) => void) => any): void {
+      if (!this.localListeners.has(callback)) return;
+      this.localListeners.delete(callback);
+      if (this.localListeners.size === 0) {
+        const set = mainWorldListeners.get('downloads.onDeterminingFilename');
+        if (set) {
+          set.delete(this.dispatcher);
+          if (set.size === 0) {
+            mainWorldListeners.delete('downloads.onDeterminingFilename');
+            extBridge.unsubscribe('downloads.onDeterminingFilename');
+          }
+        }
+      }
+    }
+
+    hasListener(callback: (item: any, suggest: (suggestion?: any) => void) => any): boolean {
+      return this.localListeners.has(callback);
+    }
+
+    hasListeners(): boolean {
+      return this.localListeners.size > 0;
+    }
+  }
+
+  defineNamespace('downloads', {
+    FilenameConflictAction: {
+      UNIQUIFY: 'uniquify',
+      OVERWRITE: 'overwrite',
+      PROMPT: 'prompt',
+    },
+    State: {
+      IN_PROGRESS: 'in_progress',
+      INTERRUPTED: 'interrupted',
+      COMPLETE: 'complete',
+    },
+    DangerType: {
+      FILE: 'file',
+      URL: 'url',
+      CONTENT: 'content',
+      UNCOMMON: 'uncommon',
+      HOST: 'host',
+      UNWANTED: 'unwanted',
+      SAFE: 'safe',
+      ACCEPTED: 'accepted',
+    },
+    download: makeMethod('downloads.download'),
+    search: makeMethod('downloads.search'),
+    pause: makeMethod('downloads.pause'),
+    resume: makeMethod('downloads.resume'),
+    cancel: makeMethod('downloads.cancel'),
+    erase: makeMethod('downloads.erase'),
+    removeFile: makeMethod('downloads.removeFile'),
+    open: makeMethod('downloads.open'),
+    show: makeMethod('downloads.show'),
+    showDefaultFolder: makeMethod('downloads.showDefaultFolder'),
+    setShelfEnabled: makeMethod('downloads.setShelfEnabled'),
+    setUiOptions: makeMethod('downloads.setUiOptions'),
+    onCreated: new ChromeEvent('downloads.onCreated'),
+    onChanged: new ChromeEvent('downloads.onChanged'),
+    onErased: new ChromeEvent('downloads.onErased'),
+    onDeterminingFilename: new DeterminingFilenameEvent(),
   });
 
   // --- Private Storage Inspector responder (reads/clears native chrome.storage areas on demand) ---

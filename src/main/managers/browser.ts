@@ -343,7 +343,18 @@ export default class BrowserManager {
    */
   private setupWindowOpenHandler(webContents: WebContents) {
     webContents.setWindowOpenHandler(({url, disposition}) => {
-      const {storageManager, appManager} = classHolder;
+      const {storageManager, appManager, browserExtensionManager} = classHolder;
+
+      if (url && !url.startsWith('javascript:')) {
+        browserExtensionManager?.notifyCreatedNavigationTarget({
+          sourceTabId: webContents.id,
+          sourceProcessId: webContents.getProcessId(),
+          sourceFrameId: 0,
+          url,
+          tabId: -1,
+          timeStamp: Date.now(),
+        });
+      }
 
       if (disposition === 'new-window') {
         return {

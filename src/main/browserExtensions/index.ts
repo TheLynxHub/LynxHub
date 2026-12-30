@@ -25,6 +25,7 @@ import {
   BrowserWindow,
   type ContextMenuParams,
   dialog,
+  type DownloadItem,
   type Extension,
   type Session,
   session,
@@ -44,6 +45,7 @@ import {
   parseStoreInput,
   validateUnpackedDirectory,
 } from './crxInstaller';
+import type {WillDownloadInterceptOptions, WillDownloadInterceptResult} from './downloadsBridge';
 import {
   type ParsedExtensionManifest,
   readAndParseManifest,
@@ -95,6 +97,9 @@ export default class BrowserExtensionManager {
 
     this.apiBridge = new ChromeExtensionApiBridge({
       getExtensionMeta: id => this.getExtensionBridgeMeta(id),
+      getExtensionsRootDir: () => this.getExtensionsRootDir(),
+      getDefaultDownloadDir: () =>
+        classHolder.browserDownloadManager?.getDownloadLocation() || path.join(app.getPath('downloads'), 'LynxHub'),
       openOptionsPage: id => this.openOptionsPage(id),
       openExtensionPage: (id, relPath) => this.openExtensionPage(id, relPath),
       openPopupFromApi: (id, windowId) => this.openPopupFromExtensionApi(id, windowId),
@@ -260,6 +265,7 @@ export default class BrowserExtensionManager {
     await fs.promises.mkdir(this.getExtensionsRootDir(), {recursive: true}).catch(() => {});
 
     this.apiBridge.initGlobalIpc();
+    await this.apiBridge.loadPersistedContextMenus();
 
     const browserSession = this.getBrowserSession();
     // Register preloads BEFORE any loadExtension() call so MV3 service workers receive them on boot
@@ -291,6 +297,7 @@ export default class BrowserExtensionManager {
 
     app.on('before-quit', () => {
       this.popupManager.close();
+      this.apiBridge.dispose();
       if (this.autoUpdateDelayTimer) clearTimeout(this.autoUpdateDelayTimer);
       if (this.autoUpdateIntervalTimer) clearInterval(this.autoUpdateIntervalTimer);
     });
@@ -340,11 +347,15 @@ export default class BrowserExtensionManager {
       });
 
       this.loadErrors.delete(record.id);
+      this.apiBridge.restoreContextMenusForExtension(record.id);
 
       // Wake MV3 service worker immediately so action/contextMenus listeners register right away
       if (manifest.hasServiceWorker) {
         void ses.serviceWorkers.startWorkerForScope(loaded.url).catch(() => {});
       }
+
+      // Recover contextMenus for extensions whose onInstalled did not fire on loadExtension()
+      void this.apiBridge.ensureContextMenusInitialized(ses, record.id, manifest).catch(() => {});
 
       return loaded;
     } catch (error) {
@@ -442,6 +453,33 @@ export default class BrowserExtensionManager {
     params: ContextMenuParams;
   }): void {
     this.apiBridge.handleContextMenuClick(payload);
+  }
+
+  public handleWillDownload(
+    item: DownloadItem,
+    webContents: WebContents,
+    options: WillDownloadInterceptOptions,
+  ): WillDownloadInterceptResult {
+    if (!this.getSettings().enabled) {
+      return {intercepted: false};
+    }
+    return this.apiBridge.handleWillDownload(item, webContents, options);
+  }
+
+  public setDownloadFinalSavePath(downloadId: number, finalPath: string): void {
+    this.apiBridge.setDownloadFinalSavePath(downloadId, finalPath);
+  }
+
+  public notifyCreatedNavigationTarget(details: {
+    sourceTabId: number;
+    sourceProcessId: number;
+    sourceFrameId: number;
+    url: string;
+    tabId: number;
+    timeStamp: number;
+  }): void {
+    if (!this.getSettings().enabled) return;
+    this.apiBridge.notifyCreatedNavigationTarget(details);
   }
 
   private getExtensionBridgeMeta(extensionId: string): ExtensionBridgeMetadata | undefined {
@@ -829,7 +867,7 @@ export default class BrowserExtensionManager {
       }
     }
 
-    this.apiBridge.clearExtensionState(id);
+    this.apiBridge.clearExtensionState(id, {clearPersistedMenus: true});
     this.manifestCache.delete(id);
     this.iconCache.delete(id);
     this.loadErrors.delete(id);
@@ -867,6 +905,7 @@ export default class BrowserExtensionManager {
       if (this.popupManager.getOpenExtensionId() === id) {
         this.popupManager.close();
       }
+      this.apiBridge.disconnectNativePorts(id);
       if (browserSession.extensions.getExtension(id)) {
         browserSession.extensions.removeExtension(id);
       }

@@ -3,6 +3,7 @@ import {MouseEvent, ReactNode, useCallback, useLayoutEffect, useRef, useState} f
 import {UNSAFE_PortalProvider} from 'react-aria';
 
 import {useCurrentTabId} from '../layouts/tabs/TabContext';
+import {useIsActiveTab} from '../layouts/tabs/utils';
 
 type Props = {
   children: ReactNode;
@@ -43,6 +44,10 @@ export default function TabModal({
   }, []);
 
   const resolvedTabId = explicitTabId ?? contextTabId ?? domTabId;
+  const isTabActive = useIsActiveTab(resolvedTabId ?? '');
+  const isActiveTab = !resolvedTabId || isTabActive;
+  // Unmount when closed in a hidden tab so display:none cannot freeze React Aria's exit animation.
+  const shouldRenderModal = isOpen || isActiveTab;
 
   const getContainer = useCallback(() => {
     if (resolvedTabId) {
@@ -85,23 +90,28 @@ export default function TabModal({
   return (
     <>
       <span ref={anchorRef} className="hidden" aria-hidden="true" />
-      <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
-        <UNSAFE_PortalProvider getContainer={getContainer}>
-          <Modal.Backdrop
-            isDismissable={false}
-            variant={backdropVariant}
-            onClick={handleBackdropClick}
-            onMouseDown={handleBackdropMouseDown}
-            className="h-full pointer-events-auto"
-            isKeyboardDismissDisabled={isKeyboardDismissDisabled}>
-            <Modal.Container size={size} scroll="inside" className={`h-full max-h-full ${containerClassName}`}>
-              <Modal.Dialog className={size === 'cover' ? `h-full max-h-full ${dialogClassName}` : dialogClassName}>
-                <UNSAFE_PortalProvider getContainer={() => document.body}>{children}</UNSAFE_PortalProvider>
-              </Modal.Dialog>
-            </Modal.Container>
-          </Modal.Backdrop>
-        </UNSAFE_PortalProvider>
-      </Modal>
+      {shouldRenderModal && (
+        <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
+          <UNSAFE_PortalProvider getContainer={getContainer}>
+            <Modal.Backdrop
+              className={
+                'h-full pointer-events-auto data-[exiting=true]:pointer-events-none ' +
+                'data-[exiting=true]:**:pointer-events-none'
+              }
+              isDismissable={false}
+              variant={backdropVariant}
+              onClick={handleBackdropClick}
+              onMouseDown={handleBackdropMouseDown}
+              isKeyboardDismissDisabled={isKeyboardDismissDisabled}>
+              <Modal.Container size={size} scroll="inside" className={`h-full max-h-full ${containerClassName}`}>
+                <Modal.Dialog className={size === 'cover' ? `h-full max-h-full ${dialogClassName}` : dialogClassName}>
+                  <UNSAFE_PortalProvider getContainer={() => document.body}>{children}</UNSAFE_PortalProvider>
+                </Modal.Dialog>
+              </Modal.Container>
+            </Modal.Backdrop>
+          </UNSAFE_PortalProvider>
+        </Modal>
+      )}
     </>
   );
 }

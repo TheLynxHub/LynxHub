@@ -3,6 +3,7 @@ import {MouseEvent, ReactNode, useCallback, useLayoutEffect, useRef, useState} f
 import {UNSAFE_PortalProvider} from 'react-aria';
 
 import {useCurrentTabId} from '../layouts/tabs/TabContext';
+import {useIsActiveTab} from '../layouts/tabs/utils';
 
 type Props = {
   children: ReactNode;
@@ -47,8 +48,14 @@ export default function TabAlertDialog({
   }, []);
 
   const resolvedTabId = explicitTabId ?? contextTabId ?? domTabId;
+  const isTabActive = useIsActiveTab(resolvedTabId ?? '');
+  const isActiveTab = !resolvedTabId || isTabActive;
 
   const isControlled = typeof isOpen === 'boolean';
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
+  const effectiveIsOpen = isControlled ? isOpen : uncontrolledOpen;
+  // Unmount only the backdrop when closed in a hidden tab so trigger stays mounted while stuck exit animations reset.
+  const shouldRenderBackdrop = effectiveIsOpen || isActiveTab;
 
   const getContainer = useCallback(() => {
     if (resolvedTabId) {
@@ -64,6 +71,9 @@ export default function TabAlertDialog({
 
   const handleOpenChange = useCallback(
     (open: boolean) => {
+      if (!isControlled) {
+        setUncontrolledOpen(open);
+      }
       onOpenChange?.(open);
     },
     [isControlled, onOpenChange],
@@ -98,33 +108,38 @@ export default function TabAlertDialog({
   return (
     <>
       <span ref={anchorRef} className="hidden" aria-hidden="true" />
-      <AlertDialog isOpen={isOpen} onOpenChange={handleOpenChange}>
+      <AlertDialog isOpen={effectiveIsOpen} onOpenChange={handleOpenChange}>
         {trigger}
-        <UNSAFE_PortalProvider getContainer={getContainer}>
-          <AlertDialog.Backdrop
-            isDismissable={false}
-            variant={backdropVariant}
-            onClick={handleBackdropClick}
-            onMouseDown={handleBackdropMouseDown}
-            className="h-full pointer-events-auto"
-            isKeyboardDismissDisabled={isKeyboardDismissDisabled}>
-            <AlertDialog.Container
-              size={size}
-              placement={placement}
-              className={containerClassName ? `h-full max-h-full ${containerClassName}` : 'h-full max-h-full'}>
-              <AlertDialog.Dialog
-                className={
-                  size === 'cover'
-                    ? dialogClassName
-                      ? `h-full max-h-full ${dialogClassName}`
-                      : 'h-full max-h-full'
-                    : dialogClassName
-                }>
-                <UNSAFE_PortalProvider getContainer={() => document.body}>{children}</UNSAFE_PortalProvider>
-              </AlertDialog.Dialog>
-            </AlertDialog.Container>
-          </AlertDialog.Backdrop>
-        </UNSAFE_PortalProvider>
+        {shouldRenderBackdrop && (
+          <UNSAFE_PortalProvider getContainer={getContainer}>
+            <AlertDialog.Backdrop
+              className={
+                'h-full pointer-events-auto data-[exiting=true]:pointer-events-none ' +
+                'data-[exiting=true]:**:pointer-events-none'
+              }
+              isDismissable={false}
+              variant={backdropVariant}
+              onClick={handleBackdropClick}
+              onMouseDown={handleBackdropMouseDown}
+              isKeyboardDismissDisabled={isKeyboardDismissDisabled}>
+              <AlertDialog.Container
+                size={size}
+                placement={placement}
+                className={containerClassName ? `h-full max-h-full ${containerClassName}` : 'h-full max-h-full'}>
+                <AlertDialog.Dialog
+                  className={
+                    size === 'cover'
+                      ? dialogClassName
+                        ? `h-full max-h-full ${dialogClassName}`
+                        : 'h-full max-h-full'
+                      : dialogClassName
+                  }>
+                  <UNSAFE_PortalProvider getContainer={() => document.body}>{children}</UNSAFE_PortalProvider>
+                </AlertDialog.Dialog>
+              </AlertDialog.Container>
+            </AlertDialog.Backdrop>
+          </UNSAFE_PortalProvider>
+        )}
       </AlertDialog>
     </>
   );
