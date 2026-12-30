@@ -7,6 +7,7 @@ import {
 import {LynxHotkey, LynxInput, OnUpdatingExtensions, TooltipStatus} from '@lynx_common/types/ipc';
 import StorageTypes, {InstalledCards, NewTabBehavior} from '@lynx_common/types/storage';
 
+import type {BrowserExtensionsState} from '../redux/reducers/browserExtensions';
 import type {SessionState} from '../redux/reducers/session';
 import type {RunningCard, UpdatingCards} from './index';
 
@@ -133,5 +134,6 @@ export type PreloadState = {
   terminal: TerminalState;
   volume: VolumeState;
   bookmarks: BookmarksState;
+  browserExtensions: BrowserExtensionsState;
   session: SessionState;
 };

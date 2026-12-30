@@ -205,6 +205,8 @@ async function initializeLynxHub(): Promise<void> {
 
   if (isMac) app.dock?.setIcon(nativeImage.createFromPath(darwinIcon));
 
+  await classHolder.browserExtensionManager!.init();
+
   listenToIpcChannels();
 
   Auth();

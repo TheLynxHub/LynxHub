@@ -1,5 +1,7 @@
+import {browserExtensionsChannels} from '@lynx_common/consts/ipcChannels/browserExtensions';
 import {ElementResizeData} from '@lynx_common/types';
 import {contextMenuIpc} from '@lynx_main/ipc/contextMenu';
+import {sendToContextMenu} from '@lynx_main/ipc/sender';
 import classHolder from '@lynx_main/managers/classHolder';
 import {BrowserWindow, screen, WebContents, WebContentsView} from 'electron';
 
@@ -45,11 +47,13 @@ export default class ContextMenuManager {
         }
       }
 
+      const extensionItems = classHolder.browserExtensionManager?.getContextMenuItems(contents, params) ?? [];
       this.setCustomContextPosition({x: offsetX + params.x, y: offsetY + params.y});
       contextMenuIpc.send.rightClick(
         params,
         {canGoBack: contents.navigationHistory.canGoBack(), canGoForward: contents.navigationHistory.canGoForward()},
         contents.id,
+        extensionItems,
       );
 
       this.showContextMenu(targetWindow);
@@ -164,6 +168,66 @@ export default class ContextMenuManager {
 
   public hideContextMenu(focusParent: boolean = true) {
     classHolder.childWindowManager?.hide(focusParent);
+  }
+
+  public async showBrowserExtensionsMenu(
+    anchor: {x: number; y: number; width: number; height: number},
+    sourceWindow: 'main' | 'quickweb' = 'main',
+  ) {
+    const targetParent =
+      sourceWindow === 'quickweb'
+        ? classHolder.quickWindowManager?.getWindow()
+        : classHolder.appManager?.getMainWindow();
+    if (!targetParent || targetParent.isDestroyed()) return;
+
+    const manager = classHolder.browserExtensionManager;
+    const extensions = manager ? await manager.getAll() : [];
+    const actionStates = manager ? manager.getActionStates() : [];
+
+    this.setCurrentParentWindow(targetParent);
+    this.setCustomContextPosition({
+      x: Math.round(anchor.x),
+      y: Math.round(anchor.y + anchor.height + 4),
+    });
+
+    sendToContextMenu(browserExtensionsChannels.openExtensionsMenu, {
+      anchor,
+      sourceWindow,
+      extensions,
+      actionStates,
+    });
+    this.showContextMenu(targetParent);
+  }
+
+  public async showExtensionIconMenu(
+    extensionId: string,
+    anchor: {x: number; y: number; width: number; height: number},
+    sourceWindow: 'main' | 'quickweb' = 'main',
+  ) {
+    const targetParent =
+      sourceWindow === 'quickweb'
+        ? classHolder.quickWindowManager?.getWindow()
+        : classHolder.appManager?.getMainWindow();
+    if (!targetParent || targetParent.isDestroyed()) return;
+
+    const manager = classHolder.browserExtensionManager;
+    const extension = manager ? await manager.getOne(extensionId) : null;
+    const actionState = manager?.getActionStates().find(s => s.extensionId === extensionId);
+
+    this.setCurrentParentWindow(targetParent);
+    this.setCustomContextPosition({
+      x: Math.round(anchor.x),
+      y: Math.round(anchor.y + anchor.height + 4),
+    });
+
+    sendToContextMenu(browserExtensionsChannels.openExtensionIconMenu, {
+      extensionId,
+      anchor,
+      sourceWindow,
+      extension: extension ?? undefined,
+      actionState,
+    });
+    this.showContextMenu(targetParent);
   }
 
   public getContentById(id: number) {

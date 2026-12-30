@@ -1,6 +1,7 @@
 import {useEffect, useSyncExternalStore} from 'react';
 
 import {SettingsBrowserId} from './items/browser';
+import {SettingsBrowserExtensionsId} from './items/browser/extensions';
 import {SettingsCardId} from './items/card';
 import {SettingsClearId} from './items/clear';
 import {SettingsDataId} from './items/data';
@@ -91,6 +92,13 @@ export const BUILTIN_SECTION_SEARCH_TEXTS: Record<string, string> = {
     'Global Mute audio sound silence all tabs volume speaker ' +
     'History Limits Recent Addresses Limit Favorites Limit Fav Icons Limit max history retention URL limit ' +
     'Clear Data browser cache cookies favorites history fav icons clear browsing data',
+
+  [SettingsBrowserExtensionsId]:
+    'Browser Extensions chrome edge extension extensions crx zip addon add-ons web store ' +
+    'Chrome Web Store Microsoft Edge Add-ons popup unpacked developer mode manifest mv2 mv3 ' +
+    'Enable Browser Extensions Auto-Update Store Extensions Enable Extensions in QuickWeb ' +
+    'Install Extension Load Unpacked Check for Updates Open Extensions Folder ' +
+    'pin toolbar options site access permissions host permissions service worker inspect storage',
 
   [SettingsQuickWebId]:
     'Quick Web Floating Window Enable Quick Web master switch global shortcut hotkey Alt+W record shortcut ' +

@@ -1,4 +1,5 @@
 import {BookmarkBarVisibility, BookmarkNewTabBehavior} from './bookmarks';
+import {BrowserExtensionsSettings} from './browserExtensions';
 import {CustomArg, SessionRestoreConfig, StorageChosenArgumentsData} from './index';
 import {
   AgentTypes,
@@ -175,6 +176,7 @@ export type BrowserStorage = {
     favoriteAddress: number;
     favIcons: number;
   };
+  extensions: BrowserExtensionsSettings;
 };
 
 /**

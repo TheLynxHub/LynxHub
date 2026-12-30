@@ -1,9 +1,11 @@
+import {browserExtensionsChannels} from '@lynx_common/consts/ipcChannels/browserExtensions';
 import {DownloadItemInfo} from '@lynx_common/types/downloadManager';
 import bookmarkTooltipIpc from '@lynx_shared/ipc/bookmarkTooltip';
 import browserIpc from '@lynx_shared/ipc/browser';
 import contextMenuIpc from '@lynx_shared/ipc/contextMenu';
 import windowDialogsIpc from '@lynx_shared/ipc/dialogsWindow';
 import downloadManagerIpc from '@lynx_shared/ipc/downloadManager';
+import lynxIpc from '@lynx_shared/ipc/lynxIpc';
 import shareScreenIpc from '@lynx_shared/ipc/shareScreen';
 import {isEmpty} from 'lodash-es';
 import {useEffect} from 'react';
@@ -12,6 +14,7 @@ import {useDispatch} from 'react-redux';
 import {MenuTypes} from './consts';
 import {contextActions} from './redux/reducer';
 import {ContextDispatch} from './redux/store';
+import type {BrowserExtensionsMenuPayload, ExtensionIconMenuPayload} from './types';
 
 /**
  * Custom hook to handle IPC events for showing different context menu layouts.
@@ -22,7 +25,7 @@ export default function useShowEvents() {
 
   useEffect(() => {
     // Right Click Menu
-    const offInitView = contextMenuIpc.on.rightClick((params, navHistory, contextId) => {
+    const offInitView = contextMenuIpc.on.rightClick((params, navHistory, contextId, extensionItems) => {
       const hasLinkItems = !isEmpty(params.linkURL);
       const hasImageItems = params.mediaType === 'image';
       const hasTextSelection = !isEmpty(params.selectionText);
@@ -38,7 +41,12 @@ export default function useShowEvents() {
       dispatch(
         contextActions.showLayout({
           key: 'rightClick',
-          value: {id: contextId, contextMenuParams: params, navigationHistory: navHistory},
+          value: {
+            id: contextId,
+            contextMenuParams: params,
+            navigationHistory: navHistory,
+            extensionItems: Array.isArray(extensionItems) ? extensionItems : [],
+          },
           layout: MenuTypes.RightClick,
         }),
       );
@@ -280,6 +288,34 @@ export default function useShowEvents() {
       );
     });
 
+    // Browser Extensions (Puzzles) Menu
+    const offBrowserExtensionsMenu = lynxIpc.on(
+      browserExtensionsChannels.openExtensionsMenu,
+      (payload: BrowserExtensionsMenuPayload) => {
+        dispatch(
+          contextActions.showLayout({
+            key: 'browserExtensionsMenu',
+            value: payload,
+            layout: MenuTypes.BrowserExtensionsMenu,
+          }),
+        );
+      },
+    );
+
+    // Extension Toolbar Icon Context Menu
+    const offExtensionIconMenu = lynxIpc.on(
+      browserExtensionsChannels.openExtensionIconMenu,
+      (payload: ExtensionIconMenuPayload) => {
+        dispatch(
+          contextActions.showLayout({
+            key: 'extensionIconMenu',
+            value: payload,
+            layout: MenuTypes.ExtensionIconMenu,
+          }),
+        );
+      },
+    );
+
     // Bookmark Tooltip
     const offBookmarkTooltip = bookmarkTooltipIpc.on.tooltipData(data => {
       dispatch(
@@ -344,6 +380,8 @@ export default function useShowEvents() {
       offTabContextMenu();
       offTerminateMultipleTabs();
       offQuickWebSwitcher();
+      offBrowserExtensionsMenu();
+      offExtensionIconMenu();
       offBookmarkTooltip();
       offLinkPreview();
       offShareScreen();

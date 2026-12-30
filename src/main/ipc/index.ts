@@ -4,6 +4,7 @@ import listenActions from './actions';
 import listenApplication from './application';
 import {listenBookmarks} from './bookmarks';
 import {listenBookmarkTooltip} from './bookmarkTooltip';
+import listenBrowserExtensions from './browserExtensions';
 import listenContextMenu from './contextMenu';
 import listenFiles from './filesIpc';
 import listenGit from './gitIpc';
@@ -61,6 +62,7 @@ export async function listenToIpcChannels() {
 
   await listenPlugins();
   await listenContextMenu();
+  await listenBrowserExtensions();
   await listenBookmarks();
   await listenBookmarkTooltip();
 

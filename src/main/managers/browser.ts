@@ -266,7 +266,13 @@ export default class BrowserManager {
   /** Track URL in browser history (shared helper to avoid duplication) */
   private trackUrl(url: string) {
     const {storageManager} = classHolder;
-    if (url && !url.startsWith('about:') && !url.includes('error_page.html')) {
+    if (
+      url &&
+      !url.startsWith('about:') &&
+      !url.startsWith('chrome-extension:') &&
+      !url.startsWith('devtools:') &&
+      !url.includes('error_page.html')
+    ) {
       const formattedUrl = formatWebAddress(url);
       storageManager.addBrowserRecent(formattedUrl);
       storageManager.addBrowserHistory(formattedUrl);
@@ -350,6 +356,11 @@ export default class BrowserManager {
             fullscreenable: false,
           },
         };
+      } else if (url.startsWith('chrome-extension://')) {
+        const newTabBehavior = storageManager.getData('app')?.newTabBehavior ?? 'active';
+        const openInBackground =
+          disposition === 'background-tab' || (newTabBehavior === 'background' && disposition !== 'foreground-tab');
+        applicationIpc.send.onNewTab(url, openInBackground);
       } else if (storageManager.getData('app').openLinkExternal) {
         try {
           const parsedUrl = new URL(url);
@@ -545,6 +556,12 @@ export default class BrowserManager {
     this.setupWindowOpenHandler(webContents);
     RegisterHotkeys(webContents);
     contextMenuManager?.listenForMenu(webContents);
+    classHolder.browserExtensionManager?.registerBrowserTab({
+      browserId: id,
+      windowType: 'main',
+      webContents,
+      window: mainWindow,
+    });
   }
 
   public focusWebView(id: string) {
@@ -616,6 +633,7 @@ export default class BrowserManager {
 
     const webContents = browser.view.webContents;
     if (webContents && !webContents.isDestroyed()) {
+      classHolder.browserExtensionManager?.unregisterBrowserTab(webContents.id);
       // Detach listeners and bypass beforeunload so closing does not trigger force reload warning
       webContents.removeAllListeners();
       webContents.on('will-prevent-unload', event => event.preventDefault());
@@ -646,8 +664,11 @@ export default class BrowserManager {
     }
   }
 
-  /** Clear all service workers when no browsers are open */
+  /** Clear all service workers when no browsers are open (unless browser extensions are loaded) */
   private cleanupAllServiceWorkers() {
+    if (classHolder.browserExtensionManager?.hasLoadedExtensions()) {
+      return;
+    }
     this.getSession()
       .clearData({dataTypes: ['serviceWorkers']})
       .catch(error => console.warn('Service worker cleanup failed:', error));
@@ -706,6 +727,7 @@ export default class BrowserManager {
 
     if (visible && destWindow) {
       if (!destWindow.isDestroyed()) {
+        classHolder.browserExtensionManager?.setActiveBrowserView(id, destWindow);
         try {
           destWindow.contentView.addChildView(view);
           browser.attachedWindow = destWindow;

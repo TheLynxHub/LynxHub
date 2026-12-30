@@ -604,7 +604,8 @@
       "hotkeys": "Mga Hotkey",
       "data": "Data",
       "clearData": "I-clear ang Data",
-      "noSectionsMatch": "Walang seksyong tumutugma sa \"{query}\"."
+      "noSectionsMatch": "Walang seksyong tumutugma sa \"{query}\".",
+      "browserExtensions": "Browser Extensions"
     },
     "general": {
       "title": "Mga Pangkalahatang Setting",
@@ -2034,5 +2035,193 @@
   },
   "extensions": {
     "updating": "Ina-update ang mga Extension"
+  },
+  "browserExtensions": {
+    "searchPlaceholder": "Search installed extensions...",
+    "filterAria": "Filter extensions",
+    "settings": {
+      "sectionDesc": "Install and manage Chrome Web Store, Microsoft Edge Add-ons, CRX/ZIP, and unpacked browser extensions.",
+      "enableTitle": "Enable Browser Extensions",
+      "enableDesc": "Load Chrome and Microsoft Edge extensions in the embedded browser.",
+      "autoUpdateTitle": "Auto-Update Store Extensions",
+      "autoUpdateDesc": "Automatically check for updates from Chrome Web Store and Microsoft Edge Add-ons.",
+      "quickWebTitle": "Enable Extensions in QuickWeb",
+      "quickWebDesc": "Run enabled browser extensions inside the QuickWeb floating window.",
+      "devModeTitle": "Developer Mode",
+      "devModeDesc": "Expose quick unpacked extension loading, service worker controls, and inspection shortcuts."
+    },
+    "sources": {
+      "chromeWebStore": "Chrome Web Store",
+      "edgeAddons": "Edge Add-ons",
+      "crx": "CRX Package",
+      "zip": "ZIP Archive",
+      "unpacked": "Unpacked"
+    },
+    "status": {
+      "enabled": "Enabled",
+      "disabled": "Disabled"
+    },
+    "filter": {
+      "all": "All ({count})",
+      "enabled": "Enabled ({count})",
+      "disabled": "Disabled ({count})"
+    },
+    "badges": {
+      "updateAvailable": "Update v{version}",
+      "loadError": "Load Error"
+    },
+    "actions": {
+      "install": "Install",
+      "installExtension": "Install Extension",
+      "loadUnpacked": "Load Unpacked",
+      "checkUpdates": "Check for Updates",
+      "update": "Update",
+      "updateAll": "Update All ({count})",
+      "openExtensionsFolder": "Open Extensions Folder",
+      "openInstallFolder": "Open Install Folder",
+      "openFolder": "Open Folder",
+      "detailsSettings": "Details & Settings",
+      "options": "Options",
+      "extensionOptions": "Extension Options",
+      "openPopupInTab": "Open Popup in Tab",
+      "pin": "Pin to toolbar",
+      "unpin": "Unpin from toolbar",
+      "remove": "Remove",
+      "toggleEnabled": "Enable or disable extension",
+      "toggleExtensionAria": "Toggle {name}",
+      "trigger": "Trigger",
+      "wakeServiceWorker": "Wake Service Worker",
+      "inspectBackground": "Inspect Background / SW"
+    },
+    "empty": {
+      "title": "No Browser Extensions Installed",
+      "desc": "Install extensions from the Chrome Web Store, Microsoft Edge Add-ons, CRX/ZIP packages, or unpacked folders.",
+      "noMatches": "No Matching Extensions",
+      "noMatchesDesc": "Try adjusting your search query or filter selection."
+    },
+    "install": {
+      "title": "Install Browser Extension",
+      "sourcesAria": "Extension installation sources",
+      "crxZipTab": "CRX / ZIP",
+      "storeUrlOrId": "Store URL or Extension ID",
+      "chromeDesc": "Paste a Chrome Web Store extension URL or its 32-character extension ID to download and install directly.",
+      "chromePlaceholder": "https://chromewebstore.google.com/detail/... or 32-char ID",
+      "browseChromeStore": "Browse Chrome Web Store",
+      "edgeDesc": "Paste a Microsoft Edge Add-ons URL or 32-character ID. Store metadata is fetched automatically for preview.",
+      "edgePlaceholder": "https://microsoftedge.microsoft.com/addons/detail/... or 32-char ID",
+      "browseEdgeStore": "Browse Edge Add-ons",
+      "fileDesc": "Install a local Chromium .crx package (CRX2 or CRX3) or a .zip archive containing manifest.json.",
+      "pickFile": "Choose CRX / ZIP File",
+      "unpackedDesc": "Load an unpacked extension folder directly from disk. The folder must contain a valid manifest.json file.",
+      "pickFolder": "Select Extension Folder",
+      "preview": "Preview",
+      "previewFailed": "Failed to fetch extension preview.",
+      "byDeveloper": "By {developer}",
+      "installing": "Installing extension...",
+      "success": "{name} installed successfully!",
+      "failed": "Failed to install browser extension."
+    },
+    "details": {
+      "tabsAria": "Extension details tabs",
+      "tabOverview": "Overview & Settings",
+      "tabPermissions": "Permissions & Shortcuts",
+      "tabDiagnostics": "Developer & Diagnostics",
+      "loadErrorTitle": "Extension Load Error",
+      "overviewTitle": "Extension Information",
+      "extensionId": "Extension ID",
+      "source": "Source",
+      "openStorePage": "Store Page",
+      "installPath": "Install Path",
+      "installedUpdated": "Installed / Updated",
+      "author": "Author",
+      "homepage": "Homepage",
+      "settingsTitle": "Extension Settings",
+      "allowFileAccess": "Allow access to file URLs",
+      "allowFileAccessDesc": "Permit this extension to access local file:// pages opened in the browser. Reloads the extension when changed.",
+      "allowInQuickWeb": "Allow in QuickWeb",
+      "allowInQuickWebDesc": "Enable this extension inside the QuickWeb floating browser window.",
+      "autoUpdate": "Auto-update from store",
+      "autoUpdateDesc": "Automatically check and install newer versions from the store.",
+      "siteAccess": "Site Access",
+      "siteAccessDesc": "Control which websites this extension is allowed to interact with.",
+      "siteAccessAll": "On all sites",
+      "siteAccessOnClick": "On click",
+      "siteAccessSpecific": "On specific sites",
+      "sitePatternPlaceholder": "https://example.com/*",
+      "noAllowedSites": "No specific site patterns added yet.",
+      "permissionsTitle": "Permissions & Host Access",
+      "declaredPermissions": "Declared Permissions",
+      "hostPermissions": "Host Permissions",
+      "contentScripts": "Content Script Matches",
+      "noneDeclared": "None declared",
+      "optionalPermissions": "Optional Permissions",
+      "commandsTitle": "Keyboard Shortcuts",
+      "noCommands": "This extension does not declare any keyboard shortcuts.",
+      "backgroundTitle": "Background / Service Worker",
+      "backgroundPage": "Background Page",
+      "backgroundDesc": "Inspect DevTools or wake an idle Manifest V3 service worker.",
+      "errorsTitle": "Errors & Logs",
+      "noErrors": "No runtime errors or console warnings captured for this extension.",
+      "storageTitle": "Storage Inspector",
+      "storageAreasAria": "Storage areas",
+      "clearArea": "Clear {area}",
+      "clearAllStorage": "Clear All"
+    },
+    "remove": {
+      "title": "Remove Browser Extension?",
+      "message": "Are you sure you want to remove \"{name}\"? Its installed files and configuration will be removed from LynxHub."
+    },
+    "toolbar": {
+      "addToLynxHub": "Add to LynxHub",
+      "installed": "Installed",
+      "installing": "Installing...",
+      "installSuccess": "{name} added to LynxHub",
+      "installFailed": "Failed to install extension: {error}",
+      "extensions": "Extensions"
+    },
+    "menu": {
+      "title": "Extensions",
+      "enabledCount": "{count} enabled",
+      "empty": "No browser extensions enabled yet.",
+      "pin": "Pin to toolbar",
+      "unpin": "Unpin from toolbar",
+      "options": "Options",
+      "details": "Extension details",
+      "installExtension": "Install Extension",
+      "manageExtensions": "Manage Extensions"
+    },
+    "iconMenu": {
+      "options": "Options",
+      "unpin": "Unpin",
+      "pinToToolbar": "Pin to toolbar",
+      "inspectPopup": "Inspect popup",
+      "manageExtension": "Manage extension",
+      "disable": "Disable",
+      "removeExtension": "Remove extension"
+    },
+    "toasts": {
+      "reloaded": "Extension reloaded.",
+      "updated": "Extension updated successfully.",
+      "allUpdated": "All available extension updates installed.",
+      "updatesFound": "{count} extension update(s) available.",
+      "upToDate": "All browser extensions are up to date.",
+      "removed": "{name} removed.",
+      "swWoken": "Service worker started.",
+      "swWakeFailed": "Could not wake service worker.",
+      "inspectUnavailable": "No active background page or service worker to inspect.",
+      "errorsCleared": "Extension logs cleared.",
+      "storageCleared": "Extension storage cleared.",
+      "commandTriggered": "Command \"{name}\" triggered."
+    },
+    "errors": {
+      "settingsFailed": "Failed to update browser extension settings.",
+      "toggleFailed": "Failed to toggle extension state.",
+      "pinFailed": "Failed to update toolbar pin state.",
+      "reloadFailed": "Failed to reload extension.",
+      "updateFailed": "Failed to update extension.",
+      "checkUpdatesFailed": "Failed to check for updates.",
+      "removeFailed": "Failed to remove extension.",
+      "configFailed": "Failed to update extension settings."
+    }
   }
 }

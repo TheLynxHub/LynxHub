@@ -1,9 +1,15 @@
 import {randomUUID} from 'node:crypto';
+import {isAbsolute, relative} from 'node:path';
 
 import {LYNXHUB_WEBSITE} from '@lynx_common/consts';
 import {storageUtilsChannels} from '@lynx_common/consts/ipcChannels/storage';
 import {ChosenArgumentsData, ConfirmMenuTypes, SessionCrashStatus, SessionSnapshot} from '@lynx_common/types';
 import {BookmarkFolder, BookmarkNode, CreateBookmarkInput, UpdateBookmarkInput} from '@lynx_common/types/bookmarks';
+import {
+  BrowserExtensionRecord,
+  BrowserExtensionSiteAccessMode,
+  BrowserExtensionSource,
+} from '@lynx_common/types/browserExtensions';
 import {
   BrowserHistoryData,
   CustomRunBehaviorData,
@@ -341,7 +347,16 @@ export class SqliteStorageManager {
       }
       case 'browser': {
         const res = this.db.select().from(schema.browserSettings).where(eq(schema.browserSettings.id, 'main')).get();
-        return (res ? res.data : this.baseStorage.DEFAULT_DATA.browser) as AppStorageData[K];
+        if (!res) return this.baseStorage.DEFAULT_DATA.browser as AppStorageData[K];
+        const browserData = res.data as BrowserStorage;
+        return {
+          ...this.baseStorage.DEFAULT_DATA.browser,
+          ...browserData,
+          extensions: {
+            ...this.baseStorage.DEFAULT_DATA.browser.extensions,
+            ...(browserData.extensions || {}),
+          },
+        } as AppStorageData[K];
       }
       case 'notification': {
         const res = this.db
@@ -423,7 +438,14 @@ export class SqliteStorageManager {
           .run();
         break;
       case 'browser': {
-        const browserData = {...(data as BrowserStorage)};
+        const browserData: BrowserStorage = {
+          ...this.baseStorage.DEFAULT_DATA.browser,
+          ...(data as BrowserStorage),
+          extensions: {
+            ...this.baseStorage.DEFAULT_DATA.browser.extensions,
+            ...((data as BrowserStorage).extensions || {}),
+          },
+        };
         const hasHistory = Array.isArray(browserData.historyAddress) && browserData.historyAddress.length > 0;
         const hasFavorites = Array.isArray(browserData.favoriteAddress) && browserData.favoriteAddress.length > 0;
         const hasFavIcons = Array.isArray(browserData.favIcons) && browserData.favIcons.length > 0;
@@ -714,7 +736,10 @@ export class SqliteStorageManager {
     this.clearHistoryStatement.run();
     this.clearFavoritesStatement.run();
     this.clearFavIconsStatement.run();
-    this.sqlite.exec('DELETE FROM browser_bookmarks; DELETE FROM session_storage; DELETE FROM custom_storage;');
+    this.sqlite.exec(
+      'DELETE FROM browser_bookmarks; DELETE FROM browser_extensions; ' +
+        'DELETE FROM session_storage; DELETE FROM custom_storage;',
+    );
 
     if (isPortable() === 'linux') {
       changeWindowState('close');
@@ -1817,6 +1842,198 @@ export class SqliteStorageManager {
       for (const item of items) {
         stmt.run(item.order, item.parentId, now, item.id);
       }
+    })();
+  }
+
+  // ----------------> Browser Extensions CRUD
+
+  private parseJsonStringArray(raw: string | null | undefined): string[] {
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === 'string') : [];
+    } catch {
+      return [];
+    }
+  }
+
+  private toStoredExtensionPath(installPath: string): string {
+    if (!isPortable() || !installPath) return installPath;
+    const exePath = getExePath();
+    if (!exePath) return installPath;
+    // Only convert when target stays on the same drive/root so cross-drive unpacked paths remain intact
+    const rel = relative(exePath, installPath);
+    if (isAbsolute(rel)) return installPath;
+    return getRelativePath(exePath, installPath);
+  }
+
+  private fromStoredExtensionPath(installPath: string): string {
+    if (!isPortable() || !installPath) return installPath;
+    const exePath = getExePath();
+    return exePath ? getAbsolutePath(exePath, installPath) : installPath;
+  }
+
+  private mapBrowserExtensionRow(row: {
+    id: string;
+    name: string;
+    version: string;
+    description: string;
+    source: string;
+    store_id: string | null;
+    store_url: string | null;
+    install_path: string;
+    enabled: number;
+    pinned: number;
+    toolbar_order: number;
+    allow_file_access: number;
+    allow_in_quick_web: number;
+    site_access_mode: string;
+    allowed_sites: string | null;
+    granted_permissions: string | null;
+    auto_update: number;
+    installed_at: number;
+    updated_at: number;
+  }): BrowserExtensionRecord {
+    return {
+      id: row.id,
+      name: row.name,
+      version: row.version,
+      description: row.description ?? '',
+      source: row.source as BrowserExtensionSource,
+      storeId: row.store_id ?? undefined,
+      storeUrl: row.store_url ?? undefined,
+      installPath: this.fromStoredExtensionPath(row.install_path),
+      enabled: Boolean(row.enabled),
+      pinned: Boolean(row.pinned),
+      toolbarOrder: row.toolbar_order ?? 0,
+      allowFileAccess: Boolean(row.allow_file_access),
+      allowInQuickWeb: Boolean(row.allow_in_quick_web),
+      siteAccessMode: (row.site_access_mode || 'all') as BrowserExtensionSiteAccessMode,
+      allowedSites: this.parseJsonStringArray(row.allowed_sites),
+      grantedPermissions: this.parseJsonStringArray(row.granted_permissions),
+      autoUpdate: Boolean(row.auto_update),
+      installedAt: row.installed_at,
+      updatedAt: row.updated_at,
+    };
+  }
+
+  /**
+   * Returns all persisted browser extension records sorted by toolbar order.
+   */
+  public getBrowserExtensions(): BrowserExtensionRecord[] {
+    const rows = this.sqlite
+      .prepare('SELECT * FROM browser_extensions ORDER BY toolbar_order ASC, installed_at ASC')
+      .all() as Parameters<SqliteStorageManager['mapBrowserExtensionRow']>[0][];
+    return rows.map(row => this.mapBrowserExtensionRow(row));
+  }
+
+  /**
+   * Returns a single persisted browser extension record by ID, or null if not found.
+   */
+  public getBrowserExtension(id: string): BrowserExtensionRecord | null {
+    const row = this.sqlite.prepare('SELECT * FROM browser_extensions WHERE id = ?').get(id) as
+      Parameters<SqliteStorageManager['mapBrowserExtensionRow']>[0] | undefined;
+    return row ? this.mapBrowserExtensionRow(row) : null;
+  }
+
+  /**
+   * Inserts or updates a browser extension record.
+   */
+  public upsertBrowserExtension(record: BrowserExtensionRecord): BrowserExtensionRecord {
+    const storedPath = this.toStoredExtensionPath(record.installPath);
+    this.sqlite
+      .prepare(
+        `INSERT INTO browser_extensions (
+          id, name, version, description, source, store_id, store_url, install_path,
+          enabled, pinned, toolbar_order, allow_file_access, allow_in_quick_web,
+          site_access_mode, allowed_sites, granted_permissions, auto_update,
+          installed_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(id) DO UPDATE SET
+          name = excluded.name,
+          version = excluded.version,
+          description = excluded.description,
+          source = excluded.source,
+          store_id = excluded.store_id,
+          store_url = excluded.store_url,
+          install_path = excluded.install_path,
+          enabled = excluded.enabled,
+          pinned = excluded.pinned,
+          toolbar_order = excluded.toolbar_order,
+          allow_file_access = excluded.allow_file_access,
+          allow_in_quick_web = excluded.allow_in_quick_web,
+          site_access_mode = excluded.site_access_mode,
+          allowed_sites = excluded.allowed_sites,
+          granted_permissions = excluded.granted_permissions,
+          auto_update = excluded.auto_update,
+          updated_at = excluded.updated_at`,
+      )
+      .run(
+        record.id,
+        record.name,
+        record.version,
+        record.description ?? '',
+        record.source,
+        record.storeId ?? null,
+        record.storeUrl ?? null,
+        storedPath,
+        record.enabled ? 1 : 0,
+        record.pinned ? 1 : 0,
+        record.toolbarOrder ?? 0,
+        record.allowFileAccess ? 1 : 0,
+        record.allowInQuickWeb ? 1 : 0,
+        record.siteAccessMode || 'all',
+        JSON.stringify(record.allowedSites ?? []),
+        JSON.stringify(record.grantedPermissions ?? []),
+        record.autoUpdate ? 1 : 0,
+        record.installedAt,
+        record.updatedAt,
+      );
+
+    return {
+      ...record,
+      installPath: this.fromStoredExtensionPath(storedPath),
+    };
+  }
+
+  /**
+   * Partially updates an existing browser extension record. Returns null if not found.
+   */
+  public updateBrowserExtension(
+    id: string,
+    patch: Partial<Omit<BrowserExtensionRecord, 'id' | 'installedAt'>>,
+  ): BrowserExtensionRecord | null {
+    const existing = this.getBrowserExtension(id);
+    if (!existing) return null;
+
+    const merged: BrowserExtensionRecord = {
+      ...existing,
+      ...patch,
+      id: existing.id,
+      installedAt: existing.installedAt,
+      updatedAt: patch.updatedAt ?? Date.now(),
+    };
+
+    return this.upsertBrowserExtension(merged);
+  }
+
+  /**
+   * Removes a persisted browser extension record by ID.
+   */
+  public removeBrowserExtension(id: string): void {
+    this.sqlite.prepare('DELETE FROM browser_extensions WHERE id = ?').run(id);
+  }
+
+  /**
+   * Updates toolbar_order for browser extensions matching the provided ID order.
+   */
+  public reorderBrowserExtensions(orderedIds: string[]): void {
+    const now = Date.now();
+    const stmt = this.sqlite.prepare('UPDATE browser_extensions SET toolbar_order = ?, updated_at = ? WHERE id = ?');
+    this.sqlite.transaction(() => {
+      orderedIds.forEach((id, index) => {
+        stmt.run(index, now, id);
+      });
     })();
   }
 

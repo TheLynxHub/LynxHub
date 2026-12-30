@@ -5,6 +5,7 @@ import type {
   BookmarkEditMenuPayload,
   BookmarkFolderMenuPayload,
 } from '@lynx_common/types/bookmarks';
+import type {BrowserExtensionContextMenuItem} from '@lynx_common/types/browserExtensions';
 import type {ContextMenuVolumeData, NavHistory, QuickWebSwitcherPayload} from '@lynx_common/types/ipc';
 import type {ContextMenuParams} from 'electron';
 
@@ -149,8 +150,14 @@ const contextMenuIpc = {
     requestShow: (callback: () => void): (() => void) => lynxIpc.on(contextMenuChannels.requestShow, callback),
 
     // Listens for context menu view initialization events
-    rightClick: (callback: (params: ContextMenuParams, navHistory: NavHistory, id: number) => void): (() => void) =>
-      lynxIpc.on(contextMenuChannels.rightClick, callback),
+    rightClick: (
+      callback: (
+        params: ContextMenuParams,
+        navHistory: NavHistory,
+        id: number,
+        extensionItems?: BrowserExtensionContextMenuItem[],
+      ) => void,
+    ): (() => void) => lynxIpc.on(contextMenuChannels.rightClick, callback),
 
     // Listens for find in page events
     find: (callback: (id: string, selectedText?: string) => void): (() => void) =>

@@ -1,11 +1,14 @@
 import {extensionsData} from '@lynx/plugins/extensions/loader';
-import {useSettingsState} from '@lynx/redux/reducers/settings';
+import {useBrowserExtensionsState} from '@lynx/redux/reducers/browserExtensions';
+import {settingsActions, useSettingsState} from '@lynx/redux/reducers/settings';
 import {useTranslation} from '@lynx_shared/localization';
 import Fuse from 'fuse.js';
 import {compact} from 'lodash-es';
-import {type ComponentType, memo, useMemo} from 'react';
+import {type ComponentType, memo, useEffect, useMemo} from 'react';
+import {useDispatch} from 'react-redux';
 
 import SettingsBrowser, {SettingsBrowserId} from './items/browser';
+import BrowserExtensionsSettingsSection, {SettingsBrowserExtensionsId} from './items/browser/extensions';
 import SettingsCard, {SettingsCardId} from './items/card';
 import SettingsClear, {SettingsClearId} from './items/clear';
 import SettingsData, {SettingsDataId} from './items/data';
@@ -22,6 +25,7 @@ export const settingsSectionId = {
   SettingsGeneralId,
   SettingsTerminalId,
   SettingsBrowserId,
+  SettingsBrowserExtensionsId,
   SettingsQuickWebId,
   SettingsStartupId,
   SettingsClearId,
@@ -54,6 +58,11 @@ const builtInSections: SettingsSectionDefinition[] = [
   {title: 'Card', elementId: settingsSectionId.SettingsCardId, Component: SettingsCard},
   {title: 'Terminal', elementId: settingsSectionId.SettingsTerminalId, Component: SettingsTerminal},
   {title: 'Browser', elementId: settingsSectionId.SettingsBrowserId, Component: SettingsBrowser},
+  {
+    title: 'Browser Extensions',
+    elementId: settingsSectionId.SettingsBrowserExtensionsId,
+    Component: BrowserExtensionsSettingsSection,
+  },
   {title: 'Quick Web', elementId: settingsSectionId.SettingsQuickWebId, Component: SettingsQuickWeb},
   {title: 'Hotkeys', elementId: settingsSectionId.SettingsHotkeysId, Component: SettingsHotkeys},
   {title: 'Data', elementId: settingsSectionId.SettingsDataId, Component: SettingsData},
@@ -66,9 +75,22 @@ const builtInSections: SettingsSectionDefinition[] = [
  */
 export const SettingsSections = memo(({sectionTexts}: SettingsSectionsProps) => {
   const {t} = useTranslation();
+  const dispatch = useDispatch();
   const content = extensionsData.customizePages.settings.add.content;
   const searchValue = useSettingsState('searchValue');
   const selectedSection = useSettingsState('selectedSection');
+  const pendingManageAction = useBrowserExtensionsState('pendingManageAction');
+
+  // Switch to the Browser Extensions section when navigated from Toolbar / Puzzles / QuickWeb
+  useEffect(() => {
+    if (!pendingManageAction) return;
+    if (searchValue) {
+      dispatch(settingsActions.setSearchValue(''));
+    }
+    if (selectedSection !== SettingsBrowserExtensionsId) {
+      dispatch(settingsActions.setSettingsState({key: 'selectedSection', value: SettingsBrowserExtensionsId}));
+    }
+  }, [pendingManageAction, searchValue, selectedSection, dispatch]);
 
   const extensionSections = useMemo<SettingsSectionDefinition[]>(
     () =>

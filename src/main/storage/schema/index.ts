@@ -1,4 +1,4 @@
-import {integer, sqliteTable, text, uniqueIndex} from 'drizzle-orm/sqlite-core';
+import {index, integer, sqliteTable, text, uniqueIndex} from 'drizzle-orm/sqlite-core';
 
 /**
  * Metadata table storing version and app-level metadata.
@@ -100,6 +100,35 @@ export const browserFavIcons = sqliteTable('browser_fav_icons', {
   title: text('title'),
   updatedAt: text('updated_at').notNull(),
 });
+
+/**
+ * Installed Chrome & Edge browser extensions metadata and configuration table.
+ */
+export const browserExtensions = sqliteTable(
+  'browser_extensions',
+  {
+    id: text('id').primaryKey(),
+    name: text('name').notNull(),
+    version: text('version').notNull(),
+    description: text('description').notNull().default(''),
+    source: text('source').notNull(),
+    storeId: text('store_id'),
+    storeUrl: text('store_url'),
+    installPath: text('install_path').notNull(),
+    enabled: integer('enabled', {mode: 'boolean'}).notNull().default(true),
+    pinned: integer('pinned', {mode: 'boolean'}).notNull().default(false),
+    toolbarOrder: integer('toolbar_order').notNull().default(0),
+    allowFileAccess: integer('allow_file_access', {mode: 'boolean'}).notNull().default(false),
+    allowInQuickWeb: integer('allow_in_quick_web', {mode: 'boolean'}).notNull().default(true),
+    siteAccessMode: text('site_access_mode').notNull().default('all'),
+    allowedSites: text('allowed_sites', {mode: 'json'}).notNull().default('[]'),
+    grantedPermissions: text('granted_permissions', {mode: 'json'}).notNull().default('[]'),
+    autoUpdate: integer('auto_update', {mode: 'boolean'}).notNull().default(true),
+    installedAt: integer('installed_at').notNull(),
+    updatedAt: integer('updated_at').notNull(),
+  },
+  table => [index('idx_browser_extensions_order').on(table.toolbarOrder, table.installedAt)],
+);
 
 /**
  * Notification preferences and read status table.

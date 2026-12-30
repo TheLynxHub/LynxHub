@@ -24,4 +24,6 @@ export enum MenuTypes {
   BookmarkTooltip,
   LinkPreview,
   ShareScreen,
+  BrowserExtensionsMenu,
+  ExtensionIconMenu,
 }

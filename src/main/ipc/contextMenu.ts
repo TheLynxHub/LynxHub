@@ -5,6 +5,7 @@ import {
   BookmarkEditMenuPayload,
   BookmarkFolderMenuPayload,
 } from '@lynx_common/types/bookmarks';
+import type {BrowserExtensionContextMenuItem} from '@lynx_common/types/browserExtensions';
 import {ContextMenuVolumeData, NavHistory, QuickWebSwitcherPayload} from '@lynx_common/types/ipc';
 import BrowserManager from '@lynx_main/managers/browser';
 import classHolder from '@lynx_main/managers/classHolder';
@@ -255,8 +256,12 @@ export const contextMenuIpc = {
     onUnload: () => sendToContextMenu(contextMenuChannels.onUnload),
 
     /** Sends right-click event to context menu */
-    rightClick: (params: ContextMenuParams, navHistory: NavHistory, id: number) =>
-      sendToContextMenu(contextMenuChannels.rightClick, params, navHistory, id),
+    rightClick: (
+      params: ContextMenuParams,
+      navHistory: NavHistory,
+      id: number,
+      extensionItems?: BrowserExtensionContextMenuItem[],
+    ) => sendToContextMenu(contextMenuChannels.rightClick, params, navHistory, id, extensionItems),
     /** Sends find in page event to context menu */
     onFind: (id: string, selectedText?: string) => sendToContextMenu(contextMenuChannels.onFind, id, selectedText),
     /** Sends zoom event to context menu */

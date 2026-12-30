@@ -2,6 +2,7 @@ import {clearInterval} from 'node:timers';
 
 import {AppCliOptions} from '@lynx_common/types';
 import {toMs} from '@lynx_common/utils';
+import BrowserExtensionManager from '@lynx_main/browserExtensions';
 import {getCliArgs} from '@lynx_main/cli';
 import {applicationIpc} from '@lynx_main/ipc/application';
 import ElectronAppManager from '@lynx_main/mainWindow';
@@ -53,6 +54,7 @@ class ClassHolder {
   private _shareScreenManager?: ShareScreenManager;
   private _quickWindowManager?: QuickWindowManager;
   private _browserManager?: BrowserManager;
+  private _browserExtensionManager?: BrowserExtensionManager;
   private _localizationManager?: LocalizationManager;
 
   private _toastWindow?: BrowserWindow;
@@ -143,6 +145,7 @@ class ClassHolder {
     this.linkPreviewManager = new LinkPreviewManager();
     this.bookmarkTooltipManager = new BookmarkTooltipManager();
     this.quickWindowManager = new QuickWindowManager();
+    this.browserExtensionManager = new BrowserExtensionManager();
     this.localizationManager = new LocalizationManager();
   }
 
@@ -243,6 +246,9 @@ class ClassHolder {
   set browserManager(value: BrowserManager | undefined) {
     this._browserManager = value;
   }
+  private set browserExtensionManager(value: ClassHolder['_browserExtensionManager']) {
+    this._browserExtensionManager = value;
+  }
   set localizationManager(value: LocalizationManager | undefined) {
     this._localizationManager = value;
   }
@@ -307,6 +313,9 @@ class ClassHolder {
   }
   get browserManager() {
     return this._browserManager;
+  }
+  get browserExtensionManager() {
+    return this._browserExtensionManager;
   }
   get localizationManager() {
     return this._localizationManager;

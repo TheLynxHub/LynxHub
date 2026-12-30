@@ -54,6 +54,7 @@ export const BINARIES_FOLDER_NAME = 'Binaries' as const;
 export const REPOSITORIES_FOLDER_NAME = 'AIWorkspaces' as const;
 export const STATICS_FOLDER_NAME = 'Statics' as const;
 export const LOCALIZATIONS_FOLDER_NAME = 'Localizations' as const;
+export const BROWSER_EXTENSIONS_FOLDER_NAME = 'BrowserExtensions' as const;
 
 // Static Assets
 export const APP_ICON_TRANSPARENT: string = 'LynxHub.png';

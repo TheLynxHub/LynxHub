@@ -147,6 +147,7 @@ export default class QuickWindowManager {
     });
 
     this.quickWebWindow.on('blur', () => {
+      if (classHolder.browserExtensionManager?.isPopupOpen()) return;
       const config = this.getConfig();
       if (config.hideOnBlur) {
         this.hideWindow();
@@ -215,10 +216,13 @@ export default class QuickWindowManager {
    * Creates and initializes a WebContentsView for a given URL.
    */
   private createView(url: string, id?: string, background = false): ViewEntry {
-    const {contextMenuManager} = classHolder;
+    const {contextMenuManager, browserExtensionManager} = classHolder;
+    const viewSession = this.getSession();
+    void browserExtensionManager?.ensureQuickWebSession(viewSession);
+
     const view = new WebContentsView({
       webPreferences: {
-        session: this.getSession(),
+        session: viewSession,
         preload: path.join(__dirname, '../preload/webview.cjs'),
         backgroundThrottling: background,
       },
@@ -312,6 +316,16 @@ export default class QuickWindowManager {
     RegisterHotkeys(webContents);
     contextMenuManager?.listenForMenu(webContents);
 
+    const hostWindow = this.quickWebWindow || this.mainWindow || classHolder.appManager?.getMainWindow();
+    if (hostWindow && !hostWindow.isDestroyed()) {
+      browserExtensionManager?.registerBrowserTab({
+        browserId: id || `qw_${webContents.id}`,
+        windowType: 'quickweb',
+        webContents,
+        window: hostWindow,
+      });
+    }
+
     if (url && url !== 'about:blank') {
       webContents.loadURL(url).catch(err => {
         if (err?.errno !== -3 && err?.code !== 'ERR_ABORTED') {
@@ -333,7 +347,15 @@ export default class QuickWindowManager {
   }
 
   private trackUrl(url: string) {
-    if (!url || url.startsWith('about:') || url.includes('error_page.html')) return;
+    if (
+      !url ||
+      url.startsWith('about:') ||
+      url.startsWith('chrome-extension:') ||
+      url.startsWith('devtools:') ||
+      url.includes('error_page.html')
+    ) {
+      return;
+    }
     const {storageManager} = classHolder;
     const formattedUrl = formatWebAddress(url);
     storageManager.addBrowserRecent(formattedUrl);
@@ -378,6 +400,7 @@ export default class QuickWindowManager {
   private destroyViewEntry(entry: ViewEntry) {
     try {
       if (!entry.view.webContents.isDestroyed()) {
+        classHolder.browserExtensionManager?.unregisterBrowserTab(entry.view.webContents.id);
         entry.view.webContents.removeAllListeners();
         entry.view.webContents.loadURL('about:blank').catch(() => {});
         (entry.view.webContents as any).close?.();
@@ -407,6 +430,12 @@ export default class QuickWindowManager {
     try {
       this.quickWebWindow.contentView.addChildView(entry.view);
       this.handleWindowResize();
+      if (!entry.view.webContents.isDestroyed()) {
+        classHolder.browserExtensionManager?.setActiveBrowserView(
+          entry.id || `qw_${entry.view.webContents.id}`,
+          this.quickWebWindow,
+        );
+      }
     } catch (e) {
       console.warn('[QuickWeb] Failed to attach view:', e);
     }

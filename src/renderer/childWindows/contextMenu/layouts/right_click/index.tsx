@@ -2,6 +2,7 @@ import {memo} from 'react';
 
 import {useContextState} from '../../redux/reducer';
 import {Edit} from './Edit';
+import ExtensionItems from './ExtensionItems';
 import {Image} from './Image';
 import {Links} from './Links';
 import Navigation from './Navigation';
@@ -15,7 +16,7 @@ import TextSelection from './TextSelection';
  * Orchestrates the display of different menu sections based on context (links, images, text, etc.).
  */
 const RightClick = memo(function RightClick() {
-  const {id, navigationHistory, contextMenuParams} = useContextState('rightClick');
+  const {id, navigationHistory, contextMenuParams, extensionItems} = useContextState('rightClick');
   const {hasLinkItems, hasImageItems, hasTextSelection, hasEditItems} = useContextState('rightClickParams');
 
   // If no params, we shouldn't render much, but the structure implies we might show navigation?
@@ -38,6 +39,8 @@ const RightClick = memo(function RightClick() {
           {hasEditItems && (
             <Edit id={id} flags={contextMenuParams.editFlags} selection={contextMenuParams.selectionText} />
           )}
+
+          <ExtensionItems id={id} items={extensionItems} params={contextMenuParams} />
 
           <PageActions id={id} x={contextMenuParams.x} y={contextMenuParams.y} />
         </>

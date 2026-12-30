@@ -82,6 +82,7 @@ export default defineConfig(({mode}) => {
           input: {
             index: resolve(__dirname, 'src/preload/index.js'),
             webview: resolve(__dirname, 'src/preload/webview.js'),
+            chromeExtension: resolve(__dirname, 'src/preload/chromeExtension.ts'),
           },
         },
       },

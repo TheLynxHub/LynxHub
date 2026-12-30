@@ -52,7 +52,14 @@ const parseAddressForDisplay = (address: string) => {
   if (!address) {
     return {prefix: '', domain: '', rest: ''};
   }
-  const addressRegex = /^(https?:\/\/|file:\/\/\/|file:\/\/)?(www\.)?([^/?#]+)(.*)/i;
+
+  const aboutMatch = address.match(/^(about:)([^?#]*)(.*)/i);
+  if (aboutMatch) {
+    return {prefix: aboutMatch[1], domain: aboutMatch[2], rest: aboutMatch[3]};
+  }
+
+  const addressRegex =
+    /^(https?:\/\/|file:\/\/\/|file:\/\/|chrome-extension:\/\/|devtools:\/\/)?(www\.)?([^/?#]+)(.*)/i;
   const matches = address.match(addressRegex);
 
   if (!matches) {
@@ -287,7 +294,9 @@ export const useAddressBar = ({runningCard, setCustomAddress}: UseAddressBarProp
             dispatch(cardsActions.setRunningCardCustomAddress({tabId: activeTab, address: url}));
           }
           browserIpc.send.loadURL(runningCard.id, url);
-          storageUtilsIpc.send.addBrowserRecent(url);
+          if (!/^(?:chrome-extension:\/\/|devtools:\/\/|about:)/i.test(url)) {
+            storageUtilsIpc.send.addBrowserRecent(url);
+          }
           editableRef.current?.blur();
         } catch (err) {
           console.error(`Invalid URL: ${err}`);

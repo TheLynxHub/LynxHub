@@ -4,6 +4,7 @@ import type {ButtonProps} from '@heroui/react';
 
 import type {
   BINARIES_FOLDER_NAME,
+  BROWSER_EXTENSIONS_FOLDER_NAME,
   LOCALIZATIONS_FOLDER_NAME,
   PLUGINS_FOLDER_NAME,
   REPOSITORIES_FOLDER_NAME,
@@ -156,7 +157,8 @@ export type FolderNames =
   | typeof BINARIES_FOLDER_NAME
   | typeof REPOSITORIES_FOLDER_NAME
   | typeof STATICS_FOLDER_NAME
-  | typeof LOCALIZATIONS_FOLDER_NAME;
+  | typeof LOCALIZATIONS_FOLDER_NAME
+  | typeof BROWSER_EXTENSIONS_FOLDER_NAME;
 
 export type UserAccountData = {
   name: string;

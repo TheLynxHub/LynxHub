@@ -6,6 +6,7 @@ import BookmarkContextMenu from './layouts/BookmarkContextMenu';
 import BookmarkEditMenu from './layouts/BookmarkEditMenu';
 import BookmarkFolderMenu from './layouts/BookmarkFolderMenu';
 import BookmarkTooltip from './layouts/BookmarkTooltip';
+import BrowserExtensionsMenu from './layouts/browser_extensions_menu';
 import BrowserScale from './layouts/BrowserScale';
 import CloseApp from './layouts/confirm_warn/CloseApp';
 import ForceReload from './layouts/confirm_warn/ForceReload';
@@ -14,6 +15,7 @@ import TerminateMultipleTabs from './layouts/confirm_warn/TerminateMultipleTabs'
 import TerminateProcess from './layouts/confirm_warn/TerminateProcess';
 import TerminateTab from './layouts/confirm_warn/TerminateTab';
 import DownloadMenu from './layouts/downloads';
+import ExtensionIconMenu from './layouts/extension_icon_menu';
 import FindInPage from './layouts/FindInPage';
 import LinkPreview from './layouts/LinkPreview';
 import QuickWebSwitcher from './layouts/QuickWebSwitcher';
@@ -128,6 +130,8 @@ export default function ContextMenu() {
       {activeLayout === MenuTypes.BookmarkEditMenu && <BookmarkEditMenu />}
       {activeLayout === MenuTypes.TabContextMenu && <TabContextMenu />}
       {activeLayout === MenuTypes.QuickWebSwitcher && <QuickWebSwitcher />}
+      {activeLayout === MenuTypes.BrowserExtensionsMenu && <BrowserExtensionsMenu />}
+      {activeLayout === MenuTypes.ExtensionIconMenu && <ExtensionIconMenu />}
     </div>
   );
 }

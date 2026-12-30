@@ -4,8 +4,14 @@ import {
   BookmarkEditMenuPayload,
   BookmarkFolderMenuPayload,
 } from '@lynx_common/types/bookmarks';
+import type {
+  BrowserExtensionActionState,
+  BrowserExtensionContextMenuItem,
+  BrowserExtensionInfo,
+} from '@lynx_common/types/browserExtensions';
 import {DownloadItemInfo} from '@lynx_common/types/downloadManager';
 import {ContextMenuVolumeData, NavHistory, QuickWebSwitcherPayload} from '@lynx_common/types/ipc';
+import type {ExtensionAnchorRect, ExtensionSourceWindow} from '@lynx_shared/ipc/browserExtensions';
 import {ContextMenuParams} from 'electron';
 import {ReactNode} from 'react';
 
@@ -17,6 +23,22 @@ export type RightClick = {
   id: number;
   contextMenuParams: ContextMenuParams | undefined;
   navigationHistory: NavHistory;
+  extensionItems?: BrowserExtensionContextMenuItem[];
+};
+
+export type BrowserExtensionsMenuPayload = {
+  anchor: ExtensionAnchorRect;
+  sourceWindow: ExtensionSourceWindow;
+  extensions?: BrowserExtensionInfo[];
+  actionStates?: BrowserExtensionActionState[];
+};
+
+export type ExtensionIconMenuPayload = {
+  extensionId: string;
+  anchor: ExtensionAnchorRect;
+  sourceWindow: ExtensionSourceWindow;
+  extension?: BrowserExtensionInfo;
+  actionState?: BrowserExtensionActionState;
 };
 
 export type RightClickParams = {
@@ -51,6 +73,8 @@ export type ContextState = {
   tabContextMenu?: TabContextMenuPayload;
   terminateMultipleTabs?: TerminateMultipleTabsPayload;
   quickWebSwitcher?: QuickWebSwitcherPayload;
+  browserExtensionsMenu?: BrowserExtensionsMenuPayload;
+  extensionIconMenu?: ExtensionIconMenuPayload;
   bookmarkTooltip?: {title: string; url: string};
   linkPreviewUrl?: string;
 };

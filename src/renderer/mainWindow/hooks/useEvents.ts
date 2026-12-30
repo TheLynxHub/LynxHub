@@ -2,6 +2,7 @@ import {
   useAppTitleEvents,
   useBookmarksEvents,
   useBrowserEvents,
+  useBrowserExtensionEvents,
   useCheckCardsUpdate,
   useCheckPluginsUpdate,
   useContextEvents,
@@ -27,6 +28,7 @@ export default function useAppEvents() {
   useHotkeyEvents();
   useNewTabEvents();
   useBrowserEvents();
+  useBrowserExtensionEvents();
   useBookmarksEvents();
   useContextEvents();
   useShowToast();

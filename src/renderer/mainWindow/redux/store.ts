@@ -10,6 +10,7 @@ import {createReduxEnhancer} from '@sentry/react';
 import {actionLoggerMiddleware} from './middleware/actionLogger';
 import app from './reducers/app';
 import bookmarks from './reducers/bookmarks';
+import browserExtensions, {defaultBrowserExtensionsSettings} from './reducers/browserExtensions';
 import cards from './reducers/cards';
 import hotkeys from './reducers/hotkeys';
 import modals from './reducers/modals';
@@ -36,6 +37,7 @@ const staticReducers = {
   volume,
   trigger,
   bookmarks,
+  browserExtensions,
   session,
 };
 
@@ -164,6 +166,18 @@ const buildPreloadedState = (): PreloadState | undefined => {
       all: [],
       visibility: storage.browser.bookmarksBarVisibility ?? 'always',
       newTabBehavior: storage.browser.bookmarkNewTabBehavior ?? 'browser',
+    },
+    browserExtensions: {
+      extensions: [],
+      actionStates: {},
+      settings: {
+        ...defaultBrowserExtensionsSettings,
+        ...(storage.browser.extensions || {}),
+      },
+      openPopupExtensionId: null,
+      installProgress: null,
+      pendingManageAction: null,
+      isLoaded: false,
     },
     session: {
       recentlyClosedTabs: [],

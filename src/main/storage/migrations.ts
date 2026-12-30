@@ -19,6 +19,7 @@ export class SqliteStorageMigrationManager {
     [2.2, manager => this.migrate_2_20(manager)],
     [2.3, manager => this.migrate_2_30(manager)],
     [2.4, manager => this.migrate_2_40(manager)],
+    [2.5, manager => this.migrate_2_50(manager)],
   ]);
 
   constructor(private readonly manager: SqliteStorageManager) {}
@@ -139,6 +140,47 @@ export class SqliteStorageMigrationManager {
     const terminalData = manager.getData('terminal');
     if (terminalData && terminalData.scrollbarStyle === undefined) {
       manager.updateData('terminal', {scrollbarStyle: 'modern'});
+    }
+  }
+
+  private migrate_2_50(manager: SqliteStorageManager): void {
+    manager.sqlite.exec(`
+      CREATE TABLE IF NOT EXISTS browser_extensions (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        version TEXT NOT NULL,
+        description TEXT NOT NULL DEFAULT '',
+        source TEXT NOT NULL,
+        store_id TEXT,
+        store_url TEXT,
+        install_path TEXT NOT NULL,
+        enabled INTEGER NOT NULL DEFAULT 1,
+        pinned INTEGER NOT NULL DEFAULT 0,
+        toolbar_order INTEGER NOT NULL DEFAULT 0,
+        allow_file_access INTEGER NOT NULL DEFAULT 0,
+        allow_in_quick_web INTEGER NOT NULL DEFAULT 1,
+        site_access_mode TEXT NOT NULL DEFAULT 'all',
+        allowed_sites TEXT NOT NULL DEFAULT '[]',
+        granted_permissions TEXT NOT NULL DEFAULT '[]',
+        auto_update INTEGER NOT NULL DEFAULT 1,
+        installed_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_browser_extensions_order
+        ON browser_extensions(toolbar_order ASC, installed_at ASC);
+    `);
+
+    const rawRow = manager.sqlite.prepare('SELECT data FROM browser_settings WHERE id = ?').get('main') as
+      {data: string} | undefined;
+    const rawBrowser = rawRow?.data ? JSON.parse(rawRow.data) : undefined;
+    if (!rawBrowser?.extensions) {
+      manager.updateData('browser', {
+        extensions: {
+          ...manager.DEFAULT_DATA.browser.extensions,
+          ...(rawBrowser?.extensions || {}),
+        },
+      });
     }
   }
 }

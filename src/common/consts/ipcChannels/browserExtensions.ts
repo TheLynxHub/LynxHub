@@ -1,0 +1,57 @@
+/**
+ * IPC channels for Chrome & Microsoft Edge browser extensions management and runtime APIs.
+ */
+export const browserExtensionsChannels = {
+  // Invokes
+  getAll: 'browserExtensions:getAll',
+  getOne: 'browserExtensions:getOne',
+  getSettings: 'browserExtensions:getSettings',
+  updateSettings: 'browserExtensions:updateSettings',
+  installFromStore: 'browserExtensions:installFromStore',
+  previewStoreExtension: 'browserExtensions:previewStoreExtension',
+  installFromFile: 'browserExtensions:installFromFile',
+  installUnpacked: 'browserExtensions:installUnpacked',
+  uninstall: 'browserExtensions:uninstall',
+  setEnabled: 'browserExtensions:setEnabled',
+  setPinned: 'browserExtensions:setPinned',
+  reorderToolbar: 'browserExtensions:reorderToolbar',
+  updateConfig: 'browserExtensions:updateConfig',
+  reload: 'browserExtensions:reload',
+  checkUpdates: 'browserExtensions:checkUpdates',
+  updateExtension: 'browserExtensions:updateExtension',
+  updateAllExtensions: 'browserExtensions:updateAllExtensions',
+  openOptionsPage: 'browserExtensions:openOptionsPage',
+  openExtensionPage: 'browserExtensions:openExtensionPage',
+  openPopup: 'browserExtensions:openPopup',
+  closePopup: 'browserExtensions:closePopup',
+  triggerAction: 'browserExtensions:triggerAction',
+  getActionStates: 'browserExtensions:getActionStates',
+  inspectBackground: 'browserExtensions:inspectBackground',
+  inspectPopup: 'browserExtensions:inspectPopup',
+  wakeServiceWorker: 'browserExtensions:wakeServiceWorker',
+  getErrors: 'browserExtensions:getErrors',
+  clearErrors: 'browserExtensions:clearErrors',
+  getStorage: 'browserExtensions:getStorage',
+  clearStorage: 'browserExtensions:clearStorage',
+  pickUnpackedFolder: 'browserExtensions:pickUnpackedFolder',
+  pickExtensionFile: 'browserExtensions:pickExtensionFile',
+  openExtensionsFolder: 'browserExtensions:openExtensionsFolder',
+  openInstallFolder: 'browserExtensions:openInstallFolder',
+  triggerCommand: 'browserExtensions:triggerCommand',
+
+  // Sends
+  setActiveBrowser: 'browserExtensions:setActiveBrowser',
+  clickContextMenuItem: 'browserExtensions:clickContextMenuItem',
+  openExtensionsMenu: 'browserExtensions:openExtensionsMenu',
+  openExtensionIconMenu: 'browserExtensions:openExtensionIconMenu',
+  openManagePage: 'browserExtensions:openManagePage',
+
+  // Push events (main -> renderer / quickWeb)
+  onListChanged: 'browserExtensions:onListChanged',
+  onActionStatesChanged: 'browserExtensions:onActionStatesChanged',
+  onPopupStateChanged: 'browserExtensions:onPopupStateChanged',
+  onErrorAdded: 'browserExtensions:onErrorAdded',
+  onInstallProgress: 'browserExtensions:onInstallProgress',
+  onSettingsChanged: 'browserExtensions:onSettingsChanged',
+  onOpenManagePage: 'browserExtensions:onOpenManagePage',
+} as const;

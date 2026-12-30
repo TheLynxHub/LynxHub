@@ -82,16 +82,24 @@ export const useNewTabEvents = () => {
   const newTabBehavior = useBookmarksState('newTabBehavior');
   const newTabOpenBehavior = useSettingsState('newTabBehavior');
 
-  const [pendingTab, setPendingTab] = useState<{url: string; background: boolean} | null>(null);
+  const [pendingTabs, setPendingTabs] = useState<Array<{url: string; background: boolean}>>([]);
   const prevTabsLength = useRef(tabs.length);
 
-  // When tabs array grows, find the new tab and set up the running card
+  // Pair newly added tabs with queued URLs so rapid chrome.tabs.create / onNewTab calls never drop tabs
   useEffect(() => {
-    if (pendingTab && tabs.length > prevTabsLength.current) {
-      // Find the newly added tab (last one in the array)
-      const newTab = tabs[tabs.length - 1];
-      if (newTab) {
-        const cardType = newTabBehavior === 'both' ? 'both' : 'browser';
+    const addedCount = tabs.length - prevTabsLength.current;
+    if (pendingTabs.length > 0 && addedCount > 0) {
+      const addedTabs = tabs.slice(prevTabsLength.current);
+      const countToConsume = Math.min(addedTabs.length, pendingTabs.length);
+
+      for (let i = 0; i < countToConsume; i++) {
+        const newTab = addedTabs[i];
+        const nextItem = pendingTabs[i];
+        if (!newTab || !nextItem) continue;
+
+        const isExtensionPage = nextItem.url.startsWith('chrome-extension://');
+        const cardType = isExtensionPage ? 'browser' : newTabBehavior === 'both' ? 'both' : 'browser';
+
         dispatch(
           cardsActions.addRunningEmpty({
             tabId: newTab.id,
@@ -101,7 +109,7 @@ export const useNewTabEvents = () => {
         dispatch(
           cardsActions.setRunningCardCustomAddress({
             tabId: newTab.id,
-            address: pendingTab.url,
+            address: nextItem.url,
           }),
         );
         if (cardType === 'both') {
@@ -113,15 +121,16 @@ export const useNewTabEvents = () => {
           );
         }
       }
-      setPendingTab(null);
+
+      setPendingTabs(prev => prev.slice(countToConsume));
     }
     prevTabsLength.current = tabs.length;
-  }, [tabs.length, pendingTab, tabs, newTabBehavior, dispatch]);
+  }, [tabs.length, pendingTabs, tabs, newTabBehavior, dispatch]);
 
   useEffect(() => {
     const offNewTab = applicationIpc.on.onNewTab((url, background) => {
       const isBackground = typeof background === 'boolean' ? background : newTabOpenBehavior === 'background';
-      setPendingTab({url, background: isBackground});
+      setPendingTabs(prev => [...prev, {url, background: isBackground}]);
       dispatch(tabsActions.addTab({...defaultTabItem, background: isBackground}));
     });
 

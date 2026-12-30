@@ -4,6 +4,7 @@ import {memo, useMemo} from 'react';
 
 import BrowserActionButtons from './BrowserActionButtons';
 import BrowserAddressBar from './BrowserAddressBar';
+import BrowserExtensionsBar from './BrowserExtensionsBar';
 import BrowserSearch from './BrowserSearch';
 import BrowserVolume from './BrowserVolume';
 import BrowserZoom from './BrowserZoom';
@@ -40,6 +41,7 @@ const BrowserTopBar = memo(({runningCard, setCustomAddress, tabID}: Props) => {
         webuiAddress={runningCard.webUIAddress}
       />
       <BrowserAddressBar runningCard={runningCard} setCustomAddress={setCustomAddress} />
+      <BrowserExtensionsBar runningCard={runningCard} />
 
       {isDomReady && (
         <>

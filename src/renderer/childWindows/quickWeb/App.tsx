@@ -1,13 +1,26 @@
 import {Button, Input, Spinner} from '@heroui/react';
+import type {
+  BrowserExtensionActionState,
+  BrowserExtensionInfo,
+  BrowserExtensionsSettings,
+} from '@lynx_common/types/browserExtensions';
 import type {QuickWebNavState} from '@lynx_common/types/ipc';
 import type {QuickWebStorage} from '@lynx_common/types/storage';
+import browserExtensionsIpc, {ExtensionAnchorRect} from '@lynx_shared/ipc/browserExtensions';
 import contextMenuIpc from '@lynx_shared/ipc/contextMenu';
 import quickWebIpc from '@lynx_shared/ipc/quickWeb';
 import {useTranslation} from '@lynx_shared/localization';
-import {Code2Icon, EarthIcon, PinIcon, RefreshIcon, SquareTopDownIcon} from '@solar-icons/react/bold-duotone';
+import {
+  Code2Icon,
+  EarthIcon,
+  PinIcon,
+  PuzzleIcon,
+  RefreshIcon,
+  SquareTopDownIcon,
+} from '@solar-icons/react/bold-duotone';
 import {AltArrowDownIcon, ArrowLeftIcon, ArrowRightIcon} from '@solar-icons/react/line-duotone';
 import {Minus, X} from 'lucide-react';
-import {KeyboardEvent, useEffect, useState} from 'react';
+import {KeyboardEvent, MouseEvent, useEffect, useMemo, useRef, useState} from 'react';
 
 const DEFAULT_CONFIG: QuickWebStorage = {
   enabled: false,
@@ -42,6 +55,28 @@ export default function QuickWebApp() {
 
   const [inputUrl, setInputUrl] = useState('');
   const [config, setConfig] = useState<QuickWebStorage>(DEFAULT_CONFIG);
+  const [extensions, setExtensions] = useState<BrowserExtensionInfo[]>([]);
+  const [actionStates, setActionStates] = useState<Record<string, BrowserExtensionActionState>>({});
+  const [extSettings, setExtSettings] = useState<BrowserExtensionsSettings>({
+    enabled: true,
+    autoUpdate: true,
+    enableInQuickWeb: true,
+    developerMode: false,
+  });
+  const [openPopupExtId, setOpenPopupExtId] = useState<string | null>(null);
+  const [failedIcons, setFailedIcons] = useState<Record<string, boolean>>({});
+  const puzzleBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  const toAnchor = (el: HTMLElement | null): ExtensionAnchorRect => {
+    const rect = el?.getBoundingClientRect();
+    if (!rect) return {x: 0, y: 44, width: 32, height: 32};
+    return {
+      x: Math.round(rect.x),
+      y: Math.round(rect.y),
+      width: Math.round(rect.width),
+      height: Math.round(rect.height),
+    };
+  };
 
   useEffect(() => {
     quickWebIpc.invoke.getConfig().then(cfg => {
@@ -84,6 +119,33 @@ export default function QuickWebApp() {
       setNavState(prev => ({...prev, isPinned}));
     });
 
+    const applyActionStates = (states: BrowserExtensionActionState[]) => {
+      const next: Record<string, BrowserExtensionActionState> = {};
+      for (const item of states) {
+        next[item.extensionId] = item;
+      }
+      setActionStates(next);
+    };
+
+    Promise.all([
+      browserExtensionsIpc.getAll(),
+      browserExtensionsIpc.getSettings(),
+      browserExtensionsIpc.getActionStates(),
+    ])
+      .then(([list, settings, states]) => {
+        setExtensions(list);
+        setExtSettings(settings);
+        applyActionStates(states);
+      })
+      .catch(() => {
+        // Ignore if browser extension manager is not yet ready
+      });
+
+    const offExtList = browserExtensionsIpc.onListChanged(list => setExtensions(list));
+    const offExtActions = browserExtensionsIpc.onActionStatesChanged(states => applyActionStates(states));
+    const offExtSettings = browserExtensionsIpc.onSettingsChanged(settings => setExtSettings(settings));
+    const offExtPopup = browserExtensionsIpc.onPopupStateChanged(extId => setOpenPopupExtId(extId));
+
     return () => {
       offState();
       offCanGo();
@@ -93,8 +155,25 @@ export default function QuickWebApp() {
       offUrl();
       offConfig();
       offPinned();
+      offExtList();
+      offExtActions();
+      offExtSettings();
+      offExtPopup();
     };
   }, []);
+
+  const showExtensions = extSettings.enabled && extSettings.enableInQuickWeb;
+  const pinnedExtensions = useMemo(
+    () =>
+      extensions
+        .filter(ext => ext.enabled && ext.pinned && ext.allowInQuickWeb)
+        .sort((a, b) => a.toolbarOrder - b.toolbarOrder || a.installedAt - b.installedAt),
+    [extensions],
+  );
+  const enabledExtCount = useMemo(
+    () => extensions.filter(ext => ext.enabled && ext.allowInQuickWeb).length,
+    [extensions],
+  );
 
   const handleNavigate = () => {
     if (!inputUrl.trim()) return;
@@ -205,6 +284,88 @@ export default function QuickWebApp() {
 
         {/* Right: Window & Tool Actions */}
         <div style={{WebkitAppRegion: 'no-drag'} as any} className="flex items-center gap-x-1 shrink-0">
+          {showExtensions && (
+            <>
+              {pinnedExtensions.map(ext => {
+                const actionState = actionStates[ext.id];
+                const iconUrl = actionState?.iconUrl || ext.iconUrl;
+                const title = actionState?.title || ext.defaultTitle || ext.name;
+                const badgeText = actionState?.badgeText || '';
+                const isPopupOpen = openPopupExtId === ext.id;
+                const isDisabled = actionState ? !actionState.enabled : false;
+
+                return (
+                  <Button
+                    onPress={e => {
+                      const target = e.target as HTMLElement | null;
+                      browserExtensionsIpc.triggerAction(ext.id, toAnchor(target), 'quickweb').catch(() => {});
+                    }}
+                    className={
+                      'relative shrink-0 ' +
+                      (isPopupOpen ? 'bg-surface-tertiary ring-1 ring-accent/50 ' : '') +
+                      (isDisabled ? 'opacity-45' : '')
+                    }
+                    onContextMenu={(e: MouseEvent<HTMLButtonElement>) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      browserExtensionsIpc.openExtensionIconMenu(ext.id, toAnchor(e.currentTarget), 'quickweb');
+                    }}
+                    size="sm"
+                    key={ext.id}
+                    aria-label={title}
+                    variant={isPopupOpen ? 'secondary' : 'ghost'}
+                    isIconOnly>
+                    {iconUrl && !failedIcons[ext.id] ? (
+                      <img
+                        alt={title}
+                        src={iconUrl}
+                        className="size-3.5 rounded-xs object-contain"
+                        onError={() => setFailedIcons(prev => ({...prev, [ext.id]: true}))}
+                      />
+                    ) : (
+                      <PuzzleIcon className="size-3.5" />
+                    )}
+                    {badgeText && (
+                      <span
+                        style={{
+                          backgroundColor: actionState?.badgeBackgroundColor || '#4f46e5',
+                          color: actionState?.badgeTextColor || '#ffffff',
+                        }}
+                        className={
+                          'pointer-events-none absolute -bottom-0.5 end-0 min-w-[13px] max-w-[24px] ' +
+                          'truncate rounded-sm px-0.5 text-center text-[8px] font-bold leading-tight'
+                        }>
+                        {badgeText}
+                      </span>
+                    )}
+                  </Button>
+                );
+              })}
+
+              <Button
+                size="sm"
+                variant="ghost"
+                ref={puzzleBtnRef}
+                className="relative shrink-0"
+                aria-label={t('browserExtensions.toolbar.extensions', 'Extensions')}
+                onPress={() => browserExtensionsIpc.openExtensionsMenu(toAnchor(puzzleBtnRef.current), 'quickweb')}
+                isIconOnly>
+                <PuzzleIcon className="size-4" />
+                {enabledExtCount > 0 && (
+                  <span
+                    className={
+                      'pointer-events-none absolute -bottom-0.5 end-0 min-w-[13px] rounded-full ' +
+                      'bg-surface-tertiary px-1 text-center text-[8px] font-bold leading-tight text-foreground/80'
+                    }>
+                    {enabledExtCount}
+                  </span>
+                )}
+              </Button>
+
+              <div className="h-4 w-px bg-surface-tertiary mx-0.5" />
+            </>
+          )}
+
           <Button
             size="sm"
             variant="ghost"

@@ -10,6 +10,7 @@ import {
   DatabaseIcon,
   EarthIcon,
   KeyboardIcon,
+  PuzzleIcon,
   RocketIcon,
   SpeedometerMiddleIcon,
   TrashBin2Icon,
@@ -81,6 +82,11 @@ export const useSettingsGroupSections = (): GroupProps[] => {
             title: t('settings.nav.browser', 'Browser'),
             icon: <EarthIcon className="size-4 shrink-0" />,
             elementId: settingsSectionId.SettingsBrowserId,
+          },
+          {
+            title: t('settings.nav.browserExtensions', 'Browser Extensions'),
+            icon: <PuzzleIcon className="size-4 shrink-0" />,
+            elementId: settingsSectionId.SettingsBrowserExtensionsId,
           },
           {
             title: t('settings.nav.quickWeb', 'Quick Web'),

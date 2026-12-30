@@ -2,8 +2,8 @@
 
 ## Primary Files
 
-- Schema types: `src/common/types/storage.ts` (`AppStorageData`), `src/common/types/session.ts`, `src/common/types/bookmarks.ts`
-- Drizzle tables: `src/main/storage/schema/index.ts` (19 tables)
+- Schema types: `src/common/types/storage.ts` (`AppStorageData`), `src/common/types/session.ts`, `src/common/types/bookmarks.ts`, `src/common/types/browserExtensions.ts`
+- Drizzle tables: `src/main/storage/schema/index.ts` (20 tables)
 - Base SQLite + DDL + defaults: `src/main/storage/index.ts` (`BaseSqliteStorage`, `DEFAULT_DATA`)
 - Operations & encrypted cache: `src/main/storage/storageOperations.ts` (`SqliteStorageManager`)
 - Database connections: `src/main/storage/db.ts` (`openSqliteDatabase`, `cleanupLegacyLowdbConfigs`), `db.dev.ts` (`LynxHub-Dev.db`), `db.prod.ts` (`LynxHub.db`)
@@ -27,6 +27,7 @@
 | Statics metadata | `statics_storage` | Active statics release tag, broken versions, `last_checked_at` |
 | Browser encrypted | `browser_history`, `browser_favorites`, `browser_fav_icons` | Encrypted strings via Electron `safeStorage` |
 | Bookmarks | `browser_bookmarks` | Tree items (`id`, `parent_id`, `type`, `title`, `url`, `fav_icon`, `show_icon_only`, `order`) |
+| Browser Extensions | `browser_extensions` | Installed Chrome/Edge extensions (`id`, `name`, `version`, `source`, `store_id`, `store_url`, `install_path`, `enabled`, `pinned`, `toolbar_order`, `allow_file_access`, `allow_in_quick_web`, `site_access_mode`, `allowed_sites`, `granted_permissions`, `auto_update`, timestamps; added in schema migration `v2.5` alongside `browser.extensions` global settings in `browser_settings`) |
 | Session & crash recovery | `session_storage` | Keys: `'current'`, `'last_closed'`, `'crashed'` (`SessionSnapshot` JSON) |
 
 ## Startup & Hydration Flow

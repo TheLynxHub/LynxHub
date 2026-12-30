@@ -41,7 +41,7 @@ export class BaseSqliteStorage {
   }
 
   public readonly DEFAULT_DATA: AppStorageData = {
-    storage: {version: 2.4},
+    storage: {version: 2.5},
     cards: {
       installedCards: [],
       autoUpdateCards: [],
@@ -165,6 +165,12 @@ export class BaseSqliteStorage {
         historyAddress: 1000,
         favoriteAddress: 500,
         favIcons: 100,
+      },
+      extensions: {
+        enabled: true,
+        autoUpdate: true,
+        enableInQuickWeb: true,
+        developerMode: false,
       },
     },
     notification: {
@@ -315,9 +321,33 @@ export class BaseSqliteStorage {
         updated_at TEXT NOT NULL
       );
 
+      CREATE TABLE IF NOT EXISTS browser_extensions (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        version TEXT NOT NULL,
+        description TEXT NOT NULL DEFAULT '',
+        source TEXT NOT NULL,
+        store_id TEXT,
+        store_url TEXT,
+        install_path TEXT NOT NULL,
+        enabled INTEGER NOT NULL DEFAULT 1,
+        pinned INTEGER NOT NULL DEFAULT 0,
+        toolbar_order INTEGER NOT NULL DEFAULT 0,
+        allow_file_access INTEGER NOT NULL DEFAULT 0,
+        allow_in_quick_web INTEGER NOT NULL DEFAULT 1,
+        site_access_mode TEXT NOT NULL DEFAULT 'all',
+        allowed_sites TEXT NOT NULL DEFAULT '[]',
+        granted_permissions TEXT NOT NULL DEFAULT '[]',
+        auto_update INTEGER NOT NULL DEFAULT 1,
+        installed_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL
+      );
+
       CREATE INDEX IF NOT EXISTS idx_browser_history_visited ON browser_history(visited_at DESC);
       CREATE INDEX IF NOT EXISTS idx_browser_favorites_added ON browser_favorites(added_at DESC);
       CREATE INDEX IF NOT EXISTS idx_browser_bookmarks_parent ON browser_bookmarks(parent_id, \`order\` ASC);
+      CREATE INDEX IF NOT EXISTS idx_browser_extensions_order
+        ON browser_extensions(toolbar_order ASC, installed_at ASC);
 
       CREATE TABLE IF NOT EXISTS notification_settings (
         id TEXT PRIMARY KEY,
@@ -484,8 +514,16 @@ export class BaseSqliteStorage {
       try {
         const browserData =
           typeof existingBrowser.data === 'string' ? JSON.parse(existingBrowser.data) : existingBrowser.data;
+        let updated = false;
         if (!browserData.downloadLocation) {
           browserData.downloadLocation = this.DEFAULT_DATA.browser.downloadLocation;
+          updated = true;
+        }
+        if (!browserData.extensions) {
+          browserData.extensions = {...this.DEFAULT_DATA.browser.extensions};
+          updated = true;
+        }
+        if (updated) {
           this.sqlite
             .prepare('UPDATE browser_settings SET data = ?, updated_at = ? WHERE id = ?')
             .run(JSON.stringify(browserData), now, 'main');

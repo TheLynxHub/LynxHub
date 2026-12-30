@@ -136,7 +136,7 @@ export function isSearchQuery(input: string): boolean {
   }
 
   // If it starts with a protocol, it's definitely a URL
-  if (/^(?:https?|file|ftp):\/\//i.test(trimmedInput)) {
+  if (/^(?:https?|file|ftp|chrome-extension|devtools):\/\//i.test(trimmedInput) || /^about:/i.test(trimmedInput)) {
     return false;
   }
 
@@ -178,6 +178,13 @@ export function isSearchQuery(input: string): boolean {
 export function formatWebAddress(address: string, detectSearchQuery?: boolean): string {
   if (!address) {
     return '';
+  }
+
+  const trimmed = address.trim();
+
+  // Pass browser-internal URLs through untouched so they are never prefixed with https://
+  if (/^(?:chrome-extension:\/\/|devtools:\/\/|about:)/i.test(trimmed)) {
+    return trimmed;
   }
 
   // If it is a file URL, local file path, or corrupted local path with https:// protocol

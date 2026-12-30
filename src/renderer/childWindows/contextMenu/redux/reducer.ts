@@ -27,6 +27,7 @@ const initialState: ContextState = {
       canGoForward: false,
     },
     id: 0,
+    extensionItems: [],
   },
   rightClickParams: {
     hasLinkItems: false,
@@ -54,6 +55,8 @@ const initialState: ContextState = {
   },
   downloads: [],
   quickWebSwitcher: undefined,
+  browserExtensionsMenu: undefined,
+  extensionIconMenu: undefined,
   bookmarkTooltip: undefined,
   linkPreviewUrl: undefined,
 };
